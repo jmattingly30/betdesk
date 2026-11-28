@@ -18,13 +18,6 @@
   }
  },
  "upcoming": {
-  "2026_12_DEN_PIT": [
-   1,
-   0,
-   "Mason Rudolph",
-   "Bo Nix",
-   -0.041
-  ],
   "2026_12_ATL_MIN": [
    2,
    0,
@@ -91,9 +84,9 @@
   "2026_12_WAS_ARI": [
    2,
    0,
-   "Carson Beck",
+   "Josh Johnson",
    "Jayden Daniels",
-   -0.087
+   -0.003
   ],
   "2026_12_CAR_TB": [
    0,
@@ -145,11 +138,11 @@
    0.0
   ],
   "2026_13_HOU_PIT": [
-   1,
+   2,
    0,
    "Mason Rudolph",
    "C.J. Stroud",
-   -0.041
+   -0.035
   ],
   "2026_13_JAX_CHI": [
    0,
@@ -175,9 +168,9 @@
   "2026_13_PHI_ARI": [
    2,
    2,
-   "Carson Beck",
+   "Josh Johnson",
    "Joe Milton III",
-   0.039
+   0.122
   ],
   "2026_13_SF_NYG": [
    2,
@@ -300,10 +293,10 @@
   ],
   "2026_14_PIT_JAX": [
    0,
-   1,
+   2,
    "Trevor Lawrence",
    "Mason Rudolph",
-   0.041
+   0.035
   ],
   "2026_15_SF_LAC": [
    0,
@@ -334,11 +327,11 @@
    0.0
   ],
   "2026_15_BAL_PIT": [
-   1,
+   2,
    2,
    "Mason Rudolph",
    "Jacoby Brissett",
-   0.0
+   0.132
   ],
   "2026_15_CIN_CAR": [
    0,
@@ -406,9 +399,9 @@
   "2026_15_NYJ_ARI": [
    2,
    0,
-   "Carson Beck",
+   "Josh Johnson",
    "Geno Smith",
-   -0.087
+   -0.003
   ],
   "2026_15_NE_KC": [
    0,
@@ -449,15 +442,15 @@
    0,
    2,
    "Tyler Shough",
-   "Carson Beck",
-   0.087
+   "Josh Johnson",
+   0.003
   ],
   "2026_16_CAR_PIT": [
-   1,
+   2,
    0,
    "Mason Rudolph",
    "Bryce Young",
-   -0.041
+   -0.035
   ],
   "2026_16_CIN_IND": [
    1,
@@ -581,9 +574,9 @@
   "2026_17_LV_ARI": [
    2,
    2,
-   "Carson Beck",
+   "Josh Johnson",
    "Fernando Mendoza",
-   0.037
+   0.121
   ],
   "2026_17_MIN_NYJ": [
    0,
@@ -615,10 +608,10 @@
   ],
   "2026_17_PIT_TEN": [
    0,
-   1,
+   2,
    "Cam Ward",
    "Mason Rudolph",
-   0.041
+   0.035
   ],
   "2026_17_SEA_CAR": [
    0,
@@ -720,10 +713,10 @@
   ],
   "2026_18_PIT_BAL": [
    2,
-   1,
+   2,
    "Jacoby Brissett",
    "Mason Rudolph",
-   0.0
+   -0.132
   ],
   "2026_18_SEA_LA": [
    0,
@@ -735,9 +728,9 @@
   "2026_18_SF_ARI": [
    2,
    0,
-   "Carson Beck",
+   "Josh Johnson",
    "Brock Purdy",
-   -0.087
+   -0.003
   ],
   "2026_18_TB_NO": [
    0,
