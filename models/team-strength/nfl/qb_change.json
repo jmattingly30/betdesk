@@ -18,20 +18,6 @@
   }
  },
  "upcoming": {
-  "2026_12_ATL_MIN": [
-   2,
-   0,
-   "Kirk Cousins",
-   "Michael Penix Jr.",
-   0.018
-  ],
-  "2026_12_BAL_HOU": [
-   0,
-   2,
-   "C.J. Stroud",
-   "Jacoby Brissett",
-   0.166
-  ],
   "2026_12_LV_CLE": [
    0,
    2,
@@ -46,20 +32,6 @@
    "Tommy DeVito",
    0.244
   ],
-  "2026_12_NO_CIN": [
-   0,
-   0,
-   "Joe Burrow",
-   "Tyler Shough",
-   0.0
-  ],
-  "2026_12_NYG_IND": [
-   1,
-   2,
-   "Anthony Richardson Sr.",
-   "J.J. McCarthy",
-   0.0
-  ],
   "2026_12_NYJ_MIA": [
    2,
    0,
@@ -72,13 +44,6 @@
    0,
    "Brock Purdy",
    "Sam Darnold",
-   0.0
-  ],
-  "2026_12_TEN_JAX": [
-   0,
-   0,
-   "Trevor Lawrence",
-   "Cam Ward",
    0.0
   ],
   "2026_12_WAS_ARI": [
@@ -173,11 +138,11 @@
    0.122
   ],
   "2026_13_SF_NYG": [
-   2,
+   0,
    0,
    "J.J. McCarthy",
    "Brock Purdy",
-   -0.045
+   0.0
   ],
   "2026_13_WAS_TEN": [
    0,
@@ -237,10 +202,10 @@
   ],
   "2026_14_IND_PHI": [
    2,
-   1,
+   2,
    "Joe Milton III",
    "Anthony Richardson Sr.",
-   0.0
+   -0.094
   ],
   "2026_14_KC_CIN": [
    0,
@@ -272,10 +237,10 @@
   ],
   "2026_14_NYG_SEA": [
    0,
-   2,
+   0,
    "Sam Darnold",
    "J.J. McCarthy",
-   0.045
+   0.0
   ],
   "2026_14_TB_BAL": [
    2,
@@ -341,11 +306,11 @@
    0.0
   ],
   "2026_15_CLE_NYG": [
-   2,
+   0,
    0,
    "J.J. McCarthy",
    "Deshaun Watson",
-   -0.045
+   0.0
   ],
   "2026_15_DAL_LA": [
    0,
@@ -370,7 +335,7 @@
   ],
   "2026_15_IND_TEN": [
    0,
-   1,
+   2,
    "Cam Ward",
    "Anthony Richardson Sr.",
    0.031
@@ -453,7 +418,7 @@
    -0.035
   ],
   "2026_16_CIN_IND": [
-   1,
+   2,
    0,
    "Anthony Richardson Sr.",
    "Joe Burrow",
@@ -517,10 +482,10 @@
   ],
   "2026_16_NYG_DET": [
    0,
-   2,
+   0,
    "Jared Goff",
    "J.J. McCarthy",
-   0.045
+   0.0
   ],
   "2026_17_BAL_CIN": [
    0,
@@ -552,7 +517,7 @@
   ],
   "2026_17_IND_CLE": [
    0,
-   1,
+   2,
    "Deshaun Watson",
    "Anthony Richardson Sr.",
    0.031
@@ -594,10 +559,10 @@
   ],
   "2026_17_NYG_DAL": [
    0,
-   2,
+   0,
    "Dak Prescott",
    "J.J. McCarthy",
-   0.045
+   0.0
   ],
   "2026_17_PHI_SF": [
    0,
@@ -670,7 +635,7 @@
    0.0
   ],
   "2026_18_JAX_IND": [
-   1,
+   2,
    0,
    "Anthony Richardson Sr.",
    "Trevor Lawrence",
@@ -705,11 +670,11 @@
    0.0
   ],
   "2026_18_PHI_NYG": [
-   2,
+   0,
    2,
    "J.J. McCarthy",
    "Joe Milton III",
-   0.08
+   0.126
   ],
   "2026_18_PIT_BAL": [
    2,
@@ -778,7 +743,7 @@
   "SD": "Philip Rivers",
   "PIT": "Aaron Rodgers",
   "TB": "Baker Mayfield",
-  "NYG": "Jameis Winston",
+  "NYG": "J.J. McCarthy",
   "DEN": "Bo Nix",
   "LA": "Matthew Stafford",
   "LAC": "Justin Herbert",

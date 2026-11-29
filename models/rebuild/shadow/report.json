@@ -1,5 +1,5 @@
 {
- "made": "2026-11-29 13:47 UTC",
+ "made": "2026-11-29 21:38 UTC",
  "sports": {
   "CBB": {
    "rebuild_all": {
@@ -53,27 +53,27 @@
   },
   "NFL": {
    "rebuild_all": {
-    "n": 62,
-    "team_mae": 7.84,
-    "margin_mae": 9.75,
-    "total_mae": 11.32
+    "n": 68,
+    "team_mae": 7.65,
+    "margin_mae": 9.16,
+    "total_mae": 11.3
    },
    "rebuild_same_games": {
-    "n": 62,
-    "team_mae": 7.84,
-    "margin_mae": 9.75,
-    "total_mae": 11.32
+    "n": 68,
+    "team_mae": 7.65,
+    "margin_mae": 9.16,
+    "total_mae": 11.3
    },
    "today_same_games": {
-    "n": 62,
-    "team_mae": 7.7,
-    "margin_mae": 9.57,
-    "total_mae": 11.43
+    "n": 68,
+    "team_mae": 7.57,
+    "margin_mae": 9.15,
+    "total_mae": 11.32
    },
    "line_same_games": {
-    "n": 62,
-    "margin_mae": 9.56,
-    "total_mae": 10.77
+    "n": 68,
+    "margin_mae": 9.02,
+    "total_mae": 10.66
    }
   },
   "NHL": {

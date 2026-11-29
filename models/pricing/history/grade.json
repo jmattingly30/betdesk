@@ -1,7 +1,7 @@
 {
- "made": "2026-11-29 13:53 UTC",
- "graded": 1650,
- "pending": 493,
+ "made": "2026-11-29 21:42 UTC",
+ "graded": 1674,
+ "pending": 525,
  "staked": {
   "CBB|total": {
    "n": 16,
@@ -281,16 +281,28 @@
    "nclv": 8,
    "clv_pts": 1.57
   },
-  "NFL|ml|Pass": {
-   "n": 6,
-   "w": 4,
-   "l": 2,
+  "NFL|ml|Lean": {
+   "n": 1,
+   "w": 0,
+   "l": 1,
    "p": 0,
-   "units": 4.55,
-   "roi": 0.7587,
-   "ev": -0.012,
-   "clv": -0.0545,
-   "nclv": 6,
+   "units": -1.0,
+   "roi": -1.0,
+   "ev": 0.0386,
+   "clv": -0.0391,
+   "nclv": 1,
+   "clv_pts": null
+  },
+  "NFL|ml|Pass": {
+   "n": 14,
+   "w": 9,
+   "l": 5,
+   "p": 0,
+   "units": 2.98,
+   "roi": 0.2132,
+   "ev": -0.0032,
+   "clv": -0.0442,
+   "nclv": 14,
    "clv_pts": null
   },
   "NFL|prop|Bet": {
@@ -329,41 +341,53 @@
    "nclv": 30,
    "clv_pts": null
   },
-  "NFL|spread|Pass": {
-   "n": 5,
-   "w": 3,
-   "l": 1,
-   "p": 1,
-   "units": 1.72,
-   "roi": 0.4305,
-   "ev": -0.0168,
-   "clv": -0.0406,
-   "nclv": 3,
-   "clv_pts": -0.5
-  },
-  "NFL|total|Lean": {
-   "n": 1,
-   "w": 0,
+  "NFL|spread|Lean": {
+   "n": 2,
+   "w": 1,
    "l": 1,
    "p": 0,
-   "units": -1.0,
+   "units": -0.04,
+   "roi": -0.019,
+   "ev": 0.0483,
+   "clv": null,
+   "nclv": 0,
+   "clv_pts": 1.0
+  },
+  "NFL|spread|Pass": {
+   "n": 10,
+   "w": 5,
+   "l": 4,
+   "p": 1,
+   "units": 0.68,
+   "roi": 0.076,
+   "ev": -0.0154,
+   "clv": -0.0223,
+   "nclv": 5,
+   "clv_pts": -0.7
+  },
+  "NFL|total|Lean": {
+   "n": 2,
+   "w": 0,
+   "l": 2,
+   "p": 0,
+   "units": -2.0,
    "roi": -1.0,
-   "ev": 0.0414,
-   "clv": -0.0736,
-   "nclv": 1,
+   "ev": 0.0486,
+   "clv": -0.0573,
+   "nclv": 2,
    "clv_pts": null
   },
   "NFL|total|Pass": {
-   "n": 6,
-   "w": 2,
-   "l": 4,
+   "n": 13,
+   "w": 4,
+   "l": 9,
    "p": 0,
-   "units": -2.22,
-   "roi": -0.3702,
-   "ev": -0.0243,
-   "clv": -0.0379,
-   "nclv": 3,
-   "clv_pts": 1.0
+   "units": -5.4,
+   "roi": -0.4156,
+   "ev": -0.0272,
+   "clv": -0.0345,
+   "nclv": 6,
+   "clv_pts": 1.4
   },
   "NHL|ml|Lean": {
    "n": 1,
@@ -488,15 +512,15 @@
    "clv_pts": 0.67
   },
   "far|Lean": {
-   "n": 16,
+   "n": 17,
    "w": 1,
-   "l": 15,
+   "l": 16,
    "p": 0,
-   "units": -14.07,
-   "roi": -0.8796,
-   "ev": 0.102,
-   "clv": -0.0694,
-   "nclv": 13,
+   "units": -15.07,
+   "roi": -0.8867,
+   "ev": 0.1043,
+   "clv": -0.0535,
+   "nclv": 14,
    "clv_pts": 1.0
   },
   "long|Bet": {
@@ -717,28 +741,52 @@
    "nclv": 4,
    "clv_pts": -1.0
   },
-  "NFL|ml|Pass": {
+  "NFL|ml|Lean": {
    "n": 1,
-   "w": 1,
-   "l": 0,
+   "w": 0,
+   "l": 1,
    "p": 0,
-   "units": 3.8,
-   "roi": 3.8,
-   "ev": -0.0137,
-   "clv": -0.0736,
+   "units": -1.0,
+   "roi": -1.0,
+   "ev": 0.0386,
+   "clv": -0.0391,
    "nclv": 1,
    "clv_pts": null
   },
-  "NFL|spread|Pass": {
-   "n": 1,
+  "NFL|ml|Pass": {
+   "n": 2,
    "w": 1,
-   "l": 0,
+   "l": 1,
    "p": 0,
-   "units": 0.93,
-   "roi": 0.926,
-   "ev": -0.0136,
-   "clv": -0.0422,
-   "nclv": 1,
+   "units": 2.8,
+   "roi": 1.4,
+   "ev": -0.0149,
+   "clv": -0.1064,
+   "nclv": 2,
+   "clv_pts": null
+  },
+  "NFL|spread|Lean": {
+   "n": 1,
+   "w": 0,
+   "l": 1,
+   "p": 0,
+   "units": -1.0,
+   "roi": -1.0,
+   "ev": 0.0381,
+   "clv": null,
+   "nclv": 0,
+   "clv_pts": 1.0
+  },
+  "NFL|spread|Pass": {
+   "n": 3,
+   "w": 1,
+   "l": 2,
+   "p": 0,
+   "units": -1.07,
+   "roi": -0.358,
+   "ev": -0.0203,
+   "clv": -0.0107,
+   "nclv": 3,
    "clv_pts": null
   }
  },
@@ -924,14 +972,26 @@
    "clv_pts": 1.67
   },
   "NFL|ml|close": {
-   "n": 6,
-   "w": 4,
+   "n": 9,
+   "w": 7,
    "l": 2,
    "p": 0,
-   "units": 4.55,
-   "roi": 0.7587,
-   "ev": -0.012,
-   "clv": -0.0545,
+   "units": 5.58,
+   "roi": 0.6197,
+   "ev": -0.0137,
+   "clv": -0.0411,
+   "nclv": 9,
+   "clv_pts": null
+  },
+  "NFL|ml|open": {
+   "n": 6,
+   "w": 2,
+   "l": 4,
+   "p": 0,
+   "units": -3.59,
+   "roi": -0.5987,
+   "ev": 0.0195,
+   "clv": -0.0479,
    "nclv": 6,
    "clv_pts": null
   },
@@ -947,17 +1007,41 @@
    "nclv": 3,
    "clv_pts": -0.5
   },
-  "NFL|total|close": {
+  "NFL|spread|open": {
    "n": 7,
-   "w": 2,
-   "l": 5,
+   "w": 3,
+   "l": 4,
    "p": 0,
-   "units": -3.22,
-   "roi": -0.4601,
-   "ev": -0.0149,
+   "units": -1.08,
+   "roi": -0.1537,
+   "ev": 0.0038,
+   "clv": 0.0051,
+   "nclv": 2,
+   "clv_pts": -0.1
+  },
+  "NFL|total|close": {
+   "n": 9,
+   "w": 3,
+   "l": 6,
+   "p": 0,
+   "units": -3.31,
+   "roi": -0.368,
+   "ev": -0.0191,
    "clv": -0.0468,
    "nclv": 4,
    "clv_pts": 1.0
+  },
+  "NFL|total|open": {
+   "n": 6,
+   "w": 1,
+   "l": 5,
+   "p": 0,
+   "units": -4.09,
+   "roi": -0.6818,
+   "ev": -0.0141,
+   "clv": -0.0336,
+   "nclv": 4,
+   "clv_pts": 2.0
   },
   "NHL|ml|close": {
    "n": 7,
