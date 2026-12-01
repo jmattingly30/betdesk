@@ -3,7 +3,7 @@
 python3 fetch_data.py <dl_dir> [SEASON]
 Past seasons are downloaded once; the current SEASON (default 2026) and the schedule are always re-downloaded, so run
 this before each week's projections (after the Friday injury reports for Sunday games)."""
-import sys, os, urllib.request
+import sys, os, time, urllib.request
 
 dl = sys.argv[1]
 cur = int(sys.argv[2]) if len(sys.argv) > 2 else 2026
@@ -13,10 +13,12 @@ B = 'https://github.com/nflverse/nflverse-data/releases/download'
 def get(url, path, force=False):
     if os.path.exists(path) and not force:
         return
-    try:
-        urllib.request.urlretrieve(url, path + '.tmp'); os.replace(path + '.tmp', path); print('ok  ', path)
-    except Exception as e:
-        print('FAIL', url, e)
+    for i, wait in enumerate((10, 30, 60, 120, None)):   # GitHub release assets can 618 jwt:expired for minutes (2026-12-01)
+        try:
+            urllib.request.urlretrieve(url, path + '.tmp'); os.replace(path + '.tmp', path); print('ok  ', path); return
+        except Exception as e:
+            if wait is None: print('FAIL', url, e); return
+            print(f'retry in {wait} s ({e}):', url, flush=True); time.sleep(wait)
 
 for y in range(2016, cur + 1):
     f = y == cur

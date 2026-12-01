@@ -32,8 +32,13 @@ date = args[0]; out = args[1] if len(args) > 1 else f'{here}/data/nba_props.json
 os.makedirs(dl, exist_ok=True)
 SRC = {'sched.parquet': 'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2027.parquet',
        'rosters.parquet': 'https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/main/nba/rosters/parquet/rosters_2027.parquet'}
+import time
 for f, u in SRC.items():   # refresh every run: rosters change daily in season
-    urllib.request.urlretrieve(u, f'{dl}/{f}')
+    for wait in (10, 30, 60, 120, None):   # GitHub release assets can 618 jwt:expired for minutes (2026-12-01)
+        try: urllib.request.urlretrieve(u, f'{dl}/{f}'); break
+        except Exception as e:
+            if wait is None: raise
+            print(f'retry in {wait} s ({e}):', u, flush=True); time.sleep(wait)
 
 def norm(s):
     s = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().lower()
@@ -43,6 +48,8 @@ sch = pd.read_parquet(f'{dl}/sched.parquet')
 sch['day'] = pd.to_datetime(sch.date, utc=True).dt.tz_convert('America/New_York').dt.strftime('%Y-%m-%d')
 end = (pd.Timestamp(date) + pd.Timedelta(days=ndays)).strftime('%Y-%m-%d')
 fut = sch[(sch.day >= date) & (sch.day <= end)].sort_values('date')
+# NBA Cup knockout games sit on the schedule as TBD vs TBD until the group stage ends: skip them (2026-12-01)
+fut = fut[~fut.home_abbreviation.isin(['TBD', '']) & ~fut.away_abbreviation.isin(['TBD', '']) & fut.home_abbreviation.notna() & fut.away_abbreviation.notna()]
 covered, keep, export_for = set(), [], {}
 for i, r in fut.iterrows():
     need = [t for t in (r.home_abbreviation, r.away_abbreviation) if t not in covered]
