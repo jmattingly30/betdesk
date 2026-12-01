@@ -2699,3 +2699,19 @@
 {"t": "2026-12-01 19:06 UTC", "lg": "NFL", "team": "DEN", "n": "Jonah Elliss", "from": 0.0, "to": "absent"}
 {"t": "2026-12-01 19:06 UTC", "lg": "NFL", "team": "SF", "n": "Colton McKivitz", "from": 0.0, "to": "absent"}
 {"t": "2026-12-01 19:06 UTC", "lg": "NFL", "team": "WAS", "n": "Laremy Tunsil", "from": 0.0, "to": "absent"}
+{"t": "2026-12-01 22:31 UTC", "lg": "NBA", "team": "BOS", "n": "Paul George", "from": 0.0, "to": "absent"}
+{"t": "2026-12-01 22:31 UTC", "lg": "NBA", "team": "CLE", "n": "James Harden", "from": "absent", "to": 0.5}
+{"t": "2026-12-01 22:31 UTC", "lg": "NBA", "team": "CLE", "n": "Norchad Omier", "from": "absent", "to": 0.0}
+{"t": "2026-12-01 22:31 UTC", "lg": "NBA", "team": "DEN", "n": "Aaron Gordon", "from": 0.0, "to": "absent"}
+{"t": "2026-12-01 22:31 UTC", "lg": "NBA", "team": "DEN", "n": "DeMar DeRozan", "from": 0.0, "to": "absent"}
+{"t": "2026-12-01 22:31 UTC", "lg": "NBA", "team": "DEN", "n": "Jamal Murray", "from": 0.0, "to": "absent"}
+{"t": "2026-12-01 22:31 UTC", "lg": "NBA", "team": "HOU", "n": "Fred VanVleet", "from": null, "to": 0.0}
+{"t": "2026-12-01 22:31 UTC", "lg": "NBA", "team": "LAC", "n": "Yanic Konan Niederhauser", "from": 0.5, "to": 0.0}
+{"t": "2026-12-01 22:31 UTC", "lg": "NBA", "team": "ORL", "n": "Kevin Porter Jr.", "from": 0.0, "to": "absent"}
+{"t": "2026-12-01 22:31 UTC", "lg": "NBA", "team": "POR", "n": "Robert Williams III", "from": 0.5, "to": 0.0}
+{"t": "2026-12-01 22:31 UTC", "lg": "NFL", "team": "CAR", "n": "Jaycee Horn", "from": "absent", "to": 0.0}
+{"t": "2026-12-01 22:31 UTC", "lg": "NFL", "team": "CHI", "n": "Hayden Large", "from": "absent", "to": 0.0}
+{"t": "2026-12-01 22:31 UTC", "lg": "NFL", "team": "DAL", "n": "Devin Moore", "from": 0.0, "to": "absent"}
+{"t": "2026-12-01 22:31 UTC", "lg": "NFL", "team": "MIA", "n": "Ronnie Harrison Jr.", "from": "absent", "to": 0.0}
+{"t": "2026-12-01 22:31 UTC", "lg": "NFL", "team": "NO", "n": "Tyler Shough", "from": "absent", "to": 0.0}
+{"t": "2026-12-01 22:31 UTC", "lg": "NFL", "team": "SEA", "n": "Drew Lock", "from": "absent", "to": 0.0}
