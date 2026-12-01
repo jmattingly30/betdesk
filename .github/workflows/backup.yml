@@ -1,0 +1,44 @@
+name: Bet Desk morning backup (no odds pulls)
+# J 2026-12-01: a second morning run that spends NO odds budget. It reruns every morning-chain projection and model step
+# (props, team models, sims, grading, price check, publish) on the odds already saved this morning. No OddsPapi sweep and
+# no Odds API pull run, and the job gets neither odds key (run.yml odds: false). See tools/morning.sh BACKUP=1.
+#
+# Starts by itself 15 minutes after a FAILED morning chain, unless only the odds steps failed (rerunning without odds
+# can't fix those). Run it by hand from the Actions tab any time: Bet Desk morning backup > Run workflow.
+on:
+  workflow_run:
+    workflows: ["Bet Desk morning chain"]
+    types: [completed]
+  workflow_dispatch: {}
+jobs:
+  check:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: { actions: read }
+    outputs:
+      go: ${{ steps.why.outputs.go }}
+    steps:
+      - id: why
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then echo go=1 >> "$GITHUB_OUTPUT"; exit 0; fi
+          # which steps failed? (the morning job logs "##[error]FAILED: <label>" per failed step and "failed steps:" at the end)
+          job=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '[.jobs[] | select(.name | endswith("run"))][0].id')
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > log.txt 2>/dev/null || : > log.txt
+          grep -o 'FAILED: .*' log.txt | sort -u || true
+          other=$(grep -o 'FAILED: .*' log.txt | grep -vc '^FAILED: C2 slates' || true)
+          if grep -q 'failed steps:' log.txt && [ "${other:-0}" = 0 ]; then
+            echo "only the odds steps failed; a run without odds pulls can't fix that, skipping"; exit 0
+          fi
+          echo "waiting 15 min so a short outage (e.g. GitHub downloads, 2026-12-01) can clear"; sleep 900
+          echo go=1 >> "$GITHUB_OUTPUT"
+  run:
+    needs: check
+    if: needs.check.outputs.go == '1'
+    uses: ./.github/workflows/run.yml
+    permissions: { contents: write, actions: read }
+    secrets: inherit
+    with: { script: "tools/morning.sh", cron_mdt: "0 0 1 1 *", cron_mst: "0 0 1 1 *", timeout: 120, playwright: true, odds: false }
