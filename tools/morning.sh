@@ -9,8 +9,11 @@ SW="${RUNNER_TEMP:-/tmp}/sweep.log"
 # CFB last + OP_DEADLINE_MIN=110 (2026-11-07: the Saturday CFB sweep ran 1h50m and starved CBB/NBA/NHL); unreached CFB games keep old lines, noon Odds API covers CFB
 # 2026-11-20 (J): OddsPapi free plan no longer prices upcoming games; props now come from its live endpoint, Pinnacle +
 # DraftKings (2 billed requests, budget-paced in op_live.py), and game lines from The Odds API in C2 (ODDS_FORCE=1, every sport in season incl. MLB)
-( cd "$SA/app" && python3 op_live.py --live NFL NBA NHL CFB ) > "$SW" 2>&1 &
-SWEEP=$!
+# BACKUP=1 (backup.yml, J 2026-12-01): rerun everything except the odds pulls. No OddsPapi sweep, no Odds API pull in C2:
+# the slates reuse the odds already saved in app/data/odds (under 30 h old), and the workflow passes no odds keys at all.
+BACKUP="${BACKUP:-0}"
+if [ "$BACKUP" = 1 ]; then echo "backup run: no odds pulls" > "$SW"; SWEEP=""
+else ( cd "$SA/app" && python3 op_live.py --live NFL NBA NHL CFB ) > "$SW" 2>&1 & SWEEP=$!; fi
 
 # B. projections
 step "B0 past props" python3 app/past_props.py
@@ -37,7 +40,7 @@ if [ "$DOW" = 7 ]; then
   sh_step "B6b CFB QB APV (shadow, roadmap step 4)" "python3 models/cfb_ab/qb_apv.py models/cfb-v3/pbp_2026.parquet"
 fi
 # B6a CFB v2 (CFBD) Mon and Thu, or whenever cfb_v2.json is 4+ days old (J 2026-11-11: the separate cfb-v2 schedule skipped Mon 11-09)
-if [ "$DOW" = 1 ] || [ "$DOW" = 4 ] || python3 -c "import json,sys,datetime as d;m=json.load(open('$SA/app/data/cfb_v2.json'))['made'][:10];sys.exit(0 if (d.date.today()-d.date.fromisoformat(m)).days>=4 else 1)"; then
+if { [ "$BACKUP" != 1 ] && { [ "$DOW" = 1 ] || [ "$DOW" = 4 ]; }; } || python3 -c "import json,sys,datetime as d;m=json.load(open('$SA/app/data/cfb_v2.json'))['made'][:10];sys.exit(0 if (d.date.today()-d.date.fromisoformat(m)).days>=4 else 1)"; then
   # week lookup retries with backoff; if every try fails the step fails with a clear message (2026-11-19: one 503 left WK empty)
   sh_step "B6a CFB v2" "WK=\$(python3 tools/cfb_week.py) && echo \"CFB v2 week \$WK\" && cd models/cfb-v2 && python3 export_v2_ratings.py 2026 \$WK && cp cfb_v2.json $SA/app/data/cfb_v2.json"
 fi
@@ -46,10 +49,14 @@ step "B7 MLB slate (J's efficiency model)" node models/mlb/live.js
 sh_step "B8 Model A NBA lineups + shadow" "cd models/rebuild/basketball && python3 live_lineup.py && cd ../shadow && DL=${RUNNER_TEMP:-/tmp} python3 shadow.py nba nfl nhl cbb"
 
 # C. after the sweep
-wait $SWEEP || echo "A op_live sweep" >> "$FAILS"
-echo "::group::sweep log"; cat "$SW"; echo "::endgroup::"
-grep -q "failed:" "$SW" && echo "A sweep printed failed: lines" >> "$FAILS"
-step "C2 slates (Odds API game lines, all sports in season: 3 credits each, MLB included)" bash -c "cd app && ODDS_FORCE=1 python3 export_slates.py"
+if [ -n "$SWEEP" ]; then
+  wait $SWEEP || echo "A op_live sweep" >> "$FAILS"
+  echo "::group::sweep log"; cat "$SW"; echo "::endgroup::"
+  grep -q "failed:" "$SW" && echo "A sweep printed failed: lines" >> "$FAILS"
+  step "C2 slates (Odds API game lines, all sports in season: 3 credits each, MLB included)" bash -c "cd app && ODDS_FORCE=1 python3 export_slates.py"
+else
+  step "C2 slates (saved odds, no credits)" bash -c "cd app && ODDS_FORCE= ODDS_API_KEY= python3 export_slates.py"
+fi
 step "C4 line tools" python3 app/line_tools.py
 step "C4d CBB Model A+B" bash -c "python3 models/cbb_ab/live.py && python3 models/cbb_ab/grade.py"
 step "C4e NFL Model A+B" bash -c "python3 models/nfl_ab/live.py && python3 models/nfl_ab/grade.py $DL/nfldl/games.csv"
@@ -71,4 +78,4 @@ step "C8a grade the price check (Bet/Lean/Pass, guards, big dogs)" python3 model
 step "C8b Monitor data" python3 models/pricing/monitor.py
 
 # D. publish = commit; E. report = the job fails if any step failed
-publish; commit "morning chain" || echo "commit" >> "$FAILS"; finish
+publish; commit "$([ "$BACKUP" = 1 ] && echo 'morning backup (no odds pulls)' || echo 'morning chain')" || echo "commit" >> "$FAILS"; finish

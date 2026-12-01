@@ -23,6 +23,7 @@ on:
       timeout:    { type: number,  required: true }    # minutes
       playwright: { type: boolean, default: true }     # headless desk for the snapshots / Model A page reads
       max_late_h: { type: number,  default: 4 }        # scheduled runs later than this are skipped
+      odds:       { type: boolean, default: true }     # false = no OddsPapi / Odds API keys reach the job (backup run)
 jobs:
   gate:
     runs-on: ubuntu-latest
@@ -63,8 +64,9 @@ jobs:
     concurrency: { group: betdesk-data, cancel-in-progress: false }
     permissions: { contents: write }
     env:
-      ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
-      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      ODDSPAPI_API_KEY: ${{ inputs.odds && secrets.ODDSPAPI_API_KEY || '' }}
+      ODDS_API_KEY: ${{ inputs.odds && secrets.ODDS_API_KEY || '' }}
+      BACKUP: ${{ inputs.odds && '0' || '1' }}
       CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
     steps:
       - uses: actions/checkout@v5
