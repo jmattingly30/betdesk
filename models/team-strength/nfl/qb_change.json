@@ -54,11 +54,11 @@
    0.0
   ],
   "2026_13_GB_NO": [
+   1,
    0,
-   0,
-   "Tyler Shough",
+   "Spencer Rattler",
    "Jordan Love",
-   0.0
+   -0.102
   ],
   "2026_13_HOU_PIT": [
    2,
@@ -76,10 +76,10 @@
   ],
   "2026_13_LAC_TB": [
    0,
-   2,
+   0,
    "Baker Mayfield",
-   "DJ Uiagalelei",
-   0.108
+   "Justin Herbert",
+   0.0
   ],
   "2026_13_MIA_DEN": [
    0,
@@ -91,16 +91,16 @@
   "2026_13_PHI_ARI": [
    2,
    2,
-   "Josh Johnson",
+   "Carson Beck",
    "Joe Milton III",
-   0.091
+   0.036
   ],
   "2026_13_SF_NYG": [
    0,
-   2,
+   0,
    "J.J. McCarthy",
-   "Mac Jones",
-   0.19
+   "Brock Purdy",
+   0.0
   ],
   "2026_13_WAS_TEN": [
    0,
@@ -174,24 +174,24 @@
   ],
   "2026_14_LAC_LV": [
    2,
-   2,
+   0,
    "Fernando Mendoza",
-   "DJ Uiagalelei",
-   -0.008
+   "Justin Herbert",
+   -0.116
   ],
   "2026_14_LA_SF": [
-   2,
    0,
-   "Mac Jones",
+   0,
+   "Brock Purdy",
    "Matthew Stafford",
-   -0.19
+   0.0
   ],
   "2026_14_NO_CAR": [
    0,
-   0,
+   1,
    "Bryce Young",
-   "Tyler Shough",
-   0.0
+   "Spencer Rattler",
+   0.102
   ],
   "2026_14_NYG_SEA": [
    0,
@@ -222,11 +222,11 @@
    0.035
   ],
   "2026_15_SF_LAC": [
-   2,
-   2,
-   "DJ Uiagalelei",
-   "Mac Jones",
-   0.082
+   0,
+   0,
+   "Justin Herbert",
+   "Brock Purdy",
+   0.0
   ],
   "2026_15_CHI_BUF": [
    0,
@@ -314,17 +314,17 @@
   ],
   "2026_15_NO_TB": [
    0,
-   0,
+   1,
    "Baker Mayfield",
-   "Tyler Shough",
-   0.0
+   "Spencer Rattler",
+   0.102
   ],
   "2026_15_NYJ_ARI": [
    2,
    0,
-   "Josh Johnson",
+   "Carson Beck",
    "Geno Smith",
-   -0.035
+   -0.089
   ],
   "2026_15_NE_KC": [
    0,
@@ -362,11 +362,11 @@
    0.0
   ],
   "2026_16_ARI_NO": [
-   0,
+   1,
    2,
-   "Tyler Shough",
-   "Josh Johnson",
-   0.035
+   "Spencer Rattler",
+   "Carson Beck",
+   0.0
   ],
   "2026_16_CAR_PIT": [
    2,
@@ -398,10 +398,10 @@
   ],
   "2026_16_LAC_MIA": [
    2,
-   2,
+   0,
    "Kyle McCord",
-   "DJ Uiagalelei",
-   -0.047
+   "Justin Herbert",
+   -0.154
   ],
   "2026_16_NE_NYJ": [
    0,
@@ -412,10 +412,10 @@
   ],
   "2026_16_SF_KC": [
    0,
-   2,
+   0,
    "Patrick Mahomes",
-   "Mac Jones",
-   0.19
+   "Brock Purdy",
+   0.0
   ],
   "2026_16_TB_ATL": [
    0,
@@ -481,11 +481,11 @@
    0.0
   ],
   "2026_17_KC_LAC": [
-   2,
    0,
-   "DJ Uiagalelei",
+   0,
+   "Justin Herbert",
    "Patrick Mahomes",
-   -0.108
+   0.0
   ],
   "2026_17_LA_TB": [
    0,
@@ -497,9 +497,9 @@
   "2026_17_LV_ARI": [
    2,
    2,
-   "Josh Johnson",
+   "Carson Beck",
    "Fernando Mendoza",
-   0.081
+   0.027
   ],
   "2026_17_MIN_NYJ": [
    0,
@@ -510,10 +510,10 @@
   ],
   "2026_17_NO_ATL": [
    0,
-   0,
+   1,
    "Michael Penix Jr.",
-   "Tyler Shough",
-   0.0
+   "Spencer Rattler",
+   0.102
   ],
   "2026_17_NYG_DAL": [
    0,
@@ -523,11 +523,11 @@
    0.0
   ],
   "2026_17_PHI_SF": [
+   0,
    2,
-   2,
-   "Mac Jones",
+   "Brock Purdy",
    "Joe Milton III",
-   -0.064
+   0.126
   ],
   "2026_17_PIT_TEN": [
    0,
@@ -601,10 +601,10 @@
   ],
   "2026_18_LAC_DEN": [
    0,
-   2,
+   0,
    "Bo Nix",
-   "DJ Uiagalelei",
-   0.108
+   "Justin Herbert",
+   0.0
   ],
   "2026_18_LV_KC": [
    0,
@@ -650,17 +650,17 @@
   ],
   "2026_18_SF_ARI": [
    2,
-   2,
-   "Josh Johnson",
-   "Mac Jones",
-   0.155
+   0,
+   "Carson Beck",
+   "Brock Purdy",
+   -0.089
   ],
   "2026_18_TB_NO": [
+   1,
    0,
-   0,
-   "Tyler Shough",
+   "Spencer Rattler",
    "Baker Mayfield",
-   0.0
+   -0.102
   ],
   "2026_18_TEN_HOU": [
    0,
