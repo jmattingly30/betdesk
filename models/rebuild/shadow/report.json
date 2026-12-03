@@ -1,5 +1,5 @@
 {
- "made": "2026-12-02 13:46 UTC",
+ "made": "2026-12-03 13:39 UTC",
  "sports": {
   "CBB": {
    "rebuild_all": {
@@ -78,10 +78,10 @@
   },
   "NHL": {
    "rebuild_all": {
-    "n": 260,
+    "n": 263,
     "team_mae": 1.37,
-    "margin_mae": 2.04,
-    "total_mae": 1.9
+    "margin_mae": 2.03,
+    "total_mae": 1.91
    },
    "rebuild_same_games": {
     "n": 0,

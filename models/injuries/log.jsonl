@@ -2817,3 +2817,10 @@
 {"t": "2026-12-03 05:16 UTC", "lg": "NFL", "team": "SF", "n": "De'Zhaun Stribling", "from": "absent", "to": 0.0}
 {"t": "2026-12-03 05:16 UTC", "lg": "NFL", "team": "TB", "n": "Kenny Gainwell", "from": "absent", "to": 0.0}
 {"t": "2026-12-03 05:16 UTC", "lg": "NFL", "team": "TEN", "n": "Jackson Slater", "from": "absent", "to": 0.0}
+{"t": "2026-12-03 13:31 UTC", "lg": "NBA", "team": "LAC", "n": "Darius Garland", "from": "absent", "to": 0.5}
+{"t": "2026-12-03 13:31 UTC", "lg": "NBA", "team": "LAL", "n": "Matisse Thybulle", "from": 0.0, "to": null}
+{"t": "2026-12-03 13:31 UTC", "lg": "NBA", "team": "NO", "n": "Dejounte Murray", "from": 0.0, "to": "absent"}
+{"t": "2026-12-03 13:31 UTC", "lg": "NBA", "team": "NO", "n": "Jalen Green", "from": "absent", "to": null}
+{"t": "2026-12-03 13:31 UTC", "lg": "NBA", "team": "PHX", "n": "Dejounte Murray", "from": "absent", "to": 0.0}
+{"t": "2026-12-03 13:31 UTC", "lg": "NBA", "team": "PHX", "n": "Jalen Green", "from": 0.0, "to": "absent"}
+{"t": "2026-12-03 13:31 UTC", "lg": "NBA", "team": "TOR", "n": "Trayce Jackson-Davis", "from": 0.0, "to": null}
