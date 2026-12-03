@@ -1,29 +1,29 @@
 team,spread,total,out,q
-ATL,,,Jock Landale;Asa Newell;CJ McCollum;Mouhamed Gueye;Henri Veesaar,
+ATL,,,Asa Newell;CJ McCollum;Mouhamed Gueye;Henri Veesaar,
 BKN,,,Moritz Wagner;Nolan Traore,
 CHA,,,Dennis Schroder;Kon Knueppel,
-CHI,,,Leonard Miller;Norman Powell;Caleb Wilson,
-CLE,,,James Harden;Norchad Omier;Nae'Qwan Tomlin;Evan Mobley,
-DAL,,,Tobi Lawal;Marcus Sasser;Tarik Biberovic;Dereck Lively II;Sergio de Larrea,Caleb Martin:0.25
-DEN,,,Spencer Jones,Christian Braun:0.5
-DET,,,Cade Cunningham;Jalen Duren;Ebuka Okorie;Taurean Prince,Paul Reed:0.5;Kevin Huerter:0.5
+CHI,,,Norman Powell;Caleb Wilson,Leonard Miller:0.5
+CLE,,,Norchad Omier;Nae'Qwan Tomlin;Evan Mobley,James Harden:0.5
+DAL,,,Caleb Martin;Tobi Lawal;Marcus Sasser;Tarik Biberovic;Dereck Lively II;Sergio de Larrea,
+DEN,,,Spencer Jones,
+DET,,,Jalen Duren;Cade Cunningham;Ebuka Okorie;Taurean Prince,
 GS,,,Stephen Curry;Kristaps Porzingis;Moses Moody;Jimmy Butler III,
 HOU,,,Fred VanVleet;Isaiah Crawford,
-IND,,,Tyrese Haliburton;T.J. McConnell;Johnny Furphy;Ben Sheppard,
-LAC,,,Yanic Konan Niederhauser;Bradley Beal;Jordan Miller,
-LAL,,,,Matisse Thybulle:0.5
+IND,,,Tyrese Haliburton;T.J. McConnell;Johnny Furphy;Ben Sheppard,Quenton Jackson:0.5
+LAC,,,Rui Hachimura;Yanic Konan Niederhauser;Brandon Ingram;Bradley Beal;Jordan Miller,
+LAL,,,Matisse Thybulle,
 MEM,,,Scotty Pippen Jr.;Cameron Boozer;Jerami Grant;GG Jackson;Richie Saunders,
-MIL,,,Kasparas Jakucionis;Myles Turner,Jaime Jaquez Jr.:0.5
-MIN,,,LaMelo Ball;Jaylen Clark;Donte DiVincenzo;Anthony Edwards,
-NO,,,Bennedict Mathurin;Herbert Jones;Dejounte Murray,Yves Missi:0.5;Trey Murphy III:0.9
-NY,,,Josh Hart;Jordan Clarkson;Andre Drummond,
+MIL,,,Kasparas Jakucionis;Myles Turner,
+MIN,,,Rudy Gobert;LaMelo Ball;Jaylen Clark;Donte DiVincenzo;Anthony Edwards,
+NO,,,Bennedict Mathurin;Herbert Jones;Dejounte Murray,
+NY,,,Karl-Anthony Towns;Jordan Clarkson;Andre Drummond,
 OKC,,,Jaylin Williams;Jalen Williams;Thomas Sorber;Cason Wallace;Chet Holmgren,
 ORL,,,Paolo Banchero;Izaiyah Nelson;Jonathan Isaac;Noah Penda,
-PHI,,,Dominick Barlow;Dean Wade;Jaylen Brown;Joel Embiid;Ariel Hukporti,LeBron James:0.25
-PHX,,,Mark Williams,
-POR,,,Robert Williams III;Yang Hansen;Chris Youngblood;Damian Lillard;Vit Krejci;Shaedon Sharpe,
-SA,,,Stephon Castle;Tobias Harris;Jayden Quaintance,Julian Champagnie:0.5
+PHI,,,LeBron James;Dominick Barlow;Dean Wade;Jaylen Brown;Joel Embiid;Ariel Hukporti,
+PHX,,,Jalen Green;Mark Williams,
+POR,,,Chris Youngblood;Yang Hansen;Damian Lillard;Vit Krejci;Shaedon Sharpe,Robert Williams III:0.5
+SA,,,Stephon Castle;Tobias Harris;Jayden Quaintance,
 SAC,,,Zach LaVine;Ben Simmons,
-TOR,,,Collin Murray-Boyles;Immanuel Quickley;Kawhi Leonard;RJ Barrett,Scottie Barnes:0.5
-UTAH,,,Svi Mykhailiuk;Lauri Markkanen;Jaren Jackson Jr.,
-WSH,,,Felix Okpara;Tristan Vukcevic;Justin Champagnie;Jamir Watkins,
+TOR,,,Trayce Jackson-Davis;Scottie Barnes;Collin Murray-Boyles;Immanuel Quickley;Kawhi Leonard;RJ Barrett,
+UTAH,,,Josh Green;Svi Mykhailiuk;Lauri Markkanen;Jaren Jackson Jr.,
+WSH,,,Tristan Vukcevic;Felix Okpara;Justin Champagnie;Jamir Watkins,
