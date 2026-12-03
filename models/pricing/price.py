@@ -249,7 +249,9 @@ def price_game(sp, g, ours, dist_mkt, demote):
                       # owner desk Details (J 2026-11-25): every Colorado book plus Pinnacle as [home spread, home price, away price,
                       # total, over, under, home ML, away ML], and the consensus line since it was first seen (home margin, total)
                       books={NAMES.get(b, b): bk[b] for b in list(CO_BOOKS) + ['pinnacle'] if bk.get(b)},
-                      move=_move(sp, g['id'])))
+                      move=_move(sp, g['id']),
+                      # likely final (J 2026-12-03, restored from the full desk): display only, grading keeps hs/as
+                      lf=(lambda v: [int(v[0]), int(v[1])] if v and len(v) == 2 else None)(getattr(ours, 'lf', None))))
     names = {'home': g['h'], 'away': g['a'], 'Over': 'Over', 'Under': 'Under'}
     for market, idx, sides in (('spread', 0, ('home', 'away')), ('total', 3, ('Over', 'Under'))):
         lines = [r[idx] for r in bk.values() if r and r[idx] is not None and r[idx + 1] and r[idx + 2]]
@@ -323,6 +325,7 @@ def ab_games(sp, fname, slate, demote):
         if not k or k <= NOW: continue
         mu_m, mu_t = A['hs'] - A['as'], A['hs'] + A['as']
         ours = Dist.normal(sp, mu_m, mu_t); ours.p_home = A.get('p_home'); ours.score = (A['hs'], A['as'])
+        ours.lf = A.get('lf')   # NFL/CFB likely final [home, away]: the sim's most likely real score near the averages (display only)
         def dist_mkt(market, bk, sp=sp, mu_m=mu_m, mu_t=mu_t):
             mm = market_mean(bk, 'spread', sdm(mu_m), 0) if market == 'spread' else mu_m
             mt = market_mean(bk, 'total', sdt, 3) if market == 'total' else mu_t
