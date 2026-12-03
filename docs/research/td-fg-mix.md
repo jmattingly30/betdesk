@@ -135,3 +135,32 @@ more clustered than independent drives would give (NFL dispersion 1.00, CFB 0.90
 - The "TD + two FGs" shortfall in both sims (section 5).
 - NFL coach continuity in finishing (.26 vs .12) as a prior for new-coach seasons; needs more than 142 new-coach seasons or a
   play-caller split to test properly.
+
+## 6. Follow-up (J 2026-12-03): desk key-number weights and score frequencies
+
+J picked "refit the sim and also check the desk's key-number weights". `keynum_era.py`, walk-forward 2019-26 (2,066 games,
+`stack_nfl` means): each test season refit on the previous 5 or 8 seasons vs the live fits (margin/total weights 2010-17,
+`score_freq.json` 2008-18). Differences vs live, ± standard error; lower is better.
+
+| | margin log loss | total log loss | likely final exact |
+|---|---|---|---|
+| live fits | 3.8606 | 3.9855 | 1.02% |
+| trailing 5 | +0.0054 ± .0061 | +0.0080 ± .0057 | 1.21% |
+| trailing 8 | -0.0025 ± .0042 | -0.0007 ± .0041 | 1.16% |
+
+- **The desk's margin and total key-number weights are not stale.** Recent-window refits are no better (trailing 5 slightly
+  worse). The FG drift shows up in team-score shape, not in margins of 3/7 or in game totals (predicted margin of 3: 14.4%,
+  actual 2019-26 14.7%). Leave them.
+- **Likely final:** 21 -> 25 exact finals out of 2,066 games with trailing-5 frequencies. Too few to call; display only, leave it.
+- **Team-score key numbers (new check):** the desk's team ranges are a plain normal curve. A normal x team-score key-number
+  pmf (same method as the margin weights) cuts exact team-score log loss from 3.634 to 3.467 (-0.167 ± .009) but leaves the
+  over/under the closing team total unchanged (+0.0003 ± .0004). It is also better than the drive sim on exact team scores
+  (3.467 vs 3.482). The 10th-90th ranges barely move, and the likely final already multiplies in team-score frequencies, so
+  there is nothing on the desk for it to change today. Research candidate only.
+
+## Change made (J's go, 2026-12-03)
+
+`models/rebuild/football/sim.py` `tables()` now defaults to the latest 5 complete regular seasons (`window()`: the season in
+progress is left out until it has all its games; today 2021-25). It moves forward by itself once the drives file holds a full
+new season. The old fit is still `tables(2008, 2018)`. Users: the Watch-the-sim viewer (`models/sims/build.py` via `trace.py`),
+checked: 14 games built, every replay matches Model A. Model A means, desk ranges and grading are unchanged.
