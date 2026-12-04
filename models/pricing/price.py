@@ -439,6 +439,7 @@ def nhl_games(demote):
         if not k or k <= NOW: continue
         match = lambda E: next((e for e in E if abs(hours(ts(e['commence_time']), k)) < 2 and _nhl_ok(x['h'], e['home_team']) and _nhl_ok(x['a'], e['away_team'])), None)
         ev, es = match(O), match(ES)
+        opx = match(LV.get('events') or [])   # OddsPapi fixture id, any age, for the free closing-line pull (closes.py)
         if not ev: ev = es
         if not ev: continue
         dh, da, dtot = np.array(x['dh']), np.array(x['da']), np.array(x['dt'])
@@ -455,7 +456,7 @@ def nhl_games(demote):
         def dist_mkt(market, bk, ours=ours):
             # NHL: no market-mean shift (puck line is always 1.5, totals 5.5-6.5); fall back to the median book's own devig
             return None
-        rows += [dict(r, old=None) for r in price_game('NHL', g, ours, dist_mkt, demote)]   # NHL games had no tiers
+        rows += [dict(r, old=None, **(dict(op=opx['id'], op_flip=0) if opx else {})) for r in price_game('NHL', g, ours, dist_mkt, demote)]   # NHL games had no tiers
     return rows
 
 def _nhl_move(H, eid, keep=16):
@@ -662,7 +663,7 @@ def props(sp, demote):
                     if is_long:
                         if best_long is None or row['ev'] > best_long['ev']: best_long = row
                     elif best is None or row['ev'] > best['ev']: best = row
-                tag = dict(sp=sp, game=str(p.get('g')), gid=game_of(sp, g), d=p.get('d'), matchup=f"{g['a']} @ {g['h']}", k=g['k'], timing=None, hours_to_start=round(hours(k, NOW), 1), big_dog=False)
+                tag = dict(sp=sp, game=str(p.get('g')), gid=game_of(sp, g), d=p.get('d'), op=g.get('id') if str(g.get('id', '')).startswith('id') else None, matchup=f"{g['a']} @ {g['h']}", k=g['k'], timing=None, hours_to_start=round(hours(k, NOW), 1), big_dog=False)
                 if best_long:
                     x = finish(best_long, *prop_caps(sp, stat, side), demote.get((sp, 'props')))
                     if x['would_be'] != 'Pass': x.update(tag, old=None); out.append(x)
@@ -742,6 +743,11 @@ def started_games(prev, slate):
     return games, uniq
 
 # ---------------------------------------------------------------- run ---------------------------------------------------------
+def hkey(r):
+    """history key: sp|game|market|stat|side, and the player too for props (sp|game|prop|stat|player|side)"""
+    f = ('sp', 'game', 'market', 'stat', 'player', 'side') if r.get('market') == 'prop' else ('sp', 'game', 'market', 'stat', 'side')
+    return '|'.join(str(r.get(x) or '') for x in f)
+
 def compare(rows):
     """new label vs old tier, per sport x market: how many rows moved where"""
     C = {}
@@ -787,23 +793,34 @@ def main():
                counts={l: sum(1 for r in rows if r['label'] == l) for l in ('Bet', 'Lean', 'Pass')}, quiet_prop_passes=quiet,
                compare=compare(rows), guarded_counts=gsum, errors=errors, games=sorted(GAMES, key=lambda x: (x['k'], x['sp'])), bets=rows, guarded=guarded,
                started_bets=started_bets, look_ahead_hours=LOOK_H, keep_started_hours=KEEP_STARTED_H)
+    # OddsPapi fixture id per game (export_slates.py tags slate games from the live pull) for the true closing-line pull
+    OPM = {(sp, str(g['id'])): (g['op'], g.get('op_flip', 0)) for sp, x in slate.items() if isinstance(x, dict) for g in x.get('games') or [] if g.get('op')}
+    for r in rows + guarded + quiet_rows:
+        m = OPM.get((r['sp'], str(r.get('gid') or r.get('game'))))
+        if m and r['market'] != 'prop': r['op'], r['op_flip'] = m
+        elif m and not r.get('op'): r['op'] = m[0]
     hf = f"{HERE}/history/priced.json.gz"; os.makedirs(os.path.dirname(hf), exist_ok=True)
     H = jload(hf, {}) or {}; n = 0
+    # prop keys carry the player (fixed 2026-12-04: before, every player's Over on one stat in one game shared a key, so the
+    # 'first' line and price could belong to another player); old player-less prop keys are dropped once here
+    H = {k: v for k, v in H.items() if v.get('market') != 'prop' or k == hkey(v) or k.startswith(hkey(v) + '|')}
     # owner desk Details: when we first priced this bet, at what line and price (from the history, else now)
-    hkey = lambda r: '|'.join(str(r.get(x) or '') for x in ('sp', 'game', 'market', 'stat', 'side'))
     for r in rows:
         f0 = (H.get(hkey(r)) or {}).get('first') or {}
         r['first'] = dict(made=f0.get('made') or out['made'], line=f0.get('line', r.get('line')), price=f0.get('price', r.get('price')), label=f0.get('label', r['label']))
     json.dump(out, open(f"{APP}/priced_bets.json", 'w'), separators=(',', ':'))
-    # history: last pregame row per bet (key sp|game|market|stat|side), first-seen label and price kept for opener grading
+    # history: last pregame row per bet (key sp|game|market|stat|side, props sp|game|prop|stat|player|side), first-seen label and price kept for opener grading
     # EVERY priced row is kept, Pass included: step 2's trust refit needs the bets we passed on too (fitting only on the
     # rows we liked would overstate how much of our gap is real)
     for r in rows + guarded + quiet_rows:
-        key = '|'.join(str(r.get(x) or '') for x in ('sp', 'game', 'market', 'stat', 'side'))
+        key = hkey(r)
         if any(x in r['guards'] for x in ('off_line', 'long')): key += '|' + ('off_line' if 'off_line' in r['guards'] else 'long')   # a second row for the same bet
         first = (H.get(key) or {}).get('first') or dict(made=out['made'], **{x: r.get(x) for x in ('label', 'would_be', 'guards', 'line', 'book', 'price', 'ev', 'ev_ours',
                                                                                                  'ours', 'fair', 'trusted', 'push', 'trust', 'timing', 'stake_u', 'conf')})
-        H[key] = {**{x: v for x, v in r.items() if x not in ('books', 'conf_why')}, 'made': out['made'], 'first': first}; n += 1   # per-book prices: display only
+        was = H.get(key) or {}
+        H[key] = {**{x: v for x, v in r.items() if x not in ('books', 'conf_why')}, 'made': out['made'], 'first': first,
+                  # a fixture id seen on an earlier run stays (the live pull only lists games the books have posted right now)
+                  **({x: was[x] for x in ('op', 'op_flip') if x in was} if not r.get('op') else {})}; n += 1   # per-book prices: display only
     json.dump(H, gzip.open(hf, 'wt'), separators=(',', ':'))
     print('guarded', len(guarded), gsum)
     print('priced', len(rows), 'rows', out['counts'], 'quiet prop passes', quiet, 'history', len(H), f'(+{n})')

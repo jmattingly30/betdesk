@@ -1,0 +1,13 @@
+name: Bet Desk closing lines
+# J 2026-12-04: the real closing line for every priced game and prop that finished, from OddsPapi's FREE price history
+# (Pinnacle, DraftKings, FanDuel at kickoff; models/pricing/closes.py). The Cloudflare Worker starts it at 4:30 am Denver so
+# the morning chain's grading (6:30) has it; it skips itself while another Bet Desk run is going. Nothing is published:
+# models/pricing/history/closes.json.gz feeds models/pricing/grade.py.
+on:
+  workflow_dispatch: {}
+jobs:
+  run:
+    uses: ./.github/workflows/run.yml
+    permissions: { contents: write, actions: read }
+    secrets: inherit
+    with: { script: "tools/closes.sh", cron_mdt: "-", cron_mst: "-", timeout: 50, playwright: false, odds: true, busy_skip: true }

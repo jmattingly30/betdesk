@@ -11,6 +11,8 @@
 
 // Denver times. dow: 0 = Sunday .. 6 = Saturday (omit = every day).
 export const RUNS = [
+  // J 2026-12-04: true closing lines for last night's finished games from OddsPapi's free price history, before the morning grade
+  { wf: 'closes.yml', at: '04:30' },
   { wf: 'morning.yml', at: '06:30' },
   { wf: 'noon.yml', at: '12:05' },
   { wf: 'nfl-tuesday.yml', at: '15:30', dow: [2] },

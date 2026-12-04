@@ -5,6 +5,8 @@ grades each finished one at its FIRST line and price, the way J would have bet i
   result   W / L / P at the first line; units at the first price (1 unit risked)
   clv      first price's payout x the books' no-vig chance at the last pregame snapshot - 1 (same line only; a line that moved
            shows clv_pts instead: points gained, games only)
+  tclv     the same against the TRUE close (history/closes.json.gz from closes.py: OddsPapi's free price history at kickoff,
+           Pinnacle-weighted no-vig at our first line); tclv_pts = points vs the main closing line (J 2026-12-04)
   buckets  staked     sp|market, rows first labelled Bet (feeds auto-demote: 50+ bets, ROI -5% or worse, CLV under +1%)
            label      sp|market|label
            conf       All|N and sp|N, the 1-5 confidence rating on Bets and Leans
@@ -22,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(f"{HE
 sys.path.insert(0, f"{ROOT}/models/grading"); sys.path.insert(0, f"{ROOT}/models/model-b")
 import grade as G          # models/grading/grade.py: finals(), fetch(), results() (its main is guarded)
 import devig as DV
-HF, OUT = f"{HERE}/history/priced.json.gz", f"{HERE}/history/grade.json"
+HF, OUT, CF = f"{HERE}/history/priced.json.gz", f"{HERE}/history/grade.json", f"{HERE}/history/closes.json.gz"
 NHL_SCHED = 'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_schedules/nhl_schedule_2027.parquet'
 NOW = dt.datetime.now(dt.timezone.utc)
 
@@ -57,19 +59,38 @@ def clv(r):
     if r['line'] == f['line'] and r.get('fair') is not None:
         return round(DV.dec_from_am(f['price']) * r['fair'] - 1, 4), None
     if r['market'] in ('spread', 'total') and r['line'] is not None and f['line'] is not None:
-        return None, round(f['line'] - r['line'], 2)             # a later line we'd need to lay more / get less = we beat it
+        return None, pts(r, f['line'], r['line'])                # a later line we'd need to lay more / get less = we beat it
     return None, None
+
+def pts(r, first, close):
+    """points gained vs a later line: higher is better for a spread side and an Under, lower for an Over (fixed 2026-12-04:
+    Overs had the sign flipped)"""
+    return round((close - first) if r['side'] == 'Over' else (first - close), 2)
+
+def true_close(r, T):
+    """CLV against the real close (closes.py: OddsPapi's free price history at kickoff, Pinnacle/DraftKings/FanDuel) at the
+    first line: (tclv, tclv_pts, close row)"""
+    c = T.get(r['_k'])
+    if not c: return None, None, None
+    f = r['first']; tc = round(DV.dec_from_am(f['price']) * c['fair'] - 1, 4) if c.get('fair') else None
+    tp = pts(r, f['line'], c['line']) if r['market'] in ('spread', 'total') and c.get('line') is not None and f.get('line') is not None else None
+    return tc, tp, c
 
 def agg(R):
     w, l, p = (sum(x['res'] == s for x in R) for s in 'WLP'); risk = w + l; u = sum(x['u'] for x in R)
     c = [x['clv'] for x in R if x['clv'] is not None]; cp = [x['clv_pts'] for x in R if x['clv_pts'] is not None]
+    tc = [x['tclv'] for x in R if x.get('tclv') is not None]; tp = [x['tclv_pts'] for x in R if x.get('tclv_pts') is not None]
     return dict(n=len(R), w=w, l=l, p=p, units=round(u, 2), roi=round(u / risk, 4) if risk else None,
                 ev=round(float(np.mean([x['ev'] for x in R])), 4), clv=round(float(np.mean(c)), 4) if c else None, nclv=len(c),
-                clv_pts=round(float(np.mean(cp)), 2) if cp else None)
+                clv_pts=round(float(np.mean(cp)), 2) if cp else None,
+                # true close (closes.py): CLV vs the kickoff no-vig price, share that beat it, points vs the main closing line
+                tclv=round(float(np.mean(tc)), 4) if tc else None, ntclv=len(tc), beat_tclose=round(sum(x > 0 for x in tc) / len(tc), 3) if tc else None,
+                tclv_pts=round(float(np.mean(tp)), 2) if tp else None)
 
 def main():
     H = json.load(gzip.open(HF, 'rt')) if os.path.exists(HF) else {}
     if not H: print('no priced history yet'); return
+    T = (json.load(gzip.open(CF, 'rt')) if os.path.exists(CF) else {}).get('rows') or {}   # true closes (closes.py)
     sps = {r['sp'] for r in H.values()}
     FIN = {sp: (nhl_finals() if sp == 'NHL' else G.finals(sp)) for sp in sps if sp in ('NFL', 'NBA', 'CFB', 'CBB', 'MLB', 'NHL')}
     RES = {}
@@ -85,11 +106,13 @@ def main():
         if res is None:
             pending += dt.datetime.fromisoformat(r['k'].replace('Z', '+00:00')) > NOW - dt.timedelta(days=4); continue
         d = DV.dec_from_am(f['price']); u = {'W': d - 1, 'L': -1.0, 'P': 0.0}[res]; c, cp = clv(r)
+        tc, tp, tr = true_close(dict(r, _k=key), T)
         rows.append(dict(key=key, sp=r['sp'], market=r['market'], stat=r.get('stat'), side=r['side'], d=r['k'][:10], label=f.get('label'),
                          would_be=f.get('would_be') or f.get('label'), guards=f.get('guards') or [], big_dog=bool(r.get('big_dog')), timing=f.get('timing'),
                          line=f['line'], price=f['price'], ours=f.get('ours'), fair=f.get('fair'), trusted=f.get('trusted'), trust=f.get('trust'),
                          ev=f.get('ev') or 0.0, conf=f.get('conf', r.get('conf')), close_fair=r.get('fair'), close_line=r.get('line'), close_ours=r.get('ours'),
-                         res=res, act=act, u=round(u, 3), clv=c, clv_pts=cp))
+                         res=res, act=act, u=round(u, 3), clv=c, clv_pts=cp, tclv=tc, tclv_pts=tp, tclose_fair=(tr or {}).get('fair'),
+                         tclose_pin=(tr or {}).get('pin'), tclose_line=(tr or {}).get('line')))
     B = {'staked': {}, 'label': {}, 'guard': {}, 'big_dog': {}, 'timing': {}, 'conf': {}}
     def add(kind, k, x): B[kind].setdefault(k, []).append(x)
     for x in rows:

@@ -372,6 +372,11 @@ def sweep_live(todo, M):
         json.dump(dict(made=NOW.isoformat(), src='oddspapi-live', books=LIVE_BOOKS, events=list(E.values())),
                   open(f'{D}/odds/{sp}_live.json', 'w'), separators=(',', ':'))
         print(sp, len(E), 'games of game lines (live, free with the props request) ->', f'data/odds/{sp}_live.json')
+    # keep the names (free with this request): the free closing-line pull (models/pricing/closes.py) gets player ids only
+    if names:
+        try: N = json.load(open(NAMES_F)) if os.path.exists(NAMES_F) else {'ids': {}, 'asked': {}}
+        except ValueError: N = {'ids': {}, 'asked': {}}
+        N['ids'].update(names); os.makedirs(OP, exist_ok=True); json.dump(N, open(NAMES_F, 'w'))
     by_sp = {sp: P for sp, P in by_sp.items() if sp in PROP_SPORTS or sp in MODEL_PROPS}
     for sp, P in by_sp.items():
         for g in P: drop_placeholders(g['p'])

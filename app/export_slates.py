@@ -169,17 +169,19 @@ def add_lines(sp, x, names):
             if n == a or n.startswith(a + ' '): return t
         for k, t in by_norm:
             if n == k or n.startswith(k + ' ') or (k[0] == '~' and n.endswith(' ' + k[1:])): return t
+    def find(e, only=None):
+        """the slate game an odds event is for, and whether the event's home team is the slate's away team"""
+        k = pd.Timestamp(e['commence_time']); h, a = team(e['home_team']), team(e['away_team'])
+        near = [g for g in x['games'] if abs((pd.Timestamp(g['k']) - k).total_seconds()) < 12 * 3600 and (only is None or g['id'] not in only)]
+        g = next((g for g in near if {g['h'], g['a']} == {h, a}), None) or next(
+            (g for g in near if abs((pd.Timestamp(g['k']) - k).total_seconds()) < 3 * 3600 and (h in (g['h'], g['a']) or a in (g['h'], g['a']))), None)
+        return g, bool(g) and (g['h'] == a or (g['h'] != h and g['a'] == h))
     def attach(ev, only=None, tag=None, merge=False):
         got = 0
         for e in ev:
-            k = pd.Timestamp(e['commence_time'])
-            if k <= NOW: continue   # games under way carry live in-game odds, not a pregame line
-            h, a = team(e['home_team']), team(e['away_team'])
-            near = [g for g in x['games'] if abs((pd.Timestamp(g['k']) - k).total_seconds()) < 12 * 3600 and (only is None or g['id'] not in only)]
-            g = next((g for g in near if {g['h'], g['a']} == {h, a}), None) or next(
-                (g for g in near if abs((pd.Timestamp(g['k']) - k).total_seconds()) < 3 * 3600 and (h in (g['h'], g['a']) or a in (g['h'], g['a']))), None)
+            if pd.Timestamp(e['commence_time']) <= NOW: continue   # games under way carry live in-game odds, not a pregame line
+            g, flip = find(e, only)
             if not g: continue
-            flip = g['h'] == a or (g['h'] != h and g['a'] == h)
             ln = consensus(e, e['away_team'] if flip else e['home_team'])
             if ln and merge and g['id'] in done and (g.get('ln') or {}).get('bk'):
                 # ESPN (hourly, free): its DraftKings row is newer than the pull that lined this game, so it replaces only
@@ -206,6 +208,12 @@ def add_lines(sp, x, names):
         n = attach(es, tag='espn', merge=True)
         print(sp, n, 'games updated from ESPN (DraftKings)')
         if n: x['src'] += f' + DraftKings from ESPN on {n}'
+    # J 2026-12-04 (true closing lines): tag each slate game with its OddsPapi fixture id from the last live pull, whatever
+    # its age, so models/pricing/closes.py can fetch the free price history once the game is final. op_flip = OddsPapi's
+    # participant 1 is the slate's away team.
+    for e in live_events(sp, max_h=24 * 9) or []:
+        g, flip = find(e)
+        if g: g['op'] = e['id']; g['op_flip'] = int(flip)
     print(sp, 'lines on', len(done), 'of', len(x['games']), 'slate games')
     return got
 

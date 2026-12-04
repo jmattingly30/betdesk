@@ -295,7 +295,7 @@ const sc = x => x == null || !isFinite(x) ? '–' : (+x).toFixed(1);
 // (g.lf = [home, away], scores weighted by how often they really happen, e.g. 27-24 not 24-23). Display only: grading and
 // every chance on the desk use the averages (g.hs, g.as_). Other sports keep the average.
 const scH = g => g.lf ? String(g.lf[0]) : sc(g.hs), scA = g => g.lf ? String(g.lf[1]) : sc(g.as_);
-const key = r => [r.sp, r.game, r.market, r.stat || '', r.side].join('|');
+const key = r => (r.market === 'prop' ? [r.sp, r.game, r.market, r.stat || '', r.player || '', r.side] : [r.sp, r.game, r.market, r.stat || '', r.side]).join('|');   // props carry the player (two players' Overs used to share a key)
 
 // ---------- Today ----------
 const tm = k => new Date(k).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
