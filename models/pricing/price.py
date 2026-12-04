@@ -249,7 +249,7 @@ def price_game(sp, g, ours, dist_mkt, demote):
                       # owner desk Details (J 2026-11-25): every Colorado book plus Pinnacle as [home spread, home price, away price,
                       # total, over, under, home ML, away ML], and the consensus line since it was first seen (home margin, total)
                       books={NAMES.get(b, b): bk[b] for b in list(CO_BOOKS) + ['pinnacle'] if bk.get(b)},
-                      move=_move(sp, g['id']),
+                      move=g.get('move') or _move(sp, g['id']),
                       # likely final (J 2026-12-03, restored from the full desk): display only, grading keeps hs/as
                       lf=(lambda v: [int(v[0]), int(v[1])] if v and len(v) == 2 else None)(getattr(ours, 'lf', None))))
     names = {'home': g['h'], 'away': g['a'], 'Over': 'Over', 'Under': 'Under'}
@@ -410,6 +410,10 @@ def odds_api_rows(ev):
 
 def nhl_games(demote):
     N = jload(f"{APP}/nhl_sim.json") or {}; O = (jload(f"{APP}/odds/NHL.json") or {}).get('events') or []
+    # J 2026-12-03 (look-ahead): games the morning Odds API pull has no line for take Pinnacle + DraftKings from the latest
+    # OddsPapi live pull (op_live.py --live, free with the props request). Odds API events come first, so they win a match.
+    LV = jload(f"{APP}/odds/NHL_live.json") or {}
+    if LV.get('made') and hours(NOW, ts(LV['made'])) < 20: O = O + (LV.get('events') or [])
     H = jload(f"{APP}/odds/nhl_line_history.json.gz", {}) or {}
     seen = {}
     for t in sorted(H):
@@ -430,11 +434,23 @@ def nhl_games(demote):
         ours = _NHLDist(mgs, pm, np.arange(len(dtot)), dtot, x.get('pl')); ours.p_home = x.get('pw'); ours.score = (x['hs'], x['as'])
         g = dict(id=str(x['id']), k=x['k'], h=x['h'], a=x['a'], bk=odds_api_rows(ev))
         g['timing'] = timing('NHL', k, seen.get(ev['id']))
+        g['move'] = _nhl_move(H, ev['id'])   # 2026-12-03 audit: NHL is not in line_history.json, so its line move came out empty
         def dist_mkt(market, bk, ours=ours):
             # NHL: no market-mean shift (puck line is always 1.5, totals 5.5-6.5); fall back to the median book's own devig
             return None
         rows += [dict(r, old=None) for r in price_game('NHL', g, ours, dist_mkt, demote)]   # NHL games had no tiers
     return rows
+
+def _nhl_move(H, eid, keep=16):
+    """[[time, None, median total], ...] for one NHL event from nhl_line_history (the puck line is always 1.5, so no margin)"""
+    now = NOW.strftime('%Y-%m-%dT%H:%M'); s = []
+    for t in sorted(H):
+        if t[:16] > now: continue
+        e = next((e for e in H[t] or [] if e.get('id') == eid), None)
+        tot = [r[3] for r in odds_api_rows(e).values() if r[3] is not None] if e else []
+        if tot: s.append([ts(t).strftime('%Y-%m-%d %H:%M UTC'), None, round(statistics.median(tot), 2)])
+    if len(s) > keep: s = [s[round(i * (len(s) - 1) / (keep - 1))] for i in range(keep)]
+    return s
 
 class _NHLDist(Dist):
     def __init__(self, mg, pm, tg, pt, pl):
@@ -644,6 +660,66 @@ def props(sp, demote):
                 out.append(best)
     return out, n_pass, quiet
 
+# ---------------------------------------------------------------- the Games list beyond priced games (J 2026-12-03) ----------
+# 1. Look-ahead: every game in the next LOOK_H hours is listed even before a book posts a line (free schedules: ESPN for
+#    CBB/NBA, cfbfastR, nflverse, NHL schedule via nhl_sim), with our projection when we have one, flagged nl=1 ("no line yet").
+#    It turns into a priced game on the first pull after a line appears. CBB lists only games we project (skips non-D1 rows).
+# 2. Started games stay on the list for KEEP_STARTED_H hours after the start, frozen at their last pregame record (line,
+#    books, our projection) and flagged st=1, with the final score (fs = [home, away]) once the schedule has it. Their
+#    pregame Bets/Leans move to started_bets (display only: nothing grades or counts that list).
+LOOK_H, KEEP_STARTED_H = 72, 12
+AB_FILES = dict(NFL='nfl_ab.json', NBA='nba_ab.json', CBB='cbb_ab.json', CFB='cfb_ab.json')
+
+def unlined_games(slate):
+    have = {(g['sp'], str(g['id'])) for g in GAMES}; out = []
+    def add(sp, gid, k, h, a, hs=None, as_=None, ph=None, lf=None):
+        kk = ts(k)
+        if not kk or kk <= NOW or hours(kk, NOW) > LOOK_H or (sp, str(gid)) in have: return
+        have.add((sp, str(gid)))
+        out.append(dict(sp=sp, id=str(gid), k=k, h=h, a=a, hs=None if hs is None else round(hs, 1), as_=None if as_ is None else round(as_, 1),
+                        p_home=None if ph is None else round(ph, 3), spread=None, total=None, ml=[None, None], timing=None, books={}, move=[],
+                        lf=lf, nl=1))
+    for sp, fn in AB_FILES.items():
+        V = (jload(f"{APP}/{fn}") or {}).get('games') or {}
+        for g in (slate.get(sp) or {}).get('games') or []:
+            A = (V.get(str(g['id'])) or {}).get('A')
+            if sp == 'CBB' and not A: continue
+            lf = (lambda v: [int(v[0]), int(v[1])] if v and len(v) == 2 else None)((A or {}).get('lf'))
+            add(sp, g['id'], g['k'], g['h'], g['a'], *((A['hs'], A['as'], A.get('p_home')) if A else (None, None, None)), lf=lf)
+    for x in (jload(f"{APP}/nhl_sim.json") or {}).get('games') or []:
+        add('NHL', x['id'], x['k'], x['h'], x['a'], x.get('hs'), x.get('as'), x.get('pw'))
+    M = {str(x.get('gamePk')): x for x in (jload(f"{APP}/mlb_slate.json") or {}).get('games') or []}
+    for g in (slate.get('MLB') or {}).get('games') or []:
+        e = ((M.get(str(g['id'])) or {}).get('models') or {}).get('eff') or {}
+        add('MLB', g['id'], g['k'], g['h'], g['a'], e.get('runsHome'), e.get('runsAway'), e.get('homeWinProb'))
+    return out
+
+def started_games(prev, slate):
+    """games from the previous priced_bets.json that have started since (or were already being kept), with finals"""
+    have = {(g['sp'], str(g['id'])) for g in GAMES}
+    fs = {}
+    for sp in ('NFL', 'NBA', 'CBB', 'CFB', 'MLB'):
+        for g in (slate.get(sp) or {}).get('games') or []:
+            if g.get('fs'): fs[(sp, str(g['id']))] = g['fs']
+    for x in (jload(f"{APP}/nhl_sim.json") or {}).get('games') or []:
+        if x.get('fs'): fs[('NHL', str(x['id']))] = x['fs']
+    keep = lambda r: (lambda k: k is not None and k <= NOW and hours(NOW, k) < KEEP_STARTED_H)(ts(r.get('k')))
+    games = []
+    for g in prev.get('games') or []:
+        key = (g.get('sp'), str(g.get('id')))
+        if key in have or not keep(g) or g.get('nl'): continue   # a game that started with no line has nothing pregame to show
+        have.add(key); g = dict(g, st=1)
+        if key in fs: g['fs'] = fs[key]
+        games.append(g)
+    kept = {(g['sp'], str(g['id'])) for g in games}
+    bets = [dict(r, started=1) for r in (prev.get('bets') or []) + (prev.get('started_bets') or [])
+            if r.get('label') in ('Bet', 'Lean') and keep(r) and (r.get('sp'), str(r.get('gid') or r.get('game'))) in kept]
+    seen, uniq = set(), []
+    for r in bets:
+        key = '|'.join(str(r.get(x) or '') for x in ('sp', 'game', 'market', 'stat', 'player', 'side'))
+        if key not in seen: seen.add(key); uniq.append(r)
+    return games, uniq
+
 # ---------------------------------------------------------------- run ---------------------------------------------------------
 def compare(rows):
     """new label vs old tier, per sport x market: how many rows moved where"""
@@ -666,6 +742,13 @@ def main():
         try:
             r, q, qr = props(sp, D); rows += r; quiet[sp] = q; quiet_rows += qr
         except Exception as e: errors[f"{sp} props"] = repr(e); print(sp, 'props failed:', repr(e))
+    prev = jload(f"{APP}/priced_bets.json") or {}
+    try: started, started_bets = started_games(prev, slate)
+    except Exception as e: errors['started games'] = repr(e); print('started games failed:', repr(e)); started, started_bets = [], []
+    try: unlined = unlined_games(slate)
+    except Exception as e: errors['look-ahead games'] = repr(e); print('look-ahead games failed:', repr(e)); unlined = []
+    GAMES.extend(unlined + started)
+    print('games: priced', len(GAMES) - len(unlined) - len(started), '| no line yet', len(unlined), '| started (kept', KEEP_STARTED_H, 'h)', len(started))
     for r in rows:
         r['conf'], r['conf_why'] = confidence(r); r.pop('ctx', None)
     rows.sort(key=lambda r: (-RANK[r['label']], -r['ev']))
@@ -681,7 +764,8 @@ def main():
                rules=dict(trust='trusted = logit(fair) + trust x (logit(ours) - logit(fair))', labels=LAB, timing=TIM, demote=CFG['demote']),
                demoted=[dict(sp=k[0], market=k[1], why=v) for k, v in sorted(D.items())],
                counts={l: sum(1 for r in rows if r['label'] == l) for l in ('Bet', 'Lean', 'Pass')}, quiet_prop_passes=quiet,
-               compare=compare(rows), guarded_counts=gsum, errors=errors, games=sorted(GAMES, key=lambda x: (x['k'], x['sp'])), bets=rows, guarded=guarded)
+               compare=compare(rows), guarded_counts=gsum, errors=errors, games=sorted(GAMES, key=lambda x: (x['k'], x['sp'])), bets=rows, guarded=guarded,
+               started_bets=started_bets, look_ahead_hours=LOOK_H, keep_started_hours=KEEP_STARTED_H)
     hf = f"{HERE}/history/priced.json.gz"; os.makedirs(os.path.dirname(hf), exist_ok=True)
     H = jload(hf, {}) or {}; n = 0
     # owner desk Details: when we first priced this bet, at what line and price (from the history, else now)

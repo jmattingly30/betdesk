@@ -4,8 +4,10 @@ source "$(dirname "$0")/ci.sh"; T="$1"; setup_paths
 case "$T" in
   # 2026-11-20 (J): props from OddsPapi's live endpoint, Pinnacle + DraftKings, 2 billed requests per pull (budget-paced);
   # game lines from The Odds API, which only the morning chain (all sports) and NFL pulls (NFL) spend credits on
-  noon)  step "OddsPapi live props NFL NBA NHL" bash -c "cd app && python3 op_live.py --live NFL NBA NHL" ;;
-  night) step "OddsPapi live props NFL NBA NHL CFB" bash -c "cd app && python3 op_live.py --live NFL NBA NHL CFB" ;;
+  # J 2026-12-03 (look-ahead): the same 2 requests also carry each league's game lines (up to 5 leagues per request), so CBB and
+  # CFB ride along free; op_live.py saves Pinnacle + DraftKings game lines for games the morning Odds API pull had no line for
+  noon)  step "OddsPapi live props NFL NBA NHL + early game lines (CBB CFB too)" bash -c "cd app && python3 op_live.py --live NFL NBA NHL CFB CBB" ;;
+  night) step "OddsPapi live props NFL NBA NHL CFB + early game lines (CBB too)" bash -c "cd app && python3 op_live.py --live NFL NBA NHL CFB CBB" ;;
   nfl)   step "OddsPapi live props NFL" bash -c "cd app && python3 op_live.py --live NFL" ;;
   *) echo "unknown pull $T"; exit 2 ;;
 esac

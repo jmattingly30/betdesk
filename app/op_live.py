@@ -38,7 +38,13 @@ MODEL_PROPS = {'CFB'}   # J 2026-10-29: college props kept as CFB game-model inp
 # live_budget_ok() skips a pull that would run ahead of an even monthly pace.
 LIVE_BOOKS = os.environ.get('OP_LIVE_BOOKS', 'pinnacle,draftkings').split(',')
 TIDS = dict(NFL=31, CFB=27653, NBA=132, CBB=648, NHL=234)   # OddsPapi tournament ids (checked 2026-11-20)
-LIVE_SPORTS = ['NFL', 'NBA', 'NHL', 'CFB']   # props sports + CFB model props; CBB has no props and its lines come from The Odds API
+LIVE_SPORTS = ['NFL', 'NBA', 'NHL', 'CFB', 'CBB']   # props sports + CFB model props + CBB (game lines only, never props)
+# J 2026-12-03 (look-ahead: "our edge comes from getting lines as early as possible"): the live request already returns each
+# book's GAME lines for every league in it (up to 5 leagues per billed request), so they are kept too, at no extra cost.
+# They go to data/odds/{SPORT}_live.json (Odds API event format, Pinnacle + DraftKings only); export_slates.py and
+# price.py use them ONLY for games The Odds API reply (morning, all Colorado books) has no line for, so tomorrow's CBB
+# openers (5-8 pm MT), NHL Pinnacle lines (8-9 pm) and NBA lines (7-10 pm) reach the desk on the night pull, not next morning.
+LIVE_LINE_SPORTS = ['NFL', 'NBA', 'NHL', 'CFB', 'CBB']
 LIVE = [False]
 FIX_HOURS = 48          # fixture lists cover 9 days; refresh every 2 days (billed)
 NAME_BOOKS = ['draftkings', 'bet365', 'fanduel', 'betrivers']  # billed name lookups, in order, only while 5+ players are unnamed
@@ -337,7 +343,7 @@ def sweep_live(todo, M):
         print('billed: live odds', book, len(d) if isinstance(d, list) else 0, 'games')
         for f in d if isinstance(d, list) else []:
             G.setdefault(f['fixtureId'], dict(f=f, books={}))['books'][book] = (f.get('bookmakerOdds') or {}).get(book)
-    by_sp = {sp: [] for sp in sports}
+    by_sp = {sp: [] for sp in sports}; ev_sp = {sp: {} for sp in sports}
     for g in G.values():
         f = g['f']; sp = next((s for s in sports if TIDS[s] == f.get('tournamentId')), None)
         if not sp: continue
@@ -354,7 +360,19 @@ def sweep_live(todo, M):
                         if pid != '0' and n: names[pid] = ' '.join(reversed([y.strip() for y in n.split(',', 1)])) if ',' in n else n
             for pid, stat, pt, sd, posted in props(to_history(bk), M):
                 pg['p'].setdefault(pid, {}).setdefault(stat, {}).setdefault(str(pt), {})[OUR_KEY.get(b, b)] = sd
-        if pg['p']: by_sp[sp].append(pg)
+            # game lines (main spread / total / moneyline) from the same reply: free look-ahead lines (LIVE_LINE_SPORTS)
+            mk = main_lines(to_history(bk), M, h, a, sp) if sp in LIVE_LINE_SPORTS else []
+            if mk: ev_sp[sp].setdefault(f['fixtureId'], dict(id=f['fixtureId'], sport_key=sp, commence_time=pg['k'], home_team=h, away_team=a,
+                                                              bookmakers=[], src='oddspapi-live'))['bookmakers'].append(
+                dict(key=OUR_KEY.get(b, b), title=b, last_update=NOW.isoformat(), markets=mk))
+        if sp in PROP_SPORTS or sp in MODEL_PROPS:   # CBB: game lines only (Colorado books post no college props, J 2026-10-28)
+            if pg['p']: by_sp[sp].append(pg)
+    for sp, E in ev_sp.items():
+        if not E: continue
+        json.dump(dict(made=NOW.isoformat(), src='oddspapi-live', books=LIVE_BOOKS, events=list(E.values())),
+                  open(f'{D}/odds/{sp}_live.json', 'w'), separators=(',', ':'))
+        print(sp, len(E), 'games of game lines (live, free with the props request) ->', f'data/odds/{sp}_live.json')
+    by_sp = {sp: P for sp, P in by_sp.items() if sp in PROP_SPORTS or sp in MODEL_PROPS}
     for sp, P in by_sp.items():
         for g in P: drop_placeholders(g['p'])
         if sp in MODEL_PROPS: write_model_props(sp, P)
