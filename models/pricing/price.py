@@ -380,6 +380,18 @@ def old_game_label(v, market):
     return {'A': 'Bet', 'B': 'Lean', 'C': 'Pass'}.get(b.get('tier')) if b else None
 
 PO_TEAM = {'JAX': 'JACKSONVILLE', 'WSH': 'WASHINGTON', 'LA': 'LOS ANGELES', 'NJ': 'NEW JERSEY'}
+# NHL abbreviation -> start of the full name (2026-12-03 audit: the letter rules never matched STL 'St. Louis Blues', so St. Louis
+# games were never priced, and CAR/COL/ANA could also match Calgary/Carolina/Columbus)
+NHL_FULL = dict(ANA='ANAHEIM', BOS='BOSTON', BUF='BUFFALO', CGY='CALGARY', CAR='CAROLINA', CHI='CHICAGO', COL='COLORADO', CBJ='COLUMBUS',
+                DAL='DALLAS', DET='DETROIT', EDM='EDMONTON', FLA='FLORIDA', LAK='LOS ANGELES', MIN='MINNESOTA', MTL='MONTR', NSH='NASHVILLE',
+                NJD='NEW JERSEY', NYI='NEW YORK I', NYR='NEW YORK R', OTT='OTTAWA', PHI='PHILADELPHIA', PIT='PITTSBURGH', SJS='SAN JOSE',
+                SEA='SEATTLE', STL='ST LOUIS', TBL='TAMPA', TOR='TORONTO', UTA='UTAH', VAN='VANCOUVER', VGK='VEGAS', WSH='WASHINGTON', WPG='WINNIPEG')
+def _nhl_ok(ab, full):
+    A = str(ab or '').upper()
+    if A not in NHL_FULL: return _team_ok(ab, full)
+    F = re.sub(r'[^A-Z ]', '', unicodedata.normalize('NFKD', str(full or '')).encode('ascii', 'ignore').decode().upper())
+    return re.sub(r'\s+', ' ', F).startswith(NHL_FULL[A])
+
 def _team_ok(ab, full):
     """does a team abbreviation (GB, VGK) name this full team name? prefix, initials, or letters in order (desk poTeam)"""
     A = str(ab or '').upper(); F = re.sub(r'[^A-Z ]', '', str(full or '').upper()); w = F.split()
@@ -414,6 +426,9 @@ def nhl_games(demote):
     # OddsPapi live pull (op_live.py --live, free with the props request). Odds API events come first, so they win a match.
     LV = jload(f"{APP}/odds/NHL_live.json") or {}
     if LV.get('made') and hours(NOW, ts(LV['made'])) < 20: O = O + (LV.get('events') or [])
+    # ESPN's free DraftKings lines (app/espn_odds.py, hourly): fill a game with no line, else replace the older DraftKings row
+    ES = jload(f"{APP}/odds/NHL_espn.json") or {}
+    ES = (ES.get('events') or []) if ES.get('made') and hours(NOW, ts(ES['made'])) < 3 else []
     H = jload(f"{APP}/odds/nhl_line_history.json.gz", {}) or {}
     seen = {}
     for t in sorted(H):
@@ -422,7 +437,9 @@ def nhl_games(demote):
     for x in N.get('games') or []:
         k = ts(x.get('k'))
         if not k or k <= NOW: continue
-        ev = next((e for e in O if abs(hours(ts(e['commence_time']), k)) < 2 and _team_ok(x['h'], e['home_team']) and _team_ok(x['a'], e['away_team'])), None)
+        match = lambda E: next((e for e in E if abs(hours(ts(e['commence_time']), k)) < 2 and _nhl_ok(x['h'], e['home_team']) and _nhl_ok(x['a'], e['away_team'])), None)
+        ev, es = match(O), match(ES)
+        if not ev: ev = es
         if not ev: continue
         dh, da, dtot = np.array(x['dh']), np.array(x['da']), np.array(x['dt'])
         # margin pmf: the sim's goal distributions treated as independent, regulation ties settled by the sim's own win chance
@@ -432,7 +449,7 @@ def nhl_games(demote):
             for j in range(len(da)): pm[i - j + len(da) - 1] += M[i, j]
         # puck line straight from the sim (pl = P(home by 2+), P(away by 2+)); rescale the pmf tails to match it
         ours = _NHLDist(mgs, pm, np.arange(len(dtot)), dtot, x.get('pl')); ours.p_home = x.get('pw'); ours.score = (x['hs'], x['as'])
-        g = dict(id=str(x['id']), k=x['k'], h=x['h'], a=x['a'], bk=odds_api_rows(ev))
+        g = dict(id=str(x['id']), k=x['k'], h=x['h'], a=x['a'], bk={**odds_api_rows(ev), **(odds_api_rows(es) if es and es is not ev else {})})
         g['timing'] = timing('NHL', k, seen.get(ev['id']))
         g['move'] = _nhl_move(H, ev['id'])   # 2026-12-03 audit: NHL is not in line_history.json, so its line move came out empty
         def dist_mkt(market, bk, ours=ours):
@@ -633,6 +650,10 @@ def props(sp, demote):
                     c, pp = cond(stat, s, r['L']); fo, fsrc = prop_fair(stat, s, allr, r['L'])
                     oc = c if O else 1 - c; fc = None if fo is None else (fo if O else 1 - fo)
                     oc = min(max(oc, 1e-4), 1 - 1e-4); fc = None if fc is None else min(max(fc, 1e-4), 1 - 1e-4)
+                    # 2026-12-03 audit: with only Pinnacle + DraftKings posting props, the 3-book stale-price check above rarely
+                    # runs, and a mislabelled rung got through (NBA PRA over 24.5 at +248 vs a 49% fair price; +2300 at 11%).
+                    # No book really pays 40%+ over the books' own no-vig price on the same line: that is a different market.
+                    if fc is not None and dec(am) * fc - 1 > 0.40: continue
                     tr, ev_t, ev_o, pw, pl, d = price_row(oc, fc, pp, trust, am)
                     row = dict(market='prop', stat=stat, side=side, pick=f"{p['n']} {side.lower()} {r['L']} {stat}", player=p['n'], team=p['t'], line=r['L'],
                                book=r['b'], book_name=NAMES.get(r['b'], r['b']), price=am, proj=s.get('m'), ours=round(oc, 4),

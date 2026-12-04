@@ -374,8 +374,8 @@ function renderGame(g){
   $('#v-games').innerHTML = `<button class="back" type="button" data-back>‹ All ${S.sp === 'All' ? '' : esc(S.sp) + ' '}games</button>
     <div class="gh">${esc(g.a)} @ ${esc(g.h)}</div><div class="sub">${esc(g.sp)} · ${esc(when(g.k))}${st ? ` · <span class="lab ${g.fs ? 'Final' : 'Live'}">${esc(st)}</span>` : ''}</div>
     ${st ? `<div class="note" style="margin-top:6px">${g.fs ? 'Final.' : 'Under way.'} Everything below is from before the start: the last pregame line, our projection and the picks we had.</div>` : ''}
-    ${g.nl ? `<div class="note" style="margin-top:6px">No book has posted a line yet. The noon and night pulls pick up Pinnacle and DraftKings as soon as they post; every Colorado book comes in on the 6:30 am pull.</div>` : ''}
-    ${!st && !g.nl && earlyOnly(g) ? `<div class="note" style="margin-top:6px">Early line: only Pinnacle and DraftKings so far. The other Colorado books come in on the next morning pull.</div>` : ''}
+    ${g.nl ? `<div class="note" style="margin-top:6px">No book has posted a line yet. DraftKings is checked every hour (7:40 am to 11:40 pm) and Pinnacle at noon and night; every Colorado book comes in on the 6:30 am pull.</div>` : ''}
+    ${!st && !g.nl && earlyOnly(g) ? `<div class="note" style="margin-top:6px">Early line: only ${Object.keys(g.books || {}).join(' and ')} so far (DraftKings is checked every hour). The other Colorado books come in on the next morning pull.</div>` : ''}
     <div class="card two" style="margin-top:12px">
       <div><div class="kick">Our projection</div>
         <div class="score"><span>${esc(g.a)}</span><b>${scA(g)}</b></div><div class="score"><span>${esc(g.h)}</span><b>${scH(g)}</b></div>

@@ -140,6 +140,10 @@ def consensus(e, h_name):
             if o['name'] == h_name: row[6] = o.get('price')
             elif o['name'] != 'Draw': row[7] = o.get('price')
         if any(v is not None for v in row): bk[b['key']] = row
+    return summarize(bk, po)
+
+def summarize(bk, po=None):
+    """The slate line from per-book rows {book: [spread, home, away, total, over, under, ml home, ml away]}."""
     R = list(bk.values())
     pts = [r[0] for r in R if r[0] is not None and r[1] and r[2]]; tps = [r[3] for r in R if r[3] is not None and r[4] and r[5]]
     L = half(statistics.median(pts)) if pts else None; T = half(statistics.median(tps)) if tps else None
@@ -156,7 +160,7 @@ def add_lines(sp, x, names):
     """Attach Odds API consensus lines to the slate games. names: slate team -> list of full names to match on."""
     if not x or not x['games']: return 0   # no slate, no credits spent
     ev, left = odds_events(sp)
-    if ev is None and not live_events(sp): return 0
+    if ev is None and not live_events(sp) and not live_events(sp, 'espn', max_h=3): return 0
     by_norm = sorted(((('~' if n[0] == '~' else '') + norm(n.lstrip('~')), t) for t, ns in names.items() for n in ns), key=lambda z: -len(z[0]))
     def team(o):
         if sp == 'NFL': return NFL_MASCOT.get(o.split()[-1])
@@ -165,7 +169,7 @@ def add_lines(sp, x, names):
             if n == a or n.startswith(a + ' '): return t
         for k, t in by_norm:
             if n == k or n.startswith(k + ' ') or (k[0] == '~' and n.endswith(' ' + k[1:])): return t
-    def attach(ev, only=None, tag=None):
+    def attach(ev, only=None, tag=None, merge=False):
         got = 0
         for e in ev:
             k = pd.Timestamp(e['commence_time'])
@@ -177,7 +181,12 @@ def add_lines(sp, x, names):
             if not g: continue
             flip = g['h'] == a or (g['h'] != h and g['a'] == h)
             ln = consensus(e, e['away_team'] if flip else e['home_team'])
-            if ln:
+            if ln and merge and g['id'] in done and (g.get('ln') or {}).get('bk'):
+                # ESPN (hourly, free): its DraftKings row is newer than the pull that lined this game, so it replaces only
+                # the DraftKings row; every other book keeps its price
+                old = g['ln']; ln2 = summarize({**old['bk'], **ln['bk']}, old.get('po'))
+                if ln2: ln2['src'] = old.get('src'); ln2['dk_espn'] = NOW.strftime('%Y-%m-%d %H:%M UTC'); g['ln'] = ln2; got += 1
+            elif ln and not (merge and g['id'] in done):
                 if tag: ln['src'] = tag
                 g['ln'] = ln; got += 1; done.add(g['id'])
         return got
@@ -190,12 +199,20 @@ def add_lines(sp, x, names):
         n = attach(lv, only=done, tag='live')
         if n: x['src'] += f' + {n} early lines from Pinnacle/DraftKings (OddsPapi live)'
         got += n; print(sp, n, 'more games lined from the OddsPapi live pull')
-    print(sp, 'lines on', got, 'of', len(x['games']), 'slate games')
+    # J 2026-12-03: ESPN's free scoreboard odds (DraftKings, app/espn_odds.py, hourly): a game with no line yet takes it, and a
+    # lined game gets DraftKings' newer price in place of the older DraftKings row
+    es = live_events(sp, 'espn', max_h=3)
+    if es:
+        n = attach(es, tag='espn', merge=True)
+        print(sp, n, 'games updated from ESPN (DraftKings)')
+        if n: x['src'] += f' + DraftKings from ESPN on {n}'
+    print(sp, 'lines on', len(done), 'of', len(x['games']), 'slate games')
     return got
 
-def live_events(sp, max_h=20):
-    """Game lines op_live.py --live saved from Pinnacle + DraftKings (Odds API event format), if under max_h hours old."""
-    f = f'{HERE}/data/odds/{sp}_live.json'
+def live_events(sp, kind='live', max_h=20):
+    """Extra game lines in Odds API event format, if under max_h hours old: 'live' = op_live.py --live (Pinnacle + DraftKings),
+    'espn' = espn_odds.py (DraftKings via ESPN's free scoreboard)."""
+    f = f'{HERE}/data/odds/{sp}_{kind}.json'
     try:
         d = json.load(open(f))
         return d['events'] if NOW - dt.datetime.fromisoformat(d['made']) < dt.timedelta(hours=max_h) else None

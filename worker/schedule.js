@@ -16,6 +16,8 @@ export const RUNS = [
   { wf: 'nfl-tuesday.yml', at: '15:30', dow: [2] },
   { wf: 'nfl-sunday.yml', at: '20:45', dow: [0] },
   { wf: 'night.yml', at: '22:15' },
+  // J 2026-12-03: hourly ESPN DraftKings lines (free), 7:40 am to 11:40 pm; skips itself while another Bet Desk run is going
+  ...Array.from({ length: 17 }, (_, i) => ({ wf: 'hourly.yml', at: `${String(7 + i).padStart(2, '0')}:40` })),
 ];
 const REPO = 'jmattingly30/betdesk';
 
