@@ -62,11 +62,16 @@ function plainWhy(r, g) {
 
 function build(P, now) {
   const games = [], picks = [], G = {};
+  // J 2026-12-03: started games stay listed for keep_started_hours (pregame numbers, marked started / final), and games
+  // with no line yet are listed from the free schedules (noline), so guests see the same games as the owner desk
+  const keepMs = (P.keep_started_hours || 12) * 36e5;
   for (const g of P.games || []) {
-    if (!SPORTS.includes(g.sp) || (g.k && Date.parse(g.k) <= now)) continue;
+    const t = g.k ? Date.parse(g.k) : null, started = t != null && t <= now;
+    if (!SPORTS.includes(g.sp) || (started && (now - t >= keepMs || g.nl))) continue;
     const key = `${g.sp}:${g.id}`; G[key] = g;
     games.push({ key, sport: g.sp, home: g.h, away: g.a, date: (g.k || '').slice(0, 10) || null, kickoff: g.k || null,
-      hs: g.hs == null ? null : r1(g.hs), as: g.as_ == null ? null : r1(g.as_), p_home: g.p_home ?? null, spread: g.spread ?? null, total: g.total ?? null });
+      hs: g.hs == null ? null : r1(g.hs), as: g.as_ == null ? null : r1(g.as_), p_home: g.p_home ?? null, spread: g.spread ?? null, total: g.total ?? null,
+      started, final: g.fs ? [g.fs[1], g.fs[0]] : null, noline: !!g.nl });
   }
   for (const r of P.bets || []) {
     if (!LABEL[r.label] || !SPORTS.includes(r.sp) || (r.k && Date.parse(r.k) <= now)) continue;
@@ -90,7 +95,7 @@ export async function loadPicks(env, origin) {
   let P = null;
   try { const r = await env.ASSETS.fetch(new Request(`${origin}/priced_bets.json`)); P = r.ok ? await r.json() : null; } catch (e) { P = null; }
   const { games, picks } = P ? build(P, now) : { games: [], picks: [] };
-  games.sort((a, b) => (a.kickoff || a.date || '').localeCompare(b.kickoff || b.date || ''));
+  games.sort((a, b) => (a.started - b.started) || (a.kickoff || a.date || '').localeCompare(b.kickoff || b.date || ''));   // started games last
   picks.sort((a, b) => b.stars - a.stars || (a.kickoff || a.date || '').localeCompare(b.kickoff || b.date || '') || b.ev - a.ev);
   memo = { at: now, picks, games };
   return memo;

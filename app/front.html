@@ -65,6 +65,8 @@ h1{font-family:var(--f-logo);font-weight:400;font-size:24px;white-space:nowrap;m
 .pick.Pass .why{color:var(--muted)}
 .edge.Bet{color:var(--accent)} .edge.Lean{color:var(--lean)} .edge.Pass{color:var(--muted)}
 .lab{flex:none;font:600 9px var(--f-body);letter-spacing:.05em;padding:3px 8px;border-radius:999px}
+.lab.Live{background:var(--warn);color:#2a1e00} .lab.Final{background:var(--pass);color:var(--soft)} .lab.NoLine{background:transparent;color:var(--muted);border:1px solid var(--line)} .lab.Early{background:transparent;color:var(--lean);border:1px solid var(--lean)}
+.game.started{opacity:.82}
 .lab.Bet{background:var(--accent);color:var(--accent-ink)} .lab.Lean{background:var(--lean);color:var(--lean-ink)} .lab.Pass{background:var(--pass);color:var(--pass-ink)}
 .log{min-height:44px;min-width:52px;border:0;background:none;color:var(--accent);font:600 11px var(--f-body);letter-spacing:.04em;cursor:pointer;padding:0 0 0 8px;text-align:right}
 .log:disabled{color:var(--muted);cursor:default}
@@ -220,6 +222,13 @@ function title(r){
   return `${r.pick} ${r.line > 0 ? '+' + r.line : r.line}`;
 }
 const live = r => !r.k || Date.parse(r.k) > Date.now();
+// J 2026-12-03: started games stay listed (frozen pregame line + our projection) for keep_started_hours, marked LIVE / FINAL;
+// games with no line yet (look-ahead from the free schedules) are listed too, marked NO LINE YET
+const KEEP_MS = () => ((S.P && S.P.keep_started_hours) || 12) * 36e5;
+const begun = g => !!g.k && Date.parse(g.k) <= Date.now();
+const shown = g => !begun(g) || Date.now() - Date.parse(g.k) < KEEP_MS();
+const stTag = g => !begun(g) ? '' : g.fs ? `FINAL ${g.fs[1]}–${g.fs[0]}` : 'LIVE';
+const earlyOnly = g => { const b = Object.keys(g.books || {}); return b.length > 0 && b.every(x => x === 'Pinnacle' || x === 'DraftKings'); };
 const inSport = r => S.sp === 'All' || r.sp === S.sp;
 const edgeOf = r => r.label === 'Pass' && !(r.ev > 0) ? '' : sgn(r.ev);
 const open = new Set();   // pick keys with their Details drawer open
@@ -237,6 +246,7 @@ function pickRow(r, opts = {}){
 }
 // ---------- Details: everything behind a pick (J 2026-11-25 owner desk) ----------
 const gameOf = r => (S.P.games || []).find(g => g.sp === r.sp && g.id === (r.gid || r.game));
+const allBets = () => (S.P.bets || []).concat(S.P.started_bets || []);
 const MKW = {spread: 'spreads', total: 'totals', ml: 'moneylines', prop: 'props'};
 function bookRows(r){
   // [book, line, price] for this exact side at every Colorado book (+ Pinnacle for reference)
@@ -296,10 +306,11 @@ function mkt(g){
   return g.total != null ? `total ${g.total}` : '';
 }
 function gameRow(g){
-  const picks = (S.P.bets || []).filter(r => r.sp === g.sp && (r.gid || r.game) === g.id && r.label !== 'Pass');
-  const nb = picks.filter(r => r.label === 'Bet').length, nl = picks.filter(r => r.label === 'Lean').length;
-  return `<button class="game" type="button" data-game="${esc(g.sp + '|' + g.id)}"><span class="t">${esc(g.a)} @ ${esc(g.h)}</span><span class="sc"${g.lf ? ` title="Likely final; average ${sc(g.as_)} – ${sc(g.hs)}"` : ''}>${scA(g)} – ${scH(g)}</span>
-    <span class="m">${esc([g.sp, tm(g.k), mkt(g)].filter(Boolean).join(' · '))}</span><span class="tags">${nb ? `<span class="lab Bet">${nb} BET${nb > 1 ? 'S' : ''}</span>` : ''}${nl ? `<span class="lab Lean">${nl} LEAN${nl > 1 ? 'S' : ''}</span>` : ''}</span></button>`;
+  const picks = allBets().filter(r => r.sp === g.sp && (r.gid || r.game) === g.id && r.label !== 'Pass');
+  const nb = picks.filter(r => r.label === 'Bet').length, nl = picks.filter(r => r.label === 'Lean').length, st = stTag(g);
+  const noScore = g.hs == null || g.as_ == null;
+  return `<button class="game${st ? ' started' : ''}" type="button" data-game="${esc(g.sp + '|' + g.id)}"><span class="t">${esc(g.a)} @ ${esc(g.h)}</span><span class="sc"${g.lf ? ` title="Likely final; average ${sc(g.as_)} – ${sc(g.hs)}"` : ''}>${noScore ? '–' : `${scA(g)} – ${scH(g)}`}</span>
+    <span class="m">${esc([g.sp, tm(g.k), g.nl ? '' : mkt(g) + (st ? ' (pregame)' : '')].filter(Boolean).join(' · '))}</span><span class="tags">${st ? `<span class="lab ${g.fs ? 'Final' : 'Live'}">${esc(st)}</span>` : ''}${g.nl ? '<span class="lab NoLine">NO LINE YET</span>' : ''}${!st && !g.nl && earlyOnly(g) ? '<span class="lab Early">EARLY</span>' : ''}${nb ? `<span class="lab Bet">${nb} BET${nb > 1 ? 'S' : ''}</span>` : ''}${nl ? `<span class="lab Lean">${nl} LEAN${nl > 1 ? 'S' : ''}</span>` : ''}</span></button>`;
 }
 function stripHTML(){
   const cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
@@ -317,6 +328,10 @@ function renderToday(){
   const sps = new Set([...bet, ...lean].map(r => r.sp)).size;
   const G = (S.P.games || []).filter(g => live(g) && inSport(g));
   const first = G.length ? dayOf(G[0].k) : '', todayG = G.filter(g => dayOf(g.k) === first);
+  // look-ahead: the next day's games that already have a line (early lines are the edge), plus a count of the rest
+  const next = first === 'Today' ? 'Tomorrow' : '', nextAll = next ? G.filter(g => dayOf(g.k) === next) : [];
+  const nextG = nextAll.filter(g => !g.nl), nextNo = nextAll.length - nextG.length;
+  const startedG = (S.P.games || []).filter(g => begun(g) && shown(g) && inSport(g)).sort((a, b) => (b.k || '').localeCompare(a.k || ''));
   const n = (x, w) => `${x} ${w}${x === 1 ? '' : 's'}`;
   $('#v-today').innerHTML = `<div class="day">${esc(new Date().toLocaleDateString([], {weekday: 'long', month: 'short', day: 'numeric'}))}</div>
     <div class="lede">${bet.length || lean.length ? `${n(bet.length, 'bet')} and ${n(lean.length, 'lean')} across ${n(sps, 'sport')}` : 'Nothing clears the price check right now. That is a normal day.'}</div>
@@ -326,11 +341,16 @@ function renderToday(){
       ${lean.length ? `<details><summary>Show ${n(lean.length, 'lean')}</summary>${lean.slice(0, 40).map(r => pickRow(r)).join('')}</details>` : ''}
     </div>
     ${todayG.length ? `<div class="hrow"><h2>${first === 'Today' ? "Today's games" : esc(first) + "'s games"}</h2><span class="sub">our projected score</span></div>
-      <div class="games">${todayG.map(gameRow).join('')}</div>` : ''}`;
+      <div class="games">${todayG.map(gameRow).join('')}</div>` : ''}
+    ${nextAll.length ? `<div class="hrow"><h2>Tomorrow: early lines</h2><span class="sub">${nextG.length ? n(nextG.length, 'game') + ' with a line' : 'no lines posted yet'}${nextNo ? ` · ${nextNo} waiting on a line` : ''}</span></div>
+      ${nextG.length ? `<div class="games">${nextG.map(gameRow).join('')}</div>` : ''}${nextNo ? `<button class="linkbtn" type="button" data-v="games">See all of tomorrow's games</button>` : ''}` : ''}
+    ${startedG.length ? `<div class="hrow"><h2>Started</h2><span class="sub">pregame line and projection</span></div>
+      <div class="games">${startedG.map(gameRow).join('')}</div>` : ''}`;
 }
 // ---------- Games ----------
 function renderGames(){
   const G = (S.P.games || []).filter(g => live(g) && inSport(g));
+  const startedG = (S.P.games || []).filter(g => begun(g) && shown(g) && inSport(g)).sort((a, b) => (b.k || '').localeCompare(a.k || ''));
   if (S.game){
     const g = (S.P.games || []).find(x => x.sp + '|' + x.id === S.game);
     if (g) return renderGame(g);
@@ -338,10 +358,12 @@ function renderGames(){
   }
   let out = '', day = '';
   G.forEach(g => { const d = dayOf(g.k); if (d !== day){ out += `${day ? '</div>' : ''}<div class="hrow"><h2>${esc(d)}</h2>${day ? '' : '<span class="sub">our projected score</span>'}</div><div class="games">`; day = d; } out += gameRow(g); });
-  $('#v-games').innerHTML = out ? out + '</div>' : '<div class="empty">No upcoming games with lines for this sport.</div>';
+  if (out) out += '</div>';
+  if (startedG.length) out += `<div class="hrow"><h2>Started</h2><span class="sub">pregame line and projection</span></div><div class="games">${startedG.map(gameRow).join('')}</div>`;
+  $('#v-games').innerHTML = out || '<div class="empty">No games in the next few days for this sport.</div>';
 }
 function renderGame(g){
-  const R = (S.P.bets || []).filter(r => r.sp === g.sp && (r.gid || r.game) === g.id);
+  const R = allBets().filter(r => r.sp === g.sp && (r.gid || r.game) === g.id), st = stTag(g);
   const ord = {Bet: 0, Lean: 1, Pass: 2}, byLab = (a, b) => ord[a.label] - ord[b.label] || (b.ev || 0) - (a.ev || 0);
   const games = R.filter(r => r.market !== 'prop').sort(byLab), shown = games.filter(r => r.label !== 'Pass'), passes = games.filter(r => r.label === 'Pass');
   const allProps = R.filter(r => r.market === 'prop').sort(byLab), props = allProps.filter(r => r.label !== 'Pass'), propPass = allProps.filter(r => r.label === 'Pass');
@@ -350,19 +372,22 @@ function renderGame(g){
   const ffav = fairH == null ? null : fairH >= .5 ? [g.h, fairH] : [g.a, 1 - fairH];
   const spr = g.spread == null ? '' : g.spread === 0 ? 'Pick’em' : `${g.spread < 0 ? g.h : g.a} ${-Math.abs(g.spread)}`;
   $('#v-games').innerHTML = `<button class="back" type="button" data-back>‹ All ${S.sp === 'All' ? '' : esc(S.sp) + ' '}games</button>
-    <div class="gh">${esc(g.a)} @ ${esc(g.h)}</div><div class="sub">${esc(g.sp)} · ${esc(when(g.k))}</div>
+    <div class="gh">${esc(g.a)} @ ${esc(g.h)}</div><div class="sub">${esc(g.sp)} · ${esc(when(g.k))}${st ? ` · <span class="lab ${g.fs ? 'Final' : 'Live'}">${esc(st)}</span>` : ''}</div>
+    ${st ? `<div class="note" style="margin-top:6px">${g.fs ? 'Final.' : 'Under way.'} Everything below is from before the start: the last pregame line, our projection and the picks we had.</div>` : ''}
+    ${g.nl ? `<div class="note" style="margin-top:6px">No book has posted a line yet. The noon and night pulls pick up Pinnacle and DraftKings as soon as they post; every Colorado book comes in on the 6:30 am pull.</div>` : ''}
+    ${!st && !g.nl && earlyOnly(g) ? `<div class="note" style="margin-top:6px">Early line: only Pinnacle and DraftKings so far. The other Colorado books come in on the next morning pull.</div>` : ''}
     <div class="card two" style="margin-top:12px">
       <div><div class="kick">Our projection</div>
         <div class="score"><span>${esc(g.a)}</span><b>${scA(g)}</b></div><div class="score"><span>${esc(g.h)}</span><b>${scH(g)}</b></div>
         ${g.lf ? `<div class="sub">Likely final. Average ${esc(g.a)} ${sc(g.as_)}, ${esc(g.h)} ${sc(g.hs)}</div>` : ''}
         ${ph == null ? '' : `<div class="bar" role="img" aria-label="${esc(g.h)} win chance ${pct(ph)}"><i style="width:${(ph * 100).toFixed(0)}%"></i></div><div class="sub">${esc(fav[0])} win ${pct(fav[1])}</div>`}</div>
-      <div><div class="kick">Market</div>
+      <div><div class="kick">${st ? 'Market (pregame)' : 'Market'}</div>
         ${spr ? `<div style="font-size:12px">${esc(spr)}</div>` : ''}${g.total != null ? `<div style="font-size:12px">Total ${g.total}</div>` : ''}
         ${ffav ? `<div class="sub">Fair: ${esc(ffav[0])} win ${pct(ffav[1])}</div>` : ''}</div>
     </div>
     ${gameDetails(g)}
     <div class="hrow"><h2>Bets in this game</h2></div>
-    <div class="card list">${shown.map(r => pickRow(r, {noGame: true})).join('') || '<div class="empty" style="padding:14px 4px">No game line clears the price check.</div>'}
+    <div class="card list">${shown.map(r => pickRow(r, {noGame: true})).join('') || `<div class="empty" style="padding:14px 4px">${g.nl ? 'Waiting on a line.' : 'No game line clears the price check.'}</div>`}
       ${passes.length ? `<details><summary>Show ${passes.length} pass${passes.length === 1 ? '' : 'es'}</summary>${passes.map(r => pickRow(r, {noGame: true})).join('')}</details>` : ''}</div>
     ${allProps.length ? `<div class="hrow"><h2>Player props</h2><span class="sub">our projection vs the line</span></div><div class="card list">${props.map(r => pickRow(r, {noGame: true})).join('')}
       ${propPass.length ? `<details><summary>All ${allProps.length} props in this game</summary>${propPass.map(r => pickRow(r, {noGame: true})).join('')}</details>` : ''}</div>` : ''}`;
@@ -479,8 +504,9 @@ $('#betForm').addEventListener('submit', async e => {
 // ---------- wiring ----------
 document.addEventListener('click', async e => {
   const t = e.target.closest('button,a'); if (!t) return;
-  if (t.dataset.log){ const r = (S.P.bets || []).find(x => key(x) === t.dataset.log); if (r) openLog(r); }
-  else if (t.dataset.game){ S.game = t.dataset.game; renderGames(); toTop(); }
+  if (t.dataset.log){ const r = allBets().find(x => key(x) === t.dataset.log); if (r) openLog(r); }
+  else if (t.dataset.game){ S.game = t.dataset.game; S.v = 'games'; render(); toTop(); }   // 2026-12-03: from Today too (it drew into the hidden Games view)
+  else if (t.dataset.v && !t.closest('nav.tabs')){ S.v = t.dataset.v; S.game = null; render(); toTop(); }
   else if (t.hasAttribute('data-back')){ S.game = null; renderGames(); }
   else if (t.dataset.det){ open.has(t.dataset.det) ? open.delete(t.dataset.det) : open.add(t.dataset.det); render(); }
   else if (t.dataset.ord){ S.ord = t.dataset.ord; lsSet('front.ord', S.ord); render(); }

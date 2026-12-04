@@ -177,9 +177,9 @@ nav button[aria-current=true]{color:var(--accent);border-top-color:var(--accent)
       <button type="button" class="grow" data-game="${esc(g.key)}">
         <span class="gname">${esc(g.away)} <span class="muted">${g.sport === 'TENNIS' ? 'vs' : 'at'}</span> ${esc(g.home)}</span>
         <span class="gsc">${score}</span>
-        <span class="meta" style="grid-column:1/-1">${esc(tStr(g))}${g.event ? ' · ' + esc(g.event) : ''}${ps.length ? ` · <b class="pc">${ps.length} pick${ps.length === 1 ? '' : 's'}${best === 3 ? ' ★' : ''}</b>` : ''}</span>
+        <span class="meta" style="grid-column:1/-1">${esc(tStr(g))}${g.started ? (g.final ? ` · <b>Final ${esc(g.final[0])}–${esc(g.final[1])}</b>` : ' · <b>Started</b>') : g.noline ? ' · no line yet' : ''}${g.event ? ' · ' + esc(g.event) : ''}${ps.length ? ` · <b class="pc">${ps.length} pick${ps.length === 1 ? '' : 's'}${best === 3 ? ' ★' : ''}</b>` : ''}</span>
       </button>
-      ${open ? `<div class="gbody"><p class="why">${esc(gameLine(g))}</p>
+      ${open ? `<div class="gbody">${g.started ? '<p class="small muted" style="margin:6px 0">This game has started. The numbers are from before the start.</p>' : ''}<p class="why">${esc(gameLine(g))}</p>
         ${lv >= 2 && g.spread != null ? `<div class="nums"><span>Books: <b>${esc(g.spread <= 0 ? g.home : g.away)} −${Math.abs(g.spread)}</b></span>${g.total != null ? `<span>Total <b>${g.total}</b></span>` : ''}</div>` :
           lv >= 2 && g.total != null ? `<div class="nums"><span>Books' total: <b>${g.total}</b></span></div>` : ''}
         ${ps.length ? ps.map(pickCard).join('') : '<p class="small muted" style="margin:8px 0">No picks in this game. Our number is close to the books’ here.</p>'}</div>` : ''}

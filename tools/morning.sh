@@ -13,7 +13,7 @@ SW="${RUNNER_TEMP:-/tmp}/sweep.log"
 # the slates reuse the odds already saved in app/data/odds (under 30 h old), and the workflow passes no odds keys at all.
 BACKUP="${BACKUP:-0}"
 if [ "$BACKUP" = 1 ]; then echo "backup run: no odds pulls" > "$SW"; SWEEP=""
-else ( cd "$SA/app" && python3 op_live.py --live NFL NBA NHL CFB ) > "$SW" 2>&1 & SWEEP=$!; fi
+else ( cd "$SA/app" && python3 op_live.py --live NFL NBA NHL CFB CBB ) > "$SW" 2>&1 & SWEEP=$!; fi
 
 # B. projections
 step "B0 past props" python3 app/past_props.py

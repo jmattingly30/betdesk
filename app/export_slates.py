@@ -156,7 +156,7 @@ def add_lines(sp, x, names):
     """Attach Odds API consensus lines to the slate games. names: slate team -> list of full names to match on."""
     if not x or not x['games']: return 0   # no slate, no credits spent
     ev, left = odds_events(sp)
-    if ev is None: return 0
+    if ev is None and not live_events(sp): return 0
     by_norm = sorted(((('~' if n[0] == '~' else '') + norm(n.lstrip('~')), t) for t, ns in names.items() for n in ns), key=lambda z: -len(z[0]))
     def team(o):
         if sp == 'NFL': return NFL_MASCOT.get(o.split()[-1])
@@ -165,21 +165,41 @@ def add_lines(sp, x, names):
             if n == a or n.startswith(a + ' '): return t
         for k, t in by_norm:
             if n == k or n.startswith(k + ' ') or (k[0] == '~' and n.endswith(' ' + k[1:])): return t
-    got = 0
-    for e in ev:
-        k = pd.Timestamp(e['commence_time'])
-        if k <= NOW: continue   # games under way carry live in-game odds, not a pregame line
-        h, a = team(e['home_team']), team(e['away_team'])
-        near = [g for g in x['games'] if abs((pd.Timestamp(g['k']) - k).total_seconds()) < 12 * 3600]
-        g = next((g for g in near if {g['h'], g['a']} == {h, a}), None) or next(
-            (g for g in near if abs((pd.Timestamp(g['k']) - k).total_seconds()) < 3 * 3600 and (h in (g['h'], g['a']) or a in (g['h'], g['a']))), None)
-        if not g: continue
-        flip = g['h'] == a or (g['h'] != h and g['a'] == h)
-        ln = consensus(e, e['away_team'] if flip else e['home_team'])
-        if ln: g['ln'] = ln; got += 1
-    x['src'] = f"{'OddsPapi' if ev and ev[0].get('src') == 'oddspapi' else 'The Odds API'} ({len(ev)} games pulled, median of books)"; x['credits_left'] = left
+    def attach(ev, only=None, tag=None):
+        got = 0
+        for e in ev:
+            k = pd.Timestamp(e['commence_time'])
+            if k <= NOW: continue   # games under way carry live in-game odds, not a pregame line
+            h, a = team(e['home_team']), team(e['away_team'])
+            near = [g for g in x['games'] if abs((pd.Timestamp(g['k']) - k).total_seconds()) < 12 * 3600 and (only is None or g['id'] not in only)]
+            g = next((g for g in near if {g['h'], g['a']} == {h, a}), None) or next(
+                (g for g in near if abs((pd.Timestamp(g['k']) - k).total_seconds()) < 3 * 3600 and (h in (g['h'], g['a']) or a in (g['h'], g['a']))), None)
+            if not g: continue
+            flip = g['h'] == a or (g['h'] != h and g['a'] == h)
+            ln = consensus(e, e['away_team'] if flip else e['home_team'])
+            if ln:
+                if tag: ln['src'] = tag
+                g['ln'] = ln; got += 1; done.add(g['id'])
+        return got
+    done = set(); got = attach(ev) if ev else 0
+    x['src'] = f"{'OddsPapi' if ev and ev[0].get('src') == 'oddspapi' else 'The Odds API'} ({len(ev or [])} games pulled, median of books)"; x['credits_left'] = left
+    # J 2026-12-03 (look-ahead): games the Odds API reply has no line for take Pinnacle + DraftKings from the noon/night
+    # OddsPapi live request (op_live.py --live, free with the props pull). Never replaces an Odds API line.
+    lv = live_events(sp)
+    if lv:
+        n = attach(lv, only=done, tag='live')
+        if n: x['src'] += f' + {n} early lines from Pinnacle/DraftKings (OddsPapi live)'
+        got += n; print(sp, n, 'more games lined from the OddsPapi live pull')
     print(sp, 'lines on', got, 'of', len(x['games']), 'slate games')
     return got
+
+def live_events(sp, max_h=20):
+    """Game lines op_live.py --live saved from Pinnacle + DraftKings (Odds API event format), if under max_h hours old."""
+    f = f'{HERE}/data/odds/{sp}_live.json'
+    try:
+        d = json.load(open(f))
+        return d['events'] if NOW - dt.datetime.fromisoformat(d['made']) < dt.timedelta(hours=max_h) else None
+    except (OSError, ValueError, KeyError): return None
 
 def espn(url, days, name_col, mascot=False):
     s = pd.read_parquet(io.BytesIO(get(url)))
