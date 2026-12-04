@@ -2,7 +2,7 @@
 
 A game is two 30-minute halves of alternating drives. Each drive starts at a field position (yards from the end
 zone) and ends in one of: touchdown, field goal, punt, turnover (incl. downs / missed FG), opponent return
-touchdown, safety. Outcome odds come from league tables by start position (fit on 2008-2017 drives), shifted for
+touchdown, safety. Outcome odds come from league tables by start position (fit on the latest 5 complete seasons; was 2008-2018 until 2026-12-03), shifted for
 the offense by one scoring-odds term solved per game so the simulated mean matches the projection (the point
 estimate comes from the stack; the simulator supplies the shape: key numbers, correlation, clock).
 The next drive's start is drawn from what actually followed that outcome in the data. Drive length (clock) is
@@ -38,8 +38,20 @@ def state(half, t, lead):
     if lead >= -8: return 3
     return 4
 
-def tables(lo=2008, hi=2018):
+def window(D, n=5):
+    """The latest n complete regular seasons (J 2026-12-03): the season in progress is left out until it has all its games."""
+    g = D[D.season_type == "REG"].groupby("season").game_id.nunique()
+    hi = int(g.index.max()) if g.iloc[-1] >= 256 else int(g.index.max()) - 1
+    return hi - n + 1, hi
+
+def tables(lo=None, hi=None):
+    """Drive tables from regular-season drives lo..hi. Default = the latest 5 complete seasons (J 2026-12-03, td-fg-mix
+    research: the 2008-18 tables were out of date; made FGs per drive rose ~.14 -> ~.16. Walk-forward 2019-26 vs the old
+    2008-18 fit: exact team-score log loss 3.501 -> 3.482 (-0.019 +- 0.004, 7 of 8 seasons), margin log loss 3.916 -> 3.896,
+    team-total over Brier unchanged; docs/research/td-fg-mix.md). The old fit = tables(2008, 2018)."""
     D = pd.read_parquet(f"{HERE}/data/drives_nfl.parquet")
+    if lo is None or hi is None:
+        w = window(D); lo = w[0] if lo is None else lo; hi = w[1] if hi is None else hi
     D = D[(D.season >= lo) & (D.season <= hi) & (D.season_type == "REG") & (D.qtr <= 4) & D.start_y100.notna() & D.start_diff.notna()].sort_values(["game_id", "fixed_drive"]).copy()
     m = {"Touchdown": 0, "Field goal": 1, "Punt": 2, "Turnover": 3, "Turnover on downs": 3, "Missed field goal": 3,
          "Opp touchdown": 4, "Safety": 5, "End of half": 6}
