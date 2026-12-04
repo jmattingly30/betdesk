@@ -650,6 +650,10 @@ def props(sp, demote):
                     c, pp = cond(stat, s, r['L']); fo, fsrc = prop_fair(stat, s, allr, r['L'])
                     oc = c if O else 1 - c; fc = None if fo is None else (fo if O else 1 - fo)
                     oc = min(max(oc, 1e-4), 1 - 1e-4); fc = None if fc is None else min(max(fc, 1e-4), 1 - 1e-4)
+                    # 2026-12-03 audit: with only Pinnacle + DraftKings posting props, the 3-book stale-price check above rarely
+                    # runs, and a mislabelled rung got through (NBA PRA over 24.5 at +248 vs a 49% fair price; +2300 at 11%).
+                    # No book really pays 40%+ over the books' own no-vig price on the same line: that is a different market.
+                    if fc is not None and dec(am) * fc - 1 > 0.40: continue
                     tr, ev_t, ev_o, pw, pl, d = price_row(oc, fc, pp, trust, am)
                     row = dict(market='prop', stat=stat, side=side, pick=f"{p['n']} {side.lower()} {r['L']} {stat}", player=p['n'], team=p['t'], line=r['L'],
                                book=r['b'], book_name=NAMES.get(r['b'], r['b']), price=am, proj=s.get('m'), ours=round(oc, 4),
