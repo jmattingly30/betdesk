@@ -8,7 +8,7 @@ SW="${RUNNER_TEMP:-/tmp}/sweep.log"
 # A. odds sweep in the background; B runs meanwhile (tennis sweep held 2026-11-11, J: tennis off the desk)
 # CFB last + OP_DEADLINE_MIN=110 (2026-11-07: the Saturday CFB sweep ran 1h50m and starved CBB/NBA/NHL); unreached CFB games keep old lines, noon Odds API covers CFB
 # 2026-11-20 (J): OddsPapi free plan no longer prices upcoming games; props now come from its live endpoint, Pinnacle +
-# DraftKings (2 billed requests, budget-paced in op_live.py), and game lines from The Odds API in C2 (ODDS_FORCE=1, every sport in season incl. MLB)
+# DraftKings (2 billed requests, budget-paced in op_live.py), and game lines from The Odds API in C2 (every sport in season except NFL, which the NFL pulls cover; J 2026-12-03)
 # BACKUP=1 (backup.yml, J 2026-12-01): rerun everything except the odds pulls. No OddsPapi sweep, no Odds API pull in C2:
 # the slates reuse the odds already saved in app/data/odds (under 30 h old), and the workflow passes no odds keys at all.
 BACKUP="${BACKUP:-0}"
@@ -53,7 +53,10 @@ if [ -n "$SWEEP" ]; then
   wait $SWEEP || echo "A op_live sweep" >> "$FAILS"
   echo "::group::sweep log"; cat "$SW"; echo "::endgroup::"
   grep -q "failed:" "$SW" && echo "A sweep printed failed: lines" >> "$FAILS"
-  step "C2 slates (Odds API game lines, all sports in season: 3 credits each, MLB included)" bash -c "cd app && ODDS_FORCE=1 python3 export_slates.py"
+  # J 2026-12-03: NFL game lines from the Odds API only on the NFL pulls (Sun 20:45, Tue 15:30), not every morning (~60 credits a
+  # month back for research). Other mornings NFL keeps the NFL pull's reply while it is under 30 h old, then takes Pinnacle +
+  # DraftKings from the OddsPapi live pull (free, export_slates.live_events).
+  step "C2 slates (Odds API game lines, every sport in season but NFL: 3 credits each)" bash -c "cd app && ODDS_FORCE=CFB,CBB,NBA,NHL,MLB python3 export_slates.py"
 else
   step "C2 slates (saved odds, no credits)" bash -c "cd app && ODDS_FORCE= ODDS_API_KEY= python3 export_slates.py"
 fi
