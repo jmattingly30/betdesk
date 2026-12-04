@@ -221,8 +221,28 @@ def snapshot_mlb():
                              hs=pr[0], **{'as': pr[1]}, mode='model', ln={}, e=None, made=pg.get('madeAt'), src='pregame', mv=mv, primary=pk,
                              sps=[pg.get('homeSP'), pg.get('awaySP')], lineups=pg.get('lineupsPosted'))
         npg += 1
+    nl = mlb_close_lines(H)
     json.dump(H, gzip.open(f, 'wt'))
-    json.dump(F, gzip.open(MLB_FIN, 'wt')); print('MLB snapshot', n, 'upcoming games;', npg, 'graded from pregame; finals kept', len(F))
+    json.dump(F, gzip.open(MLB_FIN, 'wt')); print('MLB closing lines on', nl, 'games'); print('MLB snapshot', n, 'upcoming games;', npg, 'graded from pregame; finals kept', len(F))
+
+MLB_CLOSE, MLB_C = f'{APP}/odds/mlb_close.json.gz', 2.42   # c: runs of margin per unit of log-odds (line_tools.py MLB landing, 2021-25 closes)
+
+def mlb_close_lines(H):
+    """MLB rows get ln = {L, T} from the last pregame line the desk saw (app/export_slates.py -> data/odds/mlb_close.json.gz),
+    so MLB is graded against the closing line like the other sports. MLB's run line is always 1.5, so the closing margin comes
+    from the no-vig moneyline: margin = 2.42 x logit(p home), L = -margin (spread convention). Closing team runs are then
+    (T + margin) / 2 and (T - margin) / 2. On 2021-25 closes that split misses actual team runs by 2.37 runs a game (c from
+    2.0 to 2.8 changes it by under 0.01)."""
+    if not os.path.exists(MLB_CLOSE): return 0
+    C = json.load(gzip.open(MLB_CLOSE, 'rt')); n = 0
+    imp = lambda o: 100 / (o + 100) if o > 0 else -o / (-o + 100)
+    for h in H.values():
+        c = C.get(str(h.get('id')))
+        if h.get('sp') != 'MLB' or not c: continue
+        ph, pa = imp(float(c['mlH'])), imp(float(c['mlA'])); p = ph / (ph + pa)
+        m = MLB_C * float(np.log(p / (1 - p)))
+        h['ln'] = dict(L=round(-m, 2), T=float(c['T']), p_home=round(p, 4), t=c.get('t'), src=c.get('src')); n += 1
+    return n
 
 def finals(sp):
     """{game id: (home score, away score)} for finished games"""

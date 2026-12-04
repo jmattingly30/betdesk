@@ -222,13 +222,13 @@ const ser = () => S.cmp === 'both' ? [{key: 'model', label: 'Our projection vs r
   : [{key: 'ml', label: 'Our projection vs closing line', color: 'var(--act)'}];
 const unit = sp => sp === 'NHL' ? 'goals' : sp === 'MLB' ? 'runs' : 'pts';
 function renderAcc(){
-  const R = D.accuracy.rows, sps = ['NFL', 'NBA', 'CBB', 'CFB', 'NHL'].filter(sp => R.some(r => r[0] === sp && r[4] != null));
+  const R = D.accuracy.rows, sps = ['NFL', 'NBA', 'CBB', 'CFB', 'NHL', 'MLB'].filter(sp => R.some(r => r[0] === sp && r[4] != null));
   const show = S.sp === 'All' ? sps : sps.filter(s => s === S.sp);
   // tiles
   let tiles = show.map(sp => { const a = accAgg(R.filter(r => r[0] === sp)), beat = a.model != null && a.model < a.line;
     return `<div class="tile"><div class="k">${sp} · ${a.n} games with a line</div><div class="v ${beat ? 'good' : 'bad'}">${f2(a.model)} <span style="font-size:13px;color:var(--muted)">vs ${f2(a.line)}</span></div><div class="s">${beat ? 'Closer than the line' : 'Line is closer'} · ours closer in ${a.closer == null ? '–' : Math.round(a.closer * 100)}% of games · ${unit(sp)}</div></div>`; }).join('');
   const mlb = (D.accuracy.mlb || [])[0];
-  if (mlb && (S.sp === 'All' || S.sp === 'MLB')) tiles += `<div class="tile"><div class="k">MLB · ${mlb.n} games</div><div class="v">${f2(mlb.mae_team)}</div><div class="s">team runs miss · no closing lines graded yet (off-season)</div></div>`;
+  if (mlb && !sps.includes('MLB') && (S.sp === 'All' || S.sp === 'MLB')) tiles += `<div class="tile"><div class="k">MLB · ${mlb.n} games</div><div class="v">${f2(mlb.mae_team)}</div><div class="s">team runs miss · no closing lines graded yet</div></div>`;
   $('#accTiles').innerHTML = tiles || '<p class="note">No graded games for this sport yet.</p>';
   // bars by sport
   const se = ser(); $('#accLeg').innerHTML = legend(se.map(s => [s.color, s.label]));

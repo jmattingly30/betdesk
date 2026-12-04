@@ -2022,7 +2022,12 @@ function mlbErr(e){
 }
 async function loadMlbFeed(force){
   if (MLBF.loading) return; MLBF.loading = true; MLBF.at = Date.now();
-  const meta = $('#mbFeedMeta'); meta.textContent = 'Loading your MLB slate from Google Drive...';
+  const meta = $('#mbFeedMeta'); meta.textContent = 'Loading the MLB slate...';
+  // 2026-12-04: J's app now runs in the desk's own jobs (models/mlb/live.js) and the site publishes mlb_slate.json beside
+  // this page, so read that first; Google Drive (the old Apps Script feed) is only the fallback.
+  try { const sl = await fetch('mlb_slate.json', {cache: force ? 'reload' : 'no-cache'}).then(r => r.ok ? r.json() : null);
+    if (sl && Array.isArray(sl.games)){ MLBF.slate = sl; renderMlbFeed(); MLBF.loading = false; return; } } catch(e){}
+  meta.textContent = 'Loading your MLB slate from Google Drive...';
   let mcp = null; try { mcp = window.claude && window.claude.use ? await window.claude.use('mcp') : null; } catch(e){ mcp = null; }
   try {
     if (!mcp){ meta.textContent = 'Google Drive isn\'t available in this view, so type your app\'s runs below.'; return; }
@@ -2054,7 +2059,7 @@ function renderMlbFeed(){
   const ageTxt = !isFinite(age) ? '' : age < 1 ? ` (${Math.max(0,Math.round(age*60))} min ago)` : ` (${age.toFixed(1)} h ago)`;
   let txt = `Updated ${when}${ageTxt} · slate for ${sl.date||'?'} · ${sl.games.length} game${sl.games.length===1?'':'s'}, ${ready} ready${sl.pending?`, ${sl.pending} still running`:''}.`;
   const stale = !(age < 2) || (sl.date && sl.date < localDay());
-  if (stale) txt += ' This file looks stale: check your app\'s 30-minute timer, and type runs by hand if lineups changed.';
+  if (stale) txt += ' This file looks stale: the desk reruns your MLB app every hour from 7:40 am; type runs by hand if lineups changed.';
   meta.textContent = txt; meta.classList.toggle('neg', !!stale);
   const tm = g => { const d = Date.parse(g.startUtc); return isFinite(d) ? new Date(d).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : ''; };
   const lab = {ok:'', waiting:' · waiting on lineups', pending:' · still running', missing:' · no projection', error:' · error'};

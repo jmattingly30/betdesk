@@ -1,6 +1,6 @@
 """DraftKings game lines from ESPN's free scoreboard (J 2026-12-03: "add the hourly ESPN check").
 
-python3 espn_odds.py [CBB NBA NHL NFL CFB]   -> data/odds/{SPORT}_espn.json (The Odds API event format, one book: draftkings)
+python3 espn_odds.py [CBB NBA NHL NFL CFB MLB]   -> data/odds/{SPORT}_espn.json (The Odds API event format, one book: draftkings)
 
 ESPN's public scoreboard (site.api.espn.com, no key, no quota) carries DraftKings' current spread, total and moneyline with
 prices, plus DraftKings' opening numbers, for every game it lists. It costs nothing, so the hourly workflow (tools/hourly.sh)
@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); D = f'{HERE}/data/odds'
 NOW = dt.datetime.now(dt.timezone.utc)
 ET = ZoneInfo('America/New_York')
 PATHS = dict(CBB=('basketball/mens-college-basketball', '&groups=50&limit=1000'), NBA=('basketball/nba', ''), NHL=('hockey/nhl', ''),
-             NFL=('football/nfl', ''), CFB=('football/college-football', '&limit=400'))
+             NFL=('football/nfl', ''), CFB=('football/college-football', '&limit=400'), MLB=('baseball/mlb', ''))
 DAYS = 3   # today and the next two days (US Eastern dates, as ESPN files them)
 
 def get(url):
