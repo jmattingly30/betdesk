@@ -347,3 +347,21 @@ if __name__ == '__main__':
             H[NOW.isoformat(timespec='minutes')] = json.load(open(f))['events']; json.dump(H, gzip.open(hf, 'wt'), separators=(',', ':'))
             print('MLB', len(H[NOW.isoformat(timespec='minutes')]), 'games of lines saved to history')
     except Exception as e: print('MLB line history failed:', e)
+    # MLB closing line (2026-12-04, grading vs closing team totals): every run (morning Odds API, noon/night, hourly ESPN
+    # DraftKings) overwrites each not-yet-started game's line, so what is left at first pitch is the last line we saw before it,
+    # the same "close" the price check uses. grade.py turns it into closing team runs (total split by the no-vig moneyline).
+    try:
+        import gzip; cf = f'{HERE}/data/odds/mlb_close.json.gz'
+        C = json.load(gzip.open(cf, 'rt')) if os.path.exists(cf) else {}
+        n = 0
+        for g in (J.get('MLB') or {}).get('games') or []:
+            ln = g.get('ln') or {}
+            if pd.Timestamp(g['k']) <= NOW or ln.get('T') is None or not ln.get('mlH') or not ln.get('mlA'): continue
+            C[str(g['id'])] = dict(t=NOW.isoformat(timespec='minutes'), k=g['k'], T=ln['T'], mlH=ln['mlH'], mlA=ln['mlA'], nb=ln.get('nb'),
+                                   src=ln.get('src') or ('espn' if ln.get('dk_espn') else 'odds'))
+            n += 1
+        old = (NOW - dt.timedelta(days=200)).isoformat()
+        C = {k: v for k, v in C.items() if v.get('k', '') >= old}
+        json.dump(C, gzip.open(cf, 'wt'), separators=(',', ':'))
+        if n: print('MLB', n, 'pregame lines saved as the running close')
+    except Exception as e: print('MLB close failed:', e)

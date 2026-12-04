@@ -4,7 +4,8 @@ Sections, in the order of the three steps:
   accuracy    our projection (Model A, unblended) game by game: predicted, closing-line implied and actual team scores, so the
               page can compare model vs reality, line vs reality, both, and model vs line (J 2026-11-24 Compare toggle).
               NFL/NBA/CBB/CFB from models/*_ab/history/runs.jsonl (last pregame row; the line = the sharp-weighted market
-              number in the last row that had one), NHL from models/nhl_sim/history/log.jsonl, MLB from the scorecard.
+              number in the last row that had one), NHL from models/nhl_sim/history/log.jsonl, MLB from the graded game snapshots
+              (closing team runs = the last pregame total split by the no-vig moneyline).
   props       player stat accuracy vs actual and vs the player's own average, calibration (scorecard; prop lines are not
               graded yet: props_vs_close.json is stale since 2026-10-28)
   challengers every other model the scorecard and model_a.json grade, beside ours
@@ -89,6 +90,15 @@ def accuracy():
     for gid, r in L.items():
         y = NF.get(str(gid))
         if y: out.append(['NHL', r.get('d') or '', r['hs'], r['as'], r.get('lh'), r.get('la'), y[0], y[1]])
+    # MLB: the graded game snapshots (J's eff model, last pregame projection) with the closing line the grader attached
+    # (models/grading/grade.py mlb_close_lines: total split by the no-vig moneyline), finals from MLB_FINALS.json.gz
+    G = jl(f"{ROOT}/models/grading/history/GAMES.json.gz", {}) or {}; MF = jl(f"{ROOT}/models/grading/history/MLB_FINALS.json.gz", {}) or {}
+    for h in G.values():
+        y = MF.get(str(h.get('id')))
+        if h.get('sp') != 'MLB' or not y or y.get('homeRuns') is None: continue
+        ln = h.get('ln') or {}; lh = la = None
+        if ln.get('L') is not None and ln.get('T') is not None: lh, la = round((ln['T'] - ln['L']) / 2, 2), round((ln['T'] + ln['L']) / 2, 2)
+        out.append(['MLB', h.get('d') or '', round(h['hs'], 2), round(h['as'], 2), lh, la, float(y['homeRuns']), float(y['awayRuns'])])
     out.sort(key=lambda x: (x[1], x[0]))
     return out
 
