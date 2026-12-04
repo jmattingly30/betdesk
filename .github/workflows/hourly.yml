@@ -1,0 +1,12 @@
+name: Bet Desk hourly ESPN lines
+# J 2026-12-03: DraftKings openers from ESPN's free scoreboard every hour through the day (no API budget). The Cloudflare
+# Worker (worker/schedule.js) starts it at :40 past each hour, 7:40 am to 11:40 pm Denver; it skips itself while any other
+# Bet Desk run is running or waiting. Rebuilds slates (saved odds + ESPN), line tools and the price check, then publishes.
+on:
+  workflow_dispatch: {}
+jobs:
+  run:
+    uses: ./.github/workflows/run.yml
+    permissions: { contents: write, actions: read }
+    secrets: inherit
+    with: { script: "tools/hourly.sh", cron_mdt: "-", cron_mst: "-", timeout: 25, playwright: false, odds: false, busy_skip: true }

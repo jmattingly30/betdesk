@@ -24,6 +24,7 @@ on:
       playwright: { type: boolean, default: true }     # headless desk for the snapshots / Model A page reads
       max_late_h: { type: number,  default: 4 }        # scheduled runs later than this are skipped
       odds:       { type: boolean, default: true }     # false = no OddsPapi / Odds API keys reach the job (backup run)
+      busy_skip:  { type: boolean, default: false }    # true = skip when another Bet Desk run is running or waiting (hourly ESPN check)
 jobs:
   gate:
     runs-on: ubuntu-latest
@@ -41,7 +42,15 @@ jobs:
           MAX_LATE_H: "${{ inputs.max_late_h }}"
           WF_REF: "${{ github.workflow_ref }}"
           GH_TOKEN: "${{ github.token }}"
+          BUSY_SKIP: "${{ inputs.busy_skip }}"
         run: |
+          # hourly ESPN check (J 2026-12-03): never queue behind or bump a real run (one pending run per concurrency group)
+          if [ "$BUSY_SKIP" = true ]; then
+            n=0; for st in in_progress queued waiting pending; do
+              c=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?status=$st&per_page=50" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.name | startswith(\"Bet Desk\"))] | length" 2>/dev/null || echo 0)
+              n=$((n + ${c:-0})); done
+            if [ "$n" -gt 0 ]; then echo "another Bet Desk run is running or waiting; skipping this hourly check"; exit 0; fi
+          fi
           if [ "$GITHUB_EVENT_NAME" != schedule ]; then echo go=1 >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "$(date +%z)" = "-0600" ]; then want="$MDT"; else want="$MST"; fi
           if [ "$SCHED" != "$want" ]; then echo "this is the other daylight-saving cron; skipping"; exit 0; fi
