@@ -30,6 +30,7 @@ NOW = dt.datetime.now(dt.timezone.utc)
 BOOKS = ['pinnacle', 'draftkings', 'fanduel']
 OUR = {'pinnacle': 'pinnacle', 'draftkings': 'draftkings', 'fanduel': 'fanduel'}
 MIN_AGO_H, MAX_AGO_D, KEEP_D = 4, 10, 120
+VER = 2   # 2: NHL prop names ('M. Schaefer') matched by initial; fixtures fetched by v1 are fetched once more for rows still open
 DEADLINE = float(os.environ.get('CLOSES_MIN') or 40) * 60; T0 = time.time()
 PO_MAP = {'NFL': {'Pass Yards': 'pass_yds', 'Pass Attempts': 'pass_att', 'Pass Completions': 'cmp', 'TD Passes': 'pass_td', 'Rush Yards': 'rush_yds',
                   'Rush Attempts': 'carries', 'Receiving Yards': 'rec_yds', 'Receptions': 'rec', 'To Score TD': 'td'},
@@ -43,6 +44,9 @@ def ts(s): return dt.datetime.fromisoformat(str(s).replace('Z', '+00:00'))
 def norm(n):
     s = unicodedata.normalize('NFD', str(n).lower()); s = ''.join(c for c in s if not unicodedata.combining(c))
     s = re.sub(r"[.'’,-]", ' ', s); s = re.sub(r'\b(jr|sr|ii|iii|iv|v)\b', '', s); return re.sub(r'\s+', ' ', s).strip()
+
+def init(n):
+    w = norm(n).split(' '); return w[0][0] + ' ' + ' '.join(w[1:]) if len(w) > 1 else w[0]
 
 def trunc(book, t):
     """the book's prices as they stood at time t (ISO): each price history cut to its last entry at or before t"""
@@ -101,7 +105,8 @@ def prop_index(book, M, names, sp):
         o, u = sd.get('Over', sd.get('Yes')), sd.get('Under', sd.get('No'))
         if o is None or u is None: continue
         L = 0.5 if 'Yes' in sd else float(pt)
-        out[(norm(n), st, L)] = [DV.dec_from_am(o), DV.dec_from_am(u)]
+        pr = [DV.dec_from_am(o), DV.dec_from_am(u)]
+        out[(norm(n), st, L)] = pr; out.setdefault((init(n), st, L), pr)   # NHL rows name players 'M. Schaefer'
     return out
 
 def fixture(fid, R, M, names):
@@ -119,7 +124,7 @@ def fixture(fid, R, M, names):
         if r['market'] == 'prop':
             if P is None: P = {b: prop_index(v, M, names, sp) for b, v in cut.items()}
             if L is None: continue
-            pr = {OUR.get(b, b): x.get((norm(r['player']), r['stat'], float(L))) for b, x in P.items()}
+            pr = {OUR.get(b, b): x.get((norm(r['player']), r['stat'], float(L))) or x.get((init(r['player']), r['stat'], float(L))) for b, x in P.items()}
             pr = {b: (p if r['side'] == 'Over' else p[::-1]) for b, p in pr.items() if p}
             line = None
         else:
@@ -142,7 +147,8 @@ def main():
     lo, hi = NOW - dt.timedelta(days=MAX_AGO_D), NOW - dt.timedelta(hours=MIN_AGO_H)
     todo = {}
     for key, r in H.items():
-        if not r.get('op') or key in C['rows'] or r['op'] in C['fixtures'] or not r.get('k'): continue
+        if not r.get('op') or key in C['rows'] or not r.get('k'): continue
+        if r['op'] in C['fixtures'] and C['fixtures'][r['op']].get('v', 1) >= VER: continue   # fetched by this version already
         if lo <= ts(r['k']) <= hi: todo.setdefault(r['op'], []).append((key, r))
     print('closing lines: games to fetch', len(todo), '| rows', sum(len(v) for v in todo.values()))
     n = got = 0
@@ -158,7 +164,7 @@ def main():
             print('skipping', fid, type(ex).__name__, ex)
             if 'RESTRICTED' in str(ex): break
             continue
-        C['rows'].update(rows); C['fixtures'][fid] = dict(made=NOW.isoformat(timespec='minutes'), n=len(rows)); n += 1; got += len(rows)
+        C['rows'].update(rows); C['fixtures'][fid] = dict(made=NOW.isoformat(timespec='minutes'), n=len(rows), v=VER); n += 1; got += len(rows)
     old = (NOW - dt.timedelta(days=KEEP_D)).isoformat()
     C['rows'] = {k: v for k, v in C['rows'].items() if v.get('k', '9') >= old}
     C['fixtures'] = {k: v for k, v in C['fixtures'].items() if v.get('made', '9') >= old}
