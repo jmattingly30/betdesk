@@ -1,6 +1,8 @@
-# Tennis Model A + Model B (J 2026-11-05 rollout; fifth sport on the two-model system after CBB, NFL, NBA, CFB)
-Paper only. Model A = projected numbers, graded on J's yardstick (closing total-games and games-handicap lines). Model B = bets
-built on Model A (edge, confidence tier A bet / B lean / C pass). The win model itself (Elo, surface Elo, games-won rating, form)
+# Tennis projection + price check (J 2026-11-05 rollout; fifth sport on the projection + tiers system after CBB, NFL, NBA, CFB)
+
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** Tennis match Version 1.1: point Markov (was "Tennis projection"; held off the desk since 2026-11-11). The A/B/C tiers below are Price check 2.0 style (paper only). Code folder names are unchanged.
+Paper only. The projection = projected numbers, graded on J's yardstick (closing total-games and games-handicap lines). The old price-check tiers = bets
+built on the projection (edge, confidence tier A bet / B lean / C pass). The win model itself (Elo, surface Elo, games-won rating, form)
 stays in models/tennis-golf-research/daily.py (tennis thread) -> app/data/tennis_model.json.
 
 - lib.py: exact point -> game -> set -> match Markov engine (from research/model-a-sim-2026-10/tennis-pbp/markov.py) tracking

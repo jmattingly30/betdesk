@@ -1,5 +1,7 @@
 # College basketball score / win / cover model
 
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** CBB game Version 1.0-1.2 (was "College basketball model", "old CBB"). 1.2 (tempo and efficiency with luck fix) still runs in shadow; the live CBB projection is CBB game 2.4 (`models/cbb_ab`). Code folder names are unchanged.
+
 Built 2026-10-09 in the "College basketball model" thread. Write-up and results: [library/01-prediction/cbb-model-2026-10.md](../../library/01-prediction/cbb-model-2026-10.md).
 
 ## Use

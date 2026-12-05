@@ -44,7 +44,7 @@ Every push to `main` redeploys the site.
   in `directory`. The person always comes from the cookie, never from the request, so bets cannot mix. J's desk
   (`public/index.html` + `public/account.js`) now saves to J's account and copies the bets on a phone up once.
 - **What each person can load.** J: everything in `public/`, as before. Guests: only `public/guest/` (a simple pick
-  sheet built by `worker/picks.js` from the Model B files, `tennis_ab.json` and `prop_picks.json`, the desk's own prop flags
+  sheet built by `worker/picks.js` from the `*_ab.json` files, `tennis_ab.json` and `prop_picks.json`, the desk's own prop flags
   written by `models/grading/snap_flags.js` each morning and `--picks-only` on every pull), icons, and `/api/*` for their own data. Raw model files,
   J's page and J's bets are never served to guests.
 - **Honcho** (`worker/honcho.js`, guests only): bets, results, passes and "tell the desk" notes are sent as the guest's
@@ -73,7 +73,7 @@ GitHub emails you, after whatever did refresh is published.
 | Bet Desk NFL Sunday injuries (ESPN outs -> NFL game score + sim, no odds keys) | Sun 9:00 |
 | Bet Desk NFL Sunday pull | Sun 20:45 |
 | Bet Desk NFL Tuesday pull | Tue 15:30 |
-| CFB v2 weekly refresh | Mon + Thu 9:00 |
+| CFB game 1.0 (J's CFB v2) weekly refresh | Mon + Thu 9:00 |
 
 Each workflow file only sets its schedule and script; the shared job is `.github/workflows/run.yml`. Before every publish
 `tools/drop_crossed_games.py` takes off model rows whose game id ESPN has since given to another matchup, then

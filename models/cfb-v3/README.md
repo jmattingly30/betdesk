@@ -1,5 +1,7 @@
 # CFB v3 (college football sides and totals, rebuilt 2026-10-09)
 
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** CFB game Version 2.0-2.2: EPA ridge (was "CFB v3"; 2.1 = roster and transfers, 2.2 = market rating). Superseded by CFB game 3.0 (v4 stack); live = CFB game 3.2. Code folder names are unchanged.
+
 J asked for the CFB model to be rebuilt from what the project has. J's v2 (CFBD PPA ridge) lives on J's work PC and
 CFBD's API is blocked from the cloud, so v3 rebuilds the same idea from ESPN play-by-play EPA (sportsdataverse).
 

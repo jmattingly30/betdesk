@@ -1,5 +1,7 @@
 # Tennis + golf matchup research (2026-10-27)
 
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** Tennis match Version 1.0: games-won Elo (was "tennis model"; held). Golf 1.0 hole sim is a challenger only. Code folder names are unchanged.
+
 Research only, nothing wired into Bet Desk. Findings page: see project memory `tennis-golf-research`.
 
 ## Data (all reachable from the cloud, downloaded to scratchpad, not stored here)

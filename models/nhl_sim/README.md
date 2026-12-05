@@ -1,5 +1,7 @@
 # NHL shot-state sim (team model)
 
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** NHL game Version 3.0 (live): shot-state sim with rest (was "NHL sim"). 1.0 summed skaters and 2.0 Kalman rebuild ("NHL projection") are retired. Code folder names are unchanged.
+
 Built 2026-11-16 from the design in `docs/design/nhl-soccer-models.md`. Research: `docs/research/nhl-soccer.md` and the October sim study.
 
 What it does: plays each game in 5-second steps. Shot and goal rates depend on the score, the skaters on the ice and an empty net; team shot volume, shot quality, special teams, penalties and finishing come from recent games (no look-ahead); the starting goalie has his own rating; overtime is 3-on-3 and a shootout is a coin flip. Output is each team's full goal distribution.
@@ -36,4 +38,4 @@ Better in all five seasons on second-night teams (t -6.0 overall).
 
 ## On the Bet Desk (2026-11-17)
 
-NHL > Games lists every game in `nhl_sim.json`: the sim's score and win chance (Model A, not blended), the market's implied team goals beside it, and in the game tile the 80% ranges, overtime chance, and our chance for the moneyline, puck line, total and team totals 2.5/3.5 (from `dt`, `pl`, `dh`, `da`). Started games stay listed for 30 h with the final (`fs`). Data > Model A vs B shows the grade (`grade` in `nhl_sim.json`): team goals and totals vs the market, by team, latest games. No bet engine (Model B) for NHL yet.
+NHL > Games lists every game in `nhl_sim.json`: the sim's score and win chance (the projection, not blended), the market's implied team goals beside it, and in the game tile the 80% ranges, overtime chance, and our chance for the moneyline, puck line, total and team totals 2.5/3.5 (from `dt`, `pl`, `dh`, `da`). Started games stay listed for 30 h with the final (`fs`). Data > the projection vs B shows the grade (`grade` in `nhl_sim.json`): team goals and totals vs the market, by team, latest games. No bet engine (Model B) for NHL yet.

@@ -1,5 +1,7 @@
 # TD vs field goal scoring mix: NFL and CFB score projections (research, 2026-12-03)
 
+> **Names (J 2026-12-05 naming rule):** this is a dated record, so it keeps the names used at the time. Today's names: "Model A" = the projection, now **NFL game 2.4, CFB game 3.2, CBB game 2.4, NBA game 2.2, NHL game 3.0, MLB game 3.1** (tennis match 1.1 held); "Model B" / tiers A-B-C = **Price check 2.0-2.1** (retired; live = Price check 3.2); "CBB v2" = CBB game 2.0, "CFB v3" = CFB game 2.0-2.2, "v4" = CFB game 3.0, "J's CFB v2" = CFB game 1.0, MLB "v3/v3d/v3f" = MLB game 2.1/2.3/2.4, "eff" = MLB game 3.0-3.1. Full map with every version: `app/data/model_versions.json`.
+
 J's ask (2026-12-03): research whether modeling how often each team kicks field goals vs scores touchdowns when it scores,
 and the common score values that follow, can improve NFL and college football final score projections. Accuracy first:
 graded against actual scores and closing team totals, not spreads or win %. Research only; nothing live changed.

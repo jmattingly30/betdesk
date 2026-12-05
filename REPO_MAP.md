@@ -10,10 +10,10 @@ Read this instead of re-reading code. Sport-model goals and rules live in projec
   - `op_live.py` OddsPapi sweep -> `app/data/odds/*.json`. `export_slates.py` -> `game_slates.json` (games + consensus lines, every model joins to it by game id). `line_tools.py` -> `line_tools.json` (fair price, EV, middles, arbs). `export_games.py`, `export_model_a.py`, `export_nba_props.py`, `export_nfl_props.py`, `add_recent.py` (workload rule), `past_props.py`.
   - `routines/*.md` — the step lists the shell scripts mirror (Claude routines used the same lists).
 - `models/` — one folder per model.
-  - Live game models (Model A sim + Model B tiers): `cbb_ab/`, `nfl_ab/`, `nba_ab/`, `cfb_ab/` (each: `live.py` -> `app/data/<sport>_ab.json` + `history/runs.jsonl`; `grade.py` -> `history/grade.json`). `tennis_ab/` is held.
-  - Model A engines: `rebuild/basketball` (NBA stack, CBB v2 in `cbb_live/`), `rebuild/football` (NFL drive model, CFB v4 in `cfb_gap/live/`), `rebuild/hockey`, `rebuild/shadow/shadow.py` (live shadow projections).
+  - Live game models (projection + old price-check tiers): `cbb_ab/`, `nfl_ab/`, `nba_ab/`, `cfb_ab/` (each: `live.py` -> `app/data/<sport>_ab.json` + `history/runs.jsonl`; `grade.py` -> `history/grade.json`). `tennis_ab/` is held.
+  - Projection engines: `rebuild/basketball` (NBA stack, CBB v2 in `cbb_live/`), `rebuild/football` (NFL drive model, CFB v4 in `cfb_gap/live/`), `rebuild/hockey`, `rebuild/shadow/shadow.py` (live shadow projections).
   - NHL team model: `nhl_sim/` (shot-state sim with rest; `live.py <scratch>` -> `app/data/nhl_sim.json` + `history/log.jsonl`, `grade.py`, `hist.py` yearly, `backtest.py`). Not on the desk yet.
-  - Shared Model B code: `model-b/` (`devig.py`, `ml_anchor.py`, `unproven.py`, `pregame.py` = keep started games frozen).
+  - Shared price-check code (was Model B): `model-b/` (`devig.py`, `ml_anchor.py`, `unproven.py`, `pregame.py` = keep started games frozen).
   - Player props: `nba-player/`, `nfl-player/`, `nhl-player/`; `injuries/scan.py` (ESPN injury feed).
   - `grading/grade.py` (scorecard.json), `snap_games.js` / `snap_flags.js` (headless desk snapshots), `sims/build.py`, `parlay/`, `promo/`, `oddspapi/`, `team-strength/`, older `cbb/`, `cfb-v2/`, `cfb-v3/`.
 - `tools/` — `ci.sh` (step/publish/commit helpers), `morning.sh`, `pull.sh noon|night|nfl`, `cfb_v2.sh`, `check_data.py` (data check before every publish), `sync_from_project.sh` (copies the Claude project folder over the repo; repo-only changes must be re-applied after it).
@@ -22,7 +22,7 @@ Read this instead of re-reading code. Sport-model goals and rules live in projec
 
 ## Entry points
 - Morning: `tools/morning.sh` = odds sweep (background) -> props (NHL, NBA, NFL) -> team models -> slates -> line tools -> A+B live + grade per sport -> sims -> parlays/promo -> snapshots -> grade -> publish + commit to main.
-- Pulls: `tools/pull.sh` = odds sweep -> injury scan -> slates -> line tools -> Model B live per sport -> guest picks -> sims -> publish + commit.
+- Pulls: `tools/pull.sh` = odds sweep -> injury scan -> slates -> line tools -> projection + old tiers per sport -> guest picks -> sims -> publish + commit.
 
 ## Rules that bite
 - Scheduled runs rewrite `app/data/**`, `public/*.json`, `models/**/history/*`, `models/**/data/**` on main. Never put those files in a pull request (it will conflict).
