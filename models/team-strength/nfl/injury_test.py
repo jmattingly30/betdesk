@@ -18,7 +18,7 @@ GRP = {'T': 'OL', 'G': 'OL', 'C': 'OL', 'OT': 'OL', 'OG': 'OL', 'RB': 'RB', 'FB'
        'LB': 'LB', 'OLB': 'LB', 'ILB': 'LB', 'MLB': 'LB', 'CB': 'DB', 'S': 'DB', 'FS': 'DB', 'SS': 'DB', 'DB': 'DB'}
 G = ['OL', 'RB', 'WRTE', 'DL', 'LB', 'DB']
 
-def missing(seasons, regular=False):
+def missing(seasons, regular=False, espn_week=None):
     """regular=False (the fit): share = snaps over the team's previous 3 weeks. regular=True (this week's card, 2026-10-27,
     J: PHI's WR1 out again after missing weeks 4-5 counted as only 0.22 of a starter): share = his average over the games
     he played in the team's previous 5 weeks (2+ games), so a starter who was hurt recently still counts as a starter."""
@@ -27,7 +27,12 @@ def missing(seasons, regular=False):
     for y in seasons:
         fi, fs = f'{D}/inj_{y}.parquet', f'{D}/snaps_{y}.parquet'
         if not (os.path.exists(fi) and os.path.exists(fs)): continue
-        inj = pd.read_parquet(fi); inj = inj[inj.report_status.isin(['Out', 'Doubtful']) & (inj.get('game_type', inj.get('season_type')) == 'REG')]
+        inj = pd.read_parquet(fi)
+        if espn_week is not None:   # J 2026-12-04: ESPN Out/Doubtful for this week on top of the daily nflverse report
+            sys.path.insert(0, os.path.join(HERE, '..', '..', 'injuries'))
+            try: import nfl_overlay; inj = nfl_overlay.overlay(inj, espn_week, D)
+            except Exception as e: print('ESPN overlay skipped:', e)
+        inj = inj[inj.report_status.isin(['Out', 'Doubtful']) & (inj.get('game_type', inj.get('season_type')) == 'REG')]
         sn = pd.read_parquet(fs); sn = sn[sn.game_type == 'REG']; sn['pct'] = sn[['offense_pct', 'defense_pct']].max(axis=1)
         sn = sn.sort_values('week')
         for (t, w), x in inj.groupby(['team', 'week']):
@@ -54,7 +59,7 @@ def current(season, week):
         if not os.path.exists(f) or os.path.getmtime(f) < __import__('time').time() - 12 * 3600:   # fresh this morning
             try: urllib.request.urlretrieve(u, f)
             except Exception as e: print('download failed', u, e)
-    x = missing([season], regular=True); x = x[x.week == week] if len(x) else x
+    x = missing([season], regular=True, espn_week=week); x = x[x.week == week] if len(x) else x
     return {r.team: [round(sum(getattr(r, k) for k in G), 2), r.who] for r in x.itertuples()}
 
 def main():

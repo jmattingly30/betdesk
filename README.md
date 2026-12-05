@@ -53,6 +53,7 @@ GitHub emails you, after whatever did refresh is published.
 | Bet Desk morning chain | daily 6:30 |
 | Bet Desk noon pull | daily 12:05 |
 | Bet Desk night pull | daily 22:15 |
+| Bet Desk NFL Sunday injuries (ESPN outs -> NFL game score + sim, no odds keys) | Sun 9:00 |
 | Bet Desk NFL Sunday pull | Sun 20:45 |
 | Bet Desk NFL Tuesday pull | Tue 15:30 |
 | CFB v2 weekly refresh | Mon + Thu 9:00 |

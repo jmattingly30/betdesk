@@ -107,7 +107,11 @@ def depth_starters(n, pbp_dir):
     out = set()
     if os.path.exists(fi):
         inj = pd.read_parquet(fi); inj = inj[inj.week == inj.week.max()]
-        out = set(inj.gsis_id[inj.report_status.isin(['Out', 'Doubtful'])])
+        # J 2026-12-04: ESPN's Out/Doubtful (injuries.json, refreshed noon/night/Sunday 9 am) on top of the daily nflverse report
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'injuries'))
+        try: import nfl_overlay; inj = nfl_overlay.overlay(inj, int(inj.week.max()), pbp_dir)
+        except Exception as e: print('ESPN overlay skipped:', e)
+        out = set(inj.gsis_id[inj.report_status.isin(['Out', 'Doubtful'])].dropna())
     done = n[n.done & n.season.eq(season)]
     last = {}
     for r in done.itertuples():
@@ -115,7 +119,9 @@ def depth_starters(n, pbp_dir):
     pick = {}
     for t, x in dc.groupby('team'):
         x = x.sort_values('pos_rank'); q1 = x.iloc[0]
-        pick[t] = (q1.gsis_id, q1.player_name) if q1.gsis_id not in out else last.get(t, (q1.gsis_id, q1.player_name))
+        # QB1 out -> last game's starter; if he is out too (SF 12-04: Purdy and Mac Jones both listed), the next healthy depth QB
+        cands = [(q1.gsis_id, q1.player_name)] + ([last[t]] if t in last else []) + list(zip(x.gsis_id, x.player_name))
+        pick[t] = next((c for c in cands if c[0] not in out), (q1.gsis_id, q1.player_name))
     # manual overrides (J 2026-11-05: BAL traded for Brissett, ESPN depth chart lagged) from qb_overrides.json
     fo = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qb_overrides.json')
     if os.path.exists(fo):

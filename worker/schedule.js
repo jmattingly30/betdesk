@@ -15,6 +15,8 @@ export const RUNS = [
   { wf: 'closes.yml', at: '04:30' },
   { wf: 'morning.yml', at: '06:30' },
   { wf: 'noon.yml', at: '12:05' },
+  // J 2026-12-04: Sunday 9 am NFL injury refresh before the 11 am kickoffs (ESPN outs -> game score + sim), no odds budget
+  { wf: 'nfl-injuries.yml', at: '09:00', dow: [0] },
   { wf: 'nfl-tuesday.yml', at: '15:30', dow: [2] },
   { wf: 'nfl-sunday.yml', at: '20:45', dow: [0] },
   { wf: 'night.yml', at: '22:15' },
