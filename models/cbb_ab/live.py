@@ -32,6 +32,17 @@ NOW = dt.datetime.now(dt.timezone.utc)
 tier_csv = pd.read_csv(f"{ROOT}/models/cbb/data/cbb_team_tier.csv")
 TIER = {r.name.lower(): ({"high": 2, "mid": 1, "low": 0}[r.tier], r.conf_id) for r in tier_csv.itertuples()}
 inv = lambda p: math.sqrt(2) * _erfinv(2 * p - 1)
+def _ver(mid):
+    """Version stamp for logged rows (models/versions.py); never breaks a run."""
+    try:
+        import importlib.util as _iu
+        _s = _iu.spec_from_file_location("model_versions_stamp", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "versions.py"))
+        _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m)
+        return _m.stamp(mid)
+    except Exception:
+        return None
+
+
 def _erfinv(y):
     a = 0.147; s = math.copysign(1, y); l = math.log(1 - y * y); t = 2 / (math.pi * a) + l / 2
     return s * math.sqrt(math.sqrt(t * t - l / a) - t)
@@ -120,7 +131,7 @@ def level_guard(V, slate, min_n=12):
 def main():
     V = json.load(open(f"{APP}/cbb_v2.json")); S = json.load(open(f"{APP}/game_slates.json"))["CBB"]["games"]
     slate = {x["id"]: x for x in S}
-    out = {"made": NOW.strftime("%Y-%m-%d %H:%M UTC"), "from": {"cbb_v2": V.get("made"), "slates": S and "game_slates.json"},
+    out = {"made": NOW.strftime("%Y-%m-%d %H:%M UTC"), "ver": _ver("cbb_game"), "from": {"cbb_v2": V.get("made"), "slates": S and "game_slates.json"},
            "how": {"A": "CBB v2 scores + possession sim (end-game fouling, overtime); spread calibrated to v2's miss "
                         f"(margin sd {SD_M}, total sd {SD_T})",
                    "B": "Sharp-weighted devigged market number; real share of our gap from the 2026 opener confidence fit; "
@@ -225,7 +236,7 @@ def main():
         for gid, g in out["games"].items():
             k = (slate.get(gid) or {}).get("k"); age = hours_since(k)
             if (age is not None and age >= 0) or (age is None and g["d"] < mt_today): skipped += 1; continue
-            fh.write(json.dumps({"t": out["made"], "id": gid, "k": k, "h": g["h"], "a": g["a"], "d": g["d"], "A": [g["A"]["hs"], g["A"]["as"]],
+            fh.write(json.dumps({"t": out["made"], "ver": out.get("ver"), "id": gid, "k": k, "h": g["h"], "a": g["a"], "d": g["d"], "A": [g["A"]["hs"], g["A"]["as"]],
                                  "B": {k: {kk: z[kk] for kk in ("market", "gap", "real", "fresh", "tier", "side", "bet")} for k, z in (g["B"] or {}).items() if isinstance(z, dict)}}) + "\n")
     n = len(out["games"]); nb = sum(1 for g in out["games"].values() if g["B"])
     tiers = {}

@@ -36,6 +36,17 @@ NOW = dt.datetime.now(dt.timezone.utc); dec = DV.dec_from_am
 QBV = json.load(open(f"{HERE}/apv/qb_apv.json")) if os.path.exists(f"{HERE}/apv/qb_apv.json") else None
 NSIM = int(os.environ.get("CFB_NSIM", 4000))
 
+def _ver(mid):
+    """Version stamp for logged rows (models/versions.py); never breaks a run."""
+    try:
+        import importlib.util as _iu
+        _s = _iu.spec_from_file_location("model_versions_stamp", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "versions.py"))
+        _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m)
+        return _m.stamp(mid)
+    except Exception:
+        return None
+
+
 def inv(p):
     a = 0.147; y = 2 * p - 1; s = math.copysign(1, y); l = math.log(1 - y * y); t = 2 / (math.pi * a) + l / 2
     return math.sqrt(2) * s * math.sqrt(math.sqrt(t * t - l / a) - t)
@@ -152,7 +163,7 @@ def main():
             if {norm(u["h"]), norm(u["a"])} == {norm(g["h"]), norm(g["a"])}:
                 use_by_game[gid] = dict(u, flip=norm(u["h"]) != norm(g["h"])); break
     AB = absences(G, use_by_game); SIM = Sim()
-    out = {"made": NOW.strftime("%Y-%m-%d %H:%M UTC"), "sport": "CFB", "from": {"model_a": CL.get("made"), "slates": S.get("src"), "usage": U.get("made")},
+    out = {"made": NOW.strftime("%Y-%m-%d %H:%M UTC"), "ver": _ver("cfb_game"), "sport": "CFB", "from": {"model_a": CL.get("made"), "slates": S.get("src"), "usage": U.get("made")},
            "how": {"A": "CFB rebuild v4 (desk v3 unblended + program SRS + coach career win% + crowd size; total + in-season tempo) + player usage prior + missing starters; "
                         f"drive-simulator ranges, key-number margin curve (sd {SDM:.1f})",
                    "B": "Sharp-weighted devigged market; look-ahead lines (kickoff 4+ days out) trust 44% of a spread gap, later lines 34%. Spread A = look-ahead gap 4+, "
@@ -245,7 +256,7 @@ def main():
     os.makedirs(f"{HERE}/history", exist_ok=True)
     with open(f"{HERE}/history/runs.jsonl", "a") as fh:
         for gid, g in out["games"].items():
-            fh.write(json.dumps({"t": out["made"], "id": gid, "h": g["h"], "a": g["a"], "d": g["d"], "k": g["k"], "A": [g["A"]["hs"], g["A"]["as"]], "v4": g["A"]["v4"], "desk_m": g["desk_m"],
+            fh.write(json.dumps({"t": out["made"], "ver": out.get("ver"), "id": gid, "h": g["h"], "a": g["a"], "d": g["d"], "k": g["k"], "A": [g["A"]["hs"], g["A"]["as"]], "v4": g["A"]["v4"], "desk_m": g["desk_m"],
                                  "abs": [[z["side"], z["player"], z["pts"]] for z in g["A"]["absences"]],
                                  **({"A_apv": [g["A"]["shadow_qb"]["hs"], g["A"]["shadow_qb"]["as"]], "abs_apv": [[z["side"], z["player"], z["apv_pts"], z.get("apv_rep_name")] for z in g["A"]["absences"] if z.get("apv_pts") is not None]}
                                     if g["A"].get("shadow_qb") else {}),

@@ -35,6 +35,17 @@ PROPS = {"A": "5%+ EV (ours and blended) on an UNDER, or on receptions either si
          "tested": {"open_5pct": "854 bets 59.6% +12.8% ROI", "unders_open": "628 bets 61.8% +16.7%", "rec_open": "392 bets 66.6% +26.6%",
                     "unders_close": "519 bets 58.4% +10.6%", "overs_close": "188 bets 43.1% -16.4%", "caveat": "two weeks of games (Oct 16-26 2026), bets share games"}}
 
+def _ver(mid):
+    """Version stamp for logged rows (models/versions.py); never breaks a run."""
+    try:
+        import importlib.util as _iu
+        _s = _iu.spec_from_file_location("model_versions_stamp", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "versions.py"))
+        _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m)
+        return _m.stamp(mid)
+    except Exception:
+        return None
+
+
 def ncdf(x): return 0.5 * (1 + math.erf(x / math.sqrt(2)))
 def inv(p):
     a = 0.147; y = 2 * p - 1; s = math.copysign(1, y); l = math.log(1 - y * y); t = 2 / (math.pi * a) + l / 2
@@ -123,7 +134,7 @@ def main():
             t, _ = market(ln["bk"], "t")
             if t is not None: tg.append(v["hs"] + v["as"] - t)
     TSHIFT = round(float(np.median(tg)), 2) if len(tg) >= 8 else round(2 * TO["A_yardstick_2026_close_consensus"]["A_minus_line_mean"], 2)
-    out = {"made": NOW.strftime("%Y-%m-%d %H:%M UTC"), "sport": "NFL", "from": {"model_a": "models/rebuild/shadow/history.json", "slates": S.get("made") or S.get("src")},
+    out = {"made": NOW.strftime("%Y-%m-%d %H:%M UTC"), "ver": _ver("nfl_game"), "sport": "NFL", "from": {"model_a": "models/rebuild/shadow/history.json", "slates": S.get("made") or S.get("src")},
            "how": {"A": f"Rebuild drive model (ratings, depth-chart QB, missing regulars, dome) + key-number score distribution (margin sd {SDM:.1f}, total sd {SDT:.1f})",
                    "B": "Sharp-weighted devigged market number; look-ahead lines (kickoff 4+ days out) trust about a third of a spread gap, later lines none; "
                         "slate total guard. NFL game tiers max B (lean) until live tracking proves them; player props carry the tier A bets."},
@@ -192,7 +203,7 @@ def main():
     os.makedirs(f"{HERE}/history", exist_ok=True)
     with open(f"{HERE}/history/runs.jsonl", "a") as fh:
         for gid, g in out["games"].items():
-            fh.write(json.dumps({"t": out["made"], "id": gid, "h": g["h"], "a": g["a"], "d": g["d"], "A": [g["A"]["hs"], g["A"]["as"]], "desk_m": g["desk_m"],
+            fh.write(json.dumps({"t": out["made"], "ver": out.get("ver"), "id": gid, "h": g["h"], "a": g["a"], "d": g["d"], "A": [g["A"]["hs"], g["A"]["as"]], "desk_m": g["desk_m"],
                                  "B": {k: {kk: z.get(kk) for kk in ("market", "gap", "real", "fresh", "tier", "side", "bet")} for k, z in (g["B"] or {}).items() if isinstance(z, dict)}}) + "\n")
     tiers = {}
     for g in out["games"].values():

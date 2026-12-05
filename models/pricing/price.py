@@ -756,6 +756,20 @@ def compare(rows):
         o = r.get('old') or 'none'; c[f"{o}->{r['label']}"] = c.get(f"{o}->{r['label']}", 0) + 1
     return {k: dict(sorted(v.items())) for k, v in sorted(C.items())}
 
+def _stamps():
+    """Version stamps (models/versions.py): the projection behind each game row, the player model behind each prop row,
+    and the price check itself. Never breaks a run."""
+    try:
+        import importlib.util as _iu
+        _s = _iu.spec_from_file_location("model_versions_stamp", f"{HERE}/../versions.py")
+        _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m)
+        game = {sp: _m.stamp(f"{sp.lower()}_game") for sp in ('NFL', 'NBA', 'CBB', 'CFB', 'NHL', 'MLB')}
+        prop = {sp: _m.stamp(f"{sp.lower()}_player") for sp in ('NFL', 'NBA', 'NHL')}
+        return game, prop, _m.stamp('price_check')
+    except Exception:
+        return {}, {}, None
+
+
 def main():
     slate = jload(f"{APP}/game_slates.json") or {}
     D = demotions(); rows = []; quiet = {}; quiet_rows = []; errors = {}
@@ -799,6 +813,9 @@ def main():
         m = OPM.get((r['sp'], str(r.get('gid') or r.get('game'))))
         if m and r['market'] != 'prop': r['op'], r['op_flip'] = m
         elif m and not r.get('op'): r['op'] = m[0]
+    VG, VP, PV = _stamps(); out['ver'] = dict(game=VG, prop=VP, price_check=PV)
+    for r in rows + guarded + quiet_rows:
+        r['ver'] = (VP if r.get('market') == 'prop' else VG).get(r.get('sp')); r['pv'] = PV
     hf = f"{HERE}/history/priced.json.gz"; os.makedirs(os.path.dirname(hf), exist_ok=True)
     H = jload(hf, {}) or {}; n = 0
     # prop keys carry the player (fixed 2026-12-04: before, every player's Over on one stat in one game shared a key, so the

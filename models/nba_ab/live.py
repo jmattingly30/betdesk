@@ -32,6 +32,17 @@ PROPS = {"A": "Proven (DK/FD overs, 12%+ EV on our model alone: 201 bets +11.6% 
          "B": "overs on rebounds and turnovers (rebounds lost at 5%+ EV: 48.8% -7.9% open, -8.0% close): Lean, tracked, not a bet",
          "C": "blocks and steals (blocks 41% -26%, steals -11% at the opener) dropped; unders held back (no edge, CLV negative)"}
 
+def _ver(mid):
+    """Version stamp for logged rows (models/versions.py); never breaks a run."""
+    try:
+        import importlib.util as _iu
+        _s = _iu.spec_from_file_location("model_versions_stamp", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "versions.py"))
+        _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m)
+        return _m.stamp(mid)
+    except Exception:
+        return None
+
+
 def inv(p):
     a = 0.147; y = 2 * p - 1; s = math.copysign(1, y); l = math.log(1 - y * y); t = 2 / (math.pi * a) + l / 2
     return math.sqrt(2) * s * math.sqrt(math.sqrt(t * t - l / a) - t)
@@ -120,7 +131,7 @@ def main():
         finally: os.chdir(cwd)
     season = int(tg.season.max()); cur = tg[tg.season == season]
     gp = cur.groupby("team").size().to_dict(); last = tg.groupby("team").date.max().to_dict()
-    out = {"made": NOW.strftime("%Y-%m-%d %H:%M UTC"), "sport": "NBA", "data_through": str(tg.date.max())[:10], "lineup_feed": bool(full),
+    out = {"made": NOW.strftime("%Y-%m-%d %H:%M UTC"), "ver": _ver("nba_game"), "sport": "NBA", "data_through": str(tg.date.max())[:10], "lineup_feed": bool(full),
            "how": {"A": f"Rebuild stack (ratings + projected lineup + schedule) + component fix (3P% and FT rate down-weighted) + possession sim (margin sd {SDM}, total sd {SDT})",
                    "B": f"Sharp-weighted devigged market number; share of our gap trusted from the opener confidence fit; fresh = posted <= {FRESH_H} h and tip {TIP_H}+ h away. "
                         "Tier A = bet, B = lean (tracked, not a bet), C = pass."},
@@ -221,7 +232,7 @@ def main():
     os.makedirs(f"{HERE}/history", exist_ok=True)
     with open(f"{HERE}/history/runs.jsonl", "a") as fh:
         for gid, g in out["games"].items():
-            fh.write(json.dumps({"t": out["made"], "id": gid, "h": g["h"], "a": g["a"], "d": g["d"], "A": [g["A"]["hs"], g["A"]["as"]], "base": g["A"]["base"], "desk_m": g["desk_m"],
+            fh.write(json.dumps({"t": out["made"], "ver": out.get("ver"), "id": gid, "h": g["h"], "a": g["a"], "d": g["d"], "A": [g["A"]["hs"], g["A"]["as"]], "base": g["A"]["base"], "desk_m": g["desk_m"],
                                  "B": {k: {kk: z.get(kk) for kk in ("market", "gap", "real", "fresh", "tier", "side", "bet")} for k, z in (g["B"] or {}).items() if isinstance(z, dict)}}) + "\n")
     tiers = {}
     for g in out["games"].values():
