@@ -85,7 +85,21 @@ def nfl():
         if not os.path.exists(f"{SP}/nfl/snaps_{y}.parquet"): fetch(f"{B}/snap_counts/snap_counts_{y}.parquet", f"{SP}/nfl/snaps_{y}.parquet")
     LN = load("live_nfl", f"{RB}/football/live_nfl.py")
     dc = pd.read_parquet(f"{SP}/nfl/depth_charts_2026.parquet"); dc["dt"] = pd.to_datetime(dc.dt)
-    dc = dc[dc.pos_abb.eq("QB") & dc.pos_rank.eq(1)].sort_values("dt").groupby("team").tail(1).set_index("team").gsis_id.to_dict()
+    dq = dc[dc.pos_abb.eq("QB")]; dq = dq[dq.dt == dq.groupby("team").dt.transform("max")].sort_values("pos_rank")
+    # J 2026-12-04: QB1 Out/Doubtful (nflverse report + ESPN's latest via injuries/nfl_overlay.py) -> last game's starter,
+    # then the next healthy depth QB, as the desk card does (qb_change.depth_starters)
+    inj = pd.read_parquet(f"{SP}/nfl/injuries_2026.parquet")
+    sys.path.insert(0, f"{RB}/../injuries")
+    try:
+        import nfl_overlay; inj = nfl_overlay.overlay(inj, int(wk), f"{SP}/nfl")
+    except Exception as e: print("ESPN overlay skipped:", e)
+    outq = set(inj[(inj.week == inj.week.max()) | (inj.week == wk)].query("report_status in ['Out', 'Doubtful']").gsis_id.dropna())
+    lastq = {}
+    for r in G[G.result.notna()].sort_values("gameday").itertuples(): lastq[r.home_team] = r.home_qb_id; lastq[r.away_team] = r.away_qb_id
+    def qb1(t, x):
+        c = [x.gsis_id.iloc[0]] + ([lastq[t]] if isinstance(lastq.get(t), str) else []) + list(x.gsis_id)
+        return next((q for q in c if q not in outq), c[0])
+    dc = {t: qb1(t, x) for t, x in dq.groupby("team")}
     fo = f"{RB}/../team-strength/nfl/qb_overrides.json"   # manual starting-QB overrides (J 2026-11-05, BAL Brissett)
     if os.path.exists(fo):
         today = pd.Timestamp.now(tz="America/Denver").strftime("%Y-%m-%d")
@@ -93,7 +107,7 @@ def nfl():
     up = up[up.home_team.isin(R.idx) & up.away_team.isin(R.idx)].reset_index(drop=True)
     U = pd.DataFrame({"home": up.home_team, "away": up.away_team, "h_qb": up.home_team.map(dc), "a_qb": up.away_team.map(dc)})
     qsh, _ = LN.qb_terms(U)
-    inj = pd.read_parquet(f"{SP}/nfl/injuries_2026.parquet"); ish = np.zeros((len(up), 2))
+    ish = np.zeros((len(up), 2))   # inj: nflverse report + ESPN overlay for this week (above)
     for wk_, ix in up.groupby("week").groups.items():
         ish[ix] = LN.inj_terms(U.loc[ix], f"{SP}/nfl", inj[inj.week == wk_])[0]
     dome_mu = T.roof.isin(["dome", "closed"]).mean(); n = 0
@@ -209,5 +223,7 @@ if __name__ == "__main__":
         except Exception as e:   # one sport's feed being down no longer drops the others (2026-11-06)
             import traceback; traceback.print_exc(); failed.append(sp); print(f"::error::shadow {sp} failed: {e}", flush=True)
     json.dump(hist, open(HIST, "w"), indent=0)
-    rep = grade(finals); json.dump(rep, open(REPORT, "w"), indent=1); print(json.dumps(rep, indent=1))
+    # NO_GRADE=1: the noon/night/Sunday 9 am NFL injury refresh (J 2026-12-04) re-projects NFL only and leaves the morning's report
+    if os.environ.get("NO_GRADE") != "1":
+        rep = grade(finals); json.dump(rep, open(REPORT, "w"), indent=1); print(json.dumps(rep, indent=1))
     if failed: sys.exit(f"shadow failed for {failed} (other sports saved)")

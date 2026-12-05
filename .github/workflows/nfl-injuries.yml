@@ -1,0 +1,16 @@
+name: Bet Desk NFL Sunday injuries
+# J 2026-12-04 (Purdy/Skattebo): Sunday 9 am MT, before the 11 am kickoffs, re-scan ESPN injuries and re-project the NFL game
+# score + sim with the latest confirmed outs (Out/Doubtful only), then reprice on ESPN's DraftKings lines.
+# NO odds budget: odds: false keeps the OddsPapi and Odds API keys out of the job (J: must not cost the API budget).
+# Primary trigger: the Cloudflare Worker cron (worker/schedule.js). This GitHub schedule is the backup.
+on:
+  schedule:
+    - cron: "7 15 * * 0"   # daylight time (MDT) 9:07 am
+    - cron: "7 16 * * 0"   # standard time (MST) 9:07 am
+  workflow_dispatch: {}
+jobs:
+  run:
+    uses: ./.github/workflows/run.yml
+    permissions: { contents: write, actions: read }
+    secrets: inherit
+    with: { script: "tools/pull.sh nflinj", cron_mdt: "7 15 * * 0", cron_mst: "7 16 * * 0", timeout: 30, playwright: true, odds: false, max_late_h: 1 }
