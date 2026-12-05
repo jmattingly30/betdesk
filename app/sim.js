@@ -116,14 +116,14 @@ function play(){
 // the parts that never change during a replay
 function shell(){
   const {F, g, N} = V, A = g.A || {}, a = g.audit || {}, tennis = F.unit === 'point';
-  const model = tennis ? `Model A: ${N[0]} wins ${pct(A.win_p1)} · about ${Math.round(A.tot_mean)} games`
-    : `Model A: ${N[1]} ${A.as.toFixed(1)}, ${N[0]} ${A.hs.toFixed(1)} · ${N[0]} wins ${pct(A.p_home)}`;
-  const check = tennis ? `Across ${a.n} simulated matches ${N[0]} won ${pct(a.win_pool)} (Model A ${pct(A.win_p1)}).`
-    : `Across ${a.n.toLocaleString()} simulated games weighted to Model A's range, ${N[0]} won ${pct(a.p_home_pool)} (Model A ${pct(A.p_home)}), average margin ${a.margin_pool > 0 ? '+' : ''}${a.margin_pool}, total ${a.total_pool}.`;
+  const model = tennis ? `Our projection: ${N[0]} wins ${pct(A.win_p1)} · about ${Math.round(A.tot_mean)} games`
+    : `Our projection: ${N[1]} ${A.as.toFixed(1)}, ${N[0]} ${A.hs.toFixed(1)} · ${N[0]} wins ${pct(A.p_home)}`;
+  const check = tennis ? `Across ${a.n} simulated matches ${N[0]} won ${pct(a.win_pool)} (our projection ${pct(A.win_p1)}).`
+    : `Across ${a.n.toLocaleString()} simulated games weighted to our projection's range, ${N[0]} won ${pct(a.p_home_pool)} (our projection ${pct(A.p_home)}), average margin ${a.margin_pool > 0 ? '+' : ''}${a.margin_pool}, total ${a.total_pool}.`;
   const L = tennis ? [0, 1] : [1, 0], lab = tennis ? 'games ahead' : 'leads';   // tennis: player 1 on the left; team sports: away @ home
   dialog().innerHTML = `<div class="in">
     <div class="hd"><h2>Watch the sim</h2><button class="btn ghost sm" type="button" data-k="x">Close</button></div>
-    <p class="small"><span class="chip y">Simulation</span> One game our simulator played from Model A, not a prediction of the real game. ${esc(model)}.${V.stale ? ' <span class="neg">Model A has moved since these sims were built; they refresh with the next update.</span>' : ''}</p>
+    <p class="small"><span class="chip y">Simulation</span> One game our simulator played from our projection, not a prediction of the real game. ${esc(model)}.${V.stale ? ' <span class="neg">Our projection has moved since these sims were built; they refresh with the next update.</span>' : ''}</p>
     <div class="sb" aria-live="polite"><div class="tm"><span>${esc(N[L[0]])}</span><b data-v="l"></b></div>
       <div class="mid"><b data-v="st"></b><span data-v="md"></span></div><div class="tm r"><span>${esc(N[L[1]])}</span><b data-v="r"></b></div></div>
     <svg viewBox="0 0 300 96" role="img" aria-label="Game flow: ${esc(N[0])} ${lab} above the line, ${esc(N[1])} below">
@@ -135,7 +135,7 @@ function shell(){
     <div class="ctl"><span class="small muted">${g.s.length} sims:</span><div class="seg" role="group" aria-label="Pick a sim">${g.s.map((_, k) => `<button type="button" data-i="${k}" aria-pressed="${k === V.i}">${k + 1}</button>`).join('')}</div></div>
     <ol data-v="log"></ol>
     <details><summary class="small"><b>How this sim works</b></summary><p class="small">${esc((F.how || '').replace('{poss}', A.poss ? Math.round(A.poss) : 'the projected number of'))}</p>
-      <p class="small muted">${esc(check)} Each of the ${g.s.length} replays was drawn at random from those games, so a replay can be a blowout or an upset; over many replays the ${tennis ? 'match results' : 'scores'} line up with Model A. Built ${esc(F.made)}.</p></details></div>`;
+      <p class="small muted">${esc(check)} Each of the ${g.s.length} replays was drawn at random from those games, so a replay can be a blowout or an upset; over many replays the ${tennis ? 'match results' : 'scores'} line up with our projection. Built ${esc(F.made)}.</p></details></div>`;
   V.L = L;
 }
 // the parts that move: scoreboard, flow line, log, button labels

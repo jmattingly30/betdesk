@@ -204,6 +204,10 @@ const dec = a => { a = +a; return a > 0 ? 1 + a / 100 : 1 + 100 / -a; };
 const ls = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const SPORTS = ['All', 'NFL', 'NBA', 'CBB', 'CFB', 'NHL', 'MLB'];
+// Model names (J 2026-12-05): model_versions.json names the live projection per sport, e.g. "NFL game v2.4"
+let MVJ = null;
+function mvName(sp, long){ const id = MVJ && (MVJ.live_by_sport || {})[sp], m = id && MVJ.models.find(z => z.id === id); if (!m || !m.live) return '';
+  const x = m.versions.find(z => z.v === m.live); return `${m.name} v${m.live}` + (long && x ? ': ' + x.subtitle : ''); }
 const STAT = {pass_att:'pass attempts', cmp:'completions', pass_yds:'passing yards', pass_td:'passing TDs', carries:'rush attempts', rush_yds:'rushing yards',
   rec:'receptions', rec_yds:'receiving yards', td:'anytime TD', pts:'points', reb:'rebounds', ast:'assists', fg3m:'threes', pra:'pts + reb + ast', stl:'steals',
   blk:'blocks', tov:'turnovers', sog:'shots on goal', points:'points', goals:'goals', assists:'assists', saves:'saves'};
@@ -377,7 +381,7 @@ function renderGame(g){
     ${g.nl ? `<div class="note" style="margin-top:6px">No book has posted a line yet. DraftKings is checked every hour (7:40 am to 11:40 pm) and Pinnacle at noon and night; every Colorado book comes in on the 6:30 am pull.</div>` : ''}
     ${!st && !g.nl && earlyOnly(g) ? `<div class="note" style="margin-top:6px">Early line: only ${Object.keys(g.books || {}).join(' and ')} so far (DraftKings is checked every hour). The other Colorado books come in on the next morning pull.</div>` : ''}
     <div class="card two" style="margin-top:12px">
-      <div><div class="kick">Our projection</div>
+      <div><div class="kick">Our projection</div>${mvName(g.sp) ? `<div class="sub" title="${esc(mvName(g.sp, true))}">${esc(mvName(g.sp))}</div>` : ''}
         <div class="score"><span>${esc(g.a)}</span><b>${scA(g)}</b></div><div class="score"><span>${esc(g.h)}</span><b>${scH(g)}</b></div>
         ${g.lf ? `<div class="sub">Likely final. Average ${esc(g.a)} ${sc(g.as_)}, ${esc(g.h)} ${sc(g.hs)}</div>` : ''}
         ${ph == null ? '' : `<div class="bar" role="img" aria-label="${esc(g.h)} win chance ${pct(ph)}"><i style="width:${(ph * 100).toFixed(0)}%"></i></div><div class="sub">${esc(fav[0])} win ${pct(fav[1])}</div>`}</div>
@@ -531,7 +535,7 @@ async function start(){
   catch (e){ $('#v-today').innerHTML = `<div class="empty">Could not load today's prices (${esc(e.message)}). Try again in a minute.</div>`; }
   await loadBets();
   const opt = async f => { try { const r = await fetch(f, {cache: 'no-cache'}); return r.ok ? await r.json() : null; } catch (e) { return null; } };
-  [S.G, S.INJ] = await Promise.all([opt('price_grades.json'), opt('injuries.json')]);
+  [S.G, S.INJ, MVJ] = await Promise.all([opt('price_grades.json'), opt('injuries.json'), opt('model_versions.json')]);
   if (S.P) snapClose();
   $('#menuMade').textContent = S.P ? 'Prices from ' + S.P.made : '';
   const m = S.P && Date.parse(String(S.P.made).replace(' UTC', 'Z').replace(' ', 'T'));

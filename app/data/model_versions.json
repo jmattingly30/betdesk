@@ -1130,5 +1130,45 @@
     }
    ]
   }
- ]
+ ],
+ "live_by_sport": {
+  "MLB": "mlb_game",
+  "NFL": "nfl_game",
+  "CFB": "cfb_game",
+  "CBB": "cbb_game",
+  "NBA": "nba_game",
+  "NHL": "nhl_game"
+ },
+ "aliases": {
+  "scorecard:NFL:Bet Desk": "nfl_game@1.2",
+  "scorecard:NBA:Bet Desk": "nba_game@1.0",
+  "scorecard:CBB:Bet Desk": "cbb_game",
+  "scorecard:CBB:old": "cbb_game@1.2",
+  "scorecard:CFB:Bet Desk": "cfb_game@2.2",
+  "scorecard:MLB:Bet Desk": "mlb_game",
+  "scorecard:MLB:v3": "mlb_game@2.1",
+  "scorecard:NHL:From player props": "nhl_game@1.0",
+  "scorecard:Soccer:Bet Desk": "soccer_match@1.0",
+  "model_a:NFL:rebuild": "nfl_game@2.0",
+  "model_a:NBA:rebuild": "nba_game@2.0",
+  "model_a:NHL:rebuild": "nhl_game@2.0",
+  "model_a:CBB:rebuild": {
+   "label": "CBB rebuild engine",
+   "subtitle": "one part of the CBB game Version 2.0 stack"
+  },
+  "model_a:NFL:today": "nfl_game@1.2",
+  "model_a:NBA:today": "nba_game@1.0",
+  "model_a:NHL:today": "nhl_game@1.0",
+  "model_a:CBB:today": "cbb_game@1.2",
+  "model_a:NFL:line": {
+   "label": "Closing line"
+  },
+  "model_a:NBA:line": {
+   "label": "Closing line"
+  },
+  "model_a:CBB:line": {
+   "label": "Closing line"
+  }
+ },
+ "aliases_note": "Old display keys -> model id@version (no @ = the live version). Pages: full desk (redesign.js mvRef), Monitor challengers."
 }

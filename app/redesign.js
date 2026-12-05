@@ -8,7 +8,24 @@ let MA = null, TEN = null, TENM = null, SHEET = null;
 const AB_DESK = sp => sp === 'CBB' ? 'A' : 'B';
 const AB_SD = {NFL:13.5, CFB:15.5, NBA:12, CBB:10.5};
 const AB_GAP = {NFL:[3, 4], CFB:[4, 6], NBA:[4, 6], CBB:[3, 5], NHL:[0.6, 0.8]};   // margin, total: a gap this big opens the why box
-const AB_LAB = sp => sp === 'NHL' ? ['Shot-state sim', 'Market · implied goals'] : sp === 'CBB' ? ['Scores · v2 + sim', 'Bets · tier'] : sp === 'NFL' ? ['Scores · rebuild + key numbers', 'Bets · tier'] : sp === 'NBA' && cabOn('NBA') ? ['Scores · rebuild + sim', 'Bets · tier'] : sp === 'CFB' && cabOn('CFB') ? ['Scores · v4 + drive sim', 'Bets · tier'] : sp === 'CFB' ? ['Rebuild v4', cfVer === 'v2' ? 'CFB v2 (yours)' : 'Desk v3'] : ['Rebuild', 'Desk model'];
+const AB_LAB0 = sp => sp === 'NHL' ? ['Shot-state sim', 'Market · implied goals'] : sp === 'CBB' ? ['Scores · v2 + sim', 'Bets · tier'] : sp === 'NFL' ? ['Scores · rebuild + key numbers', 'Bets · tier'] : sp === 'NBA' && cabOn('NBA') ? ['Scores · rebuild + sim', 'Bets · tier'] : sp === 'CFB' && cabOn('CFB') ? ['Scores · v4 + drive sim', 'Bets · tier'] : sp === 'CFB' ? ['Rebuild v4', cfVer === 'v2' ? 'CFB v2 (yours)' : 'Desk v3'] : ['Rebuild', 'Desk model'];
+// ---------- Model names (J 2026-12-05, rollout step 2): app/data/model_versions.json is the one list of names and versions.
+// Labels fall back to the old text until the file loads. mvRef('nfl_game') = live version, 'nfl_game@1.2' = that version,
+// or an alias key from the file. Bet logs keep their old model strings ('NHL sim' etc.) so saved bets still match.
+let MVJ = null;
+fetch('model_versions.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.models){ MVJ = j;
+  try { renderGameList(); renderHome(); } catch(e){} } }).catch(() => {});
+function mvRef(ref){
+  if (!MVJ || !ref) return null; const al = (MVJ.aliases || {})[ref]; if (al) ref = al;
+  if (typeof ref === 'object') return {short: ref.label, long: ref.label + (ref.subtitle ? ': ' + ref.subtitle : '')};
+  const [id, v0] = String(ref).split('@'), m = [...MVJ.models, ...(MVJ.tools || [])].find(z => z.id === id); if (!m) return null;
+  const v = v0 || m.live, x = (m.versions || []).find(z => z.v === v); if (!x) return null;
+  const short = `${m.name} v${v}`; return {short, long: `${short}: ${x.subtitle}${x.challenger ? ' (challenger)' : ''}`};
+}
+const mvShort = ref => (mvRef(ref) || {}).short || '';
+const mvLong = ref => (mvRef(ref) || {}).long || '';
+const AB_REF = sp => sp === 'NHL' ? ['nhl_game', null] : sp === 'CBB' ? ['cbb_game', null] : sp === 'NFL' ? ['nfl_game', null] : sp === 'NBA' && cabOn('NBA') ? ['nba_game', null] : sp === 'CFB' && cabOn('CFB') ? ['cfb_game', null] : sp === 'CFB' ? ['cfb_game@3.0', cfVer === 'v2' ? 'cfb_game@1.0' : 'cfb_game@2.2'] : sp === 'NBA' ? ['nba_game@2.0', 'nba_game@1.0'] : [null, null];
+const AB_LAB = sp => AB_LAB0(sp).map((t, i) => mvShort(AB_REF(sp)[i]) || t);
 function maGame(sp, x){
   const M = MA && MA.sports && MA.sports[sp]; if (!M) return null;
   const id = String(x.g ?? x.id ?? ''), h = x.home ?? x.h, a = x.away ?? x.a;
@@ -83,18 +100,18 @@ function cabWhy(sp, x){
     L.push(`<p class="small"><b>${n}: ${CAB_T[z.tier]}</b> · Our projection ${k !== 'total' ? esc(abTm(x, z.ours)) : z.ours.toFixed(1)}, market ${k !== 'total' ? esc(abTm(x, z.market)) : z.market.toFixed(1)} (devigged, sharp books weighted up to 1.5x).${z.share != null ? ` Trusted share of the gap here ${Math.round(z.share*100)}%.` : ''}</p>`);
     (z.reasons || []).forEach(r => L.push(`<p class="small"><span class="${gd[r[0]] || 'muted'}">${esc(r[0] === '·' ? '•' : r[0])}</span> ${esc(r[1])}</p>`));
     if (z.tier === 'C' && z.u) L.push(`<p class="small muted">${uChip(z.u)} ${esc(uLine(z.u))}</p>`); });
-  const A = G.A; if (A && A.today && A.today[0] != null) L.push(`<p class="small muted">Shadow: previous CBB model ${esc(x.home)} ${(+A.today[0]).toFixed(1)}, ${esc(x.away)} ${(+A.today[1]).toFixed(1)}; rebuild ${(+A.rb[0]).toFixed(1)}–${(+A.rb[1]).toFixed(1)}. Our projection blends both.</p>`);
+  const A = G.A; if (A && A.today && A.today[0] != null) L.push(`<p class="small muted">Shadow: ${esc(mvShort('cbb_game@1.2') || 'previous CBB model')} ${esc(x.home)} ${(+A.today[0]).toFixed(1)}, ${esc(x.away)} ${(+A.today[1]).toFixed(1)}; rebuild ${(+A.rb[0]).toFixed(1)}–${(+A.rb[1]).toFixed(1)}. Our projection blends both.</p>`);
   if (sp === 'NFL'){ const N = S.games && S.games.NFL, QG = N && N.qb && N.qb.games && N.qb.games[x.home + '@' + x.away];
-    if (G.desk_m != null) L.push(`<p class="small muted">Desk model (the full card below): ${esc(abTm(x, G.desk_m))}${QG ? `; its starting QBs ${esc(x.home)} ${esc(QG.hq)}, ${esc(x.away)} ${esc(QG.aq)}` : ''}. Our projection prices the depth-chart QB and missing regulars with the drive engine's own sizes.</p>`);
+    if (G.desk_m != null) L.push(`<p class="small muted">${esc(mvShort('nfl_game@1.2') || 'Desk model')} (the full card below): ${esc(abTm(x, G.desk_m))}${QG ? `; its starting QBs ${esc(x.home)} ${esc(QG.hq)}, ${esc(x.away)} ${esc(QG.aq)}` : ''}. Our projection prices the depth-chart QB and missing regulars with the drive engine's own sizes.</p>`);
     L.push(`<p class="small muted">Tested: our projected team scores miss by 7.4 pts vs the closing line's 7.3 (2018-26). 2026 openers (106 games): our spread gaps of 3+ saw the line move our way 82-86% of the time but covered only 49-56%, so NFL game bets stay leans until live tracking proves them. Player props are where NFL bets come from (unders and receptions at 5%+ EV).</p>`); }
   else if (sp === 'CFB'){ const A = G.A;
-    if (A && A.v4) L.push(`<p class="small muted">Our projection: rebuild v4 ${esc(x.home)} ${(+A.v4[0]).toFixed(1)}, ${esc(x.away)} ${(+A.v4[1]).toFixed(1)}${A.usage ? `, player usage prior ${sgn1(A.usage)} to ${esc(x.home)}` : ''}${(A.absences || []).length ? ', missing starters ' + A.absences.map(z => `${esc(z.player)} (${esc(z.team)}${z.elite ? ', elite' : ''}) ${sgn1(z.pts)}`).join(', ') : ''}.</p>`);
+    if (A && A.v4) L.push(`<p class="small muted">Our projection: ${esc(mvShort('cfb_game@3.0') || 'rebuild v4')} base ${esc(x.home)} ${(+A.v4[0]).toFixed(1)}, ${esc(x.away)} ${(+A.v4[1]).toFixed(1)}${A.usage ? `, player usage prior ${sgn1(A.usage)} to ${esc(x.home)}` : ''}${(A.absences || []).length ? ', missing starters ' + A.absences.map(z => `${esc(z.player)} (${esc(z.team)}${z.elite ? ', elite' : ''}) ${sgn1(z.pts)}`).join(', ') : ''}.</p>`);
     (A && A.absences || []).forEach(z => L.push(`<p class="small wrn">Out: ${esc(z.player)} (${esc(z.team)}, ${z.kind === 'qb' ? 'starting QB' : 'top skill player'}${z.elite ? ', elite' : ''}) · ${esc(z.src)}. Priced into our projection at ${sgn1(z.pts)} team pts.</p>`));
-    if (G.desk_m != null) L.push(`<p class="small muted">Desk model v3 (the full card below): ${esc(abTm(x, G.desk_m))}.</p>`);
+    if (G.desk_m != null) L.push(`<p class="small muted">${esc(mvShort('cfb_game@2.2') || 'Desk model v3')} (the full card below): ${esc(abTm(x, G.desk_m))}.</p>`);
     L.push(`<p class="small muted">Tested 2022-25: our projected team scores miss by 8.9 pts vs the closing line's 8.7 (v3 9.2). Openers with a spread gap of 4+ covered 58% (866 bets), 6+ 59%, game-week gaps of 4+ 55%. Look-ahead unders of 4+ hit 58%; overs and late totals lost. Missing star sizes come from 2022-25 play-by-play (elite QB out: team scored 2.1 under, the close already 1.9 under).</p>`); }
   else if (sp === 'NBA'){ const A = G.A;
-    if (A && A.base) L.push(`<p class="small muted">Our projection: rebuild ${esc(x.home)} ${(+A.base[0]).toFixed(1)}, ${esc(x.away)} ${(+A.base[1]).toFixed(1)} (${A.src === 'stack' ? "ratings plus tonight's projected lineup" : 'ratings only, no projected lineup yet'}), then the shooting-mix fix ${sgn1(A.fix[0])} / ${sgn1(A.fix[1])} (our 3-point % and free-throw terms were overweighted). Ratings alone: ${(+A.ratings[0]).toFixed(1)}–${(+A.ratings[1]).toFixed(1)}.</p>`);
-    if (G.desk_m != null) L.push(`<p class="small muted">Desk team model (the full card below, full rosters): ${esc(abTm(x, G.desk_m))}.</p>`);
+    if (A && A.base) L.push(`<p class="small muted">Our projection: ${esc(mvShort('nba_game@2.0') || 'rebuild')} base ${esc(x.home)} ${(+A.base[0]).toFixed(1)}, ${esc(x.away)} ${(+A.base[1]).toFixed(1)} (${A.src === 'stack' ? "ratings plus tonight's projected lineup" : 'ratings only, no projected lineup yet'}), then the shooting-mix fix ${sgn1(A.fix[0])} / ${sgn1(A.fix[1])} (our 3-point % and free-throw terms were overweighted). Ratings alone: ${(+A.ratings[0]).toFixed(1)}–${(+A.ratings[1]).toFixed(1)}.</p>`);
+    if (G.desk_m != null) L.push(`<p class="small muted">${esc(mvShort('nba_game@1.0') || 'Desk team model')} (the full card below, full rosters): ${esc(abTm(x, G.desk_m))}.</p>`);
     L.push(`<p class="small muted">Tested on openers: spread Bet won 57% (SBR 2021-22, 255) and 62% (2026 DraftKings, 42); Lean 48-52%. Totals with a gap of 4+ at the opener hit 56% (2021-22) and 63% (2026 DraftKings). Close-like lines lost at every gap size, so they are passes.</p>`); }
   else L.push(`<p class="small muted">Tested on the 2026 DK opener: Bet won 60% against the spread (556 bets), Lean 51%, Pass 51%. Older lines are judged on closing-line results, where only big gaps held up.</p>`);
   const open = cabBets(G).some(([k, z]) => z.tier === 'A');
@@ -251,7 +268,7 @@ function nhlData(){
   const best = (a, b) => a != null && b != null ? (a < b ? ['best', ''] : ['', 'best']) : ['', ''];
   const r1 = best(t.sim_miss_lined, t.line_miss), r2 = best(T.sim_miss_lined, T.line_miss), r3 = best(s2.sim_miss_lined, s2.line_miss);
   const tm = Object.entries(G.teams || {}).sort((a, b) => (b[1].act - b[1].proj) - (a[1].act - a[1].proj));
-  return `<div class="card"><h3>NHL sim · Our projection</h3><p class="small muted">Average miss in goals on the last pre-game row of each finished game (overtime and shootout goal included); lower is better, the better one lit. Market = team goals implied by the moneyline and total at that time. ${G.games} games, ${esc(G.first || '')} to ${esc(G.last || '')}. Picks the winner ${pct(G.winners, 0)}.</p>
+  return `<div class="card"><h3>${esc(mvShort('nhl_game') || 'NHL sim')} · Our projection</h3><p class="small muted">Average miss in goals on the last pre-game row of each finished game (overtime and shootout goal included); lower is better, the better one lit. Market = team goals implied by the moneyline and total at that time. ${G.games} games, ${esc(G.first || '')} to ${esc(G.last || '')}. Picks the winner ${pct(G.winners, 0)}.</p>
     <div class="tablewrap"><table class="et"><thead><tr><th></th><th>n</th><th>Sim</th><th>Market</th><th>Sim bias</th></tr></thead><tbody>
       <tr><td class="t">Team goals</td><td>${t.lined ?? t.n ?? '–'}</td><td class="${r1[0]}">${f(t.sim_miss_lined ?? t.sim_miss)}</td><td class="${r1[1]}">${f(t.line_miss)}</td><td>${f(t.sim_bias)}</td></tr>
       <tr><td class="t">Game total</td><td>${T.lined ?? T.n ?? '–'}</td><td class="${r2[0]}">${f(T.sim_miss_lined ?? T.sim_miss)}</td><td class="${r2[1]}">${f(T.line_miss)}</td><td></td></tr>
@@ -310,9 +327,9 @@ function drawSheet(){
 }
 function abBox(sp, x, k, M){
   const lab = AB_LAB(sp)[k === 'A' ? 0 : 1];
-  if (!M) return `<div class="abx ${k.toLowerCase()}"><span class="lab">${k === 'A' ? 'Our projection' : 'Price check'} · ${esc(lab)}</span><p class="small muted">No projection for this game yet.</p></div>`;
+  if (!M) return `<div class="abx ${k.toLowerCase()}"><span class="lab" title="${esc(mvLong(AB_REF(sp)[k === 'A' ? 0 : 1]))}">${k === 'A' ? 'Our projection' : 'Price check'} · ${esc(lab)}</span><p class="small muted">No projection for this game yet.</p></div>`;
   const m = M.hs - M.as;
-  return `<div class="abx ${k.toLowerCase()}"><span class="lab">${k === 'A' ? 'Our projection' : 'Price check'} · ${esc(lab)}</span>
+  return `<div class="abx ${k.toLowerCase()}"><span class="lab" title="${esc(mvLong(AB_REF(sp)[k === 'A' ? 0 : 1]))}">${k === 'A' ? 'Our projection' : 'Price check'} · ${esc(lab)}</span>
     <div class="abs"><span>${esc(x.away)}</span><b>${abL(sp, M, 'a')}</b></div><div class="abs"><span>${esc(x.home)}</span><b>${abL(sp, M, 'h')}</b></div>
     ${M.lf ? `<p class="small muted" title="The big numbers are the most likely real final close to our projection's averages. Grading and every chance on this card use the averages.">Big numbers = likely final. Average: ${esc(x.away)} ${abF1(M.as)}, ${esc(x.home)} ${abF1(M.hs)}</p>` : ''}
     <div class="bar"><i style="width:${(M.p*100).toFixed(0)}%"></i></div>
@@ -340,7 +357,7 @@ function abNotes(sp, x, ab){
     if (inj.length) out.push(`Regulars out or doubtful in B: ${inj.join('; ')}.`);
     out.push('A prices the depth-chart QB and missing regulars with its own drive engine sizes, so a QB change or a long injury list is the usual reason the two split.'); }
   else if (sp === 'NBA'){ out.push(m && m.src === 'stack' ? "A plays out tonight's projected lineup (who plays and their minutes) on its team ratings; B uses the desk's team ratings and injury minutes." : 'A had no projected lineup for this game, so it is ratings only; B uses the desk team ratings and injury minutes.'); }
-  else if (sp === 'CBB'){ const rb = m && m.rb; out.push(`A (CBB v2) is a stack: about 56% of B plus 38% of the rebuild, minus players out.${rb && rb[0] != null ? ` The rebuild alone says ${x.home} ${(+rb[0]).toFixed(1)}, ${x.away} ${(+rb[1]).toFixed(1)}.` : ''}`); }
+  else if (sp === 'CBB'){ const rb = m && m.rb; out.push(`Our projection (${mvShort('cbb_game') || 'CBB v2'}) is a stack: about 56% of the previous model (${mvShort('cbb_game@1.2') || 'B'}) plus 38% of the rebuild engine, minus players out.${rb && rb[0] != null ? ` The rebuild alone says ${x.home} ${(+rb[0]).toFixed(1)}, ${x.away} ${(+rb[1]).toFixed(1)}.` : ''}`); }
   else if (sp === 'CFB'){ const v = m && m.v3, s = cfbUse(x.home, x.away);
     if (v && v[0] != null && ab.A){ const v3m = v[0] - v[1], mA = ab.A.hs - ab.A.as; out.push(`A starts from the desk's v3 (${abTm(x, v3m)}) and adds program strength, coach career win rate and crowd size, which moved it ${sgn1(mA - v3m)} pts toward ${x.home}; its total uses this season's tempo.`); }
     else out.push('A is v3 plus program strength, coach career win rate and crowd size, with this season\'s tempo for the total.');
