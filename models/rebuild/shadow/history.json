@@ -14355,16 +14355,16 @@
 "hs": 70.0,
 "as": 73.5,
 "v2": [
-68.25,
-69.11
+68.1,
+69.05
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -1.0,
+"lt": 142.5,
 "sp": "CBB",
 "id": "401921760",
 "k": "2026-12-05T20:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401926864": {
 "h": "UNC Wilmington",
@@ -29752,20 +29752,20 @@
 "sp": "NFL",
 "id": "2026_13_DET_ATL",
 "k": "2026-12-06T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_13_JAX_CHI": {
 "h": "CHI",
 "a": "JAX",
 "d": "2026-12-06",
 "hs": 23.48,
-"as": 26.15,
+"as": 25.86,
 "ln": -3.0,
 "lt": 43.5,
 "sp": "NFL",
 "id": "2026_13_JAX_CHI",
 "k": "2026-12-06T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_13_CIN_CLE": {
 "h": "CLE",
@@ -29778,7 +29778,7 @@
 "sp": "NFL",
 "id": "2026_13_CIN_CLE",
 "k": "2026-12-06T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_13_GB_NO": {
 "h": "NO",
@@ -29791,7 +29791,7 @@
 "sp": "NFL",
 "id": "2026_13_GB_NO",
 "k": "2026-12-06T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_13_SF_NYG": {
 "h": "NYG",
@@ -29800,11 +29800,11 @@
 "hs": 21.65,
 "as": 26.5,
 "ln": 6.5,
-"lt": 45.5,
+"lt": 46.5,
 "sp": "NFL",
 "id": "2026_13_SF_NYG",
 "k": "2026-12-06T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_13_LAC_TB": {
 "h": "TB",
@@ -29817,7 +29817,7 @@
 "sp": "NFL",
 "id": "2026_13_LAC_TB",
 "k": "2026-12-06T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_13_WAS_TEN": {
 "h": "TEN",
@@ -29830,7 +29830,7 @@
 "sp": "NFL",
 "id": "2026_13_WAS_TEN",
 "k": "2026-12-06T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_13_PHI_ARI": {
 "h": "ARI",
@@ -29843,7 +29843,7 @@
 "sp": "NFL",
 "id": "2026_13_PHI_ARI",
 "k": "2026-12-06T21:05:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_13_MIA_DEN": {
 "h": "DEN",
@@ -29856,7 +29856,7 @@
 "sp": "NFL",
 "id": "2026_13_MIA_DEN",
 "k": "2026-12-06T21:05:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_13_CAR_MIN": {
 "h": "MIN",
@@ -29869,7 +29869,7 @@
 "sp": "NFL",
 "id": "2026_13_CAR_MIN",
 "k": "2026-12-06T21:25:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_13_BUF_NE": {
 "h": "NE",
@@ -29882,7 +29882,7 @@
 "sp": "NFL",
 "id": "2026_13_BUF_NE",
 "k": "2026-12-06T21:25:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_13_HOU_PIT": {
 "h": "PIT",
@@ -29895,20 +29895,20 @@
 "sp": "NFL",
 "id": "2026_13_HOU_PIT",
 "k": "2026-12-07T01:20:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_13_DAL_SEA": {
 "h": "SEA",
 "a": "DAL",
 "d": "2026-12-07",
-"hs": 27.51,
+"hs": 27.73,
 "as": 24.12,
 "ln": -6.5,
 "lt": 51.5,
 "sp": "NFL",
 "id": "2026_13_DAL_SEA",
 "k": "2026-12-08T01:15:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020414": {
 "h": "EDM",
@@ -34532,29 +34532,27 @@
 "h": "DET",
 "a": "BOS",
 "d": "2026-12-05",
-"hs": 103.75,
-"as": 105.23,
-"src": "stack",
+"hs": 105.81,
+"as": 104.34,
 "ln": 2.5,
-"lt": 208.0,
+"lt": 207.5,
 "sp": "NBA",
 "id": "401909452",
 "k": "2026-12-06T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401909453": {
 "h": "POR",
 "a": "MEM",
 "d": "2026-12-05",
-"hs": 111.95,
-"as": 110.15,
-"src": "stack",
-"ln": -5.5,
+"hs": 114.23,
+"as": 109.5,
+"ln": -4.5,
 "lt": 224.5,
 "sp": "NBA",
 "id": "401909453",
 "k": "2026-12-06T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020447": {
 "h": "UTA",
@@ -34600,54 +34598,54 @@
 "a": "Kansas City",
 "d": "2026-12-05",
 "hs": 78.0,
-"as": 68.3,
+"as": 68.2,
 "v2": [
-76.93,
-66.32
+76.84,
+66.18
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -10.5,
+"lt": 141.0,
 "sp": "CBB",
 "id": "401921011",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911383": {
 "h": "South Carolina State",
 "a": "Charleston Southern",
 "d": "2026-12-05",
-"hs": 72.7,
+"hs": 72.6,
 "as": 76.4,
 "v2": [
-73.49,
-76.56
+73.29,
+76.41
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 1.5,
+"lt": 149.5,
 "sp": "CBB",
 "id": "401911383",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401906809": {
 "h": "Oklahoma",
 "a": "Arizona State",
 "d": "2026-12-05",
 "hs": 76.2,
-"as": 75.3,
+"as": 75.2,
 "v2": [
-72.44,
-71.55
+72.32,
+71.42
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 2.0,
+"lt": 141.5,
 "sp": "CBB",
 "id": "401906809",
 "k": "2026-12-05T17:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909538": {
 "h": "Rhode Island",
@@ -34656,16 +34654,16 @@
 "hs": 69.5,
 "as": 74.8,
 "v2": [
-68.44,
-73.12
+68.38,
+73.04
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 5.5,
+"lt": 141.0,
 "sp": "CBB",
 "id": "401909538",
 "k": "2026-12-05T17:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909700": {
 "h": "Florida State",
@@ -34674,34 +34672,34 @@
 "hs": 82.1,
 "as": 73.6,
 "v2": [
-81.14,
-72.14
+81.0,
+72.02
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -10.0,
+"lt": 153.5,
 "sp": "CBB",
 "id": "401909700",
 "k": "2026-12-05T17:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401918951": {
 "h": "Michigan",
 "a": "Louisville",
 "d": "2026-12-05",
 "hs": 81.3,
-"as": 84.3,
+"as": 84.4,
 "v2": [
-80.35,
-81.15
+80.2,
+81.06
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": 3.5,
-"lt": 164.5,
+"lt": 165.0,
 "sp": "CBB",
 "id": "401918951",
 "k": "2026-12-05T17:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909754": {
 "h": "Baylor",
@@ -34710,70 +34708,70 @@
 "hs": 83.6,
 "as": 74.4,
 "v2": [
-81.79,
-71.54
+81.62,
+71.47
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -10.5,
+"lt": 158.5,
 "sp": "CBB",
 "id": "401909754",
 "k": "2026-12-05T17:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909745": {
 "h": "St. John's",
 "a": "Arizona",
 "d": "2026-12-05",
-"hs": 84.0,
-"as": 80.3,
+"hs": 83.9,
+"as": 80.2,
 "v2": [
-82.84,
-79.25
+82.68,
+79.06
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": -3.5,
 "lt": 166.5,
 "sp": "CBB",
 "id": "401909745",
 "k": "2026-12-05T17:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911265": {
 "h": "St. Bonaventure",
 "a": "Florida Atlantic",
 "d": "2026-12-05",
-"hs": 79.7,
+"hs": 79.6,
 "as": 74.7,
 "v2": [
-77.46,
-72.21
+77.29,
+72.16
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -7.0,
+"lt": 150.5,
 "sp": "CBB",
 "id": "401911265",
 "k": "2026-12-05T17:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921805": {
 "h": "Kentucky",
 "a": "App State",
 "d": "2026-12-05",
 "hs": 80.8,
-"as": 63.0,
+"as": 63.1,
 "v2": [
-79.12,
-61.66
+79.02,
+61.62
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -17.0,
+"lt": 143.0,
 "sp": "CBB",
 "id": "401921805",
 "k": "2026-12-05T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909497": {
 "h": "Creighton",
@@ -34782,16 +34780,16 @@
 "hs": 76.8,
 "as": 77.8,
 "v2": [
-74.83,
-76.1
+74.67,
+76.04
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": 1.5,
 "lt": 156.5,
 "sp": "CBB",
 "id": "401909497",
 "k": "2026-12-05T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401923308": {
 "h": "Maine",
@@ -34800,16 +34798,16 @@
 "hs": 66.7,
 "as": 69.3,
 "v2": [
-65.57,
-69.19
+65.5,
+69.06
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 5.5,
+"lt": 135.5,
 "sp": "CBB",
 "id": "401923308",
 "k": "2026-12-05T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911041": {
 "h": "Ball State",
@@ -34818,16 +34816,16 @@
 "hs": 65.0,
 "as": 66.9,
 "v2": [
-63.37,
-65.03
+63.31,
+64.9
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 3.0,
+"lt": 128.0,
 "sp": "CBB",
 "id": "401911041",
 "k": "2026-12-05T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919213": {
 "h": "Robert Morris",
@@ -34836,34 +34834,34 @@
 "hs": 73.4,
 "as": 70.7,
 "v2": [
-73.41,
-70.05
+73.31,
+69.95
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -1.5,
+"lt": 142.0,
 "sp": "CBB",
 "id": "401919213",
 "k": "2026-12-05T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919210": {
 "h": "Detroit Mercy",
 "a": "Northern Kentucky",
 "d": "2026-12-05",
 "hs": 76.2,
-"as": 78.2,
+"as": 78.1,
 "v2": [
-76.65,
-78.7
+76.5,
+78.61
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 4.0,
+"lt": 152.5,
 "sp": "CBB",
 "id": "401919210",
 "k": "2026-12-05T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911821": {
 "h": "VMI",
@@ -34872,34 +34870,34 @@
 "hs": 68.5,
 "as": 75.0,
 "v2": [
-68.4,
-75.27
+68.32,
+75.17
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 3.0,
+"lt": 144.5,
 "sp": "CBB",
 "id": "401911821",
 "k": "2026-12-05T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911820": {
 "h": "Western Carolina",
 "a": "The Citadel",
 "d": "2026-12-05",
-"hs": 78.6,
+"hs": 78.5,
 "as": 70.1,
 "v2": [
-78.54,
-69.47
+78.45,
+69.38
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -9.0,
+"lt": 148.5,
 "sp": "CBB",
 "id": "401911820",
 "k": "2026-12-05T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911397": {
 "h": "Gardner-Webb",
@@ -34908,70 +34906,70 @@
 "hs": 77.9,
 "as": 86.7,
 "v2": [
-76.19,
-85.75
+76.08,
+85.64
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 9.5,
+"lt": 159.5,
 "sp": "CBB",
 "id": "401911397",
 "k": "2026-12-05T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919852": {
 "h": "Stonehill",
 "a": "Holy Cross",
 "d": "2026-12-05",
 "hs": 71.8,
-"as": 66.2,
+"as": 66.1,
 "v2": [
-72.69,
-66.82
+72.59,
+66.7
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -7.5,
+"lt": 142.5,
 "sp": "CBB",
 "id": "401919852",
 "k": "2026-12-05T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920851": {
 "h": "Bucknell",
 "a": "St. Thomas",
 "d": "2026-12-05",
-"hs": 70.1,
-"as": 80.9,
+"hs": 70.0,
+"as": 80.8,
 "v2": [
-69.05,
-79.04
+68.94,
+78.94
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 8.5,
+"lt": 145.5,
 "sp": "CBB",
 "id": "401920851",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920908": {
 "h": "Delaware",
 "a": "Yale",
 "d": "2026-12-05",
-"hs": 68.1,
-"as": 71.2,
+"hs": 68.0,
+"as": 71.1,
 "v2": [
-67.67,
-68.2
+67.53,
+68.08
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 1.5,
+"lt": 136.0,
 "sp": "CBB",
 "id": "401920908",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920967": {
 "h": "Morehead State",
@@ -34980,34 +34978,34 @@
 "hs": 71.9,
 "as": 75.7,
 "v2": [
-71.78,
-75.15
+71.64,
+75.0
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 3.5,
+"lt": 145.5,
 "sp": "CBB",
 "id": "401920967",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921089": {
 "h": "Delaware State",
 "a": "UMBC",
 "d": "2026-12-05",
 "hs": 72.1,
-"as": 72.8,
+"as": 72.7,
 "v2": [
-72.26,
-73.32
+72.13,
+73.14
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 3.5,
+"lt": 142.5,
 "sp": "CBB",
 "id": "401921089",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921109": {
 "h": "Bellarmine",
@@ -35016,16 +35014,16 @@
 "hs": 74.7,
 "as": 65.2,
 "v2": [
-72.97,
-63.0
+72.84,
+62.92
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -10.5,
+"lt": 131.5,
 "sp": "CBB",
 "id": "401921109",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921160": {
 "h": "Maryland Eastern Shore",
@@ -35034,70 +35032,70 @@
 "hs": 64.4,
 "as": 68.3,
 "v2": [
-64.32,
-68.83
+64.19,
+68.7
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 5.5,
+"lt": 133.5,
 "sp": "CBB",
 "id": "401921160",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401922286": {
 "h": "North Carolina Central",
 "a": "South Carolina Upstate",
 "d": "2026-12-05",
-"hs": 73.2,
+"hs": 73.1,
 "as": 69.8,
 "v2": [
-72.72,
-69.01
+72.54,
+68.84
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -1.5,
+"lt": 143.5,
 "sp": "CBB",
 "id": "401922286",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401926759": {
 "h": "Lehigh",
 "a": "Monmouth",
 "d": "2026-12-05",
 "hs": 71.8,
-"as": 72.3,
+"as": 72.4,
 "v2": [
-71.73,
-73.43
+71.62,
+73.36
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -1.5,
+"lt": 142.5,
 "sp": "CBB",
 "id": "401926759",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401927370": {
 "h": "Evansville",
 "a": "Western Kentucky",
 "d": "2026-12-05",
-"hs": 70.8,
-"as": 80.2,
+"hs": 70.7,
+"as": 80.3,
 "v2": [
-71.98,
-80.34
+71.91,
+80.24
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 9.5,
+"lt": 151.0,
 "sp": "CBB",
 "id": "401927370",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401929041": {
 "h": "Lindenwood",
@@ -35106,34 +35104,34 @@
 "hs": 73.2,
 "as": 73.3,
 "v2": [
-74.76,
-74.36
+74.62,
+74.2
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -1.0,
+"lt": 149.0,
 "sp": "CBB",
 "id": "401929041",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921812": {
 "h": "LSU",
 "a": "Hofstra",
 "d": "2026-12-05",
-"hs": 84.3,
+"hs": 84.2,
 "as": 63.1,
 "v2": [
-82.68,
-62.25
+82.51,
+62.12
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -25.5,
+"lt": 143.5,
 "sp": "CBB",
 "id": "401921812",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920820": {
 "h": "SE Louisiana",
@@ -35142,88 +35140,88 @@
 "hs": 74.5,
 "as": 69.5,
 "v2": [
-74.13,
-67.89
+74.06,
+67.82
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -6.5,
+"lt": 139.5,
 "sp": "CBB",
 "id": "401920820",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920777": {
 "h": "Colgate",
 "a": "Cornell",
 "d": "2026-12-05",
 "hs": 80.4,
-"as": 78.1,
+"as": 78.0,
 "v2": [
-78.2,
-76.46
+78.05,
+76.37
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -5.5,
+"lt": 156.5,
 "sp": "CBB",
 "id": "401920777",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909529": {
 "h": "Marquette",
 "a": "Wisconsin",
 "d": "2026-12-05",
 "hs": 76.3,
-"as": 69.5,
+"as": 69.6,
 "v2": [
-73.78,
-68.24
+73.62,
+68.2
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -6.5,
+"lt": 143.0,
 "sp": "CBB",
 "id": "401909529",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919831": {
 "h": "Morgan State",
 "a": "Mercyhurst",
 "d": "2026-12-05",
-"hs": 69.0,
+"hs": 69.1,
 "as": 71.7,
 "v2": [
-69.25,
-70.68
+69.13,
+70.51
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 3.5,
+"lt": 140.5,
 "sp": "CBB",
 "id": "401919831",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920744": {
 "h": "Campbell",
 "a": "Norfolk State",
 "d": "2026-12-05",
-"hs": 79.2,
-"as": 67.7,
+"hs": 78.7,
+"as": 67.5,
 "v2": [
-77.21,
-64.79
+77.06,
+64.77
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -11.5,
+"lt": 141.5,
 "sp": "CBB",
 "id": "401920744",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911040": {
 "h": "Bowling Green",
@@ -35232,16 +35230,16 @@
 "hs": 73.7,
 "as": 74.9,
 "v2": [
-70.67,
-71.44
+70.59,
+71.35
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 0.0,
+"lt": 145.0,
 "sp": "CBB",
 "id": "401911040",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911042": {
 "h": "Buffalo",
@@ -35250,16 +35248,16 @@
 "hs": 74.4,
 "as": 83.7,
 "v2": [
-73.44,
-82.27
+73.35,
+82.18
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 6.5,
+"lt": 155.5,
 "sp": "CBB",
 "id": "401911042",
 "k": "2026-12-05T22:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911244": {
 "h": "Old Dominion",
@@ -35268,16 +35266,16 @@
 "hs": 73.8,
 "as": 74.2,
 "v2": [
-71.47,
-72.25
+71.38,
+72.15
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -1.0,
+"lt": 141.0,
 "sp": "CBB",
 "id": "401911244",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911822": {
 "h": "UNC Greensboro",
@@ -35286,16 +35284,16 @@
 "hs": 73.1,
 "as": 80.2,
 "v2": [
-72.91,
-80.07
+72.82,
+79.98
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 8.0,
+"lt": 151.5,
 "sp": "CBB",
 "id": "401911822",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911944": {
 "h": "UL Monroe",
@@ -35304,34 +35302,34 @@
 "hs": 74.0,
 "as": 81.1,
 "v2": [
-73.89,
-80.9
+73.8,
+80.8
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 6.0,
+"lt": 152.0,
 "sp": "CBB",
 "id": "401911944",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911823": {
 "h": "Mercer",
 "a": "Wofford",
 "d": "2026-12-05",
-"hs": 85.5,
-"as": 81.2,
+"hs": 85.4,
+"as": 81.1,
 "v2": [
-84.56,
-80.57
+84.43,
+80.44
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -5.0,
+"lt": 165.0,
 "sp": "CBB",
 "id": "401911823",
 "k": "2026-12-05T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919051": {
 "h": "Notre Dame",
@@ -35340,52 +35338,52 @@
 "hs": 79.1,
 "as": 80.8,
 "v2": [
-77.61,
-78.1
+77.5,
+77.95
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -1.0,
+"lt": 152.5,
 "sp": "CBB",
 "id": "401919051",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919209": {
 "h": "Green Bay",
 "a": "Wright State",
 "d": "2026-12-05",
 "hs": 70.9,
-"as": 79.0,
+"as": 78.9,
 "v2": [
-70.25,
-76.96
+70.16,
+76.87
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 5.0,
+"lt": 146.0,
 "sp": "CBB",
 "id": "401919209",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919211": {
 "h": "IU Indianapolis",
 "a": "Oakland",
 "d": "2026-12-05",
-"hs": 79.2,
-"as": 79.0,
+"hs": 79.1,
+"as": 78.9,
 "v2": [
-76.56,
-77.87
+76.46,
+77.75
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 0.0,
+"lt": 154.0,
 "sp": "CBB",
 "id": "401919211",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919212": {
 "h": "Purdue Fort Wayne",
@@ -35394,34 +35392,34 @@
 "hs": 81.7,
 "as": 73.8,
 "v2": [
-79.81,
-71.42
+79.69,
+71.34
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -5.0,
+"lt": 148.0,
 "sp": "CBB",
 "id": "401919212",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919739": {
 "h": "Chicago State",
 "a": "Illinois State",
 "d": "2026-12-05",
-"hs": 64.5,
-"as": 81.4,
+"hs": 64.4,
+"as": 81.5,
 "v2": [
-62.92,
-77.81
+62.82,
+77.75
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 14.5,
+"lt": 137.5,
 "sp": "CBB",
 "id": "401919739",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919811": {
 "h": "George Washington",
@@ -35430,142 +35428,142 @@
 "hs": 84.2,
 "as": 63.4,
 "v2": [
-85.51,
-63.53
+85.44,
+63.46
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -20.5,
+"lt": 150.5,
 "sp": "CBB",
 "id": "401919811",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401918981": {
 "h": "East Carolina",
 "a": "Radford",
 "d": "2026-12-05",
-"hs": 73.4,
+"hs": 73.3,
 "as": 73.0,
 "v2": [
-74.14,
-72.06
+74.05,
+71.91
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -2.5,
+"lt": 145.5,
 "sp": "CBB",
 "id": "401918981",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401924899": {
 "h": "New Mexico",
 "a": "New Mexico State",
 "d": "2026-12-05",
-"hs": 85.2,
+"hs": 85.1,
 "as": 66.4,
 "v2": [
-82.86,
-66.07
+82.76,
+65.92
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -19.0,
+"lt": 150.0,
 "sp": "CBB",
 "id": "401924899",
 "k": "2026-12-05T19:15:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401928362": {
 "h": "Fresno State",
 "a": "Southern",
 "d": "2026-12-05",
-"hs": 84.5,
+"hs": 84.4,
 "as": 72.6,
 "v2": [
-85.8,
-72.93
+85.62,
+72.75
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -11.5,
+"lt": 153.5,
 "sp": "CBB",
 "id": "401928362",
 "k": "2026-12-05T19:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925758": {
 "h": "Michigan State",
 "a": "Drake",
 "d": "2026-12-05",
-"hs": 84.3,
-"as": 60.6,
+"hs": 84.2,
+"as": 60.7,
 "v2": [
-82.74,
-60.29
+82.64,
+60.16
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -23.5,
+"lt": 142.0,
 "sp": "CBB",
 "id": "401925758",
 "k": "2026-12-05T19:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401929621": {
 "h": "South Alabama",
 "a": "UTSA",
 "d": "2026-12-05",
-"hs": 77.8,
-"as": 71.6,
+"hs": 77.9,
+"as": 71.7,
 "v2": [
-75.74,
-69.89
+75.7,
+69.84
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -5.5,
+"lt": 144.0,
 "sp": "CBB",
 "id": "401929621",
 "k": "2026-12-05T20:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925712": {
 "h": "Coastal Carolina",
 "a": "Winthrop",
 "d": "2026-12-05",
-"hs": 78.9,
+"hs": 78.8,
 "as": 77.4,
 "v2": [
-78.9,
-77.63
+78.76,
+77.5
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -3.5,
+"lt": 156.5,
 "sp": "CBB",
 "id": "401925712",
 "k": "2026-12-05T20:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920881": {
 "h": "Jacksonville",
 "a": "Florida International",
 "d": "2026-12-05",
 "hs": 75.6,
-"as": 77.6,
+"as": 77.5,
 "v2": [
-75.45,
-77.15
+75.37,
+77.03
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 4.5,
+"lt": 157.5,
 "sp": "CBB",
 "id": "401920881",
 "k": "2026-12-05T20:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909711": {
 "h": "Pittsburgh",
@@ -35574,16 +35572,16 @@
 "hs": 85.5,
 "as": 62.9,
 "v2": [
-85.0,
-63.27
+84.88,
+63.16
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -22.5,
+"lt": 147.5,
 "sp": "CBB",
 "id": "401909711",
 "k": "2026-12-05T20:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919208": {
 "h": "Northern Illinois",
@@ -35592,106 +35590,106 @@
 "hs": 77.1,
 "as": 75.3,
 "v2": [
-75.72,
-72.45
+75.62,
+72.35
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -4.5,
+"lt": 144.5,
 "sp": "CBB",
 "id": "401919208",
 "k": "2026-12-05T20:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911043": {
 "h": "Central Michigan",
 "a": "Ohio",
 "d": "2026-12-05",
-"hs": 79.0,
+"hs": 78.9,
 "as": 79.9,
 "v2": [
-77.32,
-77.92
+77.22,
+77.81
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 1.5,
+"lt": 160.5,
 "sp": "CBB",
 "id": "401911043",
 "k": "2026-12-05T20:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917558": {
 "h": "Oklahoma State",
 "a": "Saint Mary's",
 "d": "2026-12-05",
-"hs": 83.0,
-"as": 80.0,
+"hs": 83.1,
+"as": 80.1,
 "v2": [
-81.61,
-77.55
+81.49,
+77.41
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -6.5,
+"lt": 160.0,
 "sp": "CBB",
 "id": "401917558",
 "k": "2026-12-05T20:15:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921880": {
 "h": "Oregon",
 "a": "USC",
 "d": "2026-12-05",
-"hs": 78.1,
+"hs": 78.0,
 "as": 79.0,
 "v2": [
-74.94,
-77.26
+74.83,
+77.14
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 5.0,
+"lt": 152.5,
 "sp": "CBB",
 "id": "401921880",
 "k": "2026-12-05T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920738": {
 "h": "BYU",
 "a": "Northwestern",
 "d": "2026-12-05",
-"hs": 82.8,
+"hs": 82.7,
 "as": 69.5,
 "v2": [
-78.86,
-67.05
+78.71,
+66.96
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -14.0,
+"lt": 149.5,
 "sp": "CBB",
 "id": "401920738",
 "k": "2026-12-05T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401929374": {
 "h": "Arkansas",
 "a": "Oral Roberts",
 "d": "2026-12-05",
-"hs": 88.2,
+"hs": 88.1,
 "as": 66.7,
 "v2": [
-85.69,
-64.95
+85.57,
+64.84
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -23.5,
+"lt": 151.0,
 "sp": "CBB",
 "id": "401929374",
 "k": "2026-12-05T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401926147": {
 "h": "SIU Edwardsville",
@@ -35700,70 +35698,70 @@
 "hs": 69.8,
 "as": 70.4,
 "v2": [
-68.45,
-69.85
+68.32,
+69.68
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -1.5,
+"lt": 136.0,
 "sp": "CBB",
 "id": "401926147",
 "k": "2026-12-05T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925069": {
 "h": "Nicholls",
 "a": "Texas A&M-Corpus Christi",
 "d": "2026-12-05",
-"hs": 69.0,
+"hs": 68.9,
 "as": 70.7,
 "v2": [
-68.49,
-69.71
+68.38,
+69.65
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 1.5,
+"lt": 138.5,
 "sp": "CBB",
 "id": "401925069",
 "k": "2026-12-05T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917382": {
 "h": "Utah Valley",
 "a": "Sacramento State",
 "d": "2026-12-05",
-"hs": 82.9,
+"hs": 82.8,
 "as": 72.2,
 "v2": [
-80.36,
-72.04
+80.26,
+71.93
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -7.5,
+"lt": 153.5,
 "sp": "CBB",
 "id": "401917382",
 "k": "2026-12-05T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401913421": {
 "h": "Northern Colorado",
 "a": "Eastern Washington",
 "d": "2026-12-05",
-"hs": 76.9,
+"hs": 77.0,
 "as": 75.6,
 "v2": [
-76.08,
-76.0
+76.04,
+75.89
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 2.0,
+"lt": 155.0,
 "sp": "CBB",
 "id": "401913421",
 "k": "2026-12-05T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911536": {
 "h": "UTEP",
@@ -35772,70 +35770,70 @@
 "hs": 77.9,
 "as": 68.6,
 "v2": [
-77.94,
-67.05
+77.85,
+66.91
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -12.5,
+"lt": 145.0,
 "sp": "CBB",
 "id": "401911536",
 "k": "2026-12-05T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917560": {
 "h": "Wyoming",
 "a": "San Diego",
 "d": "2026-12-05",
 "hs": 79.6,
-"as": 68.0,
+"as": 68.1,
 "v2": [
-75.87,
-66.38
+75.78,
+66.24
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -9.5,
+"lt": 143.5,
 "sp": "CBB",
 "id": "401917560",
 "k": "2026-12-05T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920384": {
 "h": "West Virginia",
 "a": "Virginia Tech",
 "d": "2026-12-05",
-"hs": 78.2,
+"hs": 78.3,
 "as": 69.6,
 "v2": [
-76.78,
-68.59
+76.66,
+68.48
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -8.0,
+"lt": 146.0,
 "sp": "CBB",
 "id": "401920384",
 "k": "2026-12-05T21:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401923403": {
 "h": "Boston University",
 "a": "New Hampshire",
 "d": "2026-12-05",
-"hs": 72.2,
-"as": 64.1,
+"hs": 72.3,
+"as": 64.2,
 "v2": [
-73.73,
-65.18
+73.65,
+65.17
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -9.5,
+"lt": 135.5,
 "sp": "CBB",
 "id": "401923403",
 "k": "2026-12-05T21:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401924914": {
 "h": "San Diego State",
@@ -35844,70 +35842,70 @@
 "hs": 81.7,
 "as": 73.7,
 "v2": [
-82.0,
-72.42
+81.88,
+72.3
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -8.5,
+"lt": 154.5,
 "sp": "CBB",
 "id": "401924914",
 "k": "2026-12-05T21:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921724": {
 "h": "Miami",
 "a": "Stetson",
 "d": "2026-12-05",
-"hs": 93.7,
+"hs": 93.6,
 "as": 58.6,
 "v2": [
-91.9,
-59.65
+91.8,
+59.55
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -36.5,
+"lt": 152.5,
 "sp": "CBB",
 "id": "401921724",
 "k": "2026-12-05T22:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401924956": {
 "h": "McNeese",
 "a": "Houston Christian",
 "d": "2026-12-05",
-"hs": 78.9,
-"as": 66.5,
+"hs": 79.0,
+"as": 66.4,
 "v2": [
-77.83,
-66.51
+77.75,
+66.39
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -10.5,
+"lt": 142.5,
 "sp": "CBB",
 "id": "401924956",
 "k": "2026-12-05T22:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911824": {
 "h": "Tennessee Tech",
 "a": "Samford",
 "d": "2026-12-05",
-"hs": 85.4,
-"as": 82.1,
+"hs": 85.3,
+"as": 82.0,
 "v2": [
-85.38,
-81.43
+85.26,
+81.31
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -8.5,
+"lt": 171.0,
 "sp": "CBB",
 "id": "401911824",
 "k": "2026-12-05T22:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917385": {
 "h": "Cal State Bakersfield",
@@ -35916,52 +35914,52 @@
 "hs": 79.2,
 "as": 81.0,
 "v2": [
-80.07,
-82.05
+79.96,
+81.94
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -1.0,
+"lt": 163.0,
 "sp": "CBB",
 "id": "401917385",
 "k": "2026-12-05T22:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401913422": {
 "h": "Portland State",
 "a": "Idaho",
 "d": "2026-12-05",
-"hs": 77.6,
-"as": 71.4,
+"hs": 77.5,
+"as": 71.3,
 "v2": [
-77.72,
-70.99
+77.62,
+70.9
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -6.5,
+"lt": 150.0,
 "sp": "CBB",
 "id": "401913422",
 "k": "2026-12-05T22:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909508": {
 "h": "DePaul",
 "a": "SMU",
 "d": "2026-12-05",
 "hs": 78.6,
-"as": 73.8,
+"as": 73.7,
 "v2": [
-77.41,
-71.6
+77.24,
+71.46
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -7.5,
+"lt": 147.5,
 "sp": "CBB",
 "id": "401909508",
 "k": "2026-12-05T22:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917956": {
 "h": "Austin Peay",
@@ -35970,16 +35968,16 @@
 "hs": 76.1,
 "as": 77.5,
 "v2": [
-77.89,
-79.07
+77.8,
+78.97
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -1.0,
+"lt": 155.5,
 "sp": "CBB",
 "id": "401917956",
 "k": "2026-12-05T22:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920985": {
 "h": "Stephen F. Austin",
@@ -35988,34 +35986,34 @@
 "hs": 80.7,
 "as": 67.8,
 "v2": [
-81.74,
-66.73
+81.62,
+66.62
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -11.5,
+"lt": 142.5,
 "sp": "CBB",
 "id": "401920985",
 "k": "2026-12-06T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925704": {
 "h": "Houston",
 "a": "Texas State",
 "d": "2026-12-05",
-"hs": 83.3,
-"as": 59.8,
+"hs": 83.2,
+"as": 59.7,
 "v2": [
-79.55,
-57.93
+79.41,
+57.82
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -22.0,
+"lt": 136.0,
 "sp": "CBB",
 "id": "401925704",
 "k": "2026-12-05T22:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911039": {
 "h": "Toledo",
@@ -36024,34 +36022,34 @@
 "hs": 79.0,
 "as": 73.6,
 "v2": [
-78.65,
-73.2
+78.53,
+73.07
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -3.0,
+"lt": 152.0,
 "sp": "CBB",
 "id": "401911039",
 "k": "2026-12-05T23:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911709": {
 "h": "Florida A&M",
 "a": "Tennessee State",
 "d": "2026-12-05",
-"hs": 67.9,
-"as": 83.2,
+"hs": 65.9,
+"as": 81.7,
 "v2": [
-68.64,
-82.95
+66.7,
+81.37
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 18.5,
+"lt": 151.5,
 "sp": "CBB",
 "id": "401911709",
 "k": "2026-12-05T23:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919023": {
 "h": "Troy",
@@ -36060,70 +36058,70 @@
 "hs": 76.5,
 "as": 75.9,
 "v2": [
-73.57,
-72.98
+73.48,
+72.93
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 2.5,
+"lt": 149.0,
 "sp": "CBB",
 "id": "401919023",
 "k": "2026-12-05T22:15:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925051": {
 "h": "LSU New Orleans",
 "a": "UT Rio Grande Valley",
 "d": "2026-12-05",
-"hs": 75.2,
+"hs": 75.3,
 "as": 78.2,
 "v2": [
-75.35,
-76.84
+75.27,
+76.75
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 3.5,
+"lt": 148.5,
 "sp": "CBB",
 "id": "401925051",
 "k": "2026-12-05T23:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401922033": {
 "h": "Utah State",
 "a": "Montana",
 "d": "2026-12-05",
-"hs": 90.0,
+"hs": 90.1,
 "as": 62.9,
 "v2": [
-89.2,
-62.05
+89.1,
+61.96
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -26.0,
+"lt": 152.0,
 "sp": "CBB",
 "id": "401922033",
 "k": "2026-12-05T23:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401926865": {
 "h": "UNC Wilmington",
 "a": "Valparaiso",
 "d": "2026-12-05",
 "hs": 82.1,
-"as": 76.4,
+"as": 76.3,
 "v2": [
-80.9,
-74.85
+80.8,
+74.7
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -6.0,
+"lt": 154.5,
 "sp": "CBB",
 "id": "401926865",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921067": {
 "h": "San Francisco",
@@ -36132,16 +36130,16 @@
 "hs": 78.4,
 "as": 70.2,
 "v2": [
-76.29,
-69.02
+76.14,
+68.92
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -8.0,
+"lt": 144.0,
 "sp": "CBB",
 "id": "401921067",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920861": {
 "h": "Marshall",
@@ -36150,16 +36148,16 @@
 "hs": 79.8,
 "as": 73.0,
 "v2": [
-80.45,
-74.23
+80.28,
+74.05
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -6.5,
+"lt": 153.5,
 "sp": "CBB",
 "id": "401920861",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925015": {
 "h": "Lamar",
@@ -36168,16 +36166,16 @@
 "hs": 78.8,
 "as": 68.1,
 "v2": [
-79.59,
-69.16
+79.52,
+69.04
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -13.5,
+"lt": 153.5,
 "sp": "CBB",
 "id": "401925015",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917970": {
 "h": "Abilene Christian",
@@ -36186,70 +36184,70 @@
 "hs": 74.0,
 "as": 76.0,
 "v2": [
-73.32,
-75.05
+73.24,
+74.95
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -2.5,
+"lt": 146.0,
 "sp": "CBB",
 "id": "401917970",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917381": {
 "h": "Cal State Fullerton",
 "a": "Long Beach State",
 "d": "2026-12-05",
-"hs": 83.5,
+"hs": 83.4,
 "as": 75.5,
 "v2": [
-82.49,
-74.12
+82.39,
+74.01
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -9.0,
+"lt": 158.0,
 "sp": "CBB",
 "id": "401917381",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401912234": {
 "h": "UAlbany",
 "a": "Army",
 "d": "2026-12-05",
-"hs": 72.6,
+"hs": 72.7,
 "as": 70.3,
 "v2": [
-71.65,
-68.54
+71.59,
+68.48
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -3.5,
+"lt": 140.5,
 "sp": "CBB",
 "id": "401912234",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909557": {
 "h": "Boston College",
 "a": "UMass Lowell",
 "d": "2026-12-05",
-"hs": 75.3,
-"as": 63.8,
+"hs": 75.4,
+"as": 63.9,
 "v2": [
-73.44,
-60.35
+73.38,
+60.22
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -17.5,
+"lt": 133.5,
 "sp": "CBB",
 "id": "401909557",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919035": {
 "h": "Wichita State",
@@ -36258,16 +36256,16 @@
 "hs": 82.5,
 "as": 77.4,
 "v2": [
-82.33,
-77.33
+82.28,
+77.19
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -5.5,
+"lt": 160.0,
 "sp": "CBB",
 "id": "401919035",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909547": {
 "h": "Cincinnati",
@@ -36276,16 +36274,16 @@
 "hs": 78.6,
 "as": 71.6,
 "v2": [
-76.72,
-70.75
+76.61,
+70.62
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -5.0,
+"lt": 152.5,
 "sp": "CBB",
 "id": "401909547",
 "k": "2026-12-06T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909777": {
 "h": "Iowa State",
@@ -36294,34 +36292,34 @@
 "hs": 75.0,
 "as": 66.2,
 "v2": [
-74.26,
-65.37
+74.14,
+65.3
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": -6.5,
 "lt": 141.5,
 "sp": "CBB",
 "id": "401909777",
 "k": "2026-12-06T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911350": {
 "h": "Grand Canyon",
 "a": "Santa Clara",
 "d": "2026-12-05",
-"hs": 84.2,
-"as": 78.0,
+"hs": 84.1,
+"as": 78.1,
 "v2": [
-85.19,
-79.03
+85.07,
+78.82
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -7.5,
+"lt": 165.0,
 "sp": "CBB",
 "id": "401911350",
 "k": "2026-12-06T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401913424": {
 "h": "Northern Arizona",
@@ -36330,124 +36328,124 @@
 "hs": 67.7,
 "as": 77.0,
 "v2": [
-67.24,
-74.91
+67.17,
+74.83
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 7.5,
+"lt": 142.0,
 "sp": "CBB",
 "id": "401913424",
 "k": "2026-12-06T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917559": {
 "h": "Pepperdine",
 "a": "Florida Gulf Coast",
 "d": "2026-12-05",
-"hs": 79.4,
+"hs": 79.3,
 "as": 75.9,
 "v2": [
-78.71,
-73.31
+78.56,
+73.19
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -8.5,
+"lt": 149.5,
 "sp": "CBB",
 "id": "401917559",
 "k": "2026-12-06T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920763": {
 "h": "Belmont",
 "a": "Middle Tennessee",
 "d": "2026-12-05",
 "hs": 76.7,
-"as": 70.3,
+"as": 70.2,
 "v2": [
-74.23,
-69.01
+74.15,
+68.94
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -6.0,
+"lt": 142.0,
 "sp": "CBB",
 "id": "401920763",
 "k": "2026-12-06T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401929290": {
 "h": "Howard",
 "a": "Hampton",
 "d": "2026-12-05",
 "hs": 74.4,
-"as": 65.3,
+"as": 65.4,
 "v2": [
-71.91,
-63.81
+71.8,
+63.69
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -7.5,
+"lt": 134.5,
 "sp": "CBB",
 "id": "401929290",
 "k": "2026-12-06T01:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401913425": {
 "h": "Southern Utah",
 "a": "Weber State",
 "d": "2026-12-05",
-"hs": 81.5,
+"hs": 81.6,
 "as": 79.2,
 "v2": [
-81.7,
-79.37
+81.59,
+79.26
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -3.0,
+"lt": 162.0,
 "sp": "CBB",
 "id": "401913425",
 "k": "2026-12-06T01:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401929193": {
 "h": "Oregon State",
 "a": "Southern Miss",
 "d": "2026-12-05",
-"hs": 90.6,
-"as": 71.7,
+"hs": 90.7,
+"as": 71.8,
 "v2": [
-90.35,
-71.37
+90.3,
+71.3
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -17.0,
+"lt": 159.0,
 "sp": "CBB",
 "id": "401929193",
 "k": "2026-12-06T01:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911474": {
 "h": "San Jos\u00e9 State",
 "a": "Seattle U",
 "d": "2026-12-05",
 "hs": 72.7,
-"as": 76.1,
+"as": 76.2,
 "v2": [
-71.83,
-74.93
+71.74,
+74.77
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 2.5,
+"lt": 146.0,
 "sp": "CBB",
 "id": "401911474",
 "k": "2026-12-06T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401913423": {
 "h": "Utah Tech",
@@ -36456,34 +36454,34 @@
 "hs": 77.8,
 "as": 75.7,
 "v2": [
-78.15,
-75.6
+78.03,
+75.47
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -2.5,
+"lt": 152.5,
 "sp": "CBB",
 "id": "401913423",
 "k": "2026-12-06T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917380": {
 "h": "UC Santa Barbara",
 "a": "Cal Poly",
 "d": "2026-12-05",
-"hs": 87.6,
+"hs": 87.5,
 "as": 75.5,
 "v2": [
-85.29,
-73.36
+85.18,
+73.25
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -12.0,
+"lt": 158.0,
 "sp": "CBB",
 "id": "401917380",
 "k": "2026-12-06T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917383": {
 "h": "UC Riverside",
@@ -36492,16 +36490,16 @@
 "hs": 74.2,
 "as": 69.1,
 "v2": [
-74.01,
-69.04
+73.91,
+68.94
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -7.0,
+"lt": 144.0,
 "sp": "CBB",
 "id": "401917383",
 "k": "2026-12-06T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909765": {
 "h": "Colorado",
@@ -36510,150 +36508,143 @@
 "hs": 77.6,
 "as": 74.3,
 "v2": [
-76.41,
-72.17
+76.28,
+72.07
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -4.5,
+"lt": 150.0,
 "sp": "CBB",
 "id": "401909765",
 "k": "2026-12-06T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917384": {
 "h": "UC Irvine",
 "a": "UC San Diego",
 "d": "2026-12-05",
-"hs": 79.7,
-"as": 73.6,
+"hs": 79.8,
+"as": 73.7,
 "v2": [
-79.59,
-74.57
+79.52,
+74.49
 ],
-"model": "previous models/cbb (shadow)",
-"ln": null,
-"lt": null,
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -7.5,
+"lt": 152.5,
 "sp": "CBB",
 "id": "401917384",
 "k": "2026-12-06T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401926138": {
 "h": "UCLA",
 "a": "Gonzaga",
 "d": "2026-12-05",
-"hs": 75.0,
+"hs": 75.1,
 "as": 79.5,
 "v2": [
-74.74,
-78.83
+74.65,
+78.73
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": -1.5,
-"lt": 152.5,
+"lt": 153.5,
 "sp": "CBB",
 "id": "401926138",
 "k": "2026-12-06T04:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937096": {
 "h": "HOU",
 "a": "PHX",
 "d": "2026-12-06",
-"hs": 113.53,
-"as": 106.01,
-"src": "stack",
-"ln": null,
-"lt": null,
+"hs": 114.75,
+"as": 107.44,
+"ln": -8.5,
+"lt": 220.5,
 "sp": "NBA",
 "id": "401937096",
 "k": "2026-12-06T20:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937097": {
 "h": "UTAH",
 "a": "MIL",
 "d": "2026-12-06",
-"hs": 114.91,
-"as": 110.59,
-"src": "stack",
+"hs": 114.94,
+"as": 113.04,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937097",
 "k": "2026-12-06T22:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937099": {
 "h": "NY",
 "a": "WSH",
 "d": "2026-12-06",
-"hs": 110.16,
-"as": 103.4,
-"src": "stack",
-"ln": null,
-"lt": null,
+"hs": 113.64,
+"as": 101.25,
+"ln": -12.5,
+"lt": 215.5,
 "sp": "NBA",
 "id": "401937099",
 "k": "2026-12-06T23:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937098": {
 "h": "CLE",
 "a": "ORL",
 "d": "2026-12-06",
-"hs": 110.31,
-"as": 108.56,
-"src": "stack",
-"ln": null,
-"lt": null,
+"hs": 111.26,
+"as": 108.11,
+"ln": -3.5,
+"lt": 221.5,
 "sp": "NBA",
 "id": "401937098",
 "k": "2026-12-06T23:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937101": {
 "h": "OKC",
 "a": "LAL",
 "d": "2026-12-06",
-"hs": 111.52,
-"as": 109.49,
-"src": "stack",
-"ln": null,
-"lt": null,
+"hs": 112.8,
+"as": 109.57,
+"ln": 2.5,
+"lt": 223.5,
 "sp": "NBA",
 "id": "401937101",
 "k": "2026-12-07T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937100": {
 "h": "MIN",
 "a": "LAC",
 "d": "2026-12-06",
-"hs": 111.72,
-"as": 106.6,
-"src": "stack",
+"hs": 115.33,
+"as": 106.98,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937100",
 "k": "2026-12-07T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937102": {
 "h": "DEN",
 "a": "SAC",
 "d": "2026-12-06",
-"hs": 120.76,
-"as": 107.14,
-"src": "stack",
+"hs": 120.47,
+"as": 108.93,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937102",
 "k": "2026-12-07T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020451": {
 "h": "NYR",
@@ -36818,160 +36809,160 @@
 "hs": 78.4,
 "as": 64.2,
 "v2": [
-76.97,
-63.64
+76.83,
+63.51
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921822",
 "k": "2026-12-06T17:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921881": {
 "h": "Ohio State",
 "a": "Maryland",
 "d": "2026-12-06",
 "hs": 82.8,
-"as": 74.6,
+"as": 74.7,
 "v2": [
-81.23,
-72.5
+81.13,
+72.39
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921881",
 "k": "2026-12-06T17:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401906776": {
 "h": "Florida",
 "a": "Vermont",
 "d": "2026-12-06",
-"hs": 92.7,
-"as": 58.7,
+"hs": 92.5,
+"as": 58.6,
 "v2": [
-87.14,
-56.12
+86.98,
+56.01
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401906776",
 "k": "2026-12-06T17:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401924766": {
 "h": "Merrimack",
 "a": "Fairfield",
 "d": "2026-12-06",
-"hs": 67.1,
-"as": 62.2,
+"hs": 67.6,
+"as": 62.7,
 "v2": [
-65.71,
-61.19
+66.4,
+61.9
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401924766",
 "k": "2026-12-06T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401923396": {
 "h": "Indiana State",
 "a": "Southern Indiana",
 "d": "2026-12-06",
-"hs": 78.0,
+"hs": 77.9,
 "as": 67.4,
 "v2": [
-77.76,
-66.98
+77.62,
+66.84
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401923396",
 "k": "2026-12-06T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921194": {
 "h": "Iona",
 "a": "Marist",
 "d": "2026-12-06",
-"hs": 66.3,
-"as": 63.1,
+"hs": 66.6,
+"as": 62.4,
 "v2": [
-66.45,
-63.16
+66.87,
+62.54
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921194",
 "k": "2026-12-06T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920282": {
 "h": "Canisius",
 "a": "Mount St. Mary's",
 "d": "2026-12-06",
-"hs": 68.4,
-"as": 71.5,
+"hs": 67.6,
+"as": 71.1,
 "v2": [
-68.26,
-71.22
+67.22,
+70.64
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920282",
 "k": "2026-12-06T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401918078": {
 "h": "Clemson",
 "a": "Le Moyne",
 "d": "2026-12-06",
-"hs": 85.8,
-"as": 61.7,
+"hs": 85.7,
+"as": 61.6,
 "v2": [
-84.29,
-60.37
+84.2,
+60.28
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401918078",
 "k": "2026-12-06T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401912217": {
 "h": "UCF",
 "a": "American University",
 "d": "2026-12-06",
 "hs": 84.9,
-"as": 72.3,
+"as": 72.4,
 "v2": [
-82.75,
-68.41
+82.65,
+68.31
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401912217",
 "k": "2026-12-06T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909732": {
 "h": "Massachusetts",
@@ -36980,16 +36971,16 @@
 "hs": 68.7,
 "as": 78.9,
 "v2": [
-68.24,
-78.83
+68.07,
+78.72
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401909732",
 "k": "2026-12-06T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920749": {
 "h": "Northeastern",
@@ -36998,16 +36989,16 @@
 "hs": 73.9,
 "as": 75.8,
 "v2": [
-73.58,
-74.86
+73.45,
+74.75
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920749",
 "k": "2026-12-06T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925823": {
 "h": "Charlotte",
@@ -37016,16 +37007,16 @@
 "hs": 80.3,
 "as": 67.8,
 "v2": [
-78.94,
-67.64
+78.89,
+67.52
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401925823",
 "k": "2026-12-06T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925776": {
 "h": "Charleston",
@@ -37034,70 +37025,70 @@
 "hs": 70.7,
 "as": 73.3,
 "v2": [
-71.35,
-73.07
+71.28,
+72.95
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401925776",
 "k": "2026-12-06T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401924878": {
 "h": "Saint Peter's",
 "a": "Sacred Heart",
 "d": "2026-12-06",
-"hs": 71.6,
-"as": 71.0,
+"hs": 70.1,
+"as": 70.3,
 "v2": [
-70.61,
-70.16
+69.21,
+69.55
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401924878",
 "k": "2026-12-06T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401924860": {
 "h": "Quinnipiac",
 "a": "Siena",
 "d": "2026-12-06",
-"hs": 78.3,
-"as": 79.3,
+"hs": 79.5,
+"as": 80.6,
 "v2": [
-79.8,
-80.81
+81.58,
+82.53
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401924860",
 "k": "2026-12-06T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401924846": {
 "h": "Niagara",
 "a": "Rider",
 "d": "2026-12-06",
-"hs": 75.7,
-"as": 69.4,
+"hs": 74.8,
+"as": 69.0,
 "v2": [
-74.64,
-68.62
+73.65,
+67.99
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401924846",
 "k": "2026-12-06T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919009": {
 "h": "Tulane",
@@ -37106,178 +37097,178 @@
 "hs": 73.7,
 "as": 64.8,
 "v2": [
-72.64,
-63.35
+72.57,
+63.21
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401919009",
 "k": "2026-12-06T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911340": {
 "h": "Air Force",
 "a": "Navy",
 "d": "2026-12-06",
-"hs": 74.2,
+"hs": 74.1,
 "as": 71.5,
 "v2": [
-74.29,
-70.11
+74.18,
+70.0
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911340",
 "k": "2026-12-06T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911257": {
 "h": "Saint Louis",
 "a": "Southeast Missouri State",
 "d": "2026-12-06",
 "hs": 94.8,
-"as": 68.2,
+"as": 68.1,
 "v2": [
-92.46,
-67.0
+92.34,
+66.86
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911257",
 "k": "2026-12-06T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401902284": {
 "h": "North Carolina",
 "a": "Butler",
 "d": "2026-12-06",
 "hs": 82.7,
-"as": 73.7,
+"as": 73.6,
 "v2": [
-81.04,
-72.39
+80.85,
+72.22
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401902284",
 "k": "2026-12-06T20:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401929382": {
 "h": "Arkansas State",
 "a": "Little Rock",
 "d": "2026-12-06",
-"hs": 90.0,
-"as": 78.2,
+"hs": 90.1,
+"as": 78.1,
 "v2": [
-89.33,
-78.97
+89.21,
+78.84
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401929382",
 "k": "2026-12-06T20:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911315": {
 "h": "Central Connecticut",
 "a": "Brown",
 "d": "2026-12-06",
-"hs": 65.6,
-"as": 68.9,
+"hs": 65.3,
+"as": 68.8,
 "v2": [
-65.51,
-68.28
+65.1,
+68.11
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911315",
 "k": "2026-12-06T20:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401929364": {
 "h": "Washington State",
 "a": "North Dakota State",
 "d": "2026-12-06",
-"hs": 81.6,
-"as": 73.0,
+"hs": 81.7,
+"as": 73.1,
 "v2": [
-79.28,
-70.8
+79.23,
+70.74
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401929364",
 "k": "2026-12-06T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401926785": {
 "h": "Jacksonville State",
 "a": "Louisiana Tech",
 "d": "2026-12-06",
-"hs": 69.9,
+"hs": 69.8,
 "as": 67.7,
 "v2": [
-69.3,
-66.45
+69.2,
+66.36
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401926785",
 "k": "2026-12-06T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925833": {
 "h": "North Texas",
 "a": "Mississippi Valley State",
 "d": "2026-12-06",
-"hs": 80.4,
-"as": 57.6,
+"hs": 80.7,
+"as": 56.9,
 "v2": [
-80.58,
-59.11
+80.91,
+58.37
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401925833",
 "k": "2026-12-06T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920800": {
 "h": "Auburn",
 "a": "Eastern Kentucky",
 "d": "2026-12-06",
-"hs": 91.8,
+"hs": 91.7,
 "as": 61.0,
 "v2": [
-89.1,
-59.48
+88.99,
+59.37
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920800",
 "k": "2026-12-06T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920812": {
 "h": "Texas A&M",
@@ -37286,88 +37277,88 @@
 "hs": 105.7,
 "as": 58.4,
 "v2": [
-104.77,
-59.36
+104.62,
+59.2
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920812",
 "k": "2026-12-06T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920311": {
 "h": "Georgia Tech",
 "a": "Murray State",
 "d": "2026-12-06",
-"hs": 77.1,
-"as": 85.8,
+"hs": 77.2,
+"as": 85.9,
 "v2": [
-78.35,
-85.51
+78.3,
+85.33
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920311",
 "k": "2026-12-06T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917561": {
 "h": "Stanford",
 "a": "Pacific",
 "d": "2026-12-06",
-"hs": 73.6,
-"as": 62.8,
+"hs": 73.7,
+"as": 62.7,
 "v2": [
-70.8,
-61.23
+70.74,
+61.02
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401917561",
 "k": "2026-12-06T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401922050": {
 "h": "James Madison",
 "a": "Longwood",
 "d": "2026-12-06",
-"hs": 82.4,
-"as": 72.8,
+"hs": 82.3,
+"as": 72.7,
 "v2": [
-83.55,
-73.13
+83.41,
+73.0
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401922050",
 "k": "2026-12-06T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909791": {
 "h": "Missouri",
 "a": "Kansas",
 "d": "2026-12-06",
-"hs": 73.5,
+"hs": 73.4,
 "as": 80.6,
 "v2": [
-72.45,
-78.36
+72.32,
+78.22
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401909791",
 "k": "2026-12-06T22:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925868": {
 "h": "Missouri State",
@@ -37376,34 +37367,34 @@
 "hs": 67.8,
 "as": 75.4,
 "v2": [
-66.88,
-74.11
+66.77,
+74.08
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401925868",
 "k": "2026-12-07T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401906855": {
 "h": "Tennessee",
 "a": "NC State",
 "d": "2026-12-06",
 "hs": 76.8,
-"as": 70.8,
+"as": 70.9,
 "v2": [
-74.83,
-69.4
+74.74,
+69.31
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401906855",
 "k": "2026-12-07T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401918059": {
 "h": "California",
@@ -37412,72 +37403,68 @@
 "hs": 69.9,
 "as": 82.5,
 "v2": [
-69.17,
-80.43
+69.05,
+80.31
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401918059",
 "k": "2026-12-07T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937103": {
 "h": "IND",
 "a": "MIA",
 "d": "2026-12-07",
-"hs": 114.05,
-"as": 116.17,
-"src": "stack",
+"hs": 115.39,
+"as": 117.87,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937103",
 "k": "2026-12-08T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937104": {
 "h": "TOR",
 "a": "CHA",
 "d": "2026-12-07",
-"hs": 101.3,
-"as": 102.58,
-"src": "stack",
+"hs": 106.52,
+"as": 101.41,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937104",
 "k": "2026-12-08T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937106": {
 "h": "NO",
 "a": "GS",
 "d": "2026-12-07",
-"hs": 111.58,
-"as": 113.59,
-"src": "stack",
+"hs": 113.04,
+"as": 115.17,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937106",
 "k": "2026-12-08T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937105": {
 "h": "CHI",
 "a": "BKN",
 "d": "2026-12-07",
-"hs": 115.8,
-"as": 114.05,
-"src": "stack",
+"hs": 118.53,
+"as": 113.52,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937105",
 "k": "2026-12-08T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_MIN_NE": {
 "h": "NE",
@@ -37490,7 +37477,7 @@
 "sp": "NFL",
 "id": "2026_14_MIN_NE",
 "k": "2026-12-11T01:15:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_TB_BAL": {
 "h": "BAL",
@@ -37503,7 +37490,7 @@
 "sp": "NFL",
 "id": "2026_14_TB_BAL",
 "k": "2026-12-13T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_NO_CAR": {
 "h": "CAR",
@@ -37516,7 +37503,7 @@
 "sp": "NFL",
 "id": "2026_14_NO_CAR",
 "k": "2026-12-13T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_ATL_CLE": {
 "h": "CLE",
@@ -37529,7 +37516,7 @@
 "sp": "NFL",
 "id": "2026_14_ATL_CLE",
 "k": "2026-12-13T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_TEN_DET": {
 "h": "DET",
@@ -37542,7 +37529,7 @@
 "sp": "NFL",
 "id": "2026_14_TEN_DET",
 "k": "2026-12-13T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_CHI_MIA": {
 "h": "MIA",
@@ -37555,7 +37542,7 @@
 "sp": "NFL",
 "id": "2026_14_CHI_MIA",
 "k": "2026-12-13T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_DEN_NYJ": {
 "h": "NYJ",
@@ -37568,7 +37555,7 @@
 "sp": "NFL",
 "id": "2026_14_DEN_NYJ",
 "k": "2026-12-13T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_IND_PHI": {
 "h": "PHI",
@@ -37581,7 +37568,7 @@
 "sp": "NFL",
 "id": "2026_14_IND_PHI",
 "k": "2026-12-13T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_HOU_WAS": {
 "h": "WAS",
@@ -37594,7 +37581,7 @@
 "sp": "NFL",
 "id": "2026_14_HOU_WAS",
 "k": "2026-12-13T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_LAC_LV": {
 "h": "LV",
@@ -37607,7 +37594,7 @@
 "sp": "NFL",
 "id": "2026_14_LAC_LV",
 "k": "2026-12-13T21:05:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_KC_CIN": {
 "h": "CIN",
@@ -37620,7 +37607,7 @@
 "sp": "NFL",
 "id": "2026_14_KC_CIN",
 "k": "2026-12-13T18:00:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_NYG_SEA": {
 "h": "SEA",
@@ -37633,7 +37620,7 @@
 "sp": "NFL",
 "id": "2026_14_NYG_SEA",
 "k": "2026-12-13T21:25:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_LA_SF": {
 "h": "SF",
@@ -37646,7 +37633,7 @@
 "sp": "NFL",
 "id": "2026_14_LA_SF",
 "k": "2026-12-13T21:25:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_BUF_GB": {
 "h": "GB",
@@ -37659,7 +37646,7 @@
 "sp": "NFL",
 "id": "2026_14_BUF_GB",
 "k": "2026-12-14T01:20:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NFL|2026_14_PIT_JAX": {
 "h": "JAX",
@@ -37672,7 +37659,7 @@
 "sp": "NFL",
 "id": "2026_14_PIT_JAX",
 "k": "2026-12-15T01:15:00+00:00",
-"made": "2026-12-05 05:16 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020460": {
 "h": "NYI",
@@ -37733,88 +37720,88 @@
 "hs": 75.5,
 "as": 71.4,
 "v2": [
-73.62,
-68.66
+73.51,
+68.54
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921882",
 "k": "2026-12-08T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921188": {
 "h": "Lafayette",
 "a": "Pennsylvania",
 "d": "2026-12-07",
-"hs": 73.0,
-"as": 78.8,
+"hs": 73.2,
+"as": 79.3,
 "v2": [
-72.68,
-78.98
+72.64,
+79.25
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921188",
 "k": "2026-12-08T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920986": {
 "h": "Lamar",
 "a": "East Texas A&M",
 "d": "2026-12-07",
-"hs": 81.3,
+"hs": 81.2,
 "as": 69.9,
 "v2": [
-82.49,
-69.96
+82.34,
+69.89
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920986",
 "k": "2026-12-08T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920821": {
 "h": "SE Louisiana",
 "a": "Houston Christian",
 "d": "2026-12-07",
-"hs": 70.9,
-"as": 71.4,
+"hs": 70.8,
+"as": 71.3,
 "v2": [
-70.53,
-69.94
+70.44,
+69.85
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920821",
 "k": "2026-12-08T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920871": {
 "h": "Seton Hall",
 "a": "NJIT",
 "d": "2026-12-07",
-"hs": 82.1,
-"as": 54.2,
+"hs": 81.7,
+"as": 53.6,
 "v2": [
-81.6,
-54.33
+81.09,
+53.7
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920871",
 "k": "2026-12-08T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919832": {
 "h": "Coppin State",
@@ -37823,34 +37810,34 @@
 "hs": 65.3,
 "as": 65.9,
 "v2": [
-66.27,
-65.43
+66.11,
+65.28
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401919832",
 "k": "2026-12-08T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911205": {
 "h": "Fordham",
 "a": "Fairleigh Dickinson",
 "d": "2026-12-07",
 "hs": 77.0,
-"as": 61.7,
+"as": 62.1,
 "v2": [
-77.59,
-61.52
+77.66,
+61.9
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911205",
 "k": "2026-12-08T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401906796": {
 "h": "Mississippi State",
@@ -37859,16 +37846,16 @@
 "hs": 86.0,
 "as": 62.7,
 "v2": [
-85.4,
-61.95
+85.23,
+61.79
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401906796",
 "k": "2026-12-08T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920204": {
 "h": "VCU",
@@ -37877,70 +37864,70 @@
 "hs": 89.4,
 "as": 59.4,
 "v2": [
-87.18,
-58.12
+87.04,
+57.97
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920204",
 "k": "2026-12-08T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917562": {
 "h": "Loyola Marymount",
 "a": "Florida Gulf Coast",
 "d": "2026-12-07",
-"hs": 80.0,
-"as": 72.7,
+"hs": 78.8,
+"as": 72.1,
 "v2": [
-79.94,
-71.55
+78.52,
+70.96
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401917562",
 "k": "2026-12-08T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401924994": {
 "h": "McNeese",
 "a": "Incarnate Word",
 "d": "2026-12-07",
-"hs": 82.7,
+"hs": 82.8,
 "as": 64.4,
 "v2": [
-81.54,
-64.5
+81.49,
+64.4
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401924994",
 "k": "2026-12-08T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925052": {
 "h": "LSU New Orleans",
 "a": "Texas A&M-Corpus Christi",
 "d": "2026-12-07",
 "hs": 72.2,
-"as": 75.3,
+"as": 75.4,
 "v2": [
-72.15,
-74.6
+72.07,
+74.51
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401925052",
 "k": "2026-12-08T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401918458": {
 "h": "Ole Miss",
@@ -37949,262 +37936,262 @@
 "hs": 90.9,
 "as": 65.7,
 "v2": [
-90.4,
-67.1
+90.33,
+67.0
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401918458",
 "k": "2026-12-08T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401906810": {
 "h": "Oklahoma",
 "a": "Alabama State",
 "d": "2026-12-07",
 "hs": 86.9,
-"as": 60.8,
+"as": 60.7,
 "v2": [
-84.2,
-59.12
+84.04,
+58.96
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401906810",
 "k": "2026-12-08T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020464": {
 "h": "BOS",
 "a": "DET",
 "d": "2026-12-05",
-"hs": 3.284,
-"as": 2.944,
+"hs": 3.302,
+"as": 2.95,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020464",
 "k": "2026-12-05T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020472": {
 "h": "VGK",
 "a": "WPG",
 "d": "2026-12-05",
-"hs": 3.204,
-"as": 2.899,
+"hs": 3.219,
+"as": 2.907,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020472",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020473": {
 "h": "MIN",
 "a": "PHI",
 "d": "2026-12-05",
-"hs": 3.165,
-"as": 2.673,
+"hs": 3.182,
+"as": 2.678,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020473",
 "k": "2026-12-06T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020470": {
 "h": "NYR",
 "a": "COL",
 "d": "2026-12-05",
-"hs": 2.947,
-"as": 3.259,
+"hs": 2.962,
+"as": 3.267,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020470",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020467": {
 "h": "PIT",
 "a": "NJD",
 "d": "2026-12-05",
-"hs": 3.003,
-"as": 3.186,
+"hs": 3.021,
+"as": 3.193,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020467",
 "k": "2026-12-05T20:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020469": {
 "h": "OTT",
 "a": "TBL",
 "d": "2026-12-05",
-"hs": 3.015,
-"as": 2.974,
+"hs": 3.03,
+"as": 2.981,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020469",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020474": {
 "h": "LAK",
 "a": "UTA",
 "d": "2026-12-05",
-"hs": 2.861,
-"as": 3.061,
+"hs": 2.875,
+"as": 3.069,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020474",
 "k": "2026-12-06T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020471": {
 "h": "CAR",
 "a": "TOR",
 "d": "2026-12-05",
-"hs": 3.726,
-"as": 2.698,
+"hs": 3.746,
+"as": 2.705,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020471",
 "k": "2026-12-06T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020465": {
 "h": "MTL",
 "a": "FLA",
 "d": "2026-12-05",
-"hs": 3.139,
-"as": 3.107,
+"hs": 3.155,
+"as": 3.113,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020465",
 "k": "2026-12-05T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020466": {
 "h": "NSH",
 "a": "CBJ",
 "d": "2026-12-05",
-"hs": 3.192,
-"as": 3.059,
+"hs": 3.208,
+"as": 3.068,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020466",
 "k": "2026-12-05T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020475": {
 "h": "VAN",
 "a": "DAL",
 "d": "2026-12-05",
-"hs": 2.53,
-"as": 3.501,
+"hs": 2.557,
+"as": 3.472,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020475",
 "k": "2026-12-06T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020468": {
 "h": "CGY",
 "a": "WSH",
 "d": "2026-12-05",
-"hs": 2.945,
-"as": 3.448,
+"hs": 2.961,
+"as": 3.458,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020468",
 "k": "2026-12-05T20:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921090": {
 "h": "UMBC",
 "a": "Bucknell",
 "d": "2026-12-08",
-"hs": 75.5,
+"hs": 75.4,
 "as": 70.8,
 "v2": [
-75.27,
-69.77
+75.13,
+69.71
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921090",
 "k": "2026-12-08T23:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401906764": {
 "h": "Houston",
 "a": "Alabama",
 "d": "2026-12-08",
-"hs": 86.9,
+"hs": 87.0,
 "as": 74.8,
 "v2": [
-83.82,
-71.09
+83.71,
+70.99
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401906764",
 "k": "2026-12-08T23:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920684": {
 "h": "St. John's",
 "a": "Wagner",
 "d": "2026-12-08",
-"hs": 91.5,
-"as": 52.7,
+"hs": 91.2,
+"as": 51.8,
 "v2": [
-90.41,
-53.16
+90.3,
+52.72
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920684",
 "k": "2026-12-08T23:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921012": {
 "h": "Kansas City",
 "a": "Denver",
 "d": "2026-12-08",
-"hs": 73.5,
+"hs": 73.4,
 "as": 74.4,
 "v2": [
-71.59,
-73.67
+71.48,
+73.51
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921012",
 "k": "2026-12-08T23:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920431": {
 "h": "Virginia",
@@ -38213,106 +38200,106 @@
 "hs": 90.7,
 "as": 63.6,
 "v2": [
-89.29,
-63.06
+89.11,
+62.86
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920431",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921883": {
 "h": "Minnesota",
 "a": "Illinois",
 "d": "2026-12-08",
-"hs": 71.3,
-"as": 87.2,
+"hs": 70.7,
+"as": 87.4,
 "v2": [
-72.01,
-86.1
+71.5,
+86.35
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921883",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920688": {
 "h": "UConn",
 "a": "Mississippi Valley State",
 "d": "2026-12-08",
-"hs": 93.2,
-"as": 50.2,
+"hs": 92.6,
+"as": 50.5,
 "v2": [
-91.5,
-50.33
+90.45,
+50.37
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920688",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925815": {
 "h": "Monmouth",
 "a": "La Salle",
 "d": "2026-12-08",
-"hs": 76.6,
+"hs": 76.5,
 "as": 72.5,
 "v2": [
-77.31,
-72.83
+77.16,
+72.73
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401925815",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401927371": {
 "h": "Ball State",
 "a": "Evansville",
 "d": "2026-12-08",
-"hs": 69.7,
+"hs": 69.6,
 "as": 67.8,
 "v2": [
-69.0,
-66.73
+68.92,
+66.63
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401927371",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401926108": {
 "h": "East Tennessee State",
 "a": "Presbyterian",
 "d": "2026-12-08",
-"hs": 73.8,
-"as": 67.5,
+"hs": 73.7,
+"as": 67.4,
 "v2": [
-73.51,
-66.08
+73.38,
+65.95
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401926108",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919812": {
 "h": "Notre Dame",
@@ -38321,124 +38308,124 @@
 "hs": 88.4,
 "as": 64.5,
 "v2": [
-87.89,
-63.67
+87.78,
+63.56
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401919812",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401923318": {
 "h": "Cornell",
 "a": "UAlbany",
 "d": "2026-12-08",
 "hs": 87.3,
-"as": 72.6,
+"as": 72.5,
 "v2": [
-85.98,
-72.14
+85.92,
+71.93
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401923318",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909539": {
 "h": "Providence",
 "a": "Fairfield",
 "d": "2026-12-08",
-"hs": 81.1,
-"as": 60.5,
+"hs": 81.4,
+"as": 60.7,
 "v2": [
-80.3,
-59.69
+80.68,
+59.97
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401909539",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401924707": {
 "h": "Columbia",
 "a": "Hofstra",
 "d": "2026-12-08",
-"hs": 72.9,
+"hs": 73.3,
 "as": 66.9,
 "v2": [
-71.34,
-65.58
+71.59,
+65.27
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401924707",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909733": {
 "h": "Wake Forest",
 "a": "Hampton",
 "d": "2026-12-08",
-"hs": 80.7,
+"hs": 80.6,
 "as": 59.5,
 "v2": [
-77.19,
-57.44
+77.06,
+57.31
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401909733",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919024": {
 "h": "UAB",
 "a": "Belmont",
 "d": "2026-12-08",
 "hs": 77.9,
-"as": 76.6,
+"as": 76.7,
 "v2": [
-75.47,
-73.24
+75.44,
+73.11
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401919024",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909721": {
 "h": "Syracuse",
 "a": "Colgate",
 "d": "2026-12-08",
-"hs": 80.8,
+"hs": 80.7,
 "as": 66.8,
 "v2": [
-79.09,
-63.69
+78.98,
+63.56
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401909721",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920198": {
 "h": "Saint Joseph's",
@@ -38447,160 +38434,160 @@
 "hs": 78.5,
 "as": 69.2,
 "v2": [
-78.39,
-69.23
+78.29,
+69.18
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920198",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920980": {
 "h": "Chattanooga",
 "a": "Point",
 "d": "2026-12-08",
-"hs": 71.2,
-"as": 83.2,
+"hs": 70.7,
+"as": 83.0,
 "v2": [
-70.08,
-80.53
+69.67,
+80.4
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920980",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921269": {
 "h": "Manhattan",
 "a": "Loyola Maryland",
 "d": "2026-12-08",
-"hs": 76.0,
-"as": 70.0,
+"hs": 76.2,
+"as": 70.3,
 "v2": [
-75.51,
-69.89
+75.74,
+70.19
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921269",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920079": {
 "h": "George Mason",
 "a": "Morgan State",
 "d": "2026-12-08",
-"hs": 82.6,
-"as": 56.8,
+"hs": 82.7,
+"as": 56.9,
 "v2": [
-81.71,
-54.58
+81.58,
+54.52
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920079",
 "k": "2026-12-09T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911283": {
 "h": "Delaware State",
 "a": "Binghamton",
 "d": "2026-12-08",
-"hs": 70.3,
+"hs": 70.2,
 "as": 70.5,
 "v2": [
-70.1,
-69.62
+69.94,
+69.46
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911283",
 "k": "2026-12-09T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921806": {
 "h": "Kentucky",
 "a": "Bryant",
 "d": "2026-12-08",
-"hs": 86.8,
-"as": 60.7,
+"hs": 86.6,
+"as": 60.4,
 "v2": [
-84.4,
-59.45
+84.07,
+59.07
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921806",
 "k": "2026-12-09T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921135": {
 "h": "Texas Tech",
 "a": "Omaha",
 "d": "2026-12-08",
 "hs": 89.1,
-"as": 54.4,
+"as": 54.3,
 "v2": [
-86.89,
-55.0
+86.8,
+54.93
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921135",
 "k": "2026-12-09T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401906871": {
 "h": "Texas",
 "a": "Jackson State",
 "d": "2026-12-08",
 "hs": 96.5,
-"as": 58.7,
+"as": 58.8,
 "v2": [
-95.23,
-60.04
+95.11,
+59.9
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401906871",
 "k": "2026-12-09T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921884": {
 "h": "Penn State",
 "a": "Nebraska",
 "d": "2026-12-08",
-"hs": 71.9,
+"hs": 71.8,
 "as": 81.6,
 "v2": [
-69.68,
-79.37
+69.55,
+79.29
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921884",
 "k": "2026-12-09T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401926870": {
 "h": "South Dakota State",
@@ -38609,16 +38596,16 @@
 "hs": 79.1,
 "as": 73.8,
 "v2": [
-78.27,
-72.12
+78.17,
+72.01
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401926870",
 "k": "2026-12-09T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925110": {
 "h": "Texas State",
@@ -38627,16 +38614,16 @@
 "hs": 81.6,
 "as": 67.0,
 "v2": [
-81.04,
-65.19
+80.93,
+65.07
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401925110",
 "k": "2026-12-09T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401919052": {
 "h": "TCU",
@@ -38645,16 +38632,16 @@
 "hs": 92.7,
 "as": 60.9,
 "v2": [
-90.72,
-60.42
+90.54,
+60.25
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401919052",
 "k": "2026-12-09T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401918974": {
 "h": "SMU",
@@ -38663,52 +38650,52 @@
 "hs": 92.8,
 "as": 70.3,
 "v2": [
-90.13,
-69.01
+90.0,
+68.93
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401918974",
 "k": "2026-12-09T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401927359": {
 "h": "Bradley",
 "a": "Green Bay",
 "d": "2026-12-08",
-"hs": 70.3,
-"as": 67.5,
+"hs": 69.5,
+"as": 67.9,
 "v2": [
-69.38,
-66.2
+68.61,
+66.53
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401927359",
 "k": "2026-12-09T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401906786": {
 "h": "Duke",
 "a": "Georgia",
 "d": "2026-12-08",
-"hs": 85.7,
-"as": 71.4,
+"hs": 85.2,
+"as": 71.0,
 "v2": [
-83.61,
-71.65
+83.31,
+71.39
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401906786",
 "k": "2026-12-09T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401928815": {
 "h": "Arkansas",
@@ -38717,52 +38704,52 @@
 "hs": 90.7,
 "as": 66.5,
 "v2": [
-86.71,
-64.1
+86.59,
+64.03
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401928815",
 "k": "2026-12-09T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401922265": {
 "h": "Idaho",
 "a": "North Dakota State",
 "d": "2026-12-08",
 "hs": 78.2,
-"as": 76.4,
+"as": 76.5,
 "v2": [
-76.45,
-74.91
+76.33,
+74.81
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401922265",
 "k": "2026-12-09T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401922034": {
 "h": "Montana",
 "a": "South Dakota",
 "d": "2026-12-08",
 "hs": 77.5,
-"as": 71.8,
+"as": 71.9,
 "v2": [
-75.05,
-70.57
+74.95,
+70.52
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401922034",
 "k": "2026-12-09T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401922234": {
 "h": "Colorado State",
@@ -38771,70 +38758,70 @@
 "hs": 90.8,
 "as": 76.8,
 "v2": [
-88.72,
-75.94
+88.64,
+75.83
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401922234",
 "k": "2026-12-09T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911351": {
 "h": "Grand Canyon",
 "a": "Northwestern State",
 "d": "2026-12-08",
-"hs": 87.1,
+"hs": 87.0,
 "as": 60.8,
 "v2": [
-86.72,
-63.41
+86.6,
+63.25
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911351",
 "k": "2026-12-09T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909802": {
 "h": "Kansas State",
 "a": "IU Indianapolis",
 "d": "2026-12-08",
-"hs": 88.8,
-"as": 70.5,
+"hs": 88.1,
+"as": 70.3,
 "v2": [
-88.51,
-70.79
+87.77,
+70.4
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401909802",
 "k": "2026-12-09T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909509": {
 "h": "DePaul",
 "a": "Maine",
 "d": "2026-12-08",
-"hs": 80.2,
+"hs": 80.1,
 "as": 54.7,
 "v2": [
-80.49,
-55.24
+80.33,
+55.18
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401909509",
 "k": "2026-12-09T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921885": {
 "h": "Wisconsin",
@@ -38843,34 +38830,34 @@
 "hs": 74.9,
 "as": 72.9,
 "v2": [
-73.28,
-70.53
+73.18,
+70.42
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921885",
 "k": "2026-12-09T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917563": {
 "h": "San Diego",
 "a": "USC",
 "d": "2026-12-08",
 "hs": 70.1,
-"as": 84.9,
+"as": 85.0,
 "v2": [
-68.07,
-80.79
+67.95,
+80.68
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401917563",
 "k": "2026-12-09T02:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911475": {
 "h": "San Jos\u00e9 State",
@@ -38879,16 +38866,16 @@
 "hs": 81.0,
 "as": 72.1,
 "v2": [
-78.47,
-69.5
+78.38,
+69.38
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911475",
 "k": "2026-12-09T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921736": {
 "h": "Arizona State",
@@ -38897,166 +38884,166 @@
 "hs": 88.6,
 "as": 71.0,
 "v2": [
-86.29,
-68.5
+86.17,
+68.37
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921736",
 "k": "2026-12-09T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925924": {
 "h": "Washington",
 "a": "Southern Utah",
 "d": "2026-12-08",
 "hs": 86.3,
-"as": 64.3,
+"as": 64.4,
 "v2": [
-84.06,
-63.95
+83.97,
+63.87
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401925924",
 "k": "2026-12-09T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020479": {
 "h": "CHI",
 "a": "EDM",
 "d": "2026-12-06",
-"hs": 2.626,
-"as": 3.183,
+"hs": 2.662,
+"as": 3.199,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020479",
 "k": "2026-12-07T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020478": {
 "h": "MTL",
 "a": "OTT",
 "d": "2026-12-06",
-"hs": 2.956,
-"as": 3.135,
+"hs": 2.971,
+"as": 3.143,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020478",
 "k": "2026-12-07T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020476": {
 "h": "PIT",
 "a": "SJS",
 "d": "2026-12-06",
-"hs": 3.525,
-"as": 2.926,
+"hs": 3.488,
+"as": 2.968,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020476",
 "k": "2026-12-06T20:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020480": {
 "h": "ANA",
 "a": "WPG",
 "d": "2026-12-06",
-"hs": 3.298,
-"as": 3.19,
+"hs": 3.293,
+"as": 3.218,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020480",
 "k": "2026-12-07T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020481": {
 "h": "SEA",
 "a": "BUF",
 "d": "2026-12-06",
-"hs": 2.942,
-"as": 3.361,
+"hs": 2.997,
+"as": 3.31,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020481",
 "k": "2026-12-07T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020477": {
 "h": "STL",
 "a": "NSH",
 "d": "2026-12-06",
-"hs": 3.284,
-"as": 2.857,
+"hs": 3.309,
+"as": 2.899,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020477",
 "k": "2026-12-06T22:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401923326": {
 "h": "Sacred Heart",
 "a": "UMass Lowell",
 "d": "2026-12-09",
-"hs": 77.4,
-"as": 81.2,
+"hs": 76.9,
+"as": 79.6,
 "v2": [
-75.69,
-78.78
+75.18,
+77.28
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401923326",
 "k": "2026-12-09T16:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925951": {
 "h": "Weber State",
 "a": "Washington State",
 "d": "2026-12-09",
-"hs": 74.7,
-"as": 83.5,
+"hs": 74.8,
+"as": 83.6,
 "v2": [
-74.02,
-82.43
+73.95,
+82.41
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401925951",
 "k": "2026-12-09T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401926230": {
 "h": "Denver",
 "a": "Sam Houston",
 "d": "2026-12-09",
 "hs": 72.8,
-"as": 81.1,
+"as": 80.3,
 "v2": [
-73.63,
-79.19
+73.01,
+77.86
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401926230",
 "k": "2026-12-09T21:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921034": {
 "h": "Wofford",
@@ -39065,16 +39052,16 @@
 "hs": 86.7,
 "as": 81.2,
 "v2": [
-86.63,
-80.93
+86.51,
+80.8
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921034",
 "k": "2026-12-09T23:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909712": {
 "h": "Pittsburgh",
@@ -39083,88 +39070,88 @@
 "hs": 68.4,
 "as": 72.8,
 "v2": [
-68.39,
-71.16
+68.33,
+71.02
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401909712",
 "k": "2026-12-09T23:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921013": {
 "h": "Kansas City",
 "a": "Eastern Illinois",
 "d": "2026-12-09",
-"hs": 76.8,
+"hs": 76.7,
 "as": 67.3,
 "v2": [
-76.62,
-66.43
+76.46,
+66.32
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921013",
 "k": "2026-12-09T23:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909519": {
 "h": "Georgetown",
 "a": "Rider",
 "d": "2026-12-09",
-"hs": 89.0,
-"as": 60.3,
+"hs": 88.2,
+"as": 60.4,
 "v2": [
-87.64,
-58.82
+86.66,
+58.73
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401909519",
 "k": "2026-12-09T23:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921887": {
 "h": "Rutgers",
 "a": "Michigan",
 "d": "2026-12-09",
-"hs": 79.0,
+"hs": 79.1,
 "as": 85.6,
 "v2": [
-77.0,
-83.45
+76.93,
+83.33
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921887",
 "k": "2026-12-09T23:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401926790": {
 "h": "Georgia State",
 "a": "Kennesaw State",
 "d": "2026-12-09",
-"hs": 75.4,
+"hs": 75.5,
 "as": 77.7,
 "v2": [
-74.92,
-77.03
+74.88,
+76.9
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401926790",
 "k": "2026-12-10T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401926148": {
 "h": "SIU Edwardsville",
@@ -39173,16 +39160,16 @@
 "hs": 74.1,
 "as": 71.6,
 "v2": [
-74.58,
-71.12
+74.46,
+70.98
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401926148",
 "k": "2026-12-10T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921161": {
 "h": "North Carolina A&T",
@@ -39191,70 +39178,70 @@
 "hs": 69.6,
 "as": 76.9,
 "v2": [
-70.28,
-76.16
+70.16,
+76.04
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921161",
 "k": "2026-12-10T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920872": {
 "h": "New Haven",
 "a": "NJIT",
 "d": "2026-12-09",
 "hs": 68.2,
-"as": 61.7,
+"as": 62.3,
 "v2": [
-67.69,
-63.03
+67.58,
+63.17
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920872",
 "k": "2026-12-10T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920312": {
 "h": "Georgia Tech",
 "a": "The Citadel",
 "d": "2026-12-09",
-"hs": 84.2,
+"hs": 84.3,
 "as": 69.9,
 "v2": [
-84.47,
-69.57
+84.37,
+69.46
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920312",
 "k": "2026-12-10T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401918998": {
 "h": "South Florida",
 "a": "Jacksonville",
 "d": "2026-12-09",
 "hs": 87.3,
-"as": 67.5,
+"as": 67.6,
 "v2": [
-85.76,
-66.64
+85.72,
+66.53
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401918998",
 "k": "2026-12-10T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401918982": {
 "h": "East Carolina",
@@ -39263,34 +39250,34 @@
 "hs": 74.9,
 "as": 68.9,
 "v2": [
-76.41,
-69.61
+76.38,
+69.46
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401918982",
 "k": "2026-12-10T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911266": {
 "h": "Siena",
 "a": "St. Bonaventure",
 "d": "2026-12-09",
-"hs": 76.9,
-"as": 80.0,
+"hs": 77.2,
+"as": 80.3,
 "v2": [
-77.01,
-81.09
+77.48,
+81.61
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911266",
 "k": "2026-12-10T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911214": {
 "h": "George Washington",
@@ -39299,16 +39286,16 @@
 "hs": 79.3,
 "as": 67.6,
 "v2": [
-79.03,
-66.43
+78.95,
+66.34
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911214",
 "k": "2026-12-10T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911047": {
 "h": "Central Michigan",
@@ -39317,16 +39304,16 @@
 "hs": 76.8,
 "as": 76.2,
 "v2": [
-76.06,
-74.53
+75.97,
+74.42
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911047",
 "k": "2026-12-10T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911045": {
 "h": "Toledo",
@@ -39335,16 +39322,16 @@
 "hs": 74.9,
 "as": 70.0,
 "v2": [
-73.66,
-69.4
+73.56,
+69.3
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911045",
 "k": "2026-12-10T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911044": {
 "h": "Massachusetts",
@@ -39353,16 +39340,16 @@
 "hs": 73.2,
 "as": 70.9,
 "v2": [
-71.49,
-70.88
+71.4,
+70.79
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911044",
 "k": "2026-12-10T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909548": {
 "h": "Xavier",
@@ -39371,16 +39358,16 @@
 "hs": 90.4,
 "as": 66.3,
 "v2": [
-87.89,
-65.21
+87.79,
+65.1
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401909548",
 "k": "2026-12-10T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401926736": {
 "h": "North Alabama",
@@ -39389,52 +39376,52 @@
 "hs": 73.1,
 "as": 76.0,
 "v2": [
-73.24,
-74.62
+73.12,
+74.51
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401926736",
 "k": "2026-12-10T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920745": {
 "h": "Davidson",
 "a": "Campbell",
 "d": "2026-12-09",
 "hs": 76.4,
-"as": 63.2,
+"as": 63.3,
 "v2": [
-74.51,
-62.4
+74.42,
+62.31
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920745",
 "k": "2026-12-10T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909530": {
 "h": "Marquette",
 "a": "New Hampshire",
 "d": "2026-12-09",
-"hs": 81.4,
-"as": 50.5,
+"hs": 81.5,
+"as": 50.7,
 "v2": [
-81.29,
-51.71
+81.15,
+51.73
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401909530",
 "k": "2026-12-10T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925090": {
 "h": "Stephen F. Austin",
@@ -39443,16 +39430,16 @@
 "hs": 77.8,
 "as": 70.4,
 "v2": [
-78.68,
-69.7
+78.59,
+69.61
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401925090",
 "k": "2026-12-10T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909755": {
 "h": "Baylor",
@@ -39461,142 +39448,142 @@
 "hs": 95.8,
 "as": 71.6,
 "v2": [
-92.54,
-69.78
+92.45,
+69.7
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401909755",
 "k": "2026-12-10T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920956": {
 "h": "Southern Illinois",
 "a": "Southeast Missouri State",
 "d": "2026-12-09",
 "hs": 83.3,
-"as": 73.4,
+"as": 73.3,
 "v2": [
-81.99,
-72.67
+81.84,
+72.57
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920956",
 "k": "2026-12-10T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401927384": {
 "h": "Murray State",
 "a": "Arkansas-Pine Bluff",
 "d": "2026-12-09",
-"hs": 97.5,
+"hs": 97.6,
 "as": 60.9,
 "v2": [
-97.79,
-62.21
+97.65,
+62.08
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401927384",
 "k": "2026-12-10T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921688": {
 "h": "Robert Morris",
 "a": "Duquesne",
 "d": "2026-12-09",
-"hs": 67.2,
+"hs": 67.1,
 "as": 74.9,
 "v2": [
-65.61,
-73.31
+65.52,
+73.22
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921688",
 "k": "2026-12-10T01:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921886": {
 "h": "Maryland",
 "a": "Michigan State",
 "d": "2026-12-09",
-"hs": 71.4,
+"hs": 71.3,
 "as": 79.6,
 "v2": [
-70.7,
-78.27
+70.57,
+78.14
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921886",
 "k": "2026-12-10T01:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401929188": {
 "h": "Gonzaga",
 "a": "Incarnate Word",
 "d": "2026-12-09",
 "hs": 97.3,
-"as": 56.4,
+"as": 56.5,
 "v2": [
-94.84,
-57.68
+94.75,
+57.65
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401929188",
 "k": "2026-12-10T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920300": {
 "h": "Fresno State",
 "a": "Cal State Northridge",
 "d": "2026-12-09",
 "hs": 83.7,
-"as": 80.9,
+"as": 80.8,
 "v2": [
-84.24,
-81.13
+84.16,
+80.99
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920300",
 "k": "2026-12-10T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909558": {
 "h": "Boston College",
 "a": "Northeastern",
 "d": "2026-12-09",
 "hs": 80.1,
-"as": 67.8,
+"as": 67.9,
 "v2": [
-78.09,
-64.77
+77.96,
+64.69
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401909558",
 "k": "2026-12-10T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920346": {
 "h": "Utah",
@@ -39605,16 +39592,16 @@
 "hs": 76.1,
 "as": 63.5,
 "v2": [
-73.64,
-60.35
+73.57,
+60.22
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920346",
 "k": "2026-12-10T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401926120": {
 "h": "Pepperdine",
@@ -39623,276 +39610,265 @@
 "hs": 79.5,
 "as": 68.5,
 "v2": [
-78.97,
-65.7
+78.78,
+65.54
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401926120",
 "k": "2026-12-10T02:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911461": {
 "h": "Nevada",
 "a": "Loyola Marymount",
 "d": "2026-12-09",
-"hs": 81.5,
-"as": 68.7,
+"hs": 80.9,
+"as": 67.5,
 "v2": [
-80.48,
-68.09
+79.79,
+66.73
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911461",
 "k": "2026-12-10T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917564": {
 "h": "Saint Mary's",
 "a": "New Mexico State",
 "d": "2026-12-09",
-"hs": 86.0,
+"hs": 85.9,
 "as": 64.3,
 "v2": [
-84.73,
-65.09
+84.59,
+64.97
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401917564",
 "k": "2026-12-10T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921743": {
 "h": "BYU",
 "a": "Utah State",
 "d": "2026-12-09",
-"hs": 84.7,
+"hs": 84.6,
 "as": 83.1,
 "v2": [
-82.29,
-81.37
+82.16,
+81.27
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921743",
 "k": "2026-12-10T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937109": {
 "h": "WSH",
 "a": "IND",
 "d": "2026-12-10",
-"hs": 110.46,
-"as": 111.17,
-"src": "stack",
+"hs": 111.67,
+"as": 113.81,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937109",
 "k": "2026-12-11T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937108": {
 "h": "ORL",
 "a": "CHI",
 "d": "2026-12-10",
-"hs": 114.94,
-"as": 108.54,
-"src": "stack",
+"hs": 114.65,
+"as": 109.22,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937108",
 "k": "2026-12-11T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937107": {
 "h": "CHA",
 "a": "NY",
 "d": "2026-12-10",
-"hs": 102.41,
-"as": 102.16,
-"src": "stack",
+"hs": 99.23,
+"as": 103.41,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937107",
 "k": "2026-12-11T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937111": {
 "h": "MIA",
 "a": "CLE",
 "d": "2026-12-10",
-"hs": 119.04,
-"as": 115.81,
-"src": "stack",
+"hs": 119.7,
+"as": 117.32,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937111",
 "k": "2026-12-11T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937110": {
 "h": "BKN",
 "a": "NO",
 "d": "2026-12-10",
-"hs": 114.5,
-"as": 111.84,
-"src": "stack",
+"hs": 115.21,
+"as": 115.1,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937110",
 "k": "2026-12-11T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937112": {
 "h": "MIL",
 "a": "TOR",
 "d": "2026-12-10",
-"hs": 109.93,
-"as": 108.83,
-"src": "stack",
+"hs": 109.34,
+"as": 113.38,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937112",
 "k": "2026-12-11T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937113": {
 "h": "PHX",
 "a": "OKC",
 "d": "2026-12-10",
-"hs": 108.16,
-"as": 111.17,
-"src": "stack",
+"hs": 108.96,
+"as": 111.84,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937113",
 "k": "2026-12-11T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937116": {
 "h": "SAC",
 "a": "MIN",
 "d": "2026-12-10",
-"hs": 106.15,
-"as": 113.43,
-"src": "stack",
+"hs": 105.42,
+"as": 117.29,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937116",
 "k": "2026-12-11T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937115": {
 "h": "LAL",
 "a": "UTAH",
 "d": "2026-12-10",
-"hs": 116.14,
-"as": 106.54,
-"src": "stack",
+"hs": 118.57,
+"as": 108.1,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937115",
 "k": "2026-12-11T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937114": {
 "h": "GS",
 "a": "DEN",
 "d": "2026-12-10",
-"hs": 110.88,
-"as": 114.48,
-"src": "stack",
+"hs": 112.7,
+"as": 113.84,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937114",
 "k": "2026-12-11T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NBA|401937117": {
 "h": "LAC",
 "a": "HOU",
 "d": "2026-12-10",
-"hs": 105.73,
-"as": 111.42,
-"src": "stack",
+"hs": 108.61,
+"as": 112.66,
 "ln": null,
 "lt": null,
 "sp": "NBA",
 "id": "401937117",
 "k": "2026-12-11T03:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020483": {
 "h": "TBL",
 "a": "CBJ",
 "d": "2026-12-07",
-"hs": 3.488,
-"as": 2.774,
+"hs": 3.507,
+"as": 2.781,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020483",
 "k": "2026-12-08T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020484": {
 "h": "NYR",
 "a": "NJD",
 "d": "2026-12-07",
-"hs": 2.878,
-"as": 3.189,
+"hs": 2.893,
+"as": 3.197,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020484",
 "k": "2026-12-08T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020482": {
 "h": "NYI",
 "a": "COL",
 "d": "2026-12-07",
-"hs": 2.87,
-"as": 3.516,
+"hs": 2.863,
+"as": 3.53,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020482",
 "k": "2026-12-07T18:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "NHL|2026020485": {
 "h": "VAN",
 "a": "WSH",
 "d": "2026-12-07",
-"hs": 2.72,
-"as": 3.754,
+"hs": 2.749,
+"as": 3.724,
 "ln": null,
 "lt": null,
 "sp": "NHL",
 "id": "2026020485",
 "k": "2026-12-08T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401917565": {
 "h": "Portland",
@@ -39901,16 +39877,16 @@
 "hs": 77.3,
 "as": 78.0,
 "v2": [
-78.66,
-78.15
+78.56,
+78.06
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401917565",
 "k": "2026-12-10T19:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401909778": {
 "h": "Iowa",
@@ -39919,34 +39895,34 @@
 "hs": 70.4,
 "as": 69.4,
 "v2": [
-69.51,
-67.5
+69.43,
+67.37
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401909778",
 "k": "2026-12-11T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911206": {
 "h": "Fordham",
 "a": "Bryant",
 "d": "2026-12-10",
-"hs": 74.8,
-"as": 62.6,
+"hs": 74.6,
+"as": 62.1,
 "v2": [
-75.11,
-62.34
+74.74,
+61.89
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911206",
 "k": "2026-12-11T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401918459": {
 "h": "Delaware",
@@ -39955,16 +39931,16 @@
 "hs": 78.1,
 "as": 77.7,
 "v2": [
-77.25,
-76.16
+77.18,
+76.1
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401918459",
 "k": "2026-12-11T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920385": {
 "h": "Virginia Tech",
@@ -39973,142 +39949,142 @@
 "hs": 85.4,
 "as": 55.5,
 "v2": [
-84.82,
-55.3
+84.65,
+55.19
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920385",
 "k": "2026-12-11T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920697": {
 "h": "Merrimack",
 "a": "Vermont",
 "d": "2026-12-10",
-"hs": 68.9,
-"as": 64.1,
+"hs": 69.0,
+"as": 64.2,
 "v2": [
-65.35,
-62.25
+65.66,
+62.54
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920697",
 "k": "2026-12-11T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920926": {
 "h": "Coppin State",
 "a": "Mount St. Mary's",
 "d": "2026-12-10",
-"hs": 67.2,
-"as": 67.8,
+"hs": 67.1,
+"as": 67.4,
 "v2": [
-68.89,
-67.48
+68.56,
+66.81
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920926",
 "k": "2026-12-11T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401924269": {
 "h": "Illinois State",
 "a": "Long Beach State",
 "d": "2026-12-10",
-"hs": 82.2,
+"hs": 82.1,
 "as": 66.8,
 "v2": [
-79.79,
-65.03
+79.67,
+64.95
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401924269",
 "k": "2026-12-11T00:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401925034": {
 "h": "McNeese",
 "a": "Southern Miss",
 "d": "2026-12-10",
-"hs": 84.6,
-"as": 70.8,
+"hs": 84.8,
+"as": 70.9,
 "v2": [
-84.1,
-70.98
+84.06,
+70.89
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401925034",
 "k": "2026-12-11T00:30:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920852": {
 "h": "St. Thomas",
 "a": "UNC Asheville",
 "d": "2026-12-10",
 "hs": 81.9,
-"as": 71.5,
+"as": 71.4,
 "v2": [
-81.13,
-70.54
+81.0,
+70.41
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920852",
 "k": "2026-12-11T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401921100": {
 "h": "Rice",
 "a": "Nicholls",
 "d": "2026-12-10",
 "hs": 80.4,
-"as": 70.8,
+"as": 70.1,
 "v2": [
-80.69,
-71.22
+80.17,
+70.14
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401921100",
 "k": "2026-12-11T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401927394": {
 "h": "Howard",
 "a": "Loyola Chicago",
 "d": "2026-12-10",
 "hs": 72.7,
-"as": 72.1,
+"as": 72.2,
 "v2": [
-71.98,
-71.82
+71.85,
+71.7
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401927394",
 "k": "2026-12-11T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401911341": {
 "h": "Austin Peay",
@@ -40117,51 +40093,487 @@
 "hs": 84.5,
 "as": 74.3,
 "v2": [
-85.97,
-76.79
+85.8,
+76.67
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401911341",
 "k": "2026-12-11T01:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401920161": {
 "h": "Idaho State",
 "a": "Cal State Fullerton",
 "d": "2026-12-10",
-"hs": 80.2,
+"hs": 80.1,
 "as": 82.0,
 "v2": [
-80.02,
-81.98
+79.9,
+81.85
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401920161",
 "k": "2026-12-11T02:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
 },
 "CBB|401918060": {
 "h": "California",
 "a": "SE Louisiana",
 "d": "2026-12-10",
 "hs": 83.3,
-"as": 61.9,
+"as": 61.8,
 "v2": [
-80.68,
-61.89
+80.56,
+61.78
 ],
-"model": "previous models/cbb (shadow)",
+"model": "previous models/cbb_tempo (shadow)",
 "ln": null,
 "lt": null,
 "sp": "CBB",
 "id": "401918060",
 "k": "2026-12-11T03:00:00Z",
-"made": "2026-12-04 13:38 UTC"
+"made": "2026-12-05 13:41 UTC"
+},
+"NHL|2026020486": {
+"h": "MTL",
+"a": "VGK",
+"d": "2026-12-08",
+"hs": 2.979,
+"as": 3.212,
+"ln": null,
+"lt": null,
+"sp": "NHL",
+"id": "2026020486",
+"k": "2026-12-09T00:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"NHL|2026020492": {
+"h": "WPG",
+"a": "PHI",
+"d": "2026-12-08",
+"hs": 3.068,
+"as": 2.89,
+"ln": null,
+"lt": null,
+"sp": "NHL",
+"id": "2026020492",
+"k": "2026-12-09T00:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"NHL|2026020495": {
+"h": "SJS",
+"a": "SEA",
+"d": "2026-12-08",
+"hs": 3.29,
+"as": 3.035,
+"ln": null,
+"lt": null,
+"sp": "NHL",
+"id": "2026020495",
+"k": "2026-12-09T03:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"NHL|2026020489": {
+"h": "PIT",
+"a": "CHI",
+"d": "2026-12-08",
+"hs": 3.441,
+"as": 2.748,
+"ln": null,
+"lt": null,
+"sp": "NHL",
+"id": "2026020489",
+"k": "2026-12-09T00:30:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"NHL|2026020494": {
+"h": "MIN",
+"a": "EDM",
+"d": "2026-12-08",
+"hs": 3.1,
+"as": 2.789,
+"ln": null,
+"lt": null,
+"sp": "NHL",
+"id": "2026020494",
+"k": "2026-12-09T01:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"NHL|2026020487": {
+"h": "OTT",
+"a": "ANA",
+"d": "2026-12-08",
+"hs": 3.444,
+"as": 2.844,
+"ln": null,
+"lt": null,
+"sp": "NHL",
+"id": "2026020487",
+"k": "2026-12-09T00:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"NHL|2026020490": {
+"h": "CAR",
+"a": "NYR",
+"d": "2026-12-08",
+"hs": 3.781,
+"as": 2.661,
+"ln": null,
+"lt": null,
+"sp": "NHL",
+"id": "2026020490",
+"k": "2026-12-09T00:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"NHL|2026020493": {
+"h": "CGY",
+"a": "NSH",
+"d": "2026-12-08",
+"hs": 3.076,
+"as": 3.054,
+"ln": null,
+"lt": null,
+"sp": "NHL",
+"id": "2026020493",
+"k": "2026-12-09T01:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"NHL|2026020488": {
+"h": "FLA",
+"a": "BOS",
+"d": "2026-12-08",
+"hs": 3.234,
+"as": 3.075,
+"ln": null,
+"lt": null,
+"sp": "NHL",
+"id": "2026020488",
+"k": "2026-12-09T00:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"NHL|2026020491": {
+"h": "STL",
+"a": "COL",
+"d": "2026-12-08",
+"hs": 3.036,
+"as": 3.232,
+"ln": null,
+"lt": null,
+"sp": "NHL",
+"id": "2026020491",
+"k": "2026-12-09T01:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401929278": {
+"h": "Drexel",
+"a": "La Salle",
+"d": "2026-12-05",
+"hs": 74.0,
+"as": 70.7,
+"v2": [
+73.28,
+70.41
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 1.5,
+"lt": 141.0,
+"sp": "CBB",
+"id": "401929278",
+"k": "2026-12-05T19:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401929279": {
+"h": "Pennsylvania",
+"a": "Temple",
+"d": "2026-12-05",
+"hs": 78.9,
+"as": 77.8,
+"v2": [
+76.83,
+76.01
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": 1.5,
+"lt": 153.0,
+"sp": "CBB",
+"id": "401929279",
+"k": "2026-12-05T21:30:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401929280": {
+"h": "Villanova",
+"a": "Saint Joseph's",
+"d": "2026-12-05",
+"hs": 78.8,
+"as": 67.2,
+"v2": [
+78.58,
+66.74
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": -10.0,
+"lt": 145.0,
+"sp": "CBB",
+"id": "401929280",
+"k": "2026-12-06T00:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401926231": {
+"h": "UTSA",
+"a": "Denver",
+"d": "2026-12-11",
+"hs": 75.1,
+"as": 75.8,
+"v2": [
+73.06,
+74.03
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": null,
+"lt": null,
+"sp": "CBB",
+"id": "401926231",
+"k": "2026-12-11T17:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401911710": {
+"h": "Western Illinois",
+"a": "Tennessee State",
+"d": "2026-12-11",
+"hs": 68.1,
+"as": 78.0,
+"v2": [
+67.84,
+77.22
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": null,
+"lt": null,
+"sp": "CBB",
+"id": "401911710",
+"k": "2026-12-12T00:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401912236": {
+"h": "Columbia",
+"a": "Army",
+"d": "2026-12-11",
+"hs": 79.5,
+"as": 64.8,
+"v2": [
+77.87,
+62.96
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": null,
+"lt": null,
+"sp": "CBB",
+"id": "401912236",
+"k": "2026-12-12T00:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401918963": {
+"h": "NC State",
+"a": "UNC Greensboro",
+"d": "2026-12-11",
+"hs": 91.4,
+"as": 65.6,
+"v2": [
+89.17,
+64.43
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": null,
+"lt": null,
+"sp": "CBB",
+"id": "401918963",
+"k": "2026-12-12T00:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401925928": {
+"h": "Northern Kentucky",
+"a": "South Carolina State",
+"d": "2026-12-11",
+"hs": 79.1,
+"as": 71.0,
+"v2": [
+80.52,
+71.63
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": null,
+"lt": null,
+"sp": "CBB",
+"id": "401925928",
+"k": "2026-12-12T00:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401927355": {
+"h": "Drake",
+"a": "North Carolina Central",
+"d": "2026-12-11",
+"hs": 78.6,
+"as": 63.3,
+"v2": [
+77.15,
+62.21
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": null,
+"lt": null,
+"sp": "CBB",
+"id": "401927355",
+"k": "2026-12-12T00:30:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401924923": {
+"h": "Colorado State",
+"a": "Wyoming",
+"d": "2026-12-11",
+"hs": 75.0,
+"as": 73.3,
+"v2": [
+73.62,
+71.97
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": null,
+"lt": null,
+"sp": "CBB",
+"id": "401924923",
+"k": "2026-12-12T01:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401906856": {
+"h": "Purdue",
+"a": "Tennessee",
+"d": "2026-12-11",
+"hs": 67.9,
+"as": 71.3,
+"v2": [
+67.0,
+69.32
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": null,
+"lt": null,
+"sp": "CBB",
+"id": "401906856",
+"k": "2026-12-12T01:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401911402": {
+"h": "Memphis",
+"a": "Grand Canyon",
+"d": "2026-12-11",
+"hs": 80.5,
+"as": 79.0,
+"v2": [
+80.8,
+78.7
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": null,
+"lt": null,
+"sp": "CBB",
+"id": "401911402",
+"k": "2026-12-12T01:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401909803": {
+"h": "Kansas State",
+"a": "Wichita State",
+"d": "2026-12-11",
+"hs": 73.3,
+"as": 80.7,
+"v2": [
+74.07,
+81.75
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": null,
+"lt": null,
+"sp": "CBB",
+"id": "401909803",
+"k": "2026-12-12T01:30:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401917566": {
+"h": "San Diego",
+"a": "Prairie View A&M",
+"d": "2026-12-11",
+"hs": 80.1,
+"as": 66.3,
+"v2": [
+79.6,
+63.36
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": null,
+"lt": null,
+"sp": "CBB",
+"id": "401917566",
+"k": "2026-12-12T02:30:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401925016": {
+"h": "Oregon State",
+"a": "Lamar",
+"d": "2026-12-11",
+"hs": 85.4,
+"as": 72.2,
+"v2": [
+85.74,
+71.61
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": null,
+"lt": null,
+"sp": "CBB",
+"id": "401925016",
+"k": "2026-12-12T02:30:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401925883": {
+"h": "San Diego State",
+"a": "Montana State",
+"d": "2026-12-11",
+"hs": 78.0,
+"as": 68.4,
+"v2": [
+78.67,
+67.55
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": null,
+"lt": null,
+"sp": "CBB",
+"id": "401925883",
+"k": "2026-12-12T03:00:00Z",
+"made": "2026-12-05 13:41 UTC"
+},
+"CBB|401927391": {
+"h": "UC Irvine",
+"a": "Northern Iowa",
+"d": "2026-12-11",
+"hs": 77.4,
+"as": 69.3,
+"v2": [
+77.49,
+69.54
+],
+"model": "previous models/cbb_tempo (shadow)",
+"ln": null,
+"lt": null,
+"sp": "CBB",
+"id": "401927391",
+"k": "2026-12-12T03:00:00Z",
+"made": "2026-12-05 13:41 UTC"
 }
 }
