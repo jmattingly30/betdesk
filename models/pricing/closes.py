@@ -21,7 +21,7 @@ Runs nightly after the games finish (worker: 04:30 Denver, tools/closes.sh); a r
 CLOSES_MIN minutes (default 40) and the rest wait for the next night."""
 import json, os, sys, gzip, time, re, unicodedata, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(f"{HERE}/../.."); APP = f"{ROOT}/app"
-sys.path.insert(0, APP); sys.path.insert(0, f"{ROOT}/models/model-b")
+sys.path.insert(0, APP); sys.path.insert(0, f"{ROOT}/models/pricing/shared")
 import op_live as O    # call(), main_lines(), props(), NAMES, GAP, LOCK (importing runs no pulls)
 import devig as DV
 

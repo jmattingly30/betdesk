@@ -6,7 +6,7 @@ import harness as H, engine as E, ctx
 pc0, cc = float(sys.argv[1]), float(sys.argv[2])
 CM = sys.argv[3].split(",") if len(sys.argv) > 3 else None
 tg = pd.read_parquet(f"{HERE}/data/teamgames_cbb.parquet")
-G = pd.read_parquet(f"{HERE}/../../cbb/data/cbb_games.parquet")[["game_id", "home", "away", "home_conference_id", "away_conference_id"]]
+G = pd.read_parquet(f"{HERE}/../../cbb_tempo/data/cbb_games.parquet")[["game_id", "home", "away", "home_conference_id", "away_conference_id"]]
 cf = pd.concat([G[["game_id", "home", "home_conference_id"]].set_axis(["game_id", "team", "c"], axis=1),
                 G[["game_id", "away", "away_conference_id"]].set_axis(["game_id", "team", "c"], axis=1)]).dropna()
 cf["team"] = cf.team.astype(int); cf["game_id"] = cf.game_id.astype(tg.game_id.dtype)

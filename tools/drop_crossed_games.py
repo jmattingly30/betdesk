@@ -64,7 +64,7 @@ def save(name, data, n):
 
 
 # files keyed {id: row}
-for sp, name in (('CBB', 'cbb_ab.json'), ('NFL', 'nfl_ab.json'), ('NBA', 'nba_ab.json'), ('CFB', 'cfb_ab.json'),
+for sp, name in (('CBB', 'cbb_game.json'), ('NFL', 'nfl_game.json'), ('NBA', 'nba_game.json'), ('CFB', 'cfb_game.json'),
                  ('CBB', 'sims_cbb.json'), ('NFL', 'sims_nfl.json'), ('NBA', 'sims_nba.json'), ('CFB', 'sims_cfb.json')):
     J = load(name)
     G = J and J.get('games')
@@ -79,8 +79,8 @@ for sp, name in (('CBB', 'cbb_ab.json'), ('NFL', 'nfl_ab.json'), ('NBA', 'nba_ab
         if moved: print(f"WARN moved {name} game {gid} {G[gid].get('a')} @ {G[gid].get('h')}: {moved} (ESPN moved the game)"); n += 1
     save(name, J, n)
 
-# model_a.json: {sports: {SP: {games: [row with id]}}}
-MA = load('model_a.json')
+# projections.json: {sports: {SP: {games: [row with id]}}}
+MA = load('projections.json')
 if MA:
     n = 0
     for sp, x in (MA.get('sports') or {}).items():
@@ -89,11 +89,11 @@ if MA:
         keep = []
         for r in rows:
             why = crossed(sp, r.get('id') if isinstance(r, dict) else None, r)
-            if why: print(f"WARN dropped model_a.json {sp} game {r.get('id')}: model row is {why} (next model run re-projects it)"); n += 1; continue
+            if why: print(f"WARN dropped projections.json {sp} game {r.get('id')}: model row is {why} (next model run re-projects it)"); n += 1; continue
             moved = redate(sp, r.get('id') if isinstance(r, dict) else None, r)
-            if moved: print(f"WARN moved model_a.json {sp} game {r.get('id')}: {moved} (ESPN moved the game)"); n += 1
+            if moved: print(f"WARN moved projections.json {sp} game {r.get('id')}: {moved} (ESPN moved the game)"); n += 1
             keep.append(r)
         x['games'] = keep
-    save('model_a.json', MA, n)
+    save('projections.json', MA, n)
 
 print(f'drop_crossed_games: {total} row(s) dropped or re-dated')

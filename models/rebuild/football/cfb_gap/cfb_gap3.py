@@ -1,7 +1,7 @@
 exec(open('cfb_gap2.py').read().split('rep("v3", v3)')[0])
 import scipy.sparse as sp
 from scipy.sparse.linalg import lsqr
-G = pd.read_parquet(f'{M}/cfb-v3/game_predictions.parquet')
+G = pd.read_parquet(f'{M}/cfb_epa_ratings/game_predictions.parquet')
 srs = {}
 for s, g in G[G.margin.notna()].groupby("season"):
     teams = pd.unique(pd.concat([g.home_id, g.away_id])); ix = {t: i for i, t in enumerate(teams)}; n = len(g)

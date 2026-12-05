@@ -7,8 +7,8 @@ the model's own simulator (no new model here):
               Model A's points per possession, possessions around Model A's pace, overtime on a tie.
   NFL         drive by drive: models/rebuild/football trace.py (same rules and tables as the tested NFL drive simulator),
               scoring odds solved so its means match Model A.
-  CFB         drive by drive: models/cfb_ab/lib.py Sim (the engine behind CFB Model A's ranges), recorded step by step.
-  TENNIS      point by point: serve-point odds, match-day form and pressure shifts from models/tennis_ab/lib.py.
+  CFB         drive by drive: models/cfb_game/lib.py Sim (the engine behind CFB Model A's ranges), recorded step by step.
+  TENNIS      point by point: serve-point odds, match-day form and pressure shifts from models/tennis_match/lib.py.
 For the four team sports a pool of games is played and the replays are drawn from it weighted to Model A's published spread
 (margin and total, from its 10th-90th ranges), so over many replays the results match Model A's win % and ranges. Tennis is
 drawn straight from the same Markov model Model A uses (no reweighting needed). Each file carries an audit block per game
@@ -52,8 +52,8 @@ def draw(H, A_, tgt, k, rng):
     return idx, audit
 
 # ---------------------------------------------------------------- basketball: possession by possession
-BB = {"NBA": dict(lib=f"{ROOT}/models/nba_ab/lib.py", reg=48, per=4, poss_sd=3.5),
-      "CBB": dict(lib=f"{ROOT}/models/cbb_ab/lib.py", reg=40, per=2, poss_sd=3.0)}
+BB = {"NBA": dict(lib=f"{ROOT}/models/nba_game/lib.py", reg=48, per=4, poss_sd=3.5),
+      "CBB": dict(lib=f"{ROOT}/models/cbb_game/lib.py", reg=40, per=2, poss_sd=3.0)}
 def basketball(sp, G, rng, NP=3000):
     cfg = BB[sp]; L = _mod(f"{sp.lower()}_ab_lib", cfg["lib"])
     grid = np.round(np.arange(0.5, 1.701, 0.005), 3); Q = np.array([np.cumsum(L._tilt(x)) for x in grid])   # outcome cdf by ppp
@@ -125,7 +125,7 @@ def nfl(G, rng, NP=800):
                      how="Drive by drive: each drive's result (touchdown, field goal, punt, turnover, return score, safety) is drawn from NFL drive tables by starting field position, with each team's scoring odds set so the average matches Model A; drive lengths and the next drive's start come from real drives. Game state counts: late in a half teams kneel, settle for field goals or chase touchdowns, and go for 2 when the score calls for it, as real NFL teams did in 2008-18. Overtime follows the current regular-season rules: 10 minutes, both teams get the ball, then sudden death, and a tie if no one wins.")
 
 def cfb(G, rng, NP=1500):
-    L = _mod("cfb_ab_lib", f"{ROOT}/models/cfb_ab/lib.py"); SIM = L.Sim(); SIM.rng = rng
+    L = _mod("cfb_game_lib", f"{ROOT}/models/cfb_game/lib.py"); SIM = L.Sim(); SIM.rng = rng
     out = {}
     for gid, g in G.items():
         A = g.get("A") or {}
@@ -148,7 +148,7 @@ def cfb(G, rng, NP=1500):
 
 # ---------------------------------------------------------------- tennis: point by point
 def tennis(M, rng, NP=300):
-    T = _mod("tennis_ab_lib", f"{ROOT}/models/tennis_ab/lib.py")
+    T = _mod("tennis_match_lib", f"{ROOT}/models/tennis_match/lib.py")
     lg, sg = (lambda p: math.log(p / (1 - p))), (lambda x: 1 / (1 + math.exp(-x)))
     R = rng.random
     def game(p, a):                         # server's point odds p, pressure shifts a -> (server won, points as '1' server / '0')
@@ -197,10 +197,10 @@ def tennis(M, rng, NP=300):
     return out, dict(unit="point", how="Point by point: each player's serve-point odds from Model A, a match-day form draw, tour pressure shifts at break, game and deuce points, tiebreak at 6-6 in every set.")
 
 # ---------------------------------------------------------------- run
-SRC = {"NBA": "nba_ab.json", "CBB": "cbb_ab.json", "NFL": "nfl_ab.json", "CFB": "cfb_ab.json", "TENNIS": "tennis_ab.json"}
+SRC = {"NBA": "nba_game.json", "CBB": "cbb_game.json", "NFL": "nfl_game.json", "CFB": "cfb_game.json", "TENNIS": "tennis_match.json"}
 def build(sp):
     f = f"{APP}/{SRC[sp]}"
-    if not os.path.exists(f) or (sp == "TENNIS" and not os.path.exists(f"{ROOT}/models/tennis_ab/lib.py")):
+    if not os.path.exists(f) or (sp == "TENNIS" and not os.path.exists(f"{ROOT}/models/tennis_match/lib.py")):
         print(sp, "skipped:", SRC[sp], "or its model code is missing"); return
     J = json.load(open(f)); rng = np.random.default_rng(int(dt.datetime.now().strftime("%Y%m%d")) * 10 + len(sp))
     if sp == "TENNIS":

@@ -7,7 +7,7 @@ def add(name, file):
         globals()[d] = globals()[d].merge(x[["game_id", name]], on="game_id", how="left")
         globals()[d][name] = globals()[d][name].fillna(globals()[d]["rm"])
 add("pk", "baseline_cfb_points.parquet"); add("kal", "frame1_cfb.parquet"); add("r0", "ridge0_cfb.parquet")
-ret = pd.read_csv(f"{M}/team-strength/data/cfb_returning.csv")
+ret = pd.read_csv(f"{M}/team_ratings/data/cfb_returning.csv")
 for d in ("fit", "te"):
     df = globals()[d]
     for side, idc in (("h", "home_id"), ("a", "away_id")):

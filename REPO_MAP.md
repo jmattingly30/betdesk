@@ -7,15 +7,15 @@ Read this instead of re-reading code. Sport-model goals and rules live in projec
 - `worker/` + `wrangler.jsonc` — Cloudflare Worker in front of the site: invite sign-in (`index.js`), one Durable Object per person for bets (`desk.js`), guest pick sheet (`picks.js`), Honcho notes (`honcho.js`). `public/account.js` is the browser side.
 - `app/` — the desk source and the exporters.
   - `bet-desk.html` (410 KB, inline JS; owned by the "Private betting app and tracker" thread). UI layer = `redesign.js`, inlined by `redesign_inline.py`. `sim.js` = Watch the sim viewer.
-  - `op_live.py` OddsPapi sweep -> `app/data/odds/*.json`. `export_slates.py` -> `game_slates.json` (games + consensus lines, every model joins to it by game id). `line_tools.py` -> `line_tools.json` (fair price, EV, middles, arbs). `export_games.py`, `export_model_a.py`, `export_nba_props.py`, `export_nfl_props.py`, `add_recent.py` (workload rule), `past_props.py`.
+  - `op_live.py` OddsPapi sweep -> `app/data/odds/*.json`. `export_slates.py` -> `game_slates.json` (games + consensus lines, every model joins to it by game id). `line_tools.py` -> `line_tools.json` (fair price, EV, middles, arbs). `export_games.py`, `export_projections.py`, `export_nba_props.py`, `export_nfl_props.py`, `add_recent.py` (workload rule), `past_props.py`.
   - `routines/*.md` — the step lists the shell scripts mirror (Claude routines used the same lists).
 - `models/` — one folder per model.
-  - Live game models (projection + old price-check tiers): `cbb_ab/`, `nfl_ab/`, `nba_ab/`, `cfb_ab/` (each: `live.py` -> `app/data/<sport>_ab.json` + `history/runs.jsonl`; `grade.py` -> `history/grade.json`). `tennis_ab/` is held.
+  - Live game models (projection + old price-check tiers): `cbb_game/`, `nfl_game/`, `nba_game/`, `cfb_game/` (each: `live.py` -> `app/data/<sport>_ab.json` + `history/runs.jsonl`; `grade.py` -> `history/grade.json`). `tennis_match/` is held.
   - Projection engines: `rebuild/basketball` (NBA stack, CBB v2 in `cbb_live/`), `rebuild/football` (NFL drive model, CFB v4 in `cfb_gap/live/`), `rebuild/hockey`, `rebuild/shadow/shadow.py` (live shadow projections).
-  - NHL team model: `nhl_sim/` (shot-state sim with rest; `live.py <scratch>` -> `app/data/nhl_sim.json` + `history/log.jsonl`, `grade.py`, `hist.py` yearly, `backtest.py`). Not on the desk yet.
-  - Shared price-check code (was Model B): `model-b/` (`devig.py`, `ml_anchor.py`, `unproven.py`, `pregame.py` = keep started games frozen).
+  - NHL team model: `nhl_game/` (shot-state sim with rest; `live.py <scratch>` -> `app/data/nhl_game.json` + `history/log.jsonl`, `grade.py`, `hist.py` yearly, `backtest.py`). Not on the desk yet.
+  - Shared price-check code (was Model B): `pricing/shared/` (`devig.py`, `ml_anchor.py`, `unproven.py`, `pregame.py` = keep started games frozen).
   - Player props: `nba-player/`, `nfl-player/`, `nhl-player/`; `injuries/scan.py` (ESPN injury feed).
-  - `grading/grade.py` (scorecard.json), `snap_games.js` / `snap_flags.js` (headless desk snapshots), `sims/build.py`, `parlay/`, `promo/`, `oddspapi/`, `team-strength/`, older `cbb/`, `cfb-v2/`, `cfb-v3/`.
+  - `grading/grade.py` (scorecard.json), `snap_games.js` / `snap_flags.js` (headless desk snapshots), `sims/build.py`, `parlay/`, `promo/`, `oddspapi/`, `team-strength/`, older `cbb/`, `cfb-v2/`, `cfb_epa_ratings/`.
 - `tools/` — `ci.sh` (step/publish/commit helpers), `morning.sh`, `pull.sh noon|night|nfl`, `cfb_v2.sh`, `check_data.py` (data check before every publish), `sync_from_project.sh` (copies the Claude project folder over the repo; repo-only changes must be re-applied after it).
 - `.github/workflows/` — `run.yml` is the shared job; `morning.yml`, `noon.yml`, `night.yml`, `nfl-sunday.yml`, `nfl-tuesday.yml`, `cfb-v2.yml` only set schedules. The `run` job in run.yml shares concurrency group `betdesk-data` (its `gate` job decides first, outside the group). `worker/schedule.js` (Cloudflare cron) starts them on time.
 - `docs/audit/`, `docs/research/` — findings from the audit and research rounds.

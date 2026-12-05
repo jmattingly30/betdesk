@@ -86,13 +86,13 @@ def build_landing():
 
 def build_landing_mlb():
     """MLB landing curve (J 2026-11-25, step 2 of moving MLB onto the desk), added to landing.json beside the others.
-    Source: models/team-strength/data/mlb_odds_games.csv, 2021-25 regular season, consensus closing no-vig home win chance and
+    Source: models/team_ratings/data/mlb_odds_games.csv, 2021-25 regular season, consensus closing no-vig home win chance and
     closing total. MLB has no closing run line in that file, so the expected home margin for each game is read off its
     closing win chance: margin = c x logit(p), c fit by least squares (2021-25 fit: about 2.4 runs per unit of log-odds), rounded to the
     half run. Totals use the closing total. Same method as the other sports from there (normal around the expected value,
     times how often each exact result happens; no ties in MLB, so margin 0 gets weight 0)."""
     import pandas as pd, numpy as np
-    g = pd.read_csv(f'{HERE}/../models/team-strength/data/mlb_odds_games.csv')
+    g = pd.read_csv(f'{HERE}/../models/team_ratings/data/mlb_odds_games.csv')
     g = g[g.status.astype(str).str.startswith('Final') & g.ph_close.between(0.05, 0.95)].copy()
     g['margin'] = g.hs - g.as_; g['total'] = g.hs + g.as_
     lg = np.log(g.ph_close / (1 - g.ph_close)); c = float((lg * g.margin).sum() / (lg * lg).sum())

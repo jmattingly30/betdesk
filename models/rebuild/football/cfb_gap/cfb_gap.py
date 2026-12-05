@@ -1,10 +1,10 @@
 import pandas as pd, numpy as np, sys
 sys.path.insert(0, "/mnt/project-files/sports-analytics/models/rebuild"); import harness as H
 M = "/mnt/project-files/sports-analytics/models"
-v = pd.read_parquet(f'{M}/cfb-v3/game_predictions.parquet'); r = pd.read_parquet(f'{M}/rebuild/football/data/ridge1p_cfb.parquet')
+v = pd.read_parquet(f'{M}/cfb_epa_ratings/game_predictions.parquet'); r = pd.read_parquet(f'{M}/rebuild/football/data/ridge1p_cfb.parquet')
 m = r.merge(v, on='game_id', suffixes=('', '_v')); m['rm'] = m.pred_h - m.pred_a; m['am'] = m.act_h - m.act_a
 m['rt'] = m.pred_h + m.pred_a; m['at'] = m.act_h + m.act_a
-R = pd.read_csv(f'{M}/cfb-v3/roster_prior.csv'); RC = ['qb_anya', 'qb_lvl', 'qb_new', 'qb_none', 'avail_skill', 'xfer_skill']
+R = pd.read_csv(f'{M}/cfb_epa_ratings/roster_prior.csv'); RC = ['qb_anya', 'qb_lvl', 'qb_new', 'qb_none', 'avail_skill', 'xfer_skill']
 for side, idc in (('h', 'home_id'), ('a', 'away_id')):
     m = m.merge(R.rename(columns={'team_id': idc, **{c: f'{c}_{side}' for c in RC}}), on=['season', idc], how='left')
 for c in RC: m[f'd_{c}'] = m[f'{c}_h'].fillna(0) - m[f'{c}_a'].fillna(0)
@@ -36,5 +36,5 @@ rep("v3 + rebuild + market + roster", run(['model_margin', 'rm', 'mk'] + D), bas
 rep("v3 + rebuild", run(['model_margin', 'rm']), base=v3)
 rep("v3 + market", run(['model_margin', 'mk']), base=v3)
 # returning production
-TS = f"{M}/team-strength/data"; ret = pd.read_csv(f"{TS}/cfb_returning.csv")
+TS = f"{M}/team_ratings/data"; ret = pd.read_csv(f"{TS}/cfb_returning.csv")
 print(ret.columns.tolist())

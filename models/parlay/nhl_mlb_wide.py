@@ -38,7 +38,7 @@ s=pd.read_parquet(f'{M}/mlb-player/data/starter_games.parquet')
 s['team']=np.where(s.home==1,s.gid.str[:3],None)
 s['SP_k']=s.K-s.k_l5; s['SP_outs']=(s.OUT+s.K)-(s.OUT+s.K).groupby(s.pitcher).transform(lambda v:v.shift().rolling(5,min_periods=2).mean())
 s['SP_hits']=(s['1B']+s['2B']+s['3B']+s.HR)-(s.bf*(s.p_1B+s.p_2B+s.p_3B+s.p_HR)); s['SP_bb']=s.BB-s.bf*s.p_BB
-g=pd.read_parquet(f'{M}/team-strength/data/mlb_games_model.parquet')[['gid','hscore','vscore','total_close','ph_close','hometeam','visteam']]
+g=pd.read_parquet(f'{M}/team_ratings/data/mlb_games_model.parquet')[['gid','hscore','vscore','total_close','ph_close','hometeam','visteam']]
 s=s.merge(g[['gid','hometeam','visteam']],on='gid'); s['team']=np.where(s.home==1,s.hometeam,s.visteam)
 T=T.merge(s[['gid','team','SP_k','SP_outs','SP_hits','SP_bb']],on=['gid','team'],how='left')   # this team's starter (pitching vs opponent)
 T=T.merge(g,on='gid',how='left'); T=T[T.total_close.notna()]

@@ -1,6 +1,6 @@
-"""Rebuild-owned copy of models/nba-team/lineup.py (2026-10-27) so this season's lineup feed can be built without
-touching the nba-team thread's files. Same method; inputs: nba-player player_games (current), possessions from the
-rebuild's teamgames_nba, RAPM from nba-team/data/rapm_by_month.parquet (read only: latest fit carries forward).
+"""Rebuild-owned copy of models/nba_lineup/lineup.py (2026-10-27) so this season's lineup feed can be built without
+touching the nba_lineup folder's files. Same method; inputs: nba-player player_games (current), possessions from the
+rebuild's teamgames_nba, RAPM from nba_lineup/data/rapm_by_month.parquet (read only: latest fit carries forward).
 Writes data/live/{player_rates,current_players,lineup_agg}.parquet. Run from models/rebuild/basketball."""
 import os, numpy as np, pandas as pd
 STATS = ['pts', 'fga', 'fta', 'fg3a', 'fg3m', 'ast', 'tov', 'oreb', 'dreb', 'stl', 'blk', 'pf']
@@ -44,8 +44,8 @@ rates = pd.DataFrame(R, columns=['r_' + s for s in STATS]); rates['min_proj'] = 
 pl = pd.concat([pl[['game_id', 'season', 'date', 'pid', 'name', 'team', 'opp', 'min', 'starter']], rates], axis=1)
 # state after the player's last game (for pricing future games)
 # RAPM (N2): latest monthly fit made on or before the game date; players never seen in a fit get 0 (league average)
-if os.path.exists('../../nba-team/data/rapm_by_month.parquet'):
-    R = pd.read_parquet('../../nba-team/data/rapm_by_month.parquet').sort_values('fit_date'); R['fit_date'] = R.fit_date.astype('datetime64[ns]')
+if os.path.exists('../../nba_lineup/data/rapm_by_month.parquet'):
+    R = pd.read_parquet('../../nba_lineup/data/rapm_by_month.parquet').sort_values('fit_date'); R['fit_date'] = R.fit_date.astype('datetime64[ns]')
     pl['_d'] = pd.to_datetime(pl.date).astype('datetime64[ns]'); pl['_i'] = np.arange(len(pl))
     j = pd.merge_asof(pl.sort_values('_d'), R.rename(columns={'fit_date': '_d'}), on='_d', by='pid', direction='backward').set_index('_i').rapm
     pl['r_rapm'] = j.reindex(np.arange(len(pl))).fillna(0.0).to_numpy(); pl = pl.drop(columns=['_d', '_i'])

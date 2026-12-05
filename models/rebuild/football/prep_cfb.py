@@ -21,7 +21,7 @@ for f in sorted(glob.glob(f"{dl}/espn_*.parquet")):
     out.append(g); print(os.path.basename(f), len(g), flush=True)
 T = pd.concat(out, ignore_index=True).rename(columns={"pos_team_id": "team"})
 T["is_home"] = (T.team == T.home_id).astype(int)
-G = pd.read_parquet(os.path.join(HERE, "../../team-strength/data/cfb_games.parquet"))
+G = pd.read_parquet(os.path.join(HERE, "../../team_ratings/data/cfb_games.parquet"))
 G = G[["game_id", "week", "season_type", "start_date", "neutral_site", "line_close", "total_close", "home_points", "away_points", "home_division", "away_division"]]
 T = T.merge(G, on="game_id", how="inner")
 T["final"] = np.where(T.is_home == 1, T.home_points, T.away_points).astype(float)

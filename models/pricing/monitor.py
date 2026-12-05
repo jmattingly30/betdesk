@@ -4,11 +4,11 @@ Sections, in the order of the three steps:
   accuracy    our projection (Model A, unblended) game by game: predicted, closing-line implied and actual team scores, so the
               page can compare model vs reality, line vs reality, both, and model vs line (J 2026-11-24 Compare toggle).
               NFL/NBA/CBB/CFB from models/*_ab/history/runs.jsonl (last pregame row; the line = the sharp-weighted market
-              number in the last row that had one), NHL from models/nhl_sim/history/log.jsonl, MLB from the graded game snapshots
+              number in the last row that had one), NHL from models/nhl_game/history/log.jsonl, MLB from the graded game snapshots
               (closing team runs = the last pregame total split by the no-vig moneyline).
   props       player stat accuracy vs actual and vs the player's own average, calibration (scorecard; prop lines are not
               graded yet: props_vs_close.json is stale since 2026-10-28)
-  challengers every other model the scorecard and model_a.json grade, beside ours
+  challengers every other model the scorecard and projections.json grade, beside ours
   price       the price check: trust table, demoted buckets, label counts (priced_bets.json), graded buckets
               (price_grades.json), and the old tiers' record for comparison (scorecard lineflags, *_ab grade.json)
   feeds       every data file's age; Odds API credits left
@@ -44,7 +44,7 @@ def finals_with_start(sp):
 
 START = {}
 def pregame(r):
-    """logged before the start (models/cbb_ab/grade.py rule; start from the schedule, else the row, else 05:00 UTC on the game date)"""
+    """logged before the start (models/cbb_game/grade.py rule; start from the schedule, else the row, else 05:00 UTC on the game date)"""
     try:
         t = dt.datetime.strptime(r['t'], '%Y-%m-%d %H:%M UTC').replace(tzinfo=dt.timezone.utc)
         if START.get(str(r['id'])): return t < START[str(r['id'])]
@@ -67,7 +67,7 @@ def last_rows(path):
 
 def accuracy():
     out = []
-    for sp, f in (('NFL', 'nfl_ab'), ('NBA', 'nba_ab'), ('CBB', 'cbb_ab'), ('CFB', 'cfb_ab')):
+    for sp, f in (('NFL', 'nfl_game'), ('NBA', 'nba_game'), ('CBB', 'cbb_game'), ('CFB', 'cfb_game')):
         try: F = finals_with_start(sp)
         except Exception as e: print(sp, 'finals failed', e); continue
         START.update({i: v[2] for i, v in F.items()})
@@ -87,7 +87,7 @@ def accuracy():
     except Exception as e:
         print('NHL finals failed', e); NF = {}
     L = {}
-    p = f"{ROOT}/models/nhl_sim/history/log.jsonl"
+    p = f"{ROOT}/models/nhl_game/history/log.jsonl"
     if os.path.exists(p):
         for ln in open(p):
             try: r = json.loads(ln)
@@ -121,9 +121,9 @@ def feeds():
 
 def main():
     SC = jl(f"{APP}/scorecard.json", {}) or {}; PB = jl(f"{APP}/priced_bets.json", {}) or {}; PG = jl(f"{APP}/price_grades.json", {}) or {}
-    T = jl(f"{HERE}/trust.json", {}) or {}; MA = jl(f"{APP}/model_a.json", {}) or {}; NS = jl(f"{APP}/nhl_sim.json", {}) or {}
+    T = jl(f"{HERE}/trust.json", {}) or {}; MA = jl(f"{APP}/projections.json", {}) or {}; NS = jl(f"{APP}/nhl_game.json", {}) or {}
     old_games = {}
-    for sp, f in (('NFL', 'nfl_ab'), ('NBA', 'nba_ab'), ('CBB', 'cbb_ab'), ('CFB', 'cfb_ab')):
+    for sp, f in (('NFL', 'nfl_game'), ('NBA', 'nba_game'), ('CBB', 'cbb_game'), ('CFB', 'cfb_game')):
         B = (jl(f"{ROOT}/models/{f}/history/grade.json", {}) or {}).get('B') or {}
         old_games[sp] = {k: v for k, v in B.items() if k.split('_')[1] in ('A', 'B') and len(k.split('_')) == 2}
     fd, credits = feeds()
@@ -131,7 +131,7 @@ def main():
     except Exception as e: print('accuracy failed', repr(e)); acc = []
     out = dict(made=NOW.strftime('%Y-%m-%d %H:%M UTC'),
                accuracy=dict(cols=['sp', 'd', 'pred_home', 'pred_away', 'line_home', 'line_away', 'act_home', 'act_away', 'ver'], rows=acc,
-                             mlb=[g for g in SC.get('games') or [] if g.get('sport') == 'MLB'], nhl_sim=NS.get('grade')),
+                             mlb=[g for g in SC.get('games') or [] if g.get('sport') == 'MLB'], nhl_game=NS.get('grade')),
                props=dict(stats=SC.get('props') or [], calib=SC.get('calib') or [], note='Projections vs actual results. Prop LINES are not graded yet (props_vs_close.json last built 2026-10-28).'),
                challengers=dict(scorecard=SC.get('games') or [], model_a=(MA.get('grade') or {}).get('sports') or {}),
                price=dict(made=PB.get('made'), counts=PB.get('counts'), demoted=PB.get('demoted'), guarded_counts=PB.get('guarded_counts'),

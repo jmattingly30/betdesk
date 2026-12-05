@@ -37,7 +37,7 @@ C={'dog 10+':B.sp<=-10,'dog 6-9.5':B.sp.between(-9.5,-6),'fav 6-9.5':B.sp.betwee
 legs=[c for c in B.columns if (c[:1]=='P' or c.startswith('G_') or c.startswith('OPP_')) and not c.endswith('_min')]
 out.append(sweep('NBA',B,legs,C,(B.date>=B.date.median()).to_numpy()))
 # ---------- MLB
-Mw=pd.read_parquet('mlb_wide.parquet'); gm=pd.read_parquet(f'{M}/team-strength/data/mlb_games_model.parquet')[['gid','temp','wind_out','wind_in','day_game','pf','ump_factor']]
+Mw=pd.read_parquet('mlb_wide.parquet'); gm=pd.read_parquet(f'{M}/team_ratings/data/mlb_games_model.parquet')[['gid','temp','wind_out','wind_in','day_game','pf','ump_factor']]
 Mw=Mw.merge(gm,on='gid',how='left'); st=pd.read_parquet(f'{M}/mlb-player/data/starter_games.parquet')[['gid','home','k_szn','days_rest']]
 Mw['home_t']=(Mw.team==Mw.hometeam).astype(int); o=st.rename(columns={'home':'sph','k_szn':'opp_sp_k','days_rest':'opp_sp_rest'}); Mw=Mw.merge(o,on='gid',how='left'); Mw=Mw[Mw.sph!=Mw.home_t]
 C={'temp <=55':Mw.temp<=55,'temp 85+':Mw.temp>=85,'wind out 10+':Mw.wind_out>=10,'wind in 10+':Mw.wind_in>=10,'day game':Mw.day_game==1,'hitter park (pf top 20%)':Mw.pf>=Mw.pf.quantile(.8),

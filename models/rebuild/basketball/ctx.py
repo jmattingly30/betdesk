@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys
 import harness as H, engine as E
 
 def lineup_block(tg, g, HL=15):
-    L = pd.read_parquet(os.environ.get("LINEUP_AGG", f"{HERE}/../../nba-team/data/lineup_agg.parquet"))
+    L = pd.read_parquet(os.environ.get("LINEUP_AGG", f"{HERE}/../../nba_lineup/data/lineup_agg.parquet"))
     def feats(suf):
         q = lambda c: L[f"r_{c}{suf}"]
         return pd.DataFrame({"pts": q("pts"), "fta": q("fta"), "s3": q("fg3a") / q("fga"), "p3": q("fg3m") / q("fg3a"),
@@ -65,9 +65,9 @@ def schedule_block(tg, g):
     return names, h, a, h, a
 
 def avail_block(tg, g):
-    """CBB: value of regulars missing (models/cbb prep_availability). Predict with continuing absences (known
+    """CBB: value of regulars missing (models/cbb_tempo prep_availability). Predict with continuing absences (known
     before the game), fit on all absences."""
-    A = pd.read_parquet(f"{HERE}/../../cbb/data/cbb_availability.parquet").drop_duplicates(["game_id", "team"])
+    A = pd.read_parquet(f"{HERE}/../../cbb_tempo/data/cbb_availability.parquet").drop_duplicates(["game_id", "team"])
     A["team"] = A.team.astype(int); AI = A.set_index(["game_id", "team"])
     def col(c, teams): return np.nan_to_num(AI[c].reindex(list(zip(g.game_id, teams.astype(int)))).values)
     def side(c, own, opp): return np.c_[col(c, own), col(c, opp)]
@@ -155,7 +155,7 @@ def load_tg(sport):
     """Team-games plus (CBB) each team's conference that season, for the conference layer."""
     tg = pd.read_parquet(f"{HERE}/data/teamgames_{sport}.parquet")
     if sport != "cbb": return tg, 0
-    G = pd.read_parquet(f"{HERE}/../../cbb/data/cbb_games.parquet")[["game_id", "home", "away", "home_conference_id", "away_conference_id"]]
+    G = pd.read_parquet(f"{HERE}/../../cbb_tempo/data/cbb_games.parquet")[["game_id", "home", "away", "home_conference_id", "away_conference_id"]]
     cf = pd.concat([G[["game_id", "home", "home_conference_id"]].set_axis(["game_id", "team", "c"], axis=1),
                     G[["game_id", "away", "away_conference_id"]].set_axis(["game_id", "team", "c"], axis=1)]).dropna()
     cf["team"] = cf.team.astype(int); cf["game_id"] = cf.game_id.astype(tg.game_id.dtype)

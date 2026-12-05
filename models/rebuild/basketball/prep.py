@@ -1,13 +1,13 @@
 """One team-game table per sport with the box counts the possession engine needs.
-CBB: models/cbb/data (hoopR team box, D1 games). NBA: summed from models/nba-player player box (2015-2027)."""
+CBB: models/cbb_tempo/data (hoopR team box, D1 games). NBA: summed from models/nba-player player box (2015-2027)."""
 import os, numpy as np, pandas as pd
 M = "/mnt/project-files/sports-analytics/models"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data"); os.makedirs(OUT, exist_ok=True)
 COLS = ["pts", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "orb", "drb", "tov"]
 
 def cbb():
-    t = pd.read_parquet(f"{M}/cbb/data/cbb_team_games.parquet")
-    g = pd.read_parquet(f"{M}/cbb/data/cbb_games.parquet")[["game_id", "d1", "neutral", "home", "away", "home_score", "away_score"]]
+    t = pd.read_parquet(f"{M}/cbb_tempo/data/cbb_team_games.parquet")
+    g = pd.read_parquet(f"{M}/cbb_tempo/data/cbb_games.parquet")[["game_id", "d1", "neutral", "home", "away", "home_score", "away_score"]]
     t = t[t.game_id.isin(g.loc[g.d1, "game_id"])]
     t = t.rename(columns={"o_fgm": "o_fgm"})
     keep = ["game_id", "season", "date", "team", "opp", "ha", "neutral", "season_type"] + COLS + ["o_" + c for c in COLS]

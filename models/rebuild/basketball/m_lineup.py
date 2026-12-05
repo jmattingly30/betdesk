@@ -1,5 +1,5 @@
 """Module test: NBA lineup / availability layer (layer 3, rates inside the engine).
-Each team-game has a lineup line (pre-game player box rates x minutes, from nba-team/lineup.py). The shift for a
+Each team-game has a lineup line (pre-game player box rates x minutes, from nba_lineup/lineup.py). The shift for a
 game = how tonight's lineup differs from the lineups the team's ratings were built on (running average of the
 lineups it actually played), mapped to each possession component by ridge weights fit on earlier seasons only.
 Prediction uses the lineup known before the game (continuing absences); the rating update uses who actually played.
@@ -13,7 +13,7 @@ FIT_TO = int(sys.argv[3]) if len(sys.argv) > 3 else 2017
 TEST_FROM = FIT_TO + 1
 
 tg = pd.read_parquet(f"{HERE}/data/teamgames_nba.parquet")
-L = pd.read_parquet(f"{HERE}/../../nba-team/data/lineup_agg.parquet")
+L = pd.read_parquet(f"{HERE}/../../nba_lineup/data/lineup_agg.parquet")
 def feats(L, suf):
     g = lambda c: L[f"r_{c}{suf}"]
     return pd.DataFrame({"pts": g("pts"), "fta": g("fta"), "s3": g("fg3a") / g("fga"), "p3": g("fg3m") / g("fg3a"),
