@@ -75,6 +75,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}
 <section id="acc">
   <h2>1 · Our projection: how close to the final score</h2>
   <p class="note">Our projection, never blended, graded as J set it: team scores against the closing line's implied team totals. Only games that had a line are counted, so the model and the line are compared on the same games. Lower is better.</p>
+  <p class="note" id="mvLive"></p>
   <div class="controls"><span class="seg" id="metSeg" role="group" aria-label="Measure"></span></div>
   <div class="tiles" id="accTiles"></div>
   <div class="grid">
@@ -136,7 +137,20 @@ const MET = [['team', 'Team score'], ['margin', 'Margin'], ['total', 'Total']];
 const ls = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 let S = { sp: ls('mon.sp', 'All'), cmp: ls('mon.cmp', 'both'), met: ls('mon.met', 'team'), bucket: ls('mon.bk', 'staked') };
-let D = null;
+let D = null, MVJ = null;
+// Model names (J 2026-12-05): model_versions.json; challengers are labelled through its aliases, old key kept beside it
+function mvRef(ref){
+  if (!MVJ || !ref) return null; const al = (MVJ.aliases || {})[ref]; if (al) ref = al;
+  if (typeof ref === 'object') return {short: ref.label, long: ref.label + (ref.subtitle ? ': ' + ref.subtitle : '')};
+  const [id, v0] = String(ref).split('@'), m = [...MVJ.models, ...(MVJ.tools || [])].find(z => z.id === id); if (!m) return null;
+  const v = v0 || m.live, x = (m.versions || []).find(z => z.v === v); if (!x) return null;
+  return {short: `${m.name} v${v}`, long: `${m.name} v${v}: ${x.subtitle}`};
+}
+const mvLab = (ref, old) => { const r = mvRef(ref); return r ? `${esc(r.long)} <span class="note">(was ${esc(old)})</span>` : esc(old); };
+function renderMv(){
+  const L = MVJ && MVJ.live_by_sport; if (!L){ $('#mvLive').textContent = ''; return; }
+  $('#mvLive').innerHTML = 'Live now: ' + Object.entries(L).filter(([sp]) => S.sp === 'All' || sp === S.sp).map(([sp, id]) => esc((mvRef(id) || {}).long || sp)).join(' · ') + '.';
+}
 
 function seg(el, opts, cur, on, disabled = new Set()){
   el.innerHTML = opts.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}" ${disabled.has(k) ? 'disabled' : ''}>${esc(l)}</button>`).join('');
@@ -270,8 +284,8 @@ function renderProps(){
 // ---------- 3 challengers ----------
 function renderChal(){
   const G = D.challengers.scorecard.filter(r => S.sp === 'All' || r.sport === S.sp);
-  let rows = G.map(r => [`${r.sport} · ${esc(r.model)}`, r.n, f2(r.mae_team), f2(r.mae_margin), f2(r.mae_total), r.mae_margin_line == null ? '–' : f2(r.mae_margin_line), r.win_acc == null ? '–' : Math.round(r.win_acc * 100) + '%']);
-  Object.entries(D.challengers.model_a || {}).filter(([sp]) => S.sp === 'All' || sp === S.sp).forEach(([sp, v]) => Object.entries(v).forEach(([k, x]) => { if (x && x.n) rows.push([`${sp} · ${esc(k.replace(/_/g, ' '))}`, x.n, f2(x.team_mae), f2(x.margin_mae), f2(x.total_mae), '–', '–']); }));
+  let rows = G.map(r => [mvLab(`scorecard:${r.sport}:${r.model}`, `${r.sport} · ${r.model}`), r.n, f2(r.mae_team), f2(r.mae_margin), f2(r.mae_total), r.mae_margin_line == null ? '–' : f2(r.mae_margin_line), r.win_acc == null ? '–' : Math.round(r.win_acc * 100) + '%']);
+  Object.entries(D.challengers.model_a || {}).filter(([sp]) => S.sp === 'All' || sp === S.sp).forEach(([sp, v]) => Object.entries(v).forEach(([k, x]) => { if (x && x.n) rows.push([mvLab(`model_a:${sp}:${k.split('_')[0]}`, `${sp} · ${k.replace(/_/g, ' ')}`) + (/same_games/.test(k) ? ' <span class="note">same games</span>' : ''), x.n, f2(x.team_mae), f2(x.margin_mae), f2(x.total_mae), '–', '–']); }));
   $('#chalTable').innerHTML = rows.length ? table(['Model', 'Games', 'Team miss', 'Margin miss', 'Total miss', 'Line margin miss', 'Winners'], rows) : '<p class="note">No challengers for this sport.</p>';
 }
 // ---------- 4 price check ----------
@@ -332,8 +346,9 @@ function render(){
   seg($('#cmpSeg'), CMP, S.cmp, k => { S.cmp = k; lsSet('mon.cmp', k); render(); });
   seg($('#metSeg'), MET, S.met, k => { S.met = k; lsSet('mon.met', k); render(); });
   $('#made').textContent = 'Data ' + D.made;
-  for (const f of [renderAcc, renderProps, renderChal, renderPrice, renderFeeds, renderBets]) { try { f(); } catch (e) { console.error(f.name, e); } }
+  for (const f of [renderMv, renderAcc, renderProps, renderChal, renderPrice, renderFeeds, renderBets]) { try { f(); } catch (e) { console.error(f.name, e); } }
 }
+fetch('model_versions.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.models){ MVJ = j; if (D) render(); } }).catch(() => {});
 fetch('monitor.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(j => { D = j; render(); })
   .catch(e => { document.querySelector('.wrap').insertAdjacentHTML('beforeend', `<p class="note bad">Could not load monitor.json (${esc(e.message)}). It is written by the morning run.</p>`); });
