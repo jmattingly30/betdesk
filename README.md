@@ -6,6 +6,18 @@ Private, standalone version of the Bet Desk (moved out of the Claude artifact on
 - Bets and settings save on the device (browser storage). Use **Settings (⚙) → Backup → Export / Import bets** to back them up or move them between devices.
 - Add it to an iPhone home screen from Safari: Share → Add to Home Screen.
 
+## Model names and versions
+
+Every model has one name: `<Sport> <job> Version <N.N>: <subtitle>`, for example "NFL game Version 2.4: drive model with ESPN outs"
+(J, 2026-12-05). A whole number is a new engine or a change that moves most projections; a decimal is anything smaller,
+numbered in order. Builds that never went live get the next number on their sport's line and are marked challenger.
+"Model A" and "Model B" are retired: the projection is the sport's live game version, and the price check
+(`models/pricing`) has its own version line.
+
+`app/data/model_versions.json` is the one list of names, versions, subtitles, old names and code locations. Code
+folders keep their old names (`nfl_ab`, `cbb_ab`, ...). Any PR that changes a model updates this file in the same PR
+and names the new version in its title; run `python3 tools/check_versions.py` before pushing.
+
 ## Hosting (Cloudflare Pages, free)
 
 1. https://dash.cloudflare.com → Workers & Pages → Create → Pages → **Connect to Git** → pick `jmattingly30/betdesk`.
