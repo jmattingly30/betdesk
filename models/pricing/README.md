@@ -1,6 +1,6 @@
 # One price check (desk simplification, step 1)
 
-> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** Price check Version 3.2 (live): trust table graded on true closes. 3.0 one trust table, 3.1 confidence 1-5; 2.0/2.1 = the old "Model B" tiers (retired); 1.0 = flat blend (promo optimizer only). Code folder names are unchanged.
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** Price check Version 3.2 (live): trust table graded on true closes. 3.0 one trust table, 3.1 confidence 1-5; 2.0/2.1 = the old "Model B" tiers (retired); 1.0 = flat blend (promo optimizer only).
 
 J 2026-11-24: "Model B" was never a second model. It devigs the books and handicaps Model A. The desk now has
 **one model** (our projection, never blended) and **one price check** that works the same way for every sport and market.

@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(f"{HERE}/../.."); APP = f"{ROOT}/app/data"
-sys.path.insert(0, f"{ROOT}/models/model-b")
+sys.path.insert(0, f"{ROOT}/models/pricing/shared")
 import devig as DV
 import ml_anchor as MLA
 
@@ -60,14 +60,14 @@ def _pmf(mu, grid, sd, w=None):
     if w is not None: d = d * w
     return d / d.sum()
 
-NFL_TA = jload(f"{ROOT}/models/nfl_ab/model_a_test.json")
-CFB_KN = jload(f"{ROOT}/models/cfb_ab/keynum.json"); CFB_TA = jload(f"{ROOT}/models/cfb_ab/model_a_test.json")
-NBA_TA = jload(f"{ROOT}/models/nba_ab/model_a_test.json"); CBB_TA = jload(f"{ROOT}/models/cbb_ab/model_a_test.json")
+NFL_TA = jload(f"{ROOT}/models/nfl_game/projection_test.json")
+CFB_KN = jload(f"{ROOT}/models/cfb_game/keynum.json"); CFB_TA = jload(f"{ROOT}/models/cfb_game/projection_test.json")
+NBA_TA = jload(f"{ROOT}/models/nba_game/projection_test.json"); CBB_TA = jload(f"{ROOT}/models/cbb_game/projection_test.json")
 GRID = {   # margin grid, margin sd(mu), margin weights, total grid, total sd, total weights (same shapes the *_ab models use)
     'NFL': (np.arange(-60, 61), lambda mu: NFL_TA['sd_margin'], np.array(NFL_TA['w_margin']), np.arange(0, 121), NFL_TA['sd_total'], np.array(NFL_TA['w_total'])),
     'CFB': (np.arange(CFB_KN['grid'][0], CFB_KN['grid'][1] + 1), lambda mu: CFB_KN['sd_margin'], np.array(CFB_KN['w']), np.arange(0, 161), CFB_TA['normal_sd']['total'], None),
     'NBA': (np.arange(-80, 81), lambda mu: NBA_TA['sd_margin'], None, np.arange(120, 341), NBA_TA['sd_total'], None),
-    # CBB: miss grows with the spread (cbb_ab/live.py sd_m_for)
+    # CBB: miss grows with the spread (cbb_game/live.py sd_m_for)
     'CBB': (np.arange(-90, 91), lambda mu: float(np.interp(abs(mu), [0, 12, 15, 21.5, 30], [CBB_TA['sd_margin_fit']] * 2 + [11.1, 11.9, 12.9])), None,
             np.arange(70, 261), CBB_TA['sd_total_fit'], None),
 }
@@ -159,7 +159,7 @@ def finish(r, cap_lab, cap_why, demoted, guards=()):
 def demotions():
     """sport x market buckets whose staked bets (old A/B tiers, old prop flags) lost money with no clear CLV: max Lean"""
     D, rule = {}, CFG['demote']
-    for sp, f in (('NFL', 'nfl_ab'), ('NBA', 'nba_ab'), ('CBB', 'cbb_ab'), ('CFB', 'cfb_ab')):
+    for sp, f in (('NFL', 'nfl_game'), ('NBA', 'nba_game'), ('CBB', 'cbb_game'), ('CFB', 'cfb_game')):
         B = (jload(f"{ROOT}/models/{f}/history/grade.json") or {}).get('B') or {}
         for mk in ('spread', 'total', 'ml'):
             rows = [B[k] for k in (f"{mk}_A", f"{mk}_B") if k in B and B[k].get('n')]
@@ -421,7 +421,7 @@ def odds_api_rows(ev):
     return out
 
 def nhl_games(demote):
-    N = jload(f"{APP}/nhl_sim.json") or {}; O = (jload(f"{APP}/odds/NHL.json") or {}).get('events') or []
+    N = jload(f"{APP}/nhl_game.json") or {}; O = (jload(f"{APP}/odds/NHL.json") or {}).get('events') or []
     # J 2026-12-03 (look-ahead): games the morning Odds API pull has no line for take Pinnacle + DraftKings from the latest
     # OddsPapi live pull (op_live.py --live, free with the props request). Odds API events come first, so they win a match.
     LV = jload(f"{APP}/odds/NHL_live.json") or {}
@@ -684,13 +684,13 @@ def props(sp, demote):
 
 # ---------------------------------------------------------------- the Games list beyond priced games (J 2026-12-03) ----------
 # 1. Look-ahead: every game in the next LOOK_H hours is listed even before a book posts a line (free schedules: ESPN for
-#    CBB/NBA, cfbfastR, nflverse, NHL schedule via nhl_sim), with our projection when we have one, flagged nl=1 ("no line yet").
+#    CBB/NBA, cfbfastR, nflverse, NHL schedule via nhl_game), with our projection when we have one, flagged nl=1 ("no line yet").
 #    It turns into a priced game on the first pull after a line appears. CBB lists only games we project (skips non-D1 rows).
 # 2. Started games stay on the list for KEEP_STARTED_H hours after the start, frozen at their last pregame record (line,
 #    books, our projection) and flagged st=1, with the final score (fs = [home, away]) once the schedule has it. Their
 #    pregame Bets/Leans move to started_bets (display only: nothing grades or counts that list).
 LOOK_H, KEEP_STARTED_H = 72, 12
-AB_FILES = dict(NFL='nfl_ab.json', NBA='nba_ab.json', CBB='cbb_ab.json', CFB='cfb_ab.json')
+AB_FILES = dict(NFL='nfl_game.json', NBA='nba_game.json', CBB='cbb_game.json', CFB='cfb_game.json')
 
 def unlined_games(slate):
     have = {(g['sp'], str(g['id'])) for g in GAMES}; out = []
@@ -708,7 +708,7 @@ def unlined_games(slate):
             if sp == 'CBB' and not A: continue
             lf = (lambda v: [int(v[0]), int(v[1])] if v and len(v) == 2 else None)((A or {}).get('lf'))
             add(sp, g['id'], g['k'], g['h'], g['a'], *((A['hs'], A['as'], A.get('p_home')) if A else (None, None, None)), lf=lf)
-    for x in (jload(f"{APP}/nhl_sim.json") or {}).get('games') or []:
+    for x in (jload(f"{APP}/nhl_game.json") or {}).get('games') or []:
         add('NHL', x['id'], x['k'], x['h'], x['a'], x.get('hs'), x.get('as'), x.get('pw'))
     M = {str(x.get('gamePk')): x for x in (jload(f"{APP}/mlb_slate.json") or {}).get('games') or []}
     for g in (slate.get('MLB') or {}).get('games') or []:
@@ -723,7 +723,7 @@ def started_games(prev, slate):
     for sp in ('NFL', 'NBA', 'CBB', 'CFB', 'MLB'):
         for g in (slate.get(sp) or {}).get('games') or []:
             if g.get('fs'): fs[(sp, str(g['id']))] = g['fs']
-    for x in (jload(f"{APP}/nhl_sim.json") or {}).get('games') or []:
+    for x in (jload(f"{APP}/nhl_game.json") or {}).get('games') or []:
         if x.get('fs'): fs[('NHL', str(x['id']))] = x['fs']
     keep = lambda r: (lambda k: k is not None and k <= NOW and hours(NOW, k) < KEEP_STARTED_H)(ts(r.get('k')))
     games = []
@@ -773,8 +773,8 @@ def _stamps():
 def main():
     slate = jload(f"{APP}/game_slates.json") or {}
     D = demotions(); rows = []; quiet = {}; quiet_rows = []; errors = {}
-    jobs = [('NFL', lambda: ab_games('NFL', 'nfl_ab.json', slate, D)), ('NBA', lambda: ab_games('NBA', 'nba_ab.json', slate, D)),
-            ('CBB', lambda: ab_games('CBB', 'cbb_ab.json', slate, D)), ('CFB', lambda: ab_games('CFB', 'cfb_ab.json', slate, D)),
+    jobs = [('NFL', lambda: ab_games('NFL', 'nfl_game.json', slate, D)), ('NBA', lambda: ab_games('NBA', 'nba_game.json', slate, D)),
+            ('CBB', lambda: ab_games('CBB', 'cbb_game.json', slate, D)), ('CFB', lambda: ab_games('CFB', 'cfb_game.json', slate, D)),
             ('NHL', lambda: nhl_games(D)), ('MLB', lambda: mlb_games(slate, D))]
     for sp, f in jobs:
         try: rows += f()

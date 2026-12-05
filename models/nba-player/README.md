@@ -1,6 +1,6 @@
 # NBA player single-game stat model
 
-> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** NBA player Version 1.0-1.4 (live 1.4: minutes if the player plays). Code folder names are unchanged.
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** NBA player Version 1.0-1.4 (live 1.4: minutes if the player plays).
 
 Built 2026-10-09 in the "NBA player stat projections" thread. Predicts minutes, points, rebounds, assists, threes,
 steals, blocks, turnovers and PRA for a player in a specific game, as a full distribution (mean, range, P(over) any line).

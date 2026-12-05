@@ -1,16 +1,16 @@
-"""Export the game (team) models for the Bet Desk Games tab: NFL and NBA. (CFB: models/cfb-v3/export_app.py; CBB:
-models/cbb/export_app.py; soccer: models/soccer/export_app.py; MLB uses the MLB app's projected runs.)
+"""Export the game (team) models for the Bet Desk Games tab: NFL and NBA. (CFB: models/cfb_epa_ratings/export_app.py; CBB:
+models/cbb_tempo/export_app.py; soccer: models/soccer/export_app.py; MLB uses the MLB app's projected runs.)
 
 python3 export_games.py <nfl games.csv> [out.json] [--nba-rosters rosters_2027.parquet]
 
-NFL: score + market ratings from models/team-strength/current_ratings.py (rebuilt here on the fresh nflverse schedule,
+NFL: score + market ratings from models/team_ratings/current_ratings.py (rebuilt here on the fresh nflverse schedule,
 written to a temp folder, team-strength files untouched), plus walk-forward offense/defense points ratings for totals.
 Spread and total line weights (how much of the model-vs-line gap is real) are fit on 2012-2025 closing lines.
-NBA: models/nba-team (predict.py ported): team tempo/O/D, lineup weights, and each team's current roster (ESPN
+NBA: models/nba_lineup (predict.py ported): team tempo/O/D, lineup weights, and each team's current roster (ESPN
 2026-27 rosters) with every player's per-100 rates and projected minutes, so the app can price any players out."""
 import sys, os, json, re, datetime, tempfile, unicodedata, urllib.request, numpy as np, pandas as pd
 here = os.path.dirname(os.path.abspath(__file__))
-TS = os.path.normpath(f'{here}/../models/team-strength'); NT = os.path.normpath(f'{here}/../models/nba-team')
+TS = os.path.normpath(f'{here}/../models/team_ratings'); NT = os.path.normpath(f'{here}/../models/nba_lineup')
 sys.path.insert(0, TS)
 import current_ratings as cr
 args = sys.argv[1:]
@@ -62,7 +62,7 @@ nfl = dict(made=W['last_game'], w=W, total=dict(k=k, carry=c, mu=round(mu, 3), h
            teams=[[t.team, t.score_rating, None if pd.isna(t.market_rating) else t.market_rating, round(Om.get(t.team, 0), 2), round(Dm.get(t.team, 0), 2)]
                   for t in R.itertuples() if t.team in act])
 print(f'NFL totals: k {k} carry {c}; line weight {wt:.2f}, sd {sd_t:.1f} (model alone {sd_model_t:.1f})')
-# starting QB (J 2026-10-18): today's projected starter vs the usual one, priced by models/team-strength/nfl/qb_change.py
+# starting QB (J 2026-10-18): today's projected starter vs the usual one, priced by models/team_ratings/nfl/qb_change.py
 sys.path.insert(0, f'{TS}/nfl'); import qb_change
 Q = qb_change.main(games_csv); F = Q['fit']['margin']
 nfl['qb'] = dict(new=F['new_per_epa'], cont=F['cont_per_epa'], games={

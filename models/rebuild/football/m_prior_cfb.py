@@ -1,5 +1,5 @@
 """CFB module test: preseason prior from returning production and the roster (transfer-aware QB and skill
-players, from cfb-v3 roster_prior.csv / team-strength cfb_returning.csv). Pass 1 records how each team's final
+players, from cfb_epa_ratings roster_prior.csv / team_ratings cfb_returning.csv). Pass 1 records how each team's final
 offense ratings moved away from last season's carried rating; a ridge fit on 2015-2019 maps the roster features to
 that move; pass 2 adds it to the preseason prior. Test 2021+. Usage: python3 m_prior_cfb.py [out_tag]"""
 import sys, os, json, numpy as np, pandas as pd
@@ -9,7 +9,7 @@ out = sys.argv[1] if len(sys.argv) > 1 else "ridge1p"
 SUF = os.environ.get("SUF", ""); E.MAP.update(json.load(open(f"{HERE}/data/map_cfb{SUF}.json")))
 prm = json.load(open(f"{HERE}/data/tuned_cfb_ridge.json")); prm["lam"] = tuple(prm["lam"])
 T = pd.read_parquet(f"{HERE}/data/teamgames_cfb{SUF}.parquet")
-TS = os.path.join(HERE, "../../team-strength/data"); V3 = os.path.join(HERE, "../../cfb-v3")
+TS = os.path.join(HERE, "../../team_ratings/data"); V3 = os.path.join(HERE, "../../cfb_epa_ratings")
 ret = pd.read_csv(f"{TS}/cfb_returning.csv").rename(columns={"team_id": "team"})
 ros = pd.read_csv(f"{V3}/roster_prior.csv").rename(columns={"team_id": "team"})
 F = ret.merge(ros, on=["season", "team"], how="outer")

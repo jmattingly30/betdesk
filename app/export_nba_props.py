@@ -9,7 +9,7 @@ rosters (both mirrored by sportsdataverse on GitHub, downloaded into --dl, defau
 handled automatically: anyone on a team's latest box-score roster who is no longer on its current roster is dropped,
 and anyone who joined is added. Rookies with no NBA games are skipped (the model needs history).
 
-Spread and total for each game: from --games if given, otherwise from the NBA team model (models/nba-team/predict.py)
+Spread and total for each game: from --games if given, otherwise from the NBA team model (models/nba_lineup/predict.py)
 with the same roster moves. Market numbers are better; enter them when you have them.
 overrides.csv: team,spread,total,out,q   (team = ESPN code; spread = that team's expected margin, + favoured;
 out = players not playing, ';'-separated; q = 'Name:0.6;Name2:0.25' questionable with chance of playing).
@@ -21,7 +21,7 @@ import sys, os, re, json, runpy, datetime, subprocess, unicodedata, urllib.reque
 import numpy as np, pandas as pd
 
 here = os.path.dirname(os.path.abspath(__file__))
-M = os.path.normpath(f'{here}/../models/nba-player'); T = os.path.normpath(f'{here}/../models/nba-team')
+M = os.path.normpath(f'{here}/../models/nba-player'); T = os.path.normpath(f'{here}/../models/nba_lineup')
 args = sys.argv[1:]
 def opt(name, default=None):
     if name in args:

@@ -1,23 +1,23 @@
-"""CBB v2 for Bet Desk (J 2026-10-27: the new version is the main CBB model; today's models/cbb becomes the shadow).
-CBB v2 = today's models/cbb projection stacked with the rebuild's full stack (preseason roster prior + continuing
+"""CBB v2 for Bet Desk (J 2026-10-27: the new version is the main CBB model; today's models/cbb_tempo becomes the shadow).
+CBB v2 = today's models/cbb_tempo projection stacked with the rebuild's full stack (preseason roster prior + continuing
 absences) using cbb_gap weights (data/cbb_v2_coef.json, fit on lined games 2013-2019; tested 2020-2026).
 For every upcoming slate game: rebuild projection (ratings walked through every past game, then next season's start),
-today's projection (models/cbb predict.price), and the stacked v2 score. -> app/data/cbb_v2.json
+today's projection (models/cbb_tempo predict.price), and the stacked v2 score. -> app/data/cbb_v2.json
 python3 live_cbb.py [slate.json]"""
 import sys, os, json, datetime as dt, numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
 import engine as E, ctx, m_prior
 ROOT = os.path.normpath(f"{HERE}/../../..")
-CBB = f"{ROOT}/models/cbb"
-# in-season (2026-11-06): cbb_live/ holds a copy of models/cbb rebuilt through the season in progress (refresh_cbb.sh);
+CBB = f"{ROOT}/models/cbb_tempo"
+# in-season (2026-11-06): cbb_live/ holds a copy of models/cbb_tempo rebuilt through the season in progress (refresh_cbb.sh);
 # when it is there, both halves of v2 walk through this season's games instead of using preseason ratings
 LIVE = f"{HERE}/cbb_live"
-IN_SEASON = os.path.exists(f"{LIVE}/teamgames_cbb.parquet") and os.path.exists(f"{LIVE}/cbb/ratings_cbb.csv")
-if IN_SEASON: CBB = f"{LIVE}/cbb"
+IN_SEASON = os.path.exists(f"{LIVE}/teamgames_cbb.parquet") and os.path.exists(f"{LIVE}/cbb_tempo/ratings_cbb.csv")
+if IN_SEASON: CBB = f"{LIVE}/cbb_tempo"
 FIT_TO = 2016
 
 def clip_new_season(season):
-    """The coming season's roster features (models/cbb prep_roster_2027.py, real rosters from CollegeBasketballData) are
+    """The coming season's roster features (models/cbb_tempo prep_roster_2027.py, real rosters from CollegeBasketballData) are
     measured from full rosters, so transfer minutes run above anything the prior was fit on; keep them inside the range
     of past seasons."""
     Z = m_prior.Z
@@ -29,7 +29,7 @@ def clip_new_season(season):
 def load_tg_live():
     """ctx.load_tg("cbb") on the live copy."""
     tg = pd.read_parquet(f"{LIVE}/teamgames_cbb.parquet")
-    G = pd.read_parquet(f"{LIVE}/cbb/data/cbb_games.parquet")[["game_id", "home", "away", "home_conference_id", "away_conference_id"]]
+    G = pd.read_parquet(f"{LIVE}/cbb_tempo/data/cbb_games.parquet")[["game_id", "home", "away", "home_conference_id", "away_conference_id"]]
     cf = pd.concat([G[["game_id", "home", "home_conference_id"]].set_axis(["game_id", "team", "c"], axis=1),
                     G[["game_id", "away", "away_conference_id"]].set_axis(["game_id", "team", "c"], axis=1)]).dropna()
     cf["team"] = cf.team.astype(int); cf["game_id"] = cf.game_id.astype(tg.game_id.dtype)

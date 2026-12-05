@@ -2,8 +2,8 @@
 // Home feed (best bets, Look ahead, today's games), game rows with Model A vs Model B, a game screen with "Why the models
 // disagree" (open by default on big gaps), this game's best bets and a book grid, a Tennis tab, the Data tab's Model A vs B
 // and not-placed views, the "well above his average" tag and the CFB usage prior. Inlined by redesign_patch.py.
-// Model A = the score rebuild (app/data/model_a.json from export_model_a.py) for NFL, NBA, NHL and CFB (v4). For CBB the
-// desk card runs CBB v2, which is Model A there, and model_a.json carries the previous CBB model as Model B.
+// Model A = the score rebuild (app/data/projections.json from export_projections.py) for NFL, NBA, NHL and CFB (v4). For CBB the
+// desk card runs CBB v2, which is Model A there, and projections.json carries the previous CBB model as Model B.
 let MA = null, TEN = null, TENM = null, SHEET = null;
 const AB_DESK = sp => sp === 'CBB' ? 'A' : 'B';
 const AB_SD = {NFL:13.5, CFB:15.5, NBA:12, CBB:10.5};
@@ -39,11 +39,11 @@ function poisWin(lh, la){   // NHL: P(home wins), ties split (overtime)
 const abWin = (sp, hs, as) => sp === 'NHL' ? poisWin(hs, as) : ncdf((hs - as)/(AB_SD[sp] || 12));
 // both models for one game: {A, B, gapM, gapT, big}; each model {hs, as, p (home win), est (chance from the score, not the card)}
 function abOf(sp, x, r){
-  if (sp === 'NHL') return nhlAB(x);   // NHL (J 2026-11-17): A = the sim (nhl_sim.json), B box = the market's implied goals
+  if (sp === 'NHL') return nhlAB(x);   // NHL (J 2026-11-17): A = the sim (nhl_game.json), B box = the market's implied goals
   const desk = r ? {hs:r.raw.hs, as:r.raw.as, p:r.pml ?? abWin(sp, r.raw.hs, r.raw.as), est:r.pml == null} : null;
   if ((sp === 'NFL' || sp === 'NBA' || sp === 'CFB') && cabOn(sp)){ const G = cabGame(x, sp), m = maGame(sp, x);   // NFL, NBA, CFB (J 2026-11-05): Model A = {nfl,nba,cfb}_ab.json scores, Model B = its bet engine; the desk model stays in the full card below
     return {A:G && G.A ? {hs:G.A.hs, as:G.A.as, lf:G.A.lf, p:G.A.p_home, est:false, g:G} : m ? {hs:m.hs, as:m.as, p:abWin(sp, m.hs, m.as), est:true, g:m} : null, B:null}; }
-  const m = sp === 'CBB' ? null : maGame(sp, x), other = m ? {hs:m.hs, as:m.as, p:abWin(sp, m.hs, m.as), est:true, g:m} : null;   // CBB: Model B is the bet engine (cbb_ab.json), not a second score
+  const m = sp === 'CBB' ? null : maGame(sp, x), other = m ? {hs:m.hs, as:m.as, p:abWin(sp, m.hs, m.as), est:true, g:m} : null;   // CBB: Model B is the bet engine (cbb_game.json), not a second score
   const [A, B] = AB_DESK(sp) === 'A' ? [desk, other] : [other, desk], o = {A, B};
   if (A && B){ o.gapM = (A.hs - A.as) - (B.hs - B.as); o.gapT = (A.hs + A.as) - (B.hs + B.as);
     const g = AB_GAP[sp] || [3, 5]; o.big = Math.abs(o.gapM) >= g[0] || Math.abs(o.gapT) >= g[1]; }
@@ -51,24 +51,24 @@ function abOf(sp, x, r){
 }
 const abF = (sp, v) => v == null ? '–' : sp === 'NHL' ? v.toFixed(1) : String(Math.round(v));
 // LIKELY FINAL (J 2026-11-15, football sim roadmap step 1): football tiles show the most likely real final near Model A's means
-// (A.lf = [home, away] from {nfl,cfb}_ab.json); the unrounded average stays on the card and is what grading uses. Display only.
+// (A.lf = [home, away] from {nfl,cfb}_game.json); the unrounded average stays on the card and is what grading uses. Display only.
 const abF1 = v => v == null ? '–' : (+v).toFixed(1);
 const abL = (sp, M, k) => M && M.lf ? String(M.lf[k === 'h' ? 0 : 1]) : abF(sp, M && (k === 'h' ? M.hs : M.as));
 const abTm = (x, m) => Math.abs(m) < 0.05 ? 'even' : m > 0 ? `${x.home} by ${m.toFixed(1)}` : `${x.away} by ${(-m).toFixed(1)}`;
-// ---------- CBB Model A + Model B (J 2026-11-02: CBB is first on the two-model system; models/cbb_ab/live.py -> cbb_ab.json) ----------
+// ---------- CBB Model A + Model B (J 2026-11-02: CBB is first on the two-model system; models/cbb_game/live.py -> cbb_game.json) ----------
 // A = projected scores (CBB v2 means + possession sim ranges). B = bets built on A: devigged sharp-weighted market number, the share of
 // our gap that has been real (confidence), line age, EV at Colorado books, tier A = bet, B = lean (tracked, not a bet), C = pass.
-// NFL joined 2026-11-05 (models/nfl_ab/live.py -> nfl_ab.json): same boxes and tiers; NFL game tiers max B (lean) until live tracking proves them.
-// NBA joined 2026-11-05 (models/nba_ab/live.py -> nba_ab.json): rebuild + component fix + possession sim; tiers from the opener tests.
-// CFB joined 2026-11-05 (models/cfb_ab/live.py -> cfb_ab.json): v4 + usage prior + missing starters in the score, drive-sim ranges, key-number curve; opener-tested tiers.
-const CAB_F = {CBB:'cbb_ab.json', NFL:'nfl_ab.json', NBA:'nba_ab.json', CFB:'cfb_ab.json'}, CABS = {};
+// NFL joined 2026-11-05 (models/nfl_game/live.py -> nfl_game.json): same boxes and tiers; NFL game tiers max B (lean) until live tracking proves them.
+// NBA joined 2026-11-05 (models/nba_game/live.py -> nba_game.json): rebuild + component fix + possession sim; tiers from the opener tests.
+// CFB joined 2026-11-05 (models/cfb_game/live.py -> cfb_game.json): v4 + usage prior + missing starters in the score, drive-sim ranges, key-number curve; opener-tested tiers.
+const CAB_F = {CBB:'cbb_game.json', NFL:'nfl_game.json', NBA:'nba_game.json', CFB:'cfb_game.json'}, CABS = {};
 const AB2 = sp => sp in CAB_F, cabOn = sp => !!(CABS[sp] && CABS[sp].games);
 function cabLoad(sp){ (sp ? [sp] : Object.keys(CAB_F)).forEach(s => { if (CABS[s] !== undefined) return; CABS[s] = false;
   fetch(CAB_F[s], {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.games){ CABS[s] = j; try { renderGameList(); renderHome(); renderBest(); } catch(e){} } }).catch(() => {}); }); }
 const cabGame = (x, sp = 'CBB') => { const C = CABS[sp]; if (!C || !C.games) return null; const id = String(x.g ?? x.id ?? '');
   return C.games[id] || Object.values(C.games).find(g => g.h === (x.home ?? x.h) && g.a === (x.away ?? x.a)) || null; };
 const CAB_T = {A:'Bet', B:'Lean', C:'Pass'};
-// UNPROVEN rating on Model B passes (J 2026-11-06; models/model-b/unproven.py adds z.u to tier C picks): score 0-100 (50 = no edge),
+// UNPROVEN rating on Model B passes (J 2026-11-06; models/pricing/shared/unproven.py adds z.u to tier C picks): score 0-100 (50 = no edge),
 // rec play (small) / watch / skip, the reason it is unproven and the sample behind it. Never a tier A/B bet: dashed grey chip, kept off
 // Best bets and Look ahead, graded apart in each sport's grade.json (spread_U_play, ...). Props dropped by the tier rules show as Unproven.
 const U_T = {play:'Small play', watch:'Watch', skip:'Skip'};
@@ -188,7 +188,7 @@ function renderGameListE(){
 }
 const _renderGameList = renderGameList;
 renderGameList = function(){ _renderGameList(); renderGameListE(); drawSheet(); };
-// ---------- NHL on the desk (J 2026-11-17): Model A = the shot-state sim (models/nhl_sim/live.py -> nhl_sim.json, PR #34) ----------
+// ---------- NHL on the desk (J 2026-11-17): Model A = the shot-state sim (models/nhl_game/live.py -> nhl_game.json, PR #34) ----------
 // Our unblended score and win chance for every game; beside it the team goals the market implies (moneyline + total, Pinnacle first).
 // No NHL bet engine (Model B) yet: Model A is graded on accuracy against the market's team goals (Data > Model A vs B), not on bets.
 // Started games stay listed with their last pre-game row and the final (live.py keeps them 30 h).
@@ -197,7 +197,7 @@ if (!MODELS.includes('NHL sim')) MODELS.push('NHL sim');
 TEAM_MODEL.NHL = 'NHL sim'; DUR_H.NHL = 2.75;
 let NHLS = null;
 function nhlLoad(){ if (NHLS !== null) return; NHLS = false;
-  fetch('nhl_sim.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.games){ NHLS = j;
+  fetch('nhl_game.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.games){ NHLS = j;
     try { renderGameList(); renderHome(); if (!$('#v-results').hidden) renderCharts(); } catch(e){} } }).catch(() => {}); }
 const nhlOn = () => !!(NHLS && NHLS.games);
 const nhlRow = x => !nhlOn() ? null : NHLS.games.find(g => String(g.id) === String(x.g ?? x.id)) || NHLS.games.find(g => g.h === (x.home ?? x.h) && g.a === (x.away ?? x.a) && (!x.d || g.d === x.d)) || null;
@@ -440,7 +440,7 @@ function lookAhead(){
   Object.keys(CAB_F).forEach(s => cabRows(s).filter(r => r.fresh).forEach(r => put(s + r.key, r)));
   return [...R.values()].sort((a, b) => b.ev - a.ev);
 }
-// Model B tier A CBB bets as Best bets / Look ahead rows (they replace the old CBB game-line flags once cbb_ab.json is loaded)
+// Model B tier A CBB bets as Best bets / Look ahead rows (they replace the old CBB game-line flags once cbb_game.json is loaded)
 function cabRows(sp = 'CBB'){
   if (!cabOn(sp)) return [];
   const now = Date.now(), R = [], ls = ((LT && LT.sports) || {})[sp] || [];
@@ -455,7 +455,7 @@ BB_TAG.mb = '<span class="tag t-flag">Price check · Bet</span>'; BB_RANK.mb = 1
 const _bbRows = bbRows;
 bbRows = function(){ const R = _bbRows().filter(r => r.kind !== 'lean' && r.kind !== 'unproven'), on = Object.keys(CAB_F).filter(cabOn);   // NFL prop leans (Model B tier B) are not bets
   return R.filter(r => !(on.includes(r.sp) && r.kind === 'game')).concat(...on.map(s => cabRows(s))); };
-// NFL player props, Model B tiers (J 2026-11-05; rules in models/nfl_ab/live.py PROPS, from model-b-confidence props.json, desk projections vs
+// NFL player props, Model B tiers (J 2026-11-05; rules in models/nfl_game/live.py PROPS, from model-b-confidence props.json, desk projections vs
 // OddsPapi Oct 2026): A = 5%+ EV under, or receptions either side (unders 61.8%, receptions 66.6% at 5%+ EV) -> stays a Flag;
 // B = an over of another stat (53.5% at the opener, 43% at the close) -> Lean, not a bet; C = pass attempts / rushing yards / carries (lost) -> dropped.
 const NFL_PC = ['pass_att', 'rush_yds', 'carries'];
@@ -467,7 +467,7 @@ pfAll = function(sp, everyDay = false){ const o = _pfAll(sp, everyDay); if (sp !
     if (NFL_PC.includes(x.k)){ x.kind = 'unproven'; x.tier = 'C'; return x; }   // J 2026-11-06: shown as Unproven (lost in testing), not dropped
     const t = x.side === 'Under' || x.k === 'rec' ? 'A' : 'B'; if (t === 'B') x.kind = 'lean'; x.tier = t; return x; });
   o.nflB = true; return o; };
-// NBA player props, Model B tiers (J 2026-11-05; rules in models/nba_ab/live.py PROPS, model-b-confidence props.json NBA_live_open = desk
+// NBA player props, Model B tiers (J 2026-11-05; rules in models/nba_game/live.py PROPS, model-b-confidence props.json NBA_live_open = desk
 // projections vs OddsPapi 2026 openers at 5%+ EV): A = Proven (DK/FD overs 12%+ on our model alone) and other overs on points, threes,
 // assists, PRA (threes 58.6%, points 55.8%, assists 55.1%) -> stay Proven / Flag; B = overs on rebounds or turnovers (rebounds 48.8%, -7.9%)
 // -> Lean, off Best bets and Look ahead; C = blocks and steals (41% / -11%) -> dropped. Unders stay held back (prop_odds.js).
@@ -551,10 +551,10 @@ function tenPrice(m){
   return {best, nv, pn};
 }
 const tenModel = m => ((TENM && TENM.matches) || []).find(z => z.fid && z.fid === m.fid) || null;
-// Tennis Model A + B (models/tennis_ab/live.py -> tennis_ab.json, 2026-11-05): A = point sim on our win % (total games, each
+// Tennis Model A + B (models/tennis_match/live.py -> tennis_match.json, 2026-11-05): A = point sim on our win % (total games, each
 // player's games, set scores, fair lines); B = blend with the market, tier B lean (women, 6-10% edge, both 30+ rated) or C. No tier A.
 let TENAB = null;
-if (SPORT_LIST.includes('Tennis')) fetch('tennis_ab.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.matches){ TENAB = j; try { renderTennis(); } catch(e){} } }).catch(() => {});
+if (SPORT_LIST.includes('Tennis')) fetch('tennis_match.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.matches){ TENAB = j; try { renderTennis(); } catch(e){} } }).catch(() => {});
 const tenAB = m => ((TENAB && TENAB.matches) || []).find(z => z.fid && z.fid === m.fid) || null;
 function renderTennis(){
   const out = $('#tennisOut'); if (!out) return;

@@ -1,6 +1,6 @@
 """Shadow run of the rebuilt engines on live games (graded only; nothing feeds Bet Desk).
 python3 shadow.py [nba] [nfl] [nhl] [cbb]
-CBB is the reverse: Bet Desk runs CBB v2 and the previous models/cbb model is the shadow (see cbb()).
+CBB is the reverse: Bet Desk runs CBB v2 and the previous models/cbb_tempo model is the shadow (see cbb()).
   1. refresh: NBA team-games from the project's player box table; NFL drives from the newest nflverse play-by-play
   2. project every upcoming game (NBA: Bet Desk slate; NFL: nflverse schedule, this week + next) and keep the
      last projection made before kickoff in history.json
@@ -100,7 +100,7 @@ def nfl():
         c = [x.gsis_id.iloc[0]] + ([lastq[t]] if isinstance(lastq.get(t), str) else []) + list(x.gsis_id)
         return next((q for q in c if q not in outq), c[0])
     dc = {t: qb1(t, x) for t, x in dq.groupby("team")}
-    fo = f"{RB}/../team-strength/nfl/qb_overrides.json"   # manual starting-QB overrides (J 2026-11-05, BAL Brissett)
+    fo = f"{RB}/../team_ratings/nfl/qb_overrides.json"   # manual starting-QB overrides (J 2026-11-05, BAL Brissett)
     if os.path.exists(fo):
         today = pd.Timestamp.now(tz="America/Denver").strftime("%Y-%m-%d")
         dc.update({t: o["id"] for t, o in json.load(open(fo)).get("teams", {}).items() if o.get("until", "9999") >= today})
@@ -168,8 +168,8 @@ def nhl():
     return n, {str(g): (hh, aa) for g, hh, aa in zip(done.game_id, done.home_score, done.away_score)}
 
 def cbb():
-    """CBB (J 2026-10-27): CBB v2 (models/cbb stacked with the rebuild, basketball/live_cbb.py) is Bet Desk's main CBB
-    model; the previous models/cbb model is the one shadow-graded here (today_hs/today_as in app/data/cbb_v2.json).
+    """CBB (J 2026-10-27): CBB v2 (models/cbb_tempo stacked with the rebuild, basketball/live_cbb.py) is Bet Desk's main CBB
+    model; the previous models/cbb_tempo model is the one shadow-graded here (today_hs/today_as in app/data/cbb_v2.json).
     In the report, "rebuild" = this shadow model and "today" = Bet Desk's graded snapshot (CBB v2 once the desk uses it).
     Finals from ESPN's 2027 men's college basketball schedule (sportsdataverse)."""
     v = json.load(open(f"{ROOT}/app/data/cbb_v2.json"))
@@ -178,7 +178,7 @@ def cbb():
     for gid, x in v["games"].items():
         s = slate.get(gid, {}); ln = s.get("ln") or {}
         keep("CBB", gid, s.get("k"), {"h": x["h"], "a": x["a"], "d": x["d"], "hs": x["today_hs"], "as": x["today_as"], "v2": [x["hs"], x["as"]],
-                                      "model": "previous models/cbb (shadow)", "ln": ln.get("L"), "lt": ln.get("T")}); n += 1
+                                      "model": "previous models/cbb_tempo (shadow)", "ln": ln.get("L"), "lt": ln.get("T")}); n += 1
     fin = {}
     try:
         S = pd.read_parquet("https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet",

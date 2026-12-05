@@ -6,7 +6,7 @@ M = "/mnt/project-files/sports-analytics/models"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data"); os.makedirs(OUT, exist_ok=True)
 
 def cbb():
-    p = pd.read_parquet(f"{M}/cbb/data/cbb_predictions.parquet")
+    p = pd.read_parquet(f"{M}/cbb_tempo/data/cbb_predictions.parquet")
     d = pd.DataFrame({"sport": "CBB", "game_id": p.game_id, "season": p.season, "date": pd.to_datetime(p.date),
         "home": p.home, "away": p.away, "neutral": p.neutral, "pred_h": p.pts_h_hat, "pred_a": p.pts_a_hat,
         "act_h": p.home_score, "act_a": p.away_score, "sd_margin": p.sigma, "p_home": p.p_win})
@@ -17,8 +17,8 @@ def cbb():
     return d
 
 def nba():
-    p = pd.read_parquet(f"{M}/nba-team/data/predictions.parquet")
-    cfg = pd.read_json(f"{M}/nba-team/model_config.json", typ="series")
+    p = pd.read_parquet(f"{M}/nba_lineup/data/predictions.parquet")
+    cfg = pd.read_json(f"{M}/nba_lineup/model_config.json", typ="series")
     sig = float(cfg.get("sigma", 13.2)) if "sigma" in cfg else 13.2
     d = pd.DataFrame({"sport": "NBA", "game_id": p.game_id, "season": p.season, "date": pd.to_datetime(p.date),
         "home": p.home, "away": p.away, "pred_h": p.pts_h_hat, "pred_a": p.pts_a_hat,
@@ -28,7 +28,7 @@ def nba():
 
 def nba_known():
     """Same model priced with only the absences known at the open (no hindsight about who sat)."""
-    p = pd.read_parquet(f"{M}/nba-team/data/predictions.parquet")
+    p = pd.read_parquet(f"{M}/nba_lineup/data/predictions.parquet")
     d = nba()
     d["pred_h"] = (p.total_known + p.margin_known).values / 2; d["pred_a"] = (p.total_known - p.margin_known).values / 2
     from scipy.stats import norm

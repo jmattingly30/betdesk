@@ -1,7 +1,7 @@
 """J 2026-11-06: list the whole day's games after they start, in every sport (NBA already did), so a missed bet can still be
 logged and the data reviewed. Asserted string swaps on app/redesign.js (refuses to run twice); then
 python3 app/redesign_inline.py builds app/bet-desk-v2.html. The data side (games kept after kickoff, frozen at their last
-pre-game record) is models/model-b/pregame.py, called by export_slates.py, op_live.py (tennis) and models/*_ab/live.py.
+pre-game record) is models/pricing/shared/pregame.py, called by export_slates.py, op_live.py (tennis) and models/*_ab/live.py.
 
 Desk changes:
 - Sports > game list: upcoming games first, then "Started and final today" (kickoff within 30 h): status chip (Live / Final

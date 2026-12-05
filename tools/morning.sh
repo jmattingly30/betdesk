@@ -17,7 +17,7 @@ else ( cd "$SA/app" && python3 op_live.py --live NFL NBA NHL CFB CBB ) > "$SW" 2
 
 # B. projections
 step "B0 past props" python3 app/past_props.py
-# injury news (J 2026-11-06): ESPN injury feed -> outs/questionable for NBA props, NBA Model A, NFL props. Never fails the
+# injury news (J 2026-11-06): ESPN injury feed -> outs/questionable for NBA props, NBA projection, NFL props. Never fails the
 # chain; with no scan the exporters run without injury input as before.
 rm -f "$SA"/models/injuries/nba_games.csv "$SA"/models/injuries/nfl_overrides.csv
 step "B0a injury scan" python3 models/injuries/scan.py
@@ -33,20 +33,20 @@ fi
 step "B3a NFL shadow grading" python3 models/nfl-player/shadow.py
 step "B4 NFL team games" python3 app/export_games.py $DL/nfldl/games.csv
 # B4a coach grades from the same games.csv (J 2026-11-11: the Data tab showed them stale since Oct 5, with 2025 coaches for ARI/ATL/BUF)
-step "B4a NFL coach grades" python3 models/team-strength/nfl/export_coach_grades.py $DL/nfldl/games.csv
+step "B4a NFL coach grades" python3 models/team_ratings/nfl/export_coach_grades.py $DL/nfldl/games.csv
 step "B5 CBB v2 (in-season ratings refresh + live_cbb)" bash models/rebuild/basketball/cbb_live/refresh_cbb.sh
 if [ "$DOW" = 7 ]; then
-  sh_step "B6 CFB v3 weekly rebuild" "cd models/cfb-v3 && curl -sSfL -o pbp_2026.parquet https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_pbp/play_by_play_2026.parquet && curl -sSfL -o sched_2026.csv https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/schedules/csv/cfb_schedules_2026.csv && D=../team-strength/data && python3 build.py \$D/cfb_games.parquet \$D/cfb_team_games_epa.csv \$D/cfb_returning.csv . pbp_2026.parquet sched_2026.csv --roster roster_prior.csv && python3 export_app.py"
-  sh_step "B6b CFB QB APV (shadow, roadmap step 4)" "python3 models/cfb_ab/qb_apv.py models/cfb-v3/pbp_2026.parquet"
+  sh_step "B6 CFB v3 weekly rebuild" "cd models/cfb_epa_ratings && curl -sSfL -o pbp_2026.parquet https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_pbp/play_by_play_2026.parquet && curl -sSfL -o sched_2026.csv https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/schedules/csv/cfb_schedules_2026.csv && D=../team_ratings/data && python3 build.py \$D/cfb_games.parquet \$D/cfb_team_games_epa.csv \$D/cfb_returning.csv . pbp_2026.parquet sched_2026.csv --roster roster_prior.csv && python3 export_app.py"
+  sh_step "B6b CFB QB APV (shadow, roadmap step 4)" "python3 models/cfb_game/qb_apv.py models/cfb_epa_ratings/pbp_2026.parquet"
 fi
 # B6a CFB v2 (CFBD) Mon and Thu, or whenever cfb_v2.json is 4+ days old (J 2026-11-11: the separate cfb-v2 schedule skipped Mon 11-09)
 if { [ "$BACKUP" != 1 ] && { [ "$DOW" = 1 ] || [ "$DOW" = 4 ]; }; } || python3 -c "import json,sys,datetime as d;m=json.load(open('$SA/app/data/cfb_v2.json'))['made'][:10];sys.exit(0 if (d.date.today()-d.date.fromisoformat(m)).days>=4 else 1)"; then
   # week lookup retries with backoff; if every try fails the step fails with a clear message (2026-11-19: one 503 left WK empty)
-  sh_step "B6a CFB v2" "WK=\$(python3 tools/cfb_week.py) && echo \"CFB v2 week \$WK\" && cd models/cfb-v2 && python3 export_v2_ratings.py 2026 \$WK && cp cfb_v2.json $SA/app/data/cfb_v2.json"
+  sh_step "B6a CFB v2" "WK=\$(python3 tools/cfb_week.py) && echo \"CFB v2 week \$WK\" && cd models/cfb_ppa_j && python3 export_v2_ratings.py 2026 \$WK && cp cfb_v2.json $SA/app/data/cfb_v2.json"
 fi
 # B7 MLB (2026-11-25): J's live app code, unchanged, writes app/data/mlb_slate.json (no API credits; off-season = no games)
 step "B7 MLB slate (J's efficiency model)" node models/mlb/live.js
-sh_step "B8 Model A NBA lineups + shadow" "cd models/rebuild/basketball && python3 live_lineup.py && cd ../shadow && DL=${RUNNER_TEMP:-/tmp} python3 shadow.py nba nfl nhl cbb"
+sh_step "B8 NBA lineups + shadow projections" "cd models/rebuild/basketball && python3 live_lineup.py && cd ../shadow && DL=${RUNNER_TEMP:-/tmp} python3 shadow.py nba nfl nhl cbb"
 
 # C. after the sweep
 if [ -n "$SWEEP" ]; then
@@ -61,14 +61,14 @@ else
   step "C2 slates (saved odds, no credits)" bash -c "cd app && ODDS_FORCE= ODDS_API_KEY= python3 export_slates.py"
 fi
 step "C4 line tools" python3 app/line_tools.py
-step "C4d CBB Model A+B" bash -c "python3 models/cbb_ab/live.py && python3 models/cbb_ab/grade.py"
-step "C4e NFL Model A+B" bash -c "python3 models/nfl_ab/live.py && python3 models/nfl_ab/grade.py $DL/nfldl/games.csv"
-step "C4f NBA Model A+B" bash -c "python3 models/nba_ab/live.py && python3 models/nba_ab/grade.py"
-step "C4h NHL sim" bash -c "python3 models/nhl_sim/live.py ${RUNNER_TEMP:-/tmp} && python3 models/nhl_sim/grade.py ${RUNNER_TEMP:-/tmp}"
+step "C4d CBB projection + tiers" bash -c "python3 models/cbb_game/live.py && python3 models/cbb_game/grade.py"
+step "C4e NFL projection + tiers" bash -c "python3 models/nfl_game/live.py && python3 models/nfl_game/grade.py $DL/nfldl/games.csv"
+step "C4f NBA projection + tiers" bash -c "python3 models/nba_game/live.py && python3 models/nba_game/grade.py"
+step "C4h NHL projection (sim)" bash -c "python3 models/nhl_game/live.py ${RUNNER_TEMP:-/tmp} && python3 models/nhl_game/grade.py ${RUNNER_TEMP:-/tmp}"
 step "C4a CFB usage" bash -c "cd models/oddspapi && python3 cfb_usage.py"
-step "C4b CFB Model A" bash models/rebuild/football/cfb_gap/live/run_live.sh
-step "C4g CFB Model A+B" bash -c "python3 models/cfb_ab/live.py && python3 models/cfb_ab/grade.py"
-step "C4c Model A export" python3 app/export_model_a.py
+step "C4b CFB v4 ratings" bash models/rebuild/football/cfb_gap/live/run_live.sh
+step "C4g CFB projection + tiers" bash -c "python3 models/cfb_game/live.py && python3 models/cfb_game/grade.py"
+step "C4c projections export" python3 app/export_projections.py
 step "C4h Watch the sim" python3 models/sims/build.py NBA CBB NFL CFB
 step "C6 parlays + promo" bash -c "python3 models/parlay/suggest.py && python3 models/promo/promo.py"
 step "C7 snapshots" bash -c "node models/grading/snap_games.js && node models/grading/snap_flags.js"

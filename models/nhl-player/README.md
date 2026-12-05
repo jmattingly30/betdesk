@@ -1,6 +1,6 @@
 # NHL player single-game prop model
 
-> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** NHL player Version 1.0 (live): time on ice and shrunk rates. Code folder names are unchanged.
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** NHL player Version 1.0 (live): time on ice and shrunk rates.
 
 Built 2026-10-09 (J's app plan item 4). Write-up: [library/01-prediction/new-models-2026-10.md](../../library/01-prediction/new-models-2026-10.md).
 

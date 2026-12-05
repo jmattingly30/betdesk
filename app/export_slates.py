@@ -26,8 +26,8 @@ TODAY = NOW.astimezone(ET).date().isoformat()
 SV = 'https://github.com/sportsdataverse/sportsdataverse-data/releases/download'
 # J 2026-11-06: the desk lists the whole day's games after they start (log a missed bet, review the data). Games that
 # started in the last KEEP_H hours stay on the slate: finished ones from the schedule with their final score (fs = [home, away]),
-# and every started game keeps its last pre-game line from the previous file (models/model-b/pregame.py).
-sys.path.insert(0, f"{HERE}/../models/model-b")
+# and every started game keeps its last pre-game line from the previous file (models/pricing/shared/pregame.py).
+sys.path.insert(0, f"{HERE}/../models/pricing/shared")
 from pregame import keep as keep_pregame, KEEP_H
 RECENT = NOW - dt.timedelta(hours=KEEP_H)
 SEASON_CFB, SEASON_CBB, SEASON_NBA = 2026, 2027, 2027
@@ -329,7 +329,7 @@ if __name__ == '__main__':
         print(sp, len(x['games']) if x else 0, 'games', f"week {x['week']}" if x and 'week' in x else '')
     json.dump(J, open(OUT, 'w'), separators=(',', ':'))
     print('wrote', OUT)
-    # NHL has no slate here; its game lines feed models/nhl_sim (data/odds/NHL.json). J 2026-10-28: keep every pull's NHL lines.
+    # NHL has no slate here; its game lines feed models/nhl_game (data/odds/NHL.json). J 2026-10-28: keep every pull's NHL lines.
     try:
         ev, left = odds_events('NHL'); f = f'{HERE}/data/odds/NHL.json'
         if ev is not None and json.load(open(f)).get('made') == NOW.isoformat():

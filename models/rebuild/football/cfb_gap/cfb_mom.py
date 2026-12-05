@@ -1,5 +1,5 @@
 from cfb_lib import *
-G = pd.read_parquet('/mnt/project-files/sports-analytics/models/cfb-v3/game_predictions.parquet')
+G = pd.read_parquet('/mnt/project-files/sports-analytics/models/cfb_epa_ratings/game_predictions.parquet')
 G = G[G.margin.notna() & G.model_margin.notna()].copy()
 dates = pd.read_parquet("/mnt/project-files/sports-analytics/models/rebuild/football/data/teamgames_cfb.parquet")[["game_id", "date"]].drop_duplicates("game_id")
 G = G.merge(dates, on="game_id", how="left"); G["date"] = pd.to_datetime(G.date).fillna(pd.Timestamp("2000-01-01"))

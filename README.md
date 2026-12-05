@@ -15,7 +15,12 @@ numbered in order. Builds that never went live get the next number on their spor
 (`models/pricing`) has its own version line.
 
 `app/data/model_versions.json` is the one list of names, versions, subtitles, old names and code locations. Code
-folders keep their old names (`nfl_ab`, `cbb_ab`, ...). Any PR that changes a model updates this file in the same PR
+folders are named for their job, never a version (J 2026-12-05): `models/nfl_game`, `cbb_game`, `nba_game`, `cfb_game`,
+`nhl_game`, `tennis_match`, `pricing/shared` (was `model-b`), and older models still in use `cbb_tempo` (was `cbb`),
+`cfb_epa_ratings` (was `cfb-v3`), `cfb_ppa_j` (was `cfb-v2`), `nba_lineup` (was `nba-team`), `team_ratings` (was
+`team-strength`). Data files follow (`app/data/nfl_game.json`, `nhl_game.json`, `projections.json` was `model_a.json`);
+the old data file names keep publishing as copies until 2027-01-05. `tools/legacy_names.py` holds the old-to-new map
+(the Claude project folder still uses the old names; `tools/sync_from_project.sh` translates). Any PR that changes a model updates this file in the same PR
 and names the new version in its title; run `python3 tools/check_versions.py` before pushing.
 
 The **model versions** check (`.github/workflows/versions.yml` -> `tools/check_version_bump.py`) runs on every pull
@@ -25,7 +30,7 @@ projection (a refactor, logging, an override list) passes with a line `Version: 
 The PR template has the `Version:` line.
 
 Every logged projection carries a version stamp (`"ver": "nfl_game@2.4"`, from `models/versions.py`): game runs
-(`models/*_ab/history/runs.jsonl`, `models/nhl_sim/history/log.jsonl`), and price check rows (`ver` = the projection or
+(`models/*_ab/history/runs.jsonl`, `models/nhl_game/history/log.jsonl`), and price check rows (`ver` = the projection or
 player model behind the row, `pv` = the price check version). The Monitor grades accuracy by version; rows logged
 before stamps existed are matched to the version live on their game date.
 
@@ -50,7 +55,7 @@ Every push to `main` redeploys the site.
   in `directory`. The person always comes from the cookie, never from the request, so bets cannot mix. J's desk
   (`public/index.html` + `public/account.js`) now saves to J's account and copies the bets on a phone up once.
 - **What each person can load.** J: everything in `public/`, as before. Guests: only `public/guest/` (a simple pick
-  sheet built by `worker/picks.js` from the `*_ab.json` files, `tennis_ab.json` and `prop_picks.json`, the desk's own prop flags
+  sheet built by `worker/picks.js` from the `*_ab.json` files, `tennis_match.json` and `prop_picks.json`, the desk's own prop flags
   written by `models/grading/snap_flags.js` each morning and `--picks-only` on every pull), icons, and `/api/*` for their own data. Raw model files,
   J's page and J's bets are never served to guests.
 - **Honcho** (`worker/honcho.js`, guests only): bets, results, passes and "tell the desk" notes are sent as the guest's

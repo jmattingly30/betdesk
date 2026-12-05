@@ -10,7 +10,7 @@ What it changes
 - NBA props (app/export_nba_props.py --games models/injuries/nba_games.csv): Out players are taken off the roster (their
   minutes and shots go to teammates through the model's usual absence features) and questionable players get a chance of
   playing (q column). The NBA team model numbers on the props page use the same outs.
-- NBA Model A (models/rebuild/basketball/live_future_nba.py, used by models/nba_ab/live.py and the shadow run): Out and
+- NBA Model A (models/rebuild/basketball/live_future_nba.py, used by models/nba_game/live.py and the shadow run): Out and
   Doubtful players are dropped from tonight's projected lineup even if they played the last game.
 - NFL props (app/export_nfl_props.py --overrides models/injuries/nfl_overrides.csv): ESPN Out / Doubtful / Injured
   Reserve players are added to the out list on top of the official nflverse report the model already reads; J's manual

@@ -9,7 +9,7 @@ graded against actual scores and closing team totals, not spreads or win %. Rese
 Code and result files: project folder `sports-analytics/research/td-fg-mix-2026-12/` (prep, stability, point, nfl_dist,
 nfl_era, nfl_spread, cfb_dist + their .json). Data: nflverse drives 2006-26 (`models/rebuild/football/data/drives_nfl.parquet`),
 ESPN CFB drives 2014-26 (`research/cfb-sim-2026-10/data/drives.parquet`). Model A means: NFL `stack_nfl.parquet`
-(rebuild drive model), CFB v4 (`models/cfb_ab/lib.py`). Closing team totals = total/spread split.
+(rebuild drive model), CFB v4 (`models/cfb_game/lib.py`). Closing team totals = total/spread split.
 
 ## Short answer
 
@@ -132,7 +132,7 @@ more clustered than independent drives would give (NFL dispersion 1.00, CFB 0.90
 ## Research candidates (one-pass or untested; not a basis for a build)
 
 - The desk's NFL ranges and likely final use key-number weights fit 2010-17 and score frequencies from 2008-18
-  (`models/nfl_ab/model_a_test.json`, `score_freq.json`). The same FG drift likely makes them stale; a trailing-window refit
+  (`models/nfl_game/projection_test.json`, `score_freq.json`). The same FG drift likely makes them stale; a trailing-window refit
   check is cheap.
 - The "TD + two FGs" shortfall in both sims (section 5).
 - NFL coach continuity in finishing (.26 vs .12) as a prior for new-coach seasons; needs more than 142 new-coach seasons or a

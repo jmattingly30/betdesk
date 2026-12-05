@@ -21,7 +21,7 @@ Props: player box scores through models/grading/grade.py results()."""
 import json, os, sys, gzip, io, math, urllib.request, datetime as dt
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(f"{HERE}/../.."); APP = f"{ROOT}/app/data"
-sys.path.insert(0, f"{ROOT}/models/grading"); sys.path.insert(0, f"{ROOT}/models/model-b")
+sys.path.insert(0, f"{ROOT}/models/grading"); sys.path.insert(0, f"{ROOT}/models/pricing/shared")
 import grade as G          # models/grading/grade.py: finals(), fetch(), results() (its main is guarded)
 import devig as DV
 HF, OUT, CF = f"{HERE}/history/priced.json.gz", f"{HERE}/history/grade.json", f"{HERE}/history/closes.json.gz"

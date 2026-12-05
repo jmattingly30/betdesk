@@ -35,8 +35,8 @@ with no NBA games are skipped. Republish with `files: {"nba_props.json": ...}`. 
 (2026-10-20) slate as a preview; rerun on game days.
 
 ## CBB game card (Price tab, added 2026-10-09)
-`models/cbb/export_app.py --preseason` writes `data/cbb_ratings.json` (2026-27 prior). Once teams have about 8 games,
-rebuild the ratings with the 2027 hoopR files (models/cbb README) and export without `--preseason`; repeat weekly.
+`models/cbb_tempo/export_app.py --preseason` writes `data/cbb_ratings.json` (2026-27 prior). Once teams have about 8 games,
+rebuild the ratings with the 2027 hoopR files (models/cbb_tempo README) and export without `--preseason`; repeat weekly.
 The card ports `predict.py`: projected score, win chance, market-anchored cover/over at open or close weights, and
 flags a 3+ point gap at the opener. Its spread/total "Use" sets model "CBB card" at 100% weight because the number
 already blends model and line.
@@ -68,7 +68,7 @@ cover/over chances; Use copies a market into the Price-it form below.
 - NFL + NBA: `python3 export_games.py <nflverse games.csv>` -> `data/games_models.json` (NFL ratings rebuilt from the
   fresh schedule with team-strength/current_ratings.py in a temp folder, plus points O/D for totals; NBA team model with
   ESPN 2026-27 rosters, players-out buttons, predict.py ported). Rerun weekly (NFL) / after roster moves (NBA).
-- CFB: models/cfb-v3 (rebuilt model, README there) -> `data/cfb_model.json`.
+- CFB: models/cfb_epa_ratings (rebuilt model, README there) -> `data/cfb_model.json`.
 - MLB (2026-10-19 late, J): primary is J's efficiency model (models.eff). The card prefills eff runs; win chance = the app's own
   calibrated homeWinProb (typed runs: Pythagorean 1.83, then 0.1419 + 1.0974 x logit); run line NB alpha 0.2429 (raw grid);
   total = eff's calibrated pOver for that line, else NB + logit slope 0.1776. Weight = J's team-bet weight (not eff's 3% market
@@ -79,7 +79,7 @@ cover/over chances; Use copies a market into the Price-it form below.
 ## Version 5 (2026-10-10)
 - Every line and odds box has a ± button (iPhone number keypads have no minus key).
 - CFB card: v3 / v2 toggle. v2 is J's cfb_v2_model.py ported (checked against run_week on test data: same numbers).
-  Weekly data: J runs models/cfb-v2/export_v2_ratings.py on their laptop, uploads cfb_v2.json to Drive;
+  Weekly data: J runs models/cfb_ppa_j/export_v2_ratings.py on their laptop, uploads cfb_v2.json to Drive;
   copy it to data/cfb_v2.json and republish (publish folder needs cfb_v2.json beside index.html).
 
 ## Version 10 (2026-10-11): simpler inputs, latest models
@@ -93,7 +93,7 @@ cover/over chances; Use copies a market into the Price-it form below.
 
 ## Version 11 (2026-10-11)
 - NFL card: spread and moneyline chances come from real NFL final margins (`data/nfl_margin.json`, built by
-  `models/team-strength/nfl/keynum.py`), with push chances on whole-number spreads and "wins by 3+/4+/7+/8+/11+/14+" chances.
+  `models/team_ratings/nfl/keynum.py`), with push chances on whole-number spreads and "wins by 3+/4+/7+/8+/11+/14+" chances.
   Rebuild once a season (or never; it changes slowly).
 - NFL card: wind forecast box; 10-19 mph outdoors lowers the total 1.3 pts (nfl/totals_check.py).
 - Game rows accept a push chance as the 7th field (`r[6]`), passed to priceSides.

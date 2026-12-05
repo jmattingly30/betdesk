@@ -3,7 +3,7 @@ missing-star flag and show it only on bets where an elite player is out). Props 
   python3 cfb_usage.py        run after app/op_live.py (reads app/data/odds/model_props_CFB.json) -> app/data/cfb_usage.json
 USAGE PRIOR: each team's prop-implied offense = its QB's pass-yards line + every rusher's rush-yards line. The home-minus-away
 gap (per 100 yds) shifts our CFB margin by a coefficient refit every run on completed 2026 games against CFB v3's walk-forward
-margin (models/cfb-v3/game_predictions.parquet), through the origin so it only adds what our model misses. Tested 2026-10-29:
+margin (models/cfb_epa_ratings/game_predictions.parquet), through the origin so it only adds what our model misses. Tested 2026-10-29:
 walk-forward margin MAE 12.65 -> 12.58 (112 games); props predict team pass/rush yards 2-3x better than season averages.
 MISSING STAR: the team's usual top rusher/receiver/QB (pass yds, added 2026-11-05) prop (top in 2+ of its last 4 games) has no prop this game while the team
 has 3+ prop players posted. Elite = his average line 75+ rush yds / 60+ rec yds. Graded each run (margin vs our model and
@@ -91,7 +91,7 @@ def main():
     cg = collections.defaultdict(list)
     for g in json.load(open(gf)):
         if g.get('completed') and g.get('homePoints') is not None: cg[frozenset((g['homeTeam'], g['awayTeam']))].append(g)
-    V = pd.read_parquet(f'{SA}/models/cfb-v3/game_predictions.parquet'); V = V[V.season == 2026].set_index('game_id').model_margin.to_dict()
+    V = pd.read_parquet(f'{SA}/models/cfb_epa_ratings/game_predictions.parquet'); V = V[V.season == 2026].set_index('game_id').model_margin.to_dict()
 
     def result(fid):
         g0 = G[fid]

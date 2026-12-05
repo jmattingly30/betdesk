@@ -1,4 +1,4 @@
-"""ESPN player box scores (sportsdataverse) -> one row per player-game, plus market lines from team-strength.
+"""ESPN player box scores (sportsdataverse) -> one row per player-game, plus market lines from team_ratings.
 usage: python3 build_dataset.py <download_dir> <out_dir>
 download_dir holds player_box_YYYY.parquet (github.com/sportsdataverse/sportsdataverse-data releases/espn_nba_player_boxscores)."""
 import sys, glob, numpy as np, pandas as pd
@@ -21,8 +21,8 @@ keep = ['game_id','season','date','playoff','pid','name','team','opp','is_home',
         'team_score','opponent_team_score'] + list(cols.values())
 b = b[keep].drop_duplicates(['game_id','pid']).sort_values(['date','game_id','team','pid']).reset_index(drop=True)
 for c in cols.values(): b[c] = b[c].astype(float)
-# market: spread and total from the team-strength prep (line = expected HOME margin)
-g = pd.read_parquet(f'{out}/../team-strength/data/nba_games.parquet')[['game_id','home','line','total_line','home_rest','away_rest']]
+# market: spread and total from the team_ratings prep (line = expected HOME margin)
+g = pd.read_parquet(f'{out}/../team_ratings/data/nba_games.parquet')[['game_id','home','line','total_line','home_rest','away_rest']]
 b = b.merge(g, on='game_id', how='left')
 sgn = np.where(b.is_home == 1, 1, -1)
 b['team_spread'] = sgn * b.line                      # expected margin for the player's team

@@ -1,7 +1,7 @@
 """Module test: CBB preseason roster prior (layer 1). The frame starts each season at carry x last season's rating.
 This module adds a roster adjustment to each team's starting offense/defense component ratings and pace:
 gamma . roster features (returning minutes, transfers in and their old team's level, value of returning players and
-of transfers from models/cbb player values). gamma is fit on seasons <= FIT_TO from the frame's residuals in each
+of transfers from models/cbb_tempo player values). gamma is fit on seasons <= FIT_TO from the frame's residuals in each
 team's first N games (what the carry-only start got wrong), own features for its offense, opponent's for its defense.
 Usage: python3 m_prior.py params.json [first_n_games] [scale]"""
 import sys, os, json, numpy as np, pandas as pd
@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys
 import harness as H, engine as E
 NG, SCALE = 6, 1.0
 FIT_TO = 2016
-CBB = os.path.abspath(f"{HERE}/../../cbb")
+CBB = os.path.abspath(f"{HERE}/../../cbb_tempo")
 cwd = os.getcwd(); os.chdir(CBB); sys.path.insert(0, CBB)
 import priors as P
 rs = pd.read_csv("data/cbb_ratings_by_season.csv")

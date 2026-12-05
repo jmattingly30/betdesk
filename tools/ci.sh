@@ -40,6 +40,12 @@ publish(){
   cmp -s "$SA/app/sim.js" "$P/sim.js" || { cp "$SA/app/sim.js" "$P/sim.js"; n=$((n+1)); }   # Watch the sim viewer (loaded on tap)
   cmp -s "$SA/app/monitor.html" "$P/monitor.html" || { cp "$SA/app/monitor.html" "$P/monitor.html"; n=$((n+1)); }   # J's Monitor (owner only; step 3)
   cmp -s "$SA/app/front.html" "$P/today.html" || { cp "$SA/app/front.html" "$P/today.html"; n=$((n+1)); }   # simple desk: Today / Games / My bets (step 4)
+  # J 2026-12-05 folder rename: the old data file names keep publishing as copies so the Claude backup desk, cached pages
+  # and saved links still load. Remove after 2027-01-05.
+  for p in nfl_game:nfl_ab cbb_game:cbb_ab nba_game:nba_ab cfb_game:cfb_ab nhl_game:nhl_sim projections:model_a; do
+    f="$P/${p%%:*}.json"; o="$P/${p##*:}.json"
+    [ -f "$f" ] && ! cmp -s "$f" "$o" && cp "$f" "$o" && n=$((n+1))
+  done
   echo "published $n changed data files to public/"
 }
 

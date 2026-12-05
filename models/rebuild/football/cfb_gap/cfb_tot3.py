@@ -1,7 +1,7 @@
 from cfb_lib import *
 import scipy.sparse as sp
 from scipy.sparse.linalg import lsqr
-G = pd.read_parquet('/mnt/project-files/sports-analytics/models/cfb-v3/game_predictions.parquet')
+G = pd.read_parquet('/mnt/project-files/sports-analytics/models/cfb_epa_ratings/game_predictions.parquet')
 G = G[G.margin.notna()].copy(); G["hp"] = (G.total + G.margin) / 2; G["ap"] = (G.total - G.margin) / 2
 off, de = {}, {}
 for s, g in G.groupby("season"):

@@ -11,7 +11,8 @@
    "rebuild / stack / shadow / sim as model names"
   ],
   "source": "J 2026-12-05; history doc https://claude.ai/artifact/SxgyerQxj9rdPVP5GdHvSN",
-  "bump_check": "tools/check_version_bump.py (workflow versions.yml) fails a PR that changes .py/.js/.gs/.sh under a model's code paths without updating this file, unless the PR body says 'Version: none - <reason>'"
+  "bump_check": "tools/check_version_bump.py (workflow versions.yml) fails a PR that changes .py/.js/.gs/.sh under a model's code paths without updating this file, unless the PR body says 'Version: none - <reason>'",
+  "folders": "Code folders and data files are named for the job, never a version (J 2026-12-05 step 6): models/nfl_game, cbb_game, nba_game, cfb_game, nhl_game, tennis_match, pricing/shared; old-to-new map in tools/legacy_names.py"
  },
  "models": [
   {
@@ -155,9 +156,9 @@
    "job": "game",
    "name": "NFL game",
    "code": [
-    "models/nfl_ab",
+    "models/nfl_game",
     "models/rebuild/football",
-    "app/data/nfl_ab.json",
+    "app/data/nfl_game.json",
     "models/rebuild/shadow",
     "models/injuries/nfl_overlay.py"
    ],
@@ -339,10 +340,10 @@
    "job": "game",
    "name": "CFB game",
    "code": [
-    "models/cfb_ab",
-    "models/cfb-v3",
-    "models/cfb-v2",
-    "app/data/cfb_ab.json"
+    "models/cfb_game",
+    "models/cfb_epa_ratings",
+    "models/cfb_ppa_j",
+    "app/data/cfb_game.json"
    ],
    "live": "3.2",
    "versions": [
@@ -451,10 +452,10 @@
    "job": "game",
    "name": "CBB game",
    "code": [
-    "models/cbb_ab",
-    "models/cbb",
+    "models/cbb_game",
+    "models/cbb_tempo",
     "models/rebuild/basketball",
-    "app/data/cbb_ab.json",
+    "app/data/cbb_game.json",
     "app/data/cbb_v2.json"
    ],
    "live": "2.4",
@@ -562,10 +563,10 @@
    "job": "game",
    "name": "NBA game",
    "code": [
-    "models/nba_ab",
-    "models/nba-team",
+    "models/nba_game",
+    "models/nba_lineup",
     "models/rebuild/basketball",
-    "app/data/nba_ab.json",
+    "app/data/nba_game.json",
     "models/rebuild/shadow"
    ],
    "live": "2.2",
@@ -700,8 +701,8 @@
    "job": "game",
    "name": "NHL game",
    "code": [
-    "models/nhl_sim",
-    "app/data/nhl_sim.json"
+    "models/nhl_game",
+    "app/data/nhl_game.json"
    ],
    "live": "3.0",
    "versions": [
@@ -770,7 +771,7 @@
    "job": "match",
    "name": "Tennis match",
    "code": [
-    "models/tennis_ab",
+    "models/tennis_match",
     "models/tennis-golf-research"
    ],
    "live": null,
