@@ -15,6 +15,12 @@ Sections, in the order of the three steps:
 python3 models/pricing/monitor.py"""
 import json, os, sys, gzip, glob, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(f"{HERE}/../.."); APP = f"{ROOT}/app/data"
+try:   # version stamps (models/versions.py): rows logged before stamps existed get the version live on their game date
+    import importlib.util as _iu
+    _s = _iu.spec_from_file_location("model_versions_stamp", f"{HERE}/../versions.py"); MV = _iu.module_from_spec(_s); _s.loader.exec_module(MV)
+except Exception:
+    MV = None
+VER_AT = lambda sp, r, d: r.get('ver') or (MV.at(f"{sp.lower()}_game", d) if MV else None)
 sys.path.insert(0, f"{ROOT}/models/grading")
 NOW = dt.datetime.now(dt.timezone.utc)
 
@@ -72,7 +78,7 @@ def accuracy():
             m = M.get(gid); lh = la = None
             if m:
                 Mm, Tt = m['B']['spread']['market'], m['B']['total']['market']; lh, la = round((Tt + Mm) / 2, 2), round((Tt - Mm) / 2, 2)
-            out.append([sp, r.get('d') or '', round(r['A'][0], 2), round(r['A'][1], 2), lh, la, y[0], y[1]])
+            out.append([sp, r.get('d') or '', round(r['A'][0], 2), round(r['A'][1], 2), lh, la, y[0], y[1], VER_AT(sp, r, r.get('d'))])
     # NHL: sim log (lh/la = goals implied by the moneyline and total in that row); finals via the pricing grader
     try:
         import importlib.util as iu
@@ -89,7 +95,7 @@ def accuracy():
             if r.get('k') and r.get('made') and r['made'] < r['k']: L[r['id']] = r
     for gid, r in L.items():
         y = NF.get(str(gid))
-        if y: out.append(['NHL', r.get('d') or '', r['hs'], r['as'], r.get('lh'), r.get('la'), y[0], y[1]])
+        if y: out.append(['NHL', r.get('d') or '', r['hs'], r['as'], r.get('lh'), r.get('la'), y[0], y[1], VER_AT('NHL', r, r.get('d'))])
     # MLB: the graded game snapshots (J's eff model, last pregame projection) with the closing line the grader attached
     # (models/grading/grade.py mlb_close_lines: total split by the no-vig moneyline), finals from MLB_FINALS.json.gz
     G = jl(f"{ROOT}/models/grading/history/GAMES.json.gz", {}) or {}; MF = jl(f"{ROOT}/models/grading/history/MLB_FINALS.json.gz", {}) or {}
@@ -98,7 +104,7 @@ def accuracy():
         if h.get('sp') != 'MLB' or not y or y.get('homeRuns') is None: continue
         ln = h.get('ln') or {}; lh = la = None
         if ln.get('L') is not None and ln.get('T') is not None: lh, la = round((ln['T'] - ln['L']) / 2, 2), round((ln['T'] + ln['L']) / 2, 2)
-        out.append(['MLB', h.get('d') or '', round(h['hs'], 2), round(h['as'], 2), lh, la, float(y['homeRuns']), float(y['awayRuns'])])
+        out.append(['MLB', h.get('d') or '', round(h['hs'], 2), round(h['as'], 2), lh, la, float(y['homeRuns']), float(y['awayRuns']), VER_AT('MLB', h, h.get('d'))])
     out.sort(key=lambda x: (x[1], x[0]))
     return out
 
@@ -124,7 +130,7 @@ def main():
     try: acc = accuracy()
     except Exception as e: print('accuracy failed', repr(e)); acc = []
     out = dict(made=NOW.strftime('%Y-%m-%d %H:%M UTC'),
-               accuracy=dict(cols=['sp', 'd', 'pred_home', 'pred_away', 'line_home', 'line_away', 'act_home', 'act_away'], rows=acc,
+               accuracy=dict(cols=['sp', 'd', 'pred_home', 'pred_away', 'line_home', 'line_away', 'act_home', 'act_away', 'ver'], rows=acc,
                              mlb=[g for g in SC.get('games') or [] if g.get('sport') == 'MLB'], nhl_sim=NS.get('grade')),
                props=dict(stats=SC.get('props') or [], calib=SC.get('calib') or [], note='Projections vs actual results. Prop LINES are not graded yet (props_vs_close.json last built 2026-10-28).'),
                challengers=dict(scorecard=SC.get('games') or [], model_a=(MA.get('grade') or {}).get('sports') or {}),

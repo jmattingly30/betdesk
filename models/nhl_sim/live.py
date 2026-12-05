@@ -9,6 +9,18 @@ from scipy.stats import poisson
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import lib, sim
 SA = os.path.abspath(f"{HERE}/../..")
+
+
+def _ver(mid):
+    """Version stamp for logged rows (models/versions.py); never breaks a run."""
+    try:
+        import importlib.util as _iu
+        _s = _iu.spec_from_file_location("model_versions_stamp", f"{HERE}/../versions.py")
+        _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m)
+        return _m.stamp(mid)
+    except Exception:
+        return None
+VER = _ver("nhl_game")
 B = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download"
 FILE_YEAR = 2027; SEASON = FILE_YEAR - 1      # file year = the year the season ends; season label = start year
 NSIM = 4000
@@ -92,7 +104,7 @@ def main():
         mk = market(f"{SA}/app/data/odds/NHL.json")
         for i, r in up.iterrows():
             x = o.iloc[i]
-            row = {"id": str(int(r.game_id)), "made": made, "k": r.k.isoformat(timespec="seconds"), "d": str(r.game_date)[:10], "h": r.home_team_abbr, "a": r.away_team_abbr,
+            row = {"id": str(int(r.game_id)), "made": made, "ver": VER, "k": r.k.isoformat(timespec="seconds"), "d": str(r.game_date)[:10], "h": r.home_team_abbr, "a": r.away_team_abbr,
                    "hs": round(float(x.pred_h), 2), "as": round(float(x.pred_a), 2), "pw": round(float(x.p_home), 3), "pot": round(float(x.p_ot), 3),
                    "dh": [round(float(v), 4) for v in x.dist_h], "da": [round(float(v), 4) for v in x.dist_a],
                    "dt": [round(float(v), 4) for v in x.dist_t], "pl": [round(float(x.p_h2), 3), round(float(x.p_a2), 3)],
@@ -110,7 +122,7 @@ def main():
     out_rows = rows + started_rows(f"{SA}/app/data/nhl_sim.json", sch, now, {r["id"] for r in rows})
     try: grade = json.load(open(f"{HERE}/history/grade.json"))
     except Exception: grade = None
-    json.dump({"made": made, "season": SEASON, "games_rated": int(ng), "rest_mult": lib.REST_MULT, "games": out_rows, "grade": grade},
+    json.dump({"made": made, "ver": VER, "season": SEASON, "games_rated": int(ng), "rest_mult": lib.REST_MULT, "games": out_rows, "grade": grade},
               open(f"{SA}/app/data/nhl_sim.json", "w"))
 
 

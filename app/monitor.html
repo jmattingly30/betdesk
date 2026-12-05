@@ -83,6 +83,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}
     <div class="card"><h3>Average miss by week</h3><div class="legend" id="trLeg"></div><div id="accTrend"></div></div>
   </div>
   <details><summary>Table</summary><div class="scroll" id="accTable"></div></details>
+  <div class="card"><h3>Average miss by version</h3><p class="note">Each game is graded under the version that made it (rows logged before 2026-12-05 use the version live on the game date).</p><div class="scroll" id="accVer"></div></div>
 </section>
 
 <section id="props">
@@ -259,6 +260,14 @@ function renderAcc(){
     tips: ag.map((a, i) => `<b>${tsp} week of ${W[i]}</b> · ${a.n} games<br>Ours vs result ${f2(a.model)}<br>Line vs result ${f2(a.line)}<br>Ours vs line ${f2(a.ml)}`)})), {aria: 'average miss by week'});
   $('#accTable').innerHTML = table(['Sport', 'Games', 'Ours vs result', 'Line vs result', 'Ours vs line', 'Ours closer'],
     show.map(sp => { const a = accAgg(R.filter(r => r[0] === sp)); return [sp, a.n, f2(a.model), f2(a.line), f2(a.ml), a.closer == null ? '–' : Math.round(a.closer * 100) + '%']; }));
+  // by version (J 2026-12-05 rollout step 3): column 8 = version stamp, e.g. nfl_game@2.4
+  const VK = {}; R.filter(r => show.includes(r[0])).forEach(r => { const k = r[0] + '|' + (r[8] || ''); (VK[k] = VK[k] || []).push(r); });
+  const vnum = v => (String(v).split('@')[1] || '0').split('.').map(Number);
+  const vrows = Object.keys(VK).sort((x, y) => { const [sx, vx] = x.split('|'), [sy, vy] = y.split('|'); if (sx !== sy) return sps.indexOf(sx) - sps.indexOf(sy);
+    const a = vnum(vx), b = vnum(vy); return (b[0] - a[0]) || (b[1] - a[1]); });
+  $('#accVer').innerHTML = vrows.length ? table(['Version', 'Games', 'Ours vs result', 'Line vs result', 'Ours vs line', 'Ours closer'],
+    vrows.filter(k => accAgg(VK[k]).n).map(k => { const [sp, v] = k.split('|'), a = accAgg(VK[k]), r = mvRef(v);
+      return [r ? esc(r.long) : esc(sp + (v ? ' · ' + v : ' · no stamp')), a.n, f2(a.model), f2(a.line), f2(a.ml), a.closer == null ? '–' : Math.round(a.closer * 100) + '%']; })) : '<p class="note">No graded games yet.</p>';
 }
 // ---------- 2 props ----------
 function renderProps(){
