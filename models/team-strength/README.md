@@ -1,5 +1,7 @@
 # Team strength, matchup and season models (NFL, CFB, NBA, MLB)
 
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** NFL game Version 1.0: team-strength card (retired; was "Bet Desk NFL card"). Live NFL projection = NFL game 2.4 (`models/nfl_ab`). Code folder names are unchanged.
+
 Built 2026-10-08 in the "Prediction model sweep" thread. Write-up: [library/01-prediction/model-sweep-2026-10.md](../../library/01-prediction/model-sweep-2026-10.md).
 
 ## Use

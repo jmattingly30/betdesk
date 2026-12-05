@@ -1,5 +1,7 @@
 # NBA team score / win / cover model (lineup dependent)
 
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** NBA game Version 1.0: lineup model (was "NBA team model", "desk NBA card"). Kept as the full desk card; the live NBA projection is NBA game 2.2 (`models/nba_ab`). Code folder names are unchanged.
+
 Built 2026-10-09 in the "NBA team score, win and cover model" thread (J's basketball item 3). Write-up:
 [library/01-prediction/nba-team-model-2026-10.md](../../library/01-prediction/nba-team-model-2026-10.md).
 

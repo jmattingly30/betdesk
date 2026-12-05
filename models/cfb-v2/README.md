@@ -1,5 +1,7 @@
 # CFB v2 in Bet Desk
 
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** CFB game Version 1.0: J's PPA model (was "J's CFB v2", "v2 (yours)"). Kept on the full desk; the live CFB projection is CFB game 3.2 (`models/cfb_ab`). Code folder names are unchanged.
+
 J's v2 model (cfb_v2_model.py, on Drive in the CFB v2 folder) runs in the Bet Desk Games tab: CFB > "v2 (yours)".
 The app has v2's projection and betting math built in (points from plays x PPA, sigma table, key numbers,
 opening-line spread bands, 10.5-point totals rule, 1H/1Q shares). Its weekly team ratings need

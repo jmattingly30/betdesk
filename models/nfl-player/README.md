@@ -1,5 +1,7 @@
 # NFL player single-game stat model
 
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** NFL player Version 1.4 (live): opponent run-defense APV. 1.0 volume x share x efficiency, 1.1 team-changer targets, 1.2 position priors and carry, 1.3 overrides and injury scan. Code folder names are unchanged.
+
 Built 2026-10-09 in the "Player stat models for other sports" thread (J picked NFL first). Projects passing, rushing,
 receiving and touchdown props for every offensive skill player in a specific game, as a full distribution (mean,
 10th–90th percentile range, P(over) any line). Write-up: [library/01-prediction/nfl-player-model-2026-10.md](../../library/01-prediction/nfl-player-model-2026-10.md).

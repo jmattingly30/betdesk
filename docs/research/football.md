@@ -1,5 +1,7 @@
 # Football research, Phase 3a: CFB and NFL (2026-11-13)
 
+> **Names (J 2026-12-05 naming rule):** this is a dated record, so it keeps the names used at the time. Today's names: "Model A" = the projection, now **NFL game 2.4, CFB game 3.2, CBB game 2.4, NBA game 2.2, NHL game 3.0, MLB game 3.1** (tennis match 1.1 held); "Model B" / tiers A-B-C = **Price check 2.0-2.1** (retired; live = Price check 3.2); "CBB v2" = CBB game 2.0, "CFB v3" = CFB game 2.0-2.2, "v4" = CFB game 3.0, "J's CFB v2" = CFB game 1.0, MLB "v3/v3d/v3f" = MLB game 2.1/2.3/2.4, "eff" = MLB game 3.0-3.1. Full map with every version: `app/data/model_versions.json`.
+
 Nothing here has been built into a live model. Each idea needs approval first.
 
 Two directives shaped this round: (1) time of possession and time spent attacking, (2) our own EPA-style stat that is schedule, situation and leverage weighted, in the spirit of baseball's xwOBA, college first.

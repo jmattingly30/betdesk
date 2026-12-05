@@ -1,6 +1,8 @@
-# NBA Model A + Model B (J 2026-11-05 rollout; third sport on the two-model system after CBB and NFL)
-Pattern copied from models/cbb_ab and models/nfl_ab. Model A = projected numbers, graded on J's yardstick (closing team totals +
-player prop closes). Model B = bets built on Model A (edge, confidence tier A bet / B lean / C pass).
+# NBA projection + price check (J 2026-11-05 rollout; third sport on the projection + tiers system after CBB and NFL)
+
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** NBA game Version 2.2 (live): rebuild stack with injury scan. 2.0 = rebuild stack, 2.1 = component fix and sim ranges (was "NBA projection"); 3.0 = possession sim (challenger). The A/B/C tiers below are Price check 2.0/2.1 (retired: the desk prices through `models/pricing`, Price check 3.2). Code folder names are unchanged.
+Pattern copied from models/cbb_ab and models/nfl_ab. The projection = projected numbers, graded on J's yardstick (closing team totals +
+player prop closes). The old price-check tiers = bets built on the projection (edge, confidence tier A bet / B lean / C pass).
 
 - comp_test.py -> comp_test.json: research fix from model-b-confidence nba.json (our 3P% t -3.7 and FT rate t -2.6 overweighted,
   OREB / 3PA share underpriced). Walk-forward correction of each team's points from its predicted components x pace.
@@ -17,7 +19,7 @@ player prop closes). Model B = bets built on Model A (edge, confidence tier A be
   there is unreliable; win rates are vs the opener.
 - live.py -> app/data/nba_ab.json (+ history/runs.jsonl). Run after shadow.py nba (refreshes teamgames) and export_slates.py.
   Needs rebuild/basketball/live_future_nba.py returning components (tuple items 4-6, added 2026-11-05).
-- grade.py -> history/grade.json: Model A (and base) vs actual and vs implied team totals; Model B by tier (first time seen).
+- grade.py -> history/grade.json: the projection (and base) vs actual and vs implied team totals; old price-check tiers (was Model B; first time seen).
 NET NEGATIVES / NOT USED: slate total guard on normal slates (worse on both openers); raw gap 5+ as tier A (did not hold on 2026
 DK); close-like lines (b .04 spreads, -.06 totals: every gap size lost) -> tier C; moneyline untested -> lean max.
 NOT BUILT (data not live): player-level lineup+defender possession layer (research +0.06 APE, needs tracking matchups each game);

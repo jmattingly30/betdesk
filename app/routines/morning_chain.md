@@ -33,7 +33,7 @@ B0a. Injury scan (J 2026-11-06): `python3 models/injuries/scan.py` (ESPN injury 
     (publish it), models/injuries/nba_games.csv and models/injuries/nfl_overrides.csv; status changes appended to
     models/injuries/log.jsonl. Then B2 adds `--games models/injuries/nba_games.csv` to export_nba_props.py and B3 uses
     `--overrides models/injuries/nfl_overrides.csv` (J's manual rows + ESPN outs) instead of models/nfl-player/overrides.csv;
-    if either file is missing or empty, run B2/B3 as before. NBA Model A (live_future_nba.py) reads injuries.json itself.
+    if either file is missing or empty, run B2/B3 as before. NBA projection (live_future_nba.py) reads injuries.json itself.
     Manual calls: models/injuries/manual.json (expire after 'until'). The scan never fails the chain.
 B1. NHL: models/nhl-player fetch_data.py /tmp/claude-0/nhldl 2027 2027; re-download sched_2027.parquet
     (curl -L -o /tmp/claude-0/nhldl/sched_2027.parquet https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_schedules/nhl_schedule_2027.parquet);
@@ -54,7 +54,7 @@ B4. Every day: download games.csv fresh (as in B3) and python3 app/export_games.
     Check its "starters changed from games.csv" and "NFL QB changes" lines look sane (a few teams, each under about 8 points).
 B4a. Every day (J 2026-11-11, the Data tab showed coach grades stale since Oct 5): `python3 models/team-strength/nfl/export_coach_grades.py /tmp/claude-0/nfldl/games.csv`
     -> app/data/nfl_coaches.json (seconds; current head coach per team and grades from the same games.csv as B4).
-B5. Every day (J 2026-11-02 CBB two-model rollout; was Mon/Thu, daily so every newly posted CBB game gets Model A): `bash models/rebuild/basketball/cbb_live/refresh_cbb.sh` (2026-11-06 in-season switch, score rebuild thread: downloads this season's box scores, rebuilds
+B5. Every day (J 2026-11-02 CBB projection rollout; was Mon/Thu, daily so every newly posted CBB game gets the projection): `bash models/rebuild/basketball/cbb_live/refresh_cbb.sh` (2026-11-06 in-season switch, score rebuild thread: downloads this season's box scores, rebuilds
     ratings in cbb_live/, then runs live_cbb.py; about 25 min, run_in_background) -> app/data/cbb_v2.json. Without it live_cbb.py uses stale ratings.
 B6. Sundays (and any day pbp_2026.parquet gained a full week since the last rebuild): CFB v3 rebuild per the "Weekly refresh" block
     in models/cfb-v3/README.md (pbp_2026.parquet + cfb_schedules_2026.csv, build.py --roster roster_prior.csv, export_app.py) -> cfb_model.json.
@@ -62,7 +62,7 @@ B6. Sundays (and any day pbp_2026.parquet gained a full week since the last rebu
     The CBB ratings rebuild (models/cbb/export_app.py) waits until ~8 games per team (late November).
 B7. MLB (2026-11-25): `node models/mlb/live.js` runs J's live Apps Script code (models/mlb/app, unchanged) and writes
     app/data/mlb_slate.json (games + finals with pregame projections for grade.py). Published like the other data files.
-B8. Model A (J 2026-10-30 redesign, the rebuild shown beside the desk model on every game card): NBA lineup feed
+B8. The projection (J 2026-10-30 redesign, the rebuild shown beside the desk model on every game card): NBA lineup feed
     `cd /mnt/project-files/sports-analytics/models/rebuild/basketball && python3 live_lineup.py` (about 8 min, run_in_background),
     then `cd /mnt/project-files/sports-analytics/models/rebuild/shadow && DL=<scratchpad> python3 shadow.py nba nfl nhl cbb`
     (one sport at a time if it runs long). Writes shadow/history.json + report.json.
@@ -75,25 +75,25 @@ C3. Credits: read the highest "used" and lowest "left" across app/data/odds/*.js
     models/grading/odds_credits.json and append {date, used, left}. The noon pull spends 3 to 6 a day, so expect 0 to 15. If used rose
     more than 20 in a day or left is under 60, report the numbers and which sport printed "<SP> odds pulled".
 C4. `python3 app/line_tools.py`.
-C4d. CBB Model A + Model B (J 2026-11-02, after B5 and C2): `python3 models/cbb_ab/live.py` -> app/data/cbb_ab.json. It prints games, tiers and
+C4d. CBB projection + price check (J 2026-11-02, after B5 and C2): `python3 models/cbb_ab/live.py` -> app/data/cbb_ab.json. It prints games, tiers and
     'teams without tier match'; report if it errors or prints 0 games with lines while CBB has lines.
-    Then `python3 models/cbb_ab/grade.py` (ESPN finals -> models/cbb_ab/history/grade.json: Model A team-score miss, Model B win/ROI/CLV by tier).
-C4e. NFL Model A + Model B (J 2026-11-05 rollout, after B8 shadow.py and C2): `python3 models/nfl_ab/live.py` -> app/data/nfl_ab.json. It prints games,
+    Then `python3 models/cbb_ab/grade.py` (ESPN finals -> models/cbb_ab/history/grade.json: projection team-score miss, old price-check tiers win/ROI/CLV by tier).
+C4e. NFL projection + price check (J 2026-11-05 rollout, after B8 shadow.py and C2): `python3 models/nfl_ab/live.py` -> app/data/nfl_ab.json. It prints games,
     tiers and the slate total guard; report if it errors or prints 0 games with lines while NFL has lines. Then
     `python3 models/nfl_ab/grade.py /tmp/claude-0/nfldl/games.csv` (nflverse finals -> models/nfl_ab/history/grade.json).
-C4f. NBA Model A + Model B (J 2026-11-05 rollout, after B8 live_lineup.py + shadow.py nba and C2): `python3 models/nba_ab/live.py` (about 1 min; needs scipy)
+C4f. NBA projection + price check (J 2026-11-05 rollout, after B8 live_lineup.py + shadow.py nba and C2): `python3 models/nba_ab/live.py` (about 1 min; needs scipy)
     -> app/data/nba_ab.json. It prints games, lineup feed True/False, data-through date, tiers and the slate total gap; report if it errors, prints
     0 games with lines while NBA has lines, or 'data through' is 2+ days before yesterday. Then `python3 models/nba_ab/grade.py` (-> models/nba_ab/history/grade.json).
 C4a. `cd /mnt/project-files/sports-analytics/models/oddspapi && python3 cfb_usage.py` (J 2026-10-29: rebuilds app/data/cfb_usage.json, the CFB usage prior and missing-star flags, from this sweep's CFB props).
-C4b. CFB Model A: `bash /mnt/project-files/sports-analytics/models/rebuild/football/cfb_gap/live/run_live.sh` (writes app/data/cfb_live.json).
-C4g. CFB Model A + Model B (J 2026-11-05 rollout, after C4a and C4b): `python3 models/cfb_ab/live.py` (about 15 s) -> app/data/cfb_ab.json. It prints games, tiers,
+C4b. CFB projection: `bash /mnt/project-files/sports-analytics/models/rebuild/football/cfb_gap/live/run_live.sh` (writes app/data/cfb_live.json).
+C4g. CFB projection + price check (J 2026-11-05 rollout, after C4a and C4b): `python3 models/cfb_ab/live.py` (about 15 s) -> app/data/cfb_ab.json. It prints games, tiers,
     usage matches and every missing starter it priced ('OUT ...'); report if it errors or prints 0 games with lines while CFB has lines. Manual absences live in
     models/cfb_ab/absences.json (team, player, kind qb/skill, until date). Then `python3 models/cfb_ab/grade.py` (-> models/cfb_ab/history/grade.json).
 C4h. NHL sim (2026-11-16, after C2): `python3 models/nhl_sim/live.py <scratchpad> && python3 models/nhl_sim/grade.py <scratchpad>` (about 30 s; downloads this
     season's play-by-play) -> app/data/nhl_sim.json (with the grade inside), models/nhl_sim/history/log.jsonl + grade.json. On the desk since 2026-11-17 (NHL Games tab): publish nhl_sim.json in D.
 C4c. `python3 app/export_model_a.py` (after B8 and C4b) -> app/data/model_a.json.
 C4h. Watch the sim (J 2026-11-06, after C4d-C4g): `python3 models/sims/build.py` (about 1 min; no numba needed) -> app/data/sims_{nba,cbb,nfl,cfb,tennis}.json.
-    It prints one audit line per sport; report a sport that errors or says 'off Model A' for more than a few games.
+    It prints one audit line per sport; report a sport that errors or says 'off the projection' for more than a few games.
 C5. Props files: for each app/data/odds/props_{NFL,NBA,NHL}.json made in the last 30 hours, count players and named players
     (ids look like "id1222502"); under half named is worth reporting.
 C6. `python3 models/parlay/suggest.py`, then `python3 models/promo/promo.py`.
