@@ -1,0 +1,1174 @@
+{
+ "updated": "2026-12-05",
+ "rule": {
+  "name": "<Sport> <job> Version <N.N>: <subtitle>; challengers add \"(challenger)\"",
+  "major": "Whole number: a new engine or rating method, or a change that moves most projected means.",
+  "minor": "Decimal, numbered in order (2.1, 2.2, 2.3): one new input, a fix, a recalibration, or a change to ranges or the displayed score.",
+  "challengers": "Builds that never went live also get the next number on their sport line, marked challenger; the next live version takes the next free number.",
+  "retired_labels": [
+   "Model A (= the sport's live game version, \"the projection\")",
+   "Model B (= the price check)",
+   "rebuild / stack / shadow / sim as model names"
+  ],
+  "source": "J 2026-12-05; history doc https://claude.ai/artifact/SxgyerQxj9rdPVP5GdHvSN"
+ },
+ "models": [
+  {
+   "id": "mlb_game",
+   "sport": "MLB",
+   "job": "game",
+   "name": "MLB game",
+   "code": [
+    "models/mlb",
+    "app/data/mlb_slate.json"
+   ],
+   "live": "3.1",
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "J's sheet chain",
+     "was": [
+      "J's sheet model",
+      "sheetPyth",
+      "sheetMC"
+     ],
+     "date": "2026-09",
+     "change": "Lineup wOBA+xwOBA vs starter and bullpen x PA x team runs per quality PA x park; Pythagorean 1.83, Pythagenpat, Monte Carlo.",
+     "status": "comparison"
+    },
+    {
+     "v": "2.0",
+     "subtitle": "Audit rebuild",
+     "was": [
+      "v2",
+      "projection_v2.js"
+     ],
+     "date": "2026-10-09",
+     "change": "Shrunk season stats, home field, Poisson runs; dropped the team-runs efficiency term.",
+     "status": "retired"
+    },
+    {
+     "v": "2.1",
+     "subtitle": "K, BB, ISO and temperature",
+     "was": [
+      "v3"
+     ],
+     "date": "2026-10-10",
+     "change": "v2 plus lineup K%, BB%, ISO and temperature.",
+     "status": "logged"
+    },
+    {
+     "v": "2.2",
+     "subtitle": "Fitted efficiency anchor",
+     "was": [
+      "v2/v3 with R/G anchor"
+     ],
+     "date": "2026-10-16",
+     "change": "Team runs back in as a fitted partial weight; rejected by J as a fix on a fix.",
+     "status": "rejected"
+    },
+    {
+     "v": "2.3",
+     "subtitle": "Framing and fielding",
+     "was": [
+      "v3d"
+     ],
+     "date": "2026-10-16",
+     "change": "v3 plus catcher framing and fielder OAA.",
+     "status": "logged",
+     "challenger": true
+    },
+    {
+     "v": "2.4",
+     "subtitle": "Handedness and pairing",
+     "was": [
+      "v3f",
+      "Model v3 full"
+     ],
+     "date": "2026-10-16",
+     "change": "v3d plus handedness and pitcher pairing.",
+     "status": "logged",
+     "challenger": true
+    },
+    {
+     "v": "3.0",
+     "subtitle": "J's efficiency chain",
+     "was": [
+      "eff"
+     ],
+     "date": "2026-10-19",
+     "change": "R/G x runs tonight's matchup should score / runs the season lineup should score; players regressed; J30 schedule.",
+     "status": "retired"
+    },
+    {
+     "v": "3.1",
+     "subtitle": "J's efficiency chain on the desk",
+     "was": [
+      "eff"
+     ],
+     "date": "2026-11-25",
+     "change": "Same chain in the GitHub jobs; bullpens from MLB Stats API; spreadsheet-upload path.",
+     "status": "live",
+     "pr": 39
+    },
+    {
+     "v": "4.0",
+     "subtitle": "Plate-appearance sim",
+     "was": [
+      "MLB PA sim",
+      "MLB Model A sim"
+     ],
+     "date": "2026-10-31",
+     "change": "Plate-appearance simulator inside J's efficiency step.",
+     "status": "research",
+     "challenger": true
+    }
+   ]
+  },
+  {
+   "id": "mlb_player",
+   "sport": "MLB",
+   "job": "player",
+   "name": "MLB player",
+   "code": [
+    "models/mlb-player"
+   ],
+   "live": null,
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Starter and batter props",
+     "was": [
+      "mlb-player"
+     ],
+     "date": "2026-10-09",
+     "change": "Starter K/H/BB/BF, batter H/TB/HR/K/BB.",
+     "status": "never live"
+    }
+   ],
+   "note": "Desk rebuild from the PA sim on hold (J 2026-12-04)."
+  },
+  {
+   "id": "nfl_game",
+   "sport": "NFL",
+   "job": "game",
+   "name": "NFL game",
+   "code": [
+    "models/nfl_ab",
+    "models/rebuild/football",
+    "app/data/nfl_ab.json"
+   ],
+   "live": "2.4",
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Team-strength card",
+     "was": [
+      "Bet Desk NFL card",
+      "team-strength",
+      "desk model"
+     ],
+     "date": "2026-10-08",
+     "change": "Score and past-close market ratings; points ratings for totals.",
+     "status": "retired"
+    },
+    {
+     "v": "1.1",
+     "subtitle": "QB term, key numbers, coach grade",
+     "was": [
+      "desk v11",
+      "desk v12"
+     ],
+     "date": "2026-10-15",
+     "change": "Audit QB term, key-number table, coach grade 0.5 x gap, wind.",
+     "status": "retired"
+    },
+    {
+     "v": "1.2",
+     "subtitle": "QB, injuries and form card",
+     "was": [
+      "desk v26",
+      "games_models.json NFL"
+     ],
+     "date": "2026-10-18",
+     "change": "Starting-QB value, Out/Doubtful regulars, this-season rating from week 5.",
+     "status": "full desk card"
+    },
+    {
+     "v": "2.0",
+     "subtitle": "Drive model",
+     "was": [
+      "score rebuild NFL v1",
+      "NFL Model A",
+      "nfl_ab"
+     ],
+     "date": "2026-11-05",
+     "change": "Kalman drive-component ratings, depth-chart QB1, missing regulars, dome, wind, key-number distribution.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.1",
+     "subtitle": "QB overrides",
+     "was": [
+      "qb_overrides.json"
+     ],
+     "date": "2026-11-05",
+     "change": "J names a starter when the depth chart lags.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.2",
+     "subtitle": "Game-state sim",
+     "was": [
+      "football sim steps 1-3"
+     ],
+     "date": "2026-11-16",
+     "change": "Likely final, state tables, score-aware 2-pt, real overtime. Ranges only.",
+     "status": "superseded",
+     "pr": 26
+    },
+    {
+     "v": "2.3",
+     "subtitle": "Recent-season sim tables",
+     "was": [
+      "trailing-5 sim tables"
+     ],
+     "date": "2026-12-03",
+     "change": "Sim tables refit on the latest 5 full seasons.",
+     "status": "superseded",
+     "pr": 51
+    },
+    {
+     "v": "2.4",
+     "subtitle": "Drive model with ESPN outs",
+     "was": [
+      "ESPN outs overlay"
+     ],
+     "date": "2026-12-05",
+     "change": "ESPN Out/Doubtful into game score and sim; QB1 out falls to next healthy QB.",
+     "status": "live",
+     "pr": 59
+    },
+    {
+     "v": "3.0",
+     "subtitle": "Play-by-play sim",
+     "was": [
+      "NFL Model A play sim"
+     ],
+     "date": "2026-10-31",
+     "change": "Every snap simulated from game state.",
+     "status": "research",
+     "challenger": true
+    }
+   ],
+   "note": "Next live major NFL game version is 4.0."
+  },
+  {
+   "id": "nfl_player",
+   "sport": "NFL",
+   "job": "player",
+   "name": "NFL player",
+   "code": [
+    "models/nfl-player",
+    "app/data/nfl_props.json"
+   ],
+   "live": "1.4",
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Volume x share x efficiency",
+     "was": [
+      "NFL player prop model"
+     ],
+     "date": "2026-10-09",
+     "change": "Team volume GLMs x LightGBM share x Poisson efficiency; play-level yardage sim.",
+     "status": "superseded"
+    },
+    {
+     "v": "1.1",
+     "subtitle": "Team-changer targets",
+     "was": [
+      "NFL-2/3"
+     ],
+     "date": "2026-10-10",
+     "change": "Target model for a player's first 8 games on a new team.",
+     "status": "superseded"
+    },
+    {
+     "v": "1.2",
+     "subtitle": "Position priors and carry",
+     "was": [
+      "season adjustments cards 6-7"
+     ],
+     "date": "2026-10-26",
+     "change": "Rolling 3-season position priors, season carry 0.7.",
+     "status": "superseded"
+    },
+    {
+     "v": "1.3",
+     "subtitle": "Overrides and injury scan",
+     "was": [
+      "QB overrides",
+      "injury scan"
+     ],
+     "date": "2026-11-06",
+     "change": "J's starter overrides and ESPN injuries feed the props.",
+     "status": "superseded",
+     "pr": 10
+    },
+    {
+     "v": "1.4",
+     "subtitle": "Opponent run-defense APV",
+     "was": [
+      "roadmap step 5"
+     ],
+     "date": "2026-11-16",
+     "change": "Opponent run-defense APV in RB rushing yards.",
+     "status": "live",
+     "pr": 28
+    }
+   ]
+  },
+  {
+   "id": "cfb_game",
+   "sport": "CFB",
+   "job": "game",
+   "name": "CFB game",
+   "code": [
+    "models/cfb_ab",
+    "models/cfb-v3",
+    "models/cfb-v2",
+    "app/data/cfb_ab.json"
+   ],
+   "live": "3.2",
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "J's PPA model",
+     "was": [
+      "J's CFB v2",
+      "v2 (yours)"
+     ],
+     "date": "2026-09",
+     "change": "Points from plays x PPA, sigma table, key numbers, opener spread bands, 10.5-pt totals rule.",
+     "status": "full desk"
+    },
+    {
+     "v": "2.0",
+     "subtitle": "EPA ridge",
+     "was": [
+      "CFB v3"
+     ],
+     "date": "2026-10-09",
+     "change": "ESPN play-by-play EPA, weekly walk-forward ridge.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.1",
+     "subtitle": "Roster and transfers",
+     "was": [
+      "v3 + CFB-2 roster"
+     ],
+     "date": "2026-10-10",
+     "change": "Returning roster and transfer inputs.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.2",
+     "subtitle": "EPA ridge with market rating",
+     "was": [
+      "v3 season adjustments"
+     ],
+     "date": "2026-10-26",
+     "change": "Past-close market rating as stack input, lined-game fits, mismatch totals.",
+     "status": "superseded"
+    },
+    {
+     "v": "3.0",
+     "subtitle": "v4 stack",
+     "was": [
+      "v4",
+      "cfb_live"
+     ],
+     "date": "2026-10-30",
+     "change": "Weeks 1-3 stack, coach win%, crowd, tempo totals.",
+     "status": "superseded"
+    },
+    {
+     "v": "3.1",
+     "subtitle": "Usage and missing starters",
+     "was": [
+      "CFB Model A",
+      "cfb_ab"
+     ],
+     "date": "2026-11-05",
+     "change": "Usage shift, missing elite QB/skill players, drive-sim ranges, key-number margins.",
+     "status": "superseded"
+    },
+    {
+     "v": "3.2",
+     "subtitle": "v4 stack with sim ranges",
+     "was": [
+      "football sim steps 2-3"
+     ],
+     "date": "2026-11-16",
+     "change": "Sim state tables, kickoff and return-TD fixes, college overtime.",
+     "status": "live",
+     "pr": 26
+    },
+    {
+     "v": "3.3",
+     "subtitle": "QB APV sizing",
+     "was": [
+      "step 4 QB APV shadow"
+     ],
+     "date": "2026-11-16",
+     "change": "QB change sized by starter-vs-backup APV gap.",
+     "status": "shadow",
+     "pr": 26,
+     "challenger": true
+    },
+    {
+     "v": "4.0",
+     "subtitle": "Drive-component rebuild",
+     "was": [
+      "score rebuild CFB"
+     ],
+     "date": "2026-10-27",
+     "change": "Kalman and ridge drive-component engine.",
+     "status": "discarded",
+     "challenger": true
+    }
+   ]
+  },
+  {
+   "id": "cbb_game",
+   "sport": "CBB",
+   "job": "game",
+   "name": "CBB game",
+   "code": [
+    "models/cbb_ab",
+    "models/cbb",
+    "models/rebuild/basketball",
+    "app/data/cbb_ab.json",
+    "app/data/cbb_v2.json"
+   ],
+   "live": "2.4",
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Tempo and efficiency",
+     "was": [
+      "College basketball model",
+      "models/cbb"
+     ],
+     "date": "2026-10-09",
+     "change": "Walk-forward ridge on points per 100 + pace; roster preseason prior; audit fixes.",
+     "status": "superseded"
+    },
+    {
+     "v": "1.1",
+     "subtitle": "Player-value priors",
+     "was": [
+      "CBB-1 + CBB-2"
+     ],
+     "date": "2026-10-10",
+     "change": "Player-value preseason priors, per-tier opener weights.",
+     "status": "superseded"
+    },
+    {
+     "v": "1.2",
+     "subtitle": "Tempo and efficiency with luck fix",
+     "was": [
+      "old CBB",
+      "today"
+     ],
+     "date": "2026-10-11",
+     "change": "Shooting-luck correction on in-season ratings.",
+     "status": "shadow"
+    },
+    {
+     "v": "2.0",
+     "subtitle": "v2 stack",
+     "was": [
+      "CBB v2"
+     ],
+     "date": "2026-10-27",
+     "change": "Version 1.2 + rebuild engine + continuing absences.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.1",
+     "subtitle": "Possession-sim ranges",
+     "was": [
+      "CBB Model A"
+     ],
+     "date": "2026-11-02",
+     "change": "Possession sim for ranges and overtime.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.2",
+     "subtitle": "Week-1 totals fix",
+     "was": [
+      "week1 total_offset"
+     ],
+     "date": "2026-11-05",
+     "change": "+5.22 to totals for the first 7 days.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.3",
+     "subtitle": "In-season ratings",
+     "was": [
+      "cbb_live refresh"
+     ],
+     "date": "2026-11-06",
+     "change": "Daily in-season ratings rebuild.",
+     "status": "superseded",
+     "pr": 7
+    },
+    {
+     "v": "2.4",
+     "subtitle": "v2 stack with own-roster preseason",
+     "was": [
+      "preseason own-roster fix"
+     ],
+     "date": "2026-11-16",
+     "change": "Preseason ratings use each team's own roster.",
+     "status": "live",
+     "pr": 32
+    },
+    {
+     "v": "3.0",
+     "subtitle": "Possession sim",
+     "was": [
+      "CBB Model A sim v1"
+     ],
+     "date": "2026-10-31",
+     "change": "Nine ingredient ratings, possession by possession.",
+     "status": "research",
+     "challenger": true
+    }
+   ]
+  },
+  {
+   "id": "nba_game",
+   "sport": "NBA",
+   "job": "game",
+   "name": "NBA game",
+   "code": [
+    "models/nba_ab",
+    "models/nba-team",
+    "models/rebuild/basketball",
+    "app/data/nba_ab.json"
+   ],
+   "live": "2.2",
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Lineup model",
+     "was": [
+      "NBA team model",
+      "nba-team",
+      "desk NBA card"
+     ],
+     "date": "2026-10-09",
+     "change": "Tempo/efficiency + lineup layer + RAPM.",
+     "status": "full desk card"
+    },
+    {
+     "v": "2.0",
+     "subtitle": "Rebuild stack",
+     "was": [
+      "score rebuild NBA stack"
+     ],
+     "date": "2026-10-27",
+     "change": "Rebuild ratings with lineup and availability shift, season recentering.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.1",
+     "subtitle": "Component fix and sim ranges",
+     "was": [
+      "NBA Model A"
+     ],
+     "date": "2026-11-05",
+     "change": "3P% and FT rate weights fixed; possession sim ranges.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.2",
+     "subtitle": "Rebuild stack with injury scan",
+     "was": [
+      "injury scan"
+     ],
+     "date": "2026-11-06",
+     "change": "Players with 25% or lower chance to play leave the known lineup.",
+     "status": "live",
+     "pr": 10
+    },
+    {
+     "v": "3.0",
+     "subtitle": "Possession sim",
+     "was": [
+      "NBA Model A possession sim"
+     ],
+     "date": "2026-10-31",
+     "change": "Shot mix, zone making, lineups, matchup-adjusted defenders.",
+     "status": "research",
+     "challenger": true
+    }
+   ]
+  },
+  {
+   "id": "nba_player",
+   "sport": "NBA",
+   "job": "player",
+   "name": "NBA player",
+   "code": [
+    "models/nba-player",
+    "app/export_nba_props.py",
+    "app/data/nba_props.json"
+   ],
+   "live": "1.4",
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Minutes x rates",
+     "was": [
+      "NBA player stat projections"
+     ],
+     "date": "2026-10-09",
+     "change": "Boosted minutes x Poisson per-minute rates, negative binomial, calibration.",
+     "status": "superseded"
+    },
+    {
+     "v": "1.1",
+     "subtitle": "Better minutes",
+     "was": [
+      "NBA-2 minutes_ext"
+     ],
+     "date": "2026-10-11",
+     "change": "Minutes model extension.",
+     "status": "superseded"
+    },
+    {
+     "v": "1.2",
+     "subtitle": "This-season minutes",
+     "was": [
+      "season adjustments card 4"
+     ],
+     "date": "2026-10-26",
+     "change": "Blends this season's minutes per game.",
+     "status": "superseded"
+    },
+    {
+     "v": "1.3",
+     "subtitle": "Injury scan",
+     "was": [
+      "injury scan",
+      "lineup_pairs fix"
+     ],
+     "date": "2026-11-06",
+     "change": "ESPN injuries; morning props run fixed.",
+     "status": "superseded",
+     "pr": 10
+    },
+    {
+     "v": "1.4",
+     "subtitle": "Minutes if he plays",
+     "was": [
+      "minutes if he plays"
+     ],
+     "date": "2026-11-16",
+     "change": "Learned chance to play, 241-minute team budget.",
+     "status": "live",
+     "pr": 33
+    }
+   ]
+  },
+  {
+   "id": "nhl_game",
+   "sport": "NHL",
+   "job": "game",
+   "name": "NHL game",
+   "code": [
+    "models/nhl_sim",
+    "app/data/nhl_sim.json"
+   ],
+   "live": "3.0",
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Summed skaters",
+     "was": [
+      "desk NHL team rows"
+     ],
+     "date": "2026-10-19",
+     "change": "Team goals = sum of skater goal projections.",
+     "status": "retired"
+    },
+    {
+     "v": "2.0",
+     "subtitle": "Kalman and sim rebuild",
+     "was": [
+      "score rebuild hockey v1",
+      "NHL Model A",
+      "model_a.json"
+     ],
+     "date": "2026-10-27",
+     "change": "Kalman xG/PP/finishing/goalie ratings, 10-second sim, lineup layer.",
+     "status": "retired"
+    },
+    {
+     "v": "3.0",
+     "subtitle": "Shot-state sim with rest",
+     "was": [
+      "NHL sim",
+      "nhl_sim"
+     ],
+     "date": "2026-11-17",
+     "change": "Shot-state sim, starting-goalie rating, back-to-back rest 0.92.",
+     "status": "live",
+     "pr": 35
+    }
+   ]
+  },
+  {
+   "id": "nhl_player",
+   "sport": "NHL",
+   "job": "player",
+   "name": "NHL player",
+   "code": [
+    "models/nhl-player",
+    "app/data/nhl_props.json"
+   ],
+   "live": "1.0",
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Time on ice and shrunk rates",
+     "was": [
+      "NHL props model"
+     ],
+     "date": "2026-10-09",
+     "change": "SOG, points, goals, assists, blocks, hits, saves.",
+     "status": "live"
+    }
+   ]
+  },
+  {
+   "id": "tennis_match",
+   "sport": "Tennis",
+   "job": "match",
+   "name": "Tennis match",
+   "code": [
+    "models/tennis_ab",
+    "models/tennis-golf-research"
+   ],
+   "live": null,
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Games-won Elo",
+     "was": [
+      "tennis model",
+      "daily.py"
+     ],
+     "date": "2026-10-27",
+     "change": "Games-won Elo, surface, deuce model, opener blend.",
+     "status": "held"
+    },
+    {
+     "v": "1.1",
+     "subtitle": "Point Markov",
+     "was": [
+      "Tennis Model A",
+      "tennis_ab"
+     ],
+     "date": "2026-11-05",
+     "change": "Point-game-set-match Markov on our win chance.",
+     "status": "held",
+     "pr": 1
+    }
+   ],
+   "note": "Off the desk since 2026-11-11."
+  },
+  {
+   "id": "soccer_match",
+   "sport": "Soccer",
+   "job": "match",
+   "name": "Soccer match",
+   "code": [
+    "models/soccer"
+   ],
+   "live": null,
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Dixon-Coles",
+     "was": [
+      "soccer match model"
+     ],
+     "date": "2026-10-09",
+     "change": "Goals and shots ratings, Dixon-Coles, ClubElo.",
+     "status": "held"
+    },
+    {
+     "v": "2.0",
+     "subtitle": "Minute-by-minute sim",
+     "was": [
+      "soccer Model A sim"
+     ],
+     "date": "2026-10-31",
+     "change": "Minute engine with game state and starting-XI xG ratings.",
+     "status": "dropped",
+     "challenger": true
+    }
+   ],
+   "note": "Off the desk since 2026-11-11."
+  },
+  {
+   "id": "soccer_player",
+   "sport": "Soccer",
+   "job": "player",
+   "name": "Soccer player",
+   "code": [
+    "models/soccer-player"
+   ],
+   "live": null,
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "EPL props",
+     "was": [
+      "EPL props"
+     ],
+     "date": "2026-10-09",
+     "change": "Goal, assist, keeper saves for starters.",
+     "status": "held"
+    }
+   ]
+  },
+  {
+   "id": "golf",
+   "sport": "Golf",
+   "job": "",
+   "name": "Golf",
+   "code": [],
+   "live": null,
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Hole-by-hole sim",
+     "was": [
+      "golf Model A"
+     ],
+     "date": "2026-10-31",
+     "change": "Hole sim on a Kalman player rating.",
+     "status": "dropped",
+     "challenger": true
+    }
+   ]
+  },
+  {
+   "id": "cricket",
+   "sport": "Cricket",
+   "job": "",
+   "name": "Cricket",
+   "code": [],
+   "live": null,
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Ball-by-ball T20 sim",
+     "was": [
+      "cricket Model A"
+     ],
+     "date": "2026-10-31",
+     "change": "Ball-by-ball sim on Cricsheet data.",
+     "status": "dropped",
+     "challenger": true
+    }
+   ]
+  }
+ ],
+ "tools": [
+  {
+   "id": "price_check",
+   "name": "Price check",
+   "code": [
+    "models/pricing",
+    "app/data/priced_bets.json"
+   ],
+   "live": "3.2",
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Flat blend",
+     "was": [
+      "Settings model weight",
+      "Mathax blend"
+     ],
+     "date": "2026-10-17",
+     "change": "Logit blend: 30% model team bets, 50% props.",
+     "status": "promo optimizer only"
+    },
+    {
+     "v": "2.0",
+     "subtitle": "Per-sport tiers",
+     "was": [
+      "Model B",
+      "tiers A/B/C"
+     ],
+     "date": "2026-11-02",
+     "change": "Sharp-weighted devig, trusted share by timing, tiers, level guards.",
+     "status": "retired"
+    },
+    {
+     "v": "2.1",
+     "subtitle": "NFL blend, Unproven, big-dog fix",
+     "was": [
+      "Unproven rating",
+      "NFL blend",
+      "CBB big-dog fix"
+     ],
+     "date": "2026-11-10",
+     "change": "NFL blend, 0-100 rating on passes, CBB 20+ dogs capped.",
+     "status": "retired",
+     "pr": 16
+    },
+    {
+     "v": "3.0",
+     "subtitle": "One trust table",
+     "was": [
+      "one price check"
+     ],
+     "date": "2026-11-25",
+     "change": "Trust per sport x market x timing, weekly refit, Bet/Lean/Pass, guards, auto-demote.",
+     "status": "superseded",
+     "pr": 45
+    },
+    {
+     "v": "3.1",
+     "subtitle": "Confidence 1-5",
+     "was": [
+      "confidence rating"
+     ],
+     "date": "2026-12-01",
+     "change": "Same 1-5 confidence everywhere.",
+     "status": "superseded",
+     "pr": 47
+    },
+    {
+     "v": "3.2",
+     "subtitle": "Trust table graded on true closes",
+     "was": [
+      "true closing lines"
+     ],
+     "date": "2026-12-04",
+     "change": "Grades vs real closing lines; prop key fix.",
+     "status": "live",
+     "pr": 56
+    }
+   ],
+   "note": "Not a model (J 2026-11-24): devigs the books and checks our projection against them."
+  },
+  {
+   "id": "parlay_pricer",
+   "name": "Parlay pricer",
+   "code": [
+    "models/parlay",
+    "app/data/parlay_corr.json"
+   ],
+   "live": "1.0",
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Correlation tables",
+     "was": [
+      "parlay correlation model"
+     ],
+     "date": "2026-10-17",
+     "change": "Tetrachoric tables, copula, condition shifts, suggester.",
+     "status": "live"
+    }
+   ]
+  },
+  {
+   "id": "promo_optimizer",
+   "name": "Promo optimizer",
+   "code": [
+    "models/promo",
+    "app/data/promo_picks.json"
+   ],
+   "live": "1.0",
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Bonus-bet conversion",
+     "was": [
+      "promo optimizer"
+     ],
+     "date": "2026-10-18",
+     "change": "Ranks bonus-bet picks by chance x (decimal - 1).",
+     "status": "live"
+    }
+   ]
+  },
+  {
+   "id": "apv",
+   "name": "APV",
+   "code": [
+    "jmattingly30/apv-stats engine"
+   ],
+   "live": "2.5",
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Per-play APV",
+     "was": [
+      "APV"
+     ],
+     "date": "2026-11-13",
+     "change": "Own expected points, luck-stripped turnovers, opponent ridge, 100 +- 15.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.0",
+     "subtitle": "wRC+ frame",
+     "was": [
+      "APV v2",
+      "APV+",
+      "APV-"
+     ],
+     "date": "2026-11-13",
+     "change": "Per-drive aEPA, APV+ vs league PPD, FBS average 100.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.1",
+     "subtitle": "Player APV+",
+     "was": [
+      "player APV"
+     ],
+     "date": "2026-11-14",
+     "change": "Players by position, per-game APV+, sack split, cap removed.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.2",
+     "subtitle": "Review fixes",
+     "was": [
+      "APV review rounds 1-3"
+     ],
+     "date": "2026-11-14",
+     "change": "Position rule, coverage minimums, box-D level, shrinkage, returns.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.3",
+     "subtitle": "Final audit and skill-adjusted D",
+     "was": [
+      "final audit"
+     ],
+     "date": "2026-12-03",
+     "change": "2-pt excluded, receiver INT, tackle clip, QB hits, run stops.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.4",
+     "subtitle": "NFL rebase",
+     "was": [
+      "NFL rebase"
+     ],
+     "date": "2026-12-04",
+     "change": "Rebuilt on republished nflverse EPA.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.5",
+     "subtitle": "College box-defense blend",
+     "was": [
+      "box-def blend"
+     ],
+     "date": "2026-12-05",
+     "change": "50/50 blend of refit and NFL-fit box weights.",
+     "status": "live"
+    }
+   ],
+   "note": "A stat, not a projection model."
+  },
+  {
+   "id": "apar",
+   "name": "APAR",
+   "code": [
+    "jmattingly30/apv-stats engine"
+   ],
+   "live": "1.1",
+   "versions": [
+    {
+     "v": "1.0",
+     "subtitle": "Above replacement",
+     "was": [
+      "APV above replacement"
+     ],
+     "date": "2026-11-14",
+     "change": "Value above a replacement-level player; volume counts.",
+     "status": "superseded"
+    },
+    {
+     "v": "1.1",
+     "subtitle": "NFL rebase",
+     "was": [
+      "NFL rebase"
+     ],
+     "date": "2026-12-04",
+     "change": "Rebuilt on republished nflverse EPA.",
+     "status": "live"
+    }
+   ]
+  }
+ ],
+ "live_by_sport": {
+  "MLB": "mlb_game",
+  "NFL": "nfl_game",
+  "CFB": "cfb_game",
+  "CBB": "cbb_game",
+  "NBA": "nba_game",
+  "NHL": "nhl_game"
+ },
+ "aliases": {
+  "scorecard:NFL:Bet Desk": "nfl_game@1.2",
+  "scorecard:NBA:Bet Desk": "nba_game@1.0",
+  "scorecard:CBB:Bet Desk": "cbb_game",
+  "scorecard:CBB:old": "cbb_game@1.2",
+  "scorecard:CFB:Bet Desk": "cfb_game@2.2",
+  "scorecard:MLB:Bet Desk": "mlb_game",
+  "scorecard:MLB:v3": "mlb_game@2.1",
+  "scorecard:NHL:From player props": "nhl_game@1.0",
+  "scorecard:Soccer:Bet Desk": "soccer_match@1.0",
+  "model_a:NFL:rebuild": "nfl_game@2.0",
+  "model_a:NBA:rebuild": "nba_game@2.0",
+  "model_a:NHL:rebuild": "nhl_game@2.0",
+  "model_a:CBB:rebuild": {
+   "label": "CBB rebuild engine",
+   "subtitle": "one part of the CBB game Version 2.0 stack"
+  },
+  "model_a:NFL:today": "nfl_game@1.2",
+  "model_a:NBA:today": "nba_game@1.0",
+  "model_a:NHL:today": "nhl_game@1.0",
+  "model_a:CBB:today": "cbb_game@1.2",
+  "model_a:NFL:line": {
+   "label": "Closing line"
+  },
+  "model_a:NBA:line": {
+   "label": "Closing line"
+  },
+  "model_a:CBB:line": {
+   "label": "Closing line"
+  }
+ },
+ "aliases_note": "Old display keys -> model id@version (no @ = the live version). Pages: full desk (redesign.js mvRef), Monitor challengers."
+}
