@@ -1,0 +1,22 @@
+# J 2026-12-05 naming rule, step 5: every model-changing PR names its new version (tools/check_version_bump.py).
+name: model versions
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+permissions:
+  contents: read
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Names file is valid
+        run: python3 tools/check_versions.py
+      - name: Model code changes carry a version
+        env:
+          BASE: origin/${{ github.base_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: python3 tools/check_version_bump.py

@@ -18,6 +18,12 @@ numbered in order. Builds that never went live get the next number on their spor
 folders keep their old names (`nfl_ab`, `cbb_ab`, ...). Any PR that changes a model updates this file in the same PR
 and names the new version in its title; run `python3 tools/check_versions.py` before pushing.
 
+The **model versions** check (`.github/workflows/versions.yml` -> `tools/check_version_bump.py`) runs on every pull
+request. It fails when the PR changes model code (`.py`/`.js`/`.gs`/`.sh` under a model's `code` paths in the file;
+data, history and docs never count) without updating `model_versions.json`. A PR that changes code but moves no
+projection (a refactor, logging, an override list) passes with a line `Version: none - <reason>` in its description.
+The PR template has the `Version:` line.
+
 Every logged projection carries a version stamp (`"ver": "nfl_game@2.4"`, from `models/versions.py`): game runs
 (`models/*_ab/history/runs.jsonl`, `models/nhl_sim/history/log.jsonl`), and price check rows (`ver` = the projection or
 player model behind the row, `pv` = the price check version). The Monitor grades accuracy by version; rows logged

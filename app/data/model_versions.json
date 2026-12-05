@@ -10,7 +10,8 @@
    "Model B (= the price check)",
    "rebuild / stack / shadow / sim as model names"
   ],
-  "source": "J 2026-12-05; history doc https://claude.ai/artifact/SxgyerQxj9rdPVP5GdHvSN"
+  "source": "J 2026-12-05; history doc https://claude.ai/artifact/SxgyerQxj9rdPVP5GdHvSN",
+  "bump_check": "tools/check_version_bump.py (workflow versions.yml) fails a PR that changes .py/.js/.gs/.sh under a model's code paths without updating this file, unless the PR body says 'Version: none - <reason>'"
  },
  "models": [
   {
@@ -156,7 +157,9 @@
    "code": [
     "models/nfl_ab",
     "models/rebuild/football",
-    "app/data/nfl_ab.json"
+    "app/data/nfl_ab.json",
+    "models/rebuild/shadow",
+    "models/injuries/nfl_overlay.py"
    ],
    "live": "2.4",
    "versions": [
@@ -270,7 +273,8 @@
    "name": "NFL player",
    "code": [
     "models/nfl-player",
-    "app/data/nfl_props.json"
+    "app/data/nfl_props.json",
+    "models/injuries"
    ],
    "live": "1.4",
    "versions": [
@@ -561,7 +565,8 @@
     "models/nba_ab",
     "models/nba-team",
     "models/rebuild/basketball",
-    "app/data/nba_ab.json"
+    "app/data/nba_ab.json",
+    "models/rebuild/shadow"
    ],
    "live": "2.2",
    "versions": [
@@ -629,7 +634,8 @@
    "code": [
     "models/nba-player",
     "app/export_nba_props.py",
-    "app/data/nba_props.json"
+    "app/data/nba_props.json",
+    "models/injuries"
    ],
    "live": "1.4",
    "versions": [
