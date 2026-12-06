@@ -1,6 +1,6 @@
 team,spread,total,out,q
 ATL,,,Asa Newell;CJ McCollum;Mouhamed Gueye;Henri Veesaar,
-BKN,,,Moritz Wagner;Nolan Traore,
+BKN,,,Moritz Wagner;Nolan Traore,Egor Demin:0.9
 CHA,,,Dennis Schroder;Kon Knueppel,
 CHI,,,Norman Powell;Caleb Wilson,
 CLE,,,Norchad Omier;Nae'Qwan Tomlin;Evan Mobley,Meleek Thomas:0.5;Jarrett Allen:0.5
@@ -8,13 +8,13 @@ DAL,,,Marcus Sasser;Caleb Martin;Tarik Biberovic;Dereck Lively II;Sergio de Larr
 DEN,,,Spencer Jones,
 DET,,,Cade Cunningham;Jalen Duren;Taurean Prince,
 GS,,,Stephen Curry;Kristaps Porzingis;Moses Moody;Jimmy Butler III,
-HOU,,,,Tari Eason:0.5;Isaiah Crawford:0.5
 IND,,,Quenton Jackson;T.J. McConnell;Tyrese Haliburton;Ben Sheppard,
 LAC,,,Yanic Konan Niederhauser;Bradley Beal;Jordan Miller,
 MEM,,,Scotty Pippen Jr.;Cameron Boozer;Jerami Grant;GG Jackson;Richie Saunders,
-MIL,,,Kasparas Jakucionis;Myles Turner,
+MIA,,,,Pelle Larsson:0.5;Giannis Antetokounmpo:0.5
+MIL,,,Myles Turner,
 MIN,,,LaMelo Ball;Jaylen Clark;Donte DiVincenzo;Anthony Edwards,Jaden McDaniels:0.5
-NO,,,Herbert Jones;Bennedict Mathurin,
+NO,,,Bennedict Mathurin,
 NY,,,Jordan Clarkson,OG Anunoby:0.5
 OKC,,,Jaylin Williams;Jalen Williams;Thomas Sorber;Cason Wallace;Chet Holmgren,
 ORL,,,Izaiyah Nelson;Noah Penda;Jonathan Isaac;Paolo Banchero,
@@ -23,6 +23,6 @@ PHX,,,Dejounte Murray;Mark Williams,
 POR,,,Jrue Holiday;Yang Hansen;Damian Lillard;Vit Krejci;Shaedon Sharpe,
 SA,,,Tobias Harris;Jayden Quaintance,
 SAC,,,Zach LaVine;Ben Simmons,
-TOR,,,RJ Barrett;Kawhi Leonard,
+TOR,,,Trayce Jackson-Davis;RJ Barrett;Kawhi Leonard,
 UTAH,,,Svi Mykhailiuk;Josh Green;Lauri Markkanen;Jaren Jackson Jr.,
 WSH,,,Deandre Ayton;Tristan Vukcevic;Felix Okpara;Justin Champagnie;Jamir Watkins,

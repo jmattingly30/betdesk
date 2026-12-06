@@ -1,8 +1,8 @@
 {
- "made": "2026-12-06 13:42 UTC",
+ "made": "2026-12-06 21:47 UTC",
  "A": {
-  "team_scores": 118,
-  "MAE": 7.55,
+  "team_scores": 132,
+  "MAE": 7.53,
   "line_team_scores": 44,
   "line_MAE": 8.47,
   "MAE_same_games": 8.7,
@@ -10,72 +10,72 @@
  },
  "B": {
   "spread_B": {
-   "n": 13,
-   "win": 0.615,
-   "roi": 0.182,
+   "n": 16,
+   "win": 0.562,
+   "roi": 0.083,
    "clv_pts": -0.22,
    "clv_n": 3
   },
   "ml_B": {
-   "n": 9,
-   "win": 0.556,
-   "roi": 0.31,
+   "n": 11,
+   "win": 0.545,
+   "roi": 0.211,
    "clv_pts": null,
    "clv_n": 0
   },
   "spread_U_watch": {
-   "n": 12,
-   "win": 0.417,
-   "roi": -0.216,
+   "n": 15,
+   "win": 0.4,
+   "roi": -0.242,
    "clv_pts": 0.55,
    "clv_n": 6
   },
   "total_U_watch": {
-   "n": 25,
-   "win": 0.4,
-   "roi": -0.235,
+   "n": 26,
+   "win": 0.385,
+   "roi": -0.265,
    "clv_pts": 0.42,
    "clv_n": 9
   },
   "ml_U_watch": {
-   "n": 29,
-   "win": 0.448,
-   "roi": 0.006,
+   "n": 32,
+   "win": 0.469,
+   "roi": 0.003,
    "clv_pts": null,
    "clv_n": 0
   },
   "spread_U_skip": {
-   "n": 31,
-   "win": 0.645,
-   "roi": 0.234,
+   "n": 34,
+   "win": 0.618,
+   "roi": 0.181,
    "clv_pts": -0.1,
    "clv_n": 9
   },
   "total_U_skip": {
-   "n": 29,
-   "win": 0.414,
-   "roi": -0.211,
+   "n": 32,
+   "win": 0.438,
+   "roi": -0.165,
    "clv_pts": -1.24,
    "clv_n": 11
   },
   "ml_U_skip": {
-   "n": 30,
-   "win": 0.433,
-   "roi": -0.364,
+   "n": 34,
+   "win": 0.382,
+   "roi": -0.439,
    "clv_pts": null,
    "clv_n": 0
   },
   "spread_U_play": {
-   "n": 15,
-   "win": 0.467,
-   "roi": -0.098,
+   "n": 16,
+   "win": 0.438,
+   "roi": -0.155,
    "clv_pts": -0.46,
    "clv_n": 7
   },
   "total_U_play": {
-   "n": 5,
-   "win": 0.4,
-   "roi": -0.21,
+   "n": 8,
+   "win": 0.625,
+   "roi": 0.215,
    "clv_pts": 3.68,
    "clv_n": 2
   }

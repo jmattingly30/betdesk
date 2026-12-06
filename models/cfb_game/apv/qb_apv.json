@@ -1,5 +1,5 @@
 {
-"made": "2026-12-06 13:37 UTC",
+"made": "2026-12-06 21:38 UTC",
 "through_week": 13,
 "replacement_v": -0.05,
 "shrink_plays": 203,
@@ -1937,15 +1937,6 @@
 "last_wk": 12
 },
 {
-"pid": "4870797.0",
-"name": "Luke Hasz",
-"v": -0.0546,
-"plays": 1,
-"passes": 1,
-"games": 1,
-"last_wk": 12
-},
-{
 "pid": "4870912.0",
 "name": "Traylon Ray",
 "v": -0.0534,
@@ -1953,6 +1944,15 @@
 "passes": 1,
 "games": 1,
 "last_wk": 9
+},
+{
+"pid": "4870797.0",
+"name": "Luke Hasz",
+"v": -0.0546,
+"plays": 1,
+"passes": 1,
+"games": 1,
+"last_wk": 12
 }
 ]
 },
@@ -2325,18 +2325,18 @@
 "last_wk": 11
 },
 {
-"pid": "-7238.0",
-"name": "TEAM",
-"v": -0.0758,
+"pid": "5221407.0",
+"name": "Jakob Anderson",
+"v": -0.0274,
 "plays": 1,
 "passes": 1,
 "games": 1,
 "last_wk": 3
 },
 {
-"pid": "5221407.0",
-"name": "Jakob Anderson",
-"v": -0.0274,
+"pid": "-7238.0",
+"name": "TEAM",
+"v": -0.0758,
 "plays": 1,
 "passes": 1,
 "games": 1,
@@ -6864,15 +6864,6 @@
 "last_wk": 3
 },
 {
-"pid": "4922988.0",
-"name": "Jamari Johnson",
-"v": -0.0592,
-"plays": 2,
-"passes": 1,
-"games": 2,
-"last_wk": 13
-},
-{
 "pid": "4685565.0",
 "name": "Evan Stewart",
 "v": -0.0591,
@@ -6880,6 +6871,15 @@
 "passes": 1,
 "games": 1,
 "last_wk": 1
+},
+{
+"pid": "4922988.0",
+"name": "Jamari Johnson",
+"v": -0.0592,
+"plays": 2,
+"passes": 1,
+"games": 2,
+"last_wk": 13
 },
 {
 "pid": "4871005.0",
@@ -7157,15 +7157,6 @@
 "last_wk": 10
 },
 {
-"pid": "5084086.0",
-"name": "Charlie Fiser",
-"v": -0.0567,
-"plays": 1,
-"passes": 1,
-"games": 1,
-"last_wk": 2
-},
-{
 "pid": "5381520.0",
 "name": "Wiley Olson",
 "v": -0.0661,
@@ -7178,6 +7169,15 @@
 "pid": "5161878.0",
 "name": "Cole Leinart",
 "v": -0.0497,
+"plays": 1,
+"passes": 1,
+"games": 1,
+"last_wk": 2
+},
+{
+"pid": "5084086.0",
+"name": "Charlie Fiser",
+"v": -0.0567,
 "plays": 1,
 "passes": 1,
 "games": 1,
@@ -7230,15 +7230,6 @@
 "last_wk": 3
 },
 {
-"pid": "5218891.0",
-"name": "Mario Sanders",
-"v": -0.0085,
-"plays": 2,
-"passes": 1,
-"games": 2,
-"last_wk": 11
-},
-{
 "pid": "5394605.0",
 "name": "Dusty Zimmer",
 "v": -0.0025,
@@ -7255,6 +7246,15 @@
 "passes": 2,
 "games": 2,
 "last_wk": 6
+},
+{
+"pid": "5218891.0",
+"name": "Mario Sanders",
+"v": -0.0085,
+"plays": 2,
+"passes": 1,
+"games": 2,
+"last_wk": 11
 }
 ]
 },
@@ -7376,15 +7376,6 @@
 "last_wk": 13
 },
 {
-"pid": "5227766.0",
-"name": "Elijah Leonard",
-"v": -0.0492,
-"plays": 4,
-"passes": 1,
-"games": 1,
-"last_wk": 2
-},
-{
 "pid": "4837193.0",
 "name": "Jmariyae Robinson",
 "v": -0.0367,
@@ -7392,6 +7383,15 @@
 "passes": 1,
 "games": 3,
 "last_wk": 9
+},
+{
+"pid": "5227766.0",
+"name": "Elijah Leonard",
+"v": -0.0492,
+"plays": 4,
+"passes": 1,
+"games": 1,
+"last_wk": 2
 }
 ]
 },
@@ -7668,15 +7668,6 @@
 "last_wk": 11
 },
 {
-"pid": "5327568.0",
-"name": "Bodey Weaver",
-"v": -0.0507,
-"plays": 2,
-"passes": 1,
-"games": 2,
-"last_wk": 12
-},
-{
 "pid": "5390014.0",
 "name": "Braesen Leon",
 "v": -0.0556,
@@ -7684,6 +7675,15 @@
 "passes": 2,
 "games": 1,
 "last_wk": 5
+},
+{
+"pid": "5327568.0",
+"name": "Bodey Weaver",
+"v": -0.0507,
+"plays": 2,
+"passes": 1,
+"games": 2,
+"last_wk": 12
 },
 {
 "pid": "5197115.0",
@@ -7750,15 +7750,6 @@
 "last_wk": 13
 },
 {
-"pid": "5151618.0",
-"name": "Kirk Francis",
-"v": -0.0524,
-"plays": 1,
-"passes": 1,
-"games": 1,
-"last_wk": 1
-},
-{
 "pid": "4916941.0",
 "name": "Coy Eakin",
 "v": -0.055,
@@ -7766,6 +7757,15 @@
 "passes": 1,
 "games": 1,
 "last_wk": 9
+},
+{
+"pid": "5151618.0",
+"name": "Kirk Francis",
+"v": -0.0524,
+"plays": 1,
+"passes": 1,
+"games": 1,
+"last_wk": 1
 }
 ]
 },
