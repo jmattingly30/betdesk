@@ -1,5 +1,5 @@
 {
-"made": "2026-11-29 21:34 UTC",
+"made": "2026-12-06 13:37 UTC",
 "through_week": 13,
 "replacement_v": -0.05,
 "shrink_plays": 203,
@@ -954,9 +954,9 @@
 {
 "pid": "5079620.0",
 "name": "Michael Van Buren Jr.",
-"v": -0.0383,
-"plays": 237,
-"passes": 192,
+"v": -0.0339,
+"plays": 238,
+"passes": 193,
 "games": 8,
 "last_wk": 9
 },
@@ -4380,10 +4380,10 @@
 {
 "pid": "5079508.0",
 "name": "Austin Mack",
-"v": 0.0024,
-"plays": 39,
+"v": 0.0042,
+"plays": 42,
 "passes": 30,
-"games": 4,
+"games": 5,
 "last_wk": 12
 },
 {
@@ -6496,9 +6496,9 @@
 {
 "pid": "5205097.0",
 "name": "Carter Jones",
-"v": -0.1039,
-"plays": 117,
-"passes": 95,
+"v": -0.1124,
+"plays": 118,
+"passes": 96,
 "games": 4,
 "last_wk": 6
 },
@@ -6610,10 +6610,10 @@
 {
 "pid": "5156994.0",
 "name": "Trey Drake",
-"v": -0.0356,
-"plays": 4,
+"v": -0.0312,
+"plays": 5,
 "passes": 4,
-"games": 1,
+"games": 2,
 "last_wk": 1
 }
 ]

@@ -35,19 +35,19 @@ spread close    8   242 0.508 0.711      NaN    NaN
 total MAE holdout: open 12.62 close 12.48 model 12.89
 win chance curve a 0.0687 b -0.0162; holdout log loss bell (sd 15.6) 0.4847, curve 0.4850
 
-current ratings (2026, through 2026-11-29):
+current ratings (2026, through 2026-12-05):
        team   power       m      o      d
-    Georgia 24.2521 55.0847 0.1129 0.1476
- Notre Dame 21.8133 51.2219 0.3220 0.1782
- Ohio State 21.3091 48.2552 0.1081 0.0978
-      Texas 21.0491 47.3828 0.0647 0.0938
-    Alabama 20.7689 47.0155 0.0705 0.1276
-       Utah 20.3885 46.8681 0.1743 0.1333
-Wake Forest 20.1987 46.0933 0.1115 0.1395
-      Miami 20.0583 46.7233 0.2879 0.1121
-    Indiana 20.0130 45.6547 0.0829 0.1635
-  Tennessee 19.6735 44.3303 0.0263 0.1287
-        LSU 19.2608 43.8187 0.0767 0.1413
-     Oregon 19.2220 44.3948 0.1567 0.1664
+    Georgia 24.5788 55.6549 0.1148 0.1219
+ Notre Dame 21.8524 51.1995 0.3306 0.1523
+ Ohio State 21.2568 48.1940 0.1135 0.1009
+    Alabama 20.7917 47.0415 0.0677 0.1266
+      Texas 20.7617 46.7742 0.0640 0.0983
+       Utah 20.3176 46.6656 0.1716 0.1287
+Wake Forest 20.3053 46.3384 0.1137 0.1389
+    Indiana 20.1076 45.6465 0.0877 0.1243
+      Miami 19.9548 46.5343 0.2961 0.1101
+  Tennessee 19.6620 44.2845 0.0252 0.1266
+     Oregon 19.3339 44.3635 0.1085 0.1704
+        LSU 19.2283 43.6648 0.0656 0.1395
 
-2026 so far (891 games with ESPN spread): MAE ESPN line 11.76 model 12.59
+2026 so far (891 games with ESPN spread): MAE ESPN line 11.76 model 12.58
