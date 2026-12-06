@@ -40,11 +40,11 @@
    -0.092
   ],
   "2026_13_DET_ATL": [
+   1,
    0,
-   0,
-   "Michael Penix Jr.",
+   "Andy Dalton",
    "Jared Goff",
-   0.0
+   -0.032
   ],
   "2026_13_GB_NO": [
    1,
@@ -118,10 +118,10 @@
   ],
   "2026_14_ATL_CLE": [
    1,
-   0,
+   1,
    "Shedeur Sanders",
-   "Michael Penix Jr.",
-   -0.092
+   "Andy Dalton",
+   -0.06
   ],
   "2026_14_BUF_GB": [
    0,
@@ -237,10 +237,10 @@
   ],
   "2026_15_ATL_WAS": [
    0,
-   0,
+   1,
    "Jayden Daniels",
-   "Michael Penix Jr.",
-   0.0
+   "Andy Dalton",
+   0.032
   ],
   "2026_15_BAL_PIT": [
    2,
@@ -411,11 +411,11 @@
    0.0
   ],
   "2026_16_TB_ATL": [
+   1,
    0,
-   0,
-   "Michael Penix Jr.",
+   "Andy Dalton",
    "Baker Mayfield",
-   0.0
+   -0.032
   ],
   "2026_16_TEN_LV": [
    2,
@@ -502,11 +502,11 @@
    -0.016
   ],
   "2026_17_NO_ATL": [
-   0,
    1,
-   "Michael Penix Jr.",
+   1,
+   "Andy Dalton",
    "Spencer Rattler",
-   0.102
+   0.07
   ],
   "2026_17_NYG_DAL": [
    0,
@@ -552,10 +552,10 @@
   ],
   "2026_18_ATL_CAR": [
    0,
-   0,
+   1,
    "Bryce Young",
-   "Michael Penix Jr.",
-   0.0
+   "Andy Dalton",
+   0.032
   ],
   "2026_18_CHI_MIN": [
    2,
