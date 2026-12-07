@@ -919,7 +919,7 @@
     "models/pricing",
     "app/data/priced_bets.json"
    ],
-   "live": "3.2",
+   "live": "3.3",
    "versions": [
     {
      "v": "1.0",
@@ -986,8 +986,18 @@
      ],
      "date": "2026-12-04",
      "change": "Grades vs real closing lines; prop key fix.",
-     "status": "live",
+     "status": "superseded",
      "pr": 56
+    },
+    {
+     "v": "3.3",
+     "subtitle": "Per-stat NFL prop trust (QB passing)",
+     "was": [
+      "per-stat prop trust"
+     ],
+     "date": "2026-12-07",
+     "change": "NFL prop trust set per stat from 2026 real closing lines: passing yds .7, completions .6, pass TDs .8, receiving yds .1, receptions .2; passing-yard and completion overs can be Bets. Old rule priced alongside and graded (rule_test).",
+     "status": "live"
     }
    ],
    "note": "Not a model (J 2026-11-24): devigs the books and checks our projection against them."
