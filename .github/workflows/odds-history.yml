@@ -5,7 +5,7 @@ name: Odds history pull (research)
 # days. GitHub stops any job at 6 hours, so it runs in ~5.7 h pieces: each piece starts the next one itself the moment it
 # ends (J 2026-12-07: run nonstop), resumes from the Actions cache, and turns itself off when done. The 6-hourly schedule
 # is only a backup in case a hand-off is lost.
-# Order: CBB, CFB, NHL, NFL, NBA, MLB last. It pauses while any Bet Desk run is going (same OddsPapi key).
+# Order: every sport's current season first (CBB, CFB, NHL, NFL, NBA), then Jan-Jun 2026, MLB last. It pauses while any Bet Desk run is going (same OddsPapi key).
 # Each chunk uploads ONLY its new data as a private run file (artifact "odds-history-<run id>", kept 90 days), NEVER committed:
 # the repo is public. The cache keeps just the small resume index. Research threads copy the data out well inside 90 days.
 # Download: tools/get_odds_history.sh <dir> [sport]. Details: models/oddspapi/history_all.py.
