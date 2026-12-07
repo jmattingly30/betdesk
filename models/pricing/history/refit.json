@@ -201,5 +201,204 @@
    "MLB total close: 0 graded"
   ],
   "caps_ready": []
+ },
+ {
+  "made": "2026-12-07",
+  "prior_sd": 0.15,
+  "min_n": 30,
+  "changes": [
+   {
+    "sp": "NFL",
+    "market": "ml",
+    "timing": "close",
+    "old": 0.14,
+    "new": 0.13,
+    "n": 38,
+    "data_only": 0.0,
+    "close_says": null,
+    "seed": 0.14
+   },
+   {
+    "sp": "NBA",
+    "market": "spread",
+    "timing": "close",
+    "old": 0.04,
+    "new": 0.09,
+    "n": 80,
+    "data_only": 1.0,
+    "close_says": null,
+    "seed": 0.04
+   },
+   {
+    "sp": "NBA",
+    "market": "total",
+    "timing": "open",
+    "old": 0.3,
+    "new": 0.26,
+    "n": 68,
+    "data_only": 0.0,
+    "close_says": 0.0,
+    "seed": 0.3
+   },
+   {
+    "sp": "NBA",
+    "market": "ml",
+    "timing": "open",
+    "old": 0.18,
+    "new": 0.17,
+    "n": 69,
+    "data_only": 0.0,
+    "close_says": 0.03,
+    "seed": 0.18
+   },
+   {
+    "sp": "NBA",
+    "market": "ml",
+    "timing": "close",
+    "old": 0.01,
+    "new": 0.04,
+    "n": 86,
+    "data_only": 0.03,
+    "close_says": null,
+    "seed": 0.04
+   },
+   {
+    "sp": "CBB",
+    "market": "spread",
+    "timing": "open",
+    "old": 0.48,
+    "new": 0.47,
+    "n": 377,
+    "data_only": 0.3,
+    "close_says": 0.04,
+    "seed": 0.5
+   },
+   {
+    "sp": "CBB",
+    "market": "total",
+    "timing": "open",
+    "old": 0.49,
+    "new": 0.48,
+    "n": 391,
+    "data_only": 0.31,
+    "close_says": 0.02,
+    "seed": 0.505
+   },
+   {
+    "sp": "CBB",
+    "market": "total",
+    "timing": "close",
+    "old": 0.01,
+    "new": 0.0,
+    "n": 549,
+    "data_only": 0.0,
+    "close_says": null,
+    "seed": 0.0
+   },
+   {
+    "sp": "CBB",
+    "market": "ml",
+    "timing": "open",
+    "old": 0.47,
+    "new": 0.4,
+    "n": 359,
+    "data_only": 0.0,
+    "close_says": 0.01,
+    "seed": 0.5
+   },
+   {
+    "sp": "CBB",
+    "market": "ml",
+    "timing": "close",
+    "old": 0.12,
+    "new": 0.06,
+    "n": 530,
+    "data_only": 0.0,
+    "close_says": null,
+    "seed": 0.13
+   },
+   {
+    "sp": "NHL",
+    "market": "ml",
+    "timing": "open",
+    "old": 0.15,
+    "new": 0.17,
+    "n": 73,
+    "data_only": 1.0,
+    "close_says": 0.02,
+    "seed": 0.15
+   },
+   {
+    "sp": "NHL",
+    "market": "ml",
+    "timing": "close",
+    "old": 0.15,
+    "new": 0.17,
+    "n": 99,
+    "data_only": 1.0,
+    "close_says": null,
+    "seed": 0.15
+   },
+   {
+    "sp": "NHL",
+    "market": "spread",
+    "timing": "open",
+    "old": 0.15,
+    "new": 0.16,
+    "n": 70,
+    "data_only": 0.9,
+    "close_says": 0.04,
+    "seed": 0.15
+   },
+   {
+    "sp": "NHL",
+    "market": "total",
+    "timing": "open",
+    "old": 0.18,
+    "new": 0.2,
+    "n": 75,
+    "data_only": 1.0,
+    "close_says": 0.0,
+    "seed": 0.15
+   },
+   {
+    "sp": "NBA",
+    "market": "props",
+    "old": 0.5,
+    "new": 0.1,
+    "n": 1004,
+    "data_only": 0.0,
+    "close_says": 0.0,
+    "seed": 0.5
+   },
+   {
+    "sp": "NHL",
+    "market": "props",
+    "old": 0.5,
+    "new": 0.33,
+    "n": 1681,
+    "data_only": 0.07,
+    "close_says": 0.04,
+    "seed": 0.5
+   }
+  ],
+  "held": [
+   "NFL spread open: 22 graded",
+   "NFL spread close: 13 graded",
+   "NFL total open: 28 graded",
+   "NFL total close: 20 graded",
+   "NFL ml open: 25 graded",
+   "CFB spread open: 0 graded",
+   "CFB total open: 0 graded",
+   "CFB ml open: 0 graded",
+   "MLB ml open: 0 graded",
+   "MLB ml close: 0 graded",
+   "MLB spread open: 0 graded",
+   "MLB spread close: 0 graded",
+   "MLB total open: 0 graded",
+   "MLB total close: 0 graded",
+   "NFL props: 0 graded"
+  ],
+  "caps_ready": []
  }
 ]
