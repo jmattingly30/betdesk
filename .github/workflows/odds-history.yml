@@ -1,0 +1,57 @@
+name: Odds history pull (research)
+# J 2026-12-07 (wagering edge research, thread "Find wagering edges, CBB"): every settled game since 2026-01-13 in all six
+# sports, every Colorado-legal book OddsPapi carries plus Pinnacle, every pre-game price change. OddsPapi's
+# /historical-odds is free for settled games but slow (3 books per call, one call every ~5 s), so the whole pull takes
+# days: this job runs in ~5.5 h chunks every 6 hours, resumes from the Actions cache, and turns itself off when done.
+# Order: CBB, CFB, NHL, NFL, NBA, MLB last. It pauses while any Bet Desk run is going (same OddsPapi key).
+# Each chunk uploads ONLY its new data as a private run file (artifact "odds-history-<run id>", kept 90 days), NEVER committed:
+# the repo is public. The cache keeps just the small resume index. Research threads copy the data out well inside 90 days.
+# Download: tools/get_odds_history.sh <dir> [sport]. Details: models/oddspapi/history_all.py.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch: {}
+concurrency: { group: odds-history, cancel-in-progress: false }
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions: { actions: write, contents: read }
+    env:
+      ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      STATE: odds_state
+      OUT: odds_out
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 1 }
+      - uses: actions/cache/restore@v4
+        with:
+          path: odds_state
+          key: odds-state-v1-${{ github.run_id }}
+          restore-keys: odds-state-v1-
+      - name: pull a chunk
+        run: |
+          mkdir -p "$STATE" "$OUT"
+          if [ -f "$STATE/DONE" ]; then echo "already complete"; exit 0; fi
+          python3 models/oddspapi/history_all.py "$STATE" "$OUT" 315
+          du -sh "$OUT"/* || true
+      - if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: odds_state
+          key: odds-state-v1-${{ github.run_id }}
+      - if: always()
+        name: upload this chunk's data
+        uses: actions/upload-artifact@v4
+        with:
+          name: odds-history-${{ github.run_id }}
+          path: odds_out
+          if-no-files-found: ignore
+          retention-days: 90
+          compression-level: 0
+      - name: turn off when complete
+        run: |
+          if [ -f "$STATE/DONE" ]; then
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/odds-history.yml/disable" && echo "all sports pulled; schedule turned off"
+          fi

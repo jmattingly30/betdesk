@@ -29,3 +29,9 @@ PRA -7%), unlike the backtest model -> an early-season export issue.
 - NHL 16.2k lines: model .6601 vs book .6608 (ties; beats DK on assists/points). DK unders at open 5%+ 305 bets +14.9%
   (se 6.1) but CLV -5.4% -> not adopted (outcome luck/drift, not line edge). Means unbiased (goals .37 = actual .37).
 - lines.py -> op/us/lines_{cbb,nba,nhl}.csv: CBB 1,962 D1 games Jan 13-Apr 7 (multi-book openers for the CBB v2 test).
+
+## Full research history, all books (J 2026-12-07)
+`history_all.py` + `.github/workflows/odds-history.yml`: every settled game since 2026-01-13 in CBB, CFB, NHL, NFL, NBA,
+MLB (that order), Pinnacle + every Colorado-legal book OddsPapi carries (4 calls per game), every pre-game price change.
+Runs unattended in ~5.5 h GitHub chunks every 6 h, pauses during Bet Desk runs (shared key), turns itself off when done.
+Data never committed (public repo): download the newest artifact with `bash tools/get_odds_history.sh <dir> [sport]`.
