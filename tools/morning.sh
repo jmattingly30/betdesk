@@ -46,6 +46,10 @@ if { [ "$BACKUP" != 1 ] && { [ "$DOW" = 1 ] || [ "$DOW" = 4 ]; }; } || python3 -
 fi
 # B7 MLB (2026-11-25): J's live app code, unchanged, writes app/data/mlb_slate.json (no API credits; off-season = no games)
 step "B7 MLB slate (J's efficiency model)" node models/mlb/live.js
+# B8a NBA game 2.3 (J 2026-12-07): offense/defense RAPM ratings for the line-up layer, refit on the 1st of each month (no-op
+# other days; downloads this season's ESPN play-by-play from sportsdataverse, ~10 s). models/nba_game/live.py runs without the
+# layer if this fails.
+step "B8a NBA RAPM ratings (monthly refit)" python3 models/nba_game/rapm_layer.py refit
 sh_step "B8 NBA lineups + shadow projections" "cd models/rebuild/basketball && python3 live_lineup.py && cd ../shadow && DL=${RUNNER_TEMP:-/tmp} python3 shadow.py nba nfl nhl cbb"
 
 # C. after the sweep

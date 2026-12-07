@@ -1,0 +1,32 @@
+{
+ "k": [
+  0.3461,
+  0.0867,
+  0.4333,
+  0.0857
+ ],
+ "mean": [
+  -0.0868,
+  2.3337,
+  -0.0466,
+  -2.6454
+ ],
+ "cap": 4.0,
+ "lam": 1500.0,
+ "hl_days": 365.0,
+ "fit": "2017-18..2025-26 stack residual (models/rebuild/basketball stack + component fix), pre-game line-up rule, OLS with intercept (intercept dropped live)",
+ "loso_pct_by_season": {
+  "2018": 0.008,
+  "2019": -0.345,
+  "2020": -0.099,
+  "2021": -0.279,
+  "2022": -0.585,
+  "2023": -0.541,
+  "2024": -0.684,
+  "2025": -0.567,
+  "2026": -0.444
+ },
+ "loso_pct": -0.401,
+ "n_team_games": 22820,
+ "made": "2026-12-07"
+}
