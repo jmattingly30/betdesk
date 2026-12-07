@@ -2,7 +2,9 @@ name: Odds history pull (research)
 # J 2026-12-07 (wagering edge research, thread "Find wagering edges, CBB"): every settled game since 2026-01-13 in all six
 # sports, every Colorado-legal book OddsPapi carries plus Pinnacle, every pre-game price change. OddsPapi's
 # /historical-odds is free for settled games but slow (3 books per call, one call every ~5 s), so the whole pull takes
-# days: this job runs in ~5.5 h chunks every 6 hours, resumes from the Actions cache, and turns itself off when done.
+# days. GitHub stops any job at 6 hours, so it runs in ~5.7 h pieces: each piece starts the next one itself the moment it
+# ends (J 2026-12-07: run nonstop), resumes from the Actions cache, and turns itself off when done. The 6-hourly schedule
+# is only a backup in case a hand-off is lost.
 # Order: CBB, CFB, NHL, NFL, NBA, MLB last. It pauses while any Bet Desk run is going (same OddsPapi key).
 # Each chunk uploads ONLY its new data as a private run file (artifact "odds-history-<run id>", kept 90 days), NEVER committed:
 # the repo is public. The cache keeps just the small resume index. Research threads copy the data out well inside 90 days.
@@ -15,7 +17,7 @@ concurrency: { group: odds-history, cancel-in-progress: false }
 jobs:
   pull:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 355
     permissions: { actions: write, contents: read }
     env:
       ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
@@ -34,7 +36,7 @@ jobs:
         run: |
           mkdir -p "$STATE" "$OUT"
           if [ -f "$STATE/DONE" ]; then echo "already complete"; exit 0; fi
-          python3 models/oddspapi/history_all.py "$STATE" "$OUT" 315
+          python3 models/oddspapi/history_all.py "$STATE" "$OUT" 335
           du -sh "$OUT"/* || true
       - if: always()
         uses: actions/cache/save@v4
@@ -50,8 +52,11 @@ jobs:
           if-no-files-found: ignore
           retention-days: 90
           compression-level: 0
-      - name: turn off when complete
+      - if: always()
+        name: start the next piece, or turn off when complete
         run: |
           if [ -f "$STATE/DONE" ]; then
             gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/odds-history.yml/disable" && echo "all sports pulled; schedule turned off"
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/odds-history.yml/dispatches" -f ref=main && echo "next piece started"
           fi
