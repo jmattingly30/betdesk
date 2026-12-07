@@ -18,20 +18,6 @@
   }
  },
  "upcoming": {
-  "2026_13_BUF_NE": [
-   2,
-   0,
-   "Tommy DeVito",
-   "Josh Allen",
-   -0.224
-  ],
-  "2026_13_CAR_MIN": [
-   2,
-   0,
-   "Kirk Cousins",
-   "Bryce Young",
-   0.016
-  ],
   "2026_13_HOU_PIT": [
    2,
    0,
@@ -39,40 +25,26 @@
    "C.J. Stroud",
    -0.035
   ],
-  "2026_13_MIA_DEN": [
-   0,
-   2,
-   "Bo Nix",
-   "Kyle McCord",
-   0.154
-  ],
-  "2026_13_PHI_ARI": [
-   2,
-   2,
-   "Kedon Slovis",
-   "Joe Milton III",
-   0.09
-  ],
   "2026_13_DAL_SEA": [
-   0,
+   2,
    0,
    "Sam Darnold",
    "Dak Prescott",
-   0.0
+   0.032
   ],
   "2026_14_MIN_NE": [
    2,
    2,
    "Tommy DeVito",
    "Kirk Cousins",
-   -0.24
+   -0.226
   ],
   "2026_14_ATL_CLE": [
    2,
    0,
    "Shedeur Sanders",
    "Michael Penix Jr.",
-   -0.092
+   -0.073
   ],
   "2026_14_BUF_GB": [
    0,
@@ -86,7 +58,7 @@
    0,
    "Kyle McCord",
    "Caleb Williams",
-   -0.154
+   -0.155
   ],
   "2026_14_DEN_NYJ": [
    0,
@@ -107,7 +79,7 @@
    2,
    "Joe Milton III",
    "Anthony Richardson Sr.",
-   -0.105
+   -0.106
   ],
   "2026_14_KC_CIN": [
    0,
@@ -121,7 +93,7 @@
    0,
    "Fernando Mendoza",
    "Justin Herbert",
-   -0.116
+   -0.121
   ],
   "2026_14_LA_SF": [
    0,
@@ -135,14 +107,14 @@
    2,
    "Bryce Young",
    "Spencer Rattler",
-   0.102
+   0.098
   ],
   "2026_14_NYG_SEA": [
-   0,
+   2,
    0,
    "Sam Darnold",
    "J.J. McCarthy",
-   0.0
+   0.032
   ],
   "2026_14_TB_BAL": [
    2,
@@ -181,10 +153,10 @@
   ],
   "2026_15_SEA_PHI": [
    2,
-   0,
+   2,
    "Joe Milton III",
    "Sam Darnold",
-   -0.126
+   -0.159
   ],
   "2026_15_ATL_WAS": [
    0,
@@ -212,7 +184,7 @@
    2,
    "J.J. McCarthy",
    "Shedeur Sanders",
-   0.092
+   0.073
   ],
   "2026_15_DAL_LA": [
    0,
@@ -226,14 +198,14 @@
    0,
    "Fernando Mendoza",
    "Bo Nix",
-   -0.116
+   -0.121
   ],
   "2026_15_DET_MIN": [
    2,
    0,
    "Kirk Cousins",
    "Jared Goff",
-   0.016
+   0.021
   ],
   "2026_15_IND_TEN": [
    0,
@@ -254,28 +226,28 @@
    2,
    "Jordan Love",
    "Kyle McCord",
-   0.154
+   0.155
   ],
   "2026_15_NO_TB": [
    0,
    2,
    "Baker Mayfield",
    "Spencer Rattler",
-   0.102
+   0.098
   ],
   "2026_15_NYJ_ARI": [
    2,
    0,
    "Kedon Slovis",
    "Geno Smith",
-   -0.036
+   -0.029
   ],
   "2026_15_NE_KC": [
    0,
    2,
    "Patrick Mahomes",
    "Tommy DeVito",
-   0.224
+   0.205
   ],
   "2026_16_HOU_PHI": [
    2,
@@ -299,18 +271,18 @@
    0.0
   ],
   "2026_16_LA_SEA": [
-   0,
+   2,
    0,
    "Sam Darnold",
    "Matthew Stafford",
-   0.0
+   0.032
   ],
   "2026_16_ARI_NO": [
    2,
    2,
    "Spencer Rattler",
    "Kedon Slovis",
-   -0.066
+   -0.069
   ],
   "2026_16_CAR_PIT": [
    2,
@@ -331,7 +303,7 @@
    2,
    "Jacoby Brissett",
    "Shedeur Sanders",
-   -0.073
+   -0.092
   ],
   "2026_16_JAX_DAL": [
    0,
@@ -345,14 +317,14 @@
    0,
    "Kyle McCord",
    "Justin Herbert",
-   -0.154
+   -0.155
   ],
   "2026_16_NE_NYJ": [
    0,
    2,
    "Geno Smith",
    "Tommy DeVito",
-   0.224
+   0.205
   ],
   "2026_16_SF_KC": [
    0,
@@ -373,14 +345,14 @@
    0,
    "Fernando Mendoza",
    "Cam Ward",
-   -0.116
+   -0.121
   ],
   "2026_16_WAS_MIN": [
    2,
    0,
    "Kirk Cousins",
    "Jayden Daniels",
-   0.016
+   0.021
   ],
   "2026_16_NYG_DET": [
    0,
@@ -401,14 +373,14 @@
    0,
    "Kyle McCord",
    "Josh Allen",
-   -0.154
+   -0.155
   ],
   "2026_17_DEN_NE": [
    2,
    0,
    "Tommy DeVito",
    "Bo Nix",
-   -0.224
+   -0.205
   ],
   "2026_17_DET_CHI": [
    0,
@@ -422,7 +394,7 @@
    2,
    "Shedeur Sanders",
    "Anthony Richardson Sr.",
-   -0.071
+   -0.052
   ],
   "2026_17_KC_LAC": [
    0,
@@ -443,21 +415,21 @@
    2,
    "Kedon Slovis",
    "Fernando Mendoza",
-   0.08
+   0.092
   ],
   "2026_17_MIN_NYJ": [
    0,
    2,
    "Geno Smith",
    "Kirk Cousins",
-   -0.016
+   -0.021
   ],
   "2026_17_NO_ATL": [
    0,
    2,
    "Michael Penix Jr.",
    "Spencer Rattler",
-   0.102
+   0.098
   ],
   "2026_17_NYG_DAL": [
    0,
@@ -482,10 +454,10 @@
   ],
   "2026_17_SEA_CAR": [
    0,
-   0,
+   2,
    "Bryce Young",
    "Sam Darnold",
-   0.0
+   -0.032
   ],
   "2026_17_WAS_JAX": [
    0,
@@ -513,14 +485,14 @@
    0,
    "Kirk Cousins",
    "Caleb Williams",
-   0.016
+   0.021
   ],
   "2026_18_CLE_CIN": [
    0,
    2,
    "Joe Burrow",
    "Shedeur Sanders",
-   0.092
+   0.073
   ],
   "2026_18_DAL_WAS": [
    0,
@@ -555,14 +527,14 @@
    2,
    "Patrick Mahomes",
    "Fernando Mendoza",
-   0.116
+   0.121
   ],
   "2026_18_MIA_NE": [
    2,
    2,
    "Tommy DeVito",
    "Kyle McCord",
-   -0.07
+   -0.05
   ],
   "2026_18_NYJ_BUF": [
    0,
@@ -587,24 +559,24 @@
   ],
   "2026_18_SEA_LA": [
    0,
-   0,
+   2,
    "Matthew Stafford",
    "Sam Darnold",
-   0.0
+   -0.032
   ],
   "2026_18_SF_ARI": [
    2,
    0,
    "Kedon Slovis",
    "Brock Purdy",
-   -0.036
+   -0.029
   ],
   "2026_18_TB_NO": [
    2,
    0,
    "Spencer Rattler",
    "Baker Mayfield",
-   -0.102
+   -0.098
   ],
   "2026_18_TEN_HOU": [
    0,
@@ -635,7 +607,7 @@
   "NO": "Tyler Shough",
   "BAL": "Lamar Jackson",
   "CHI": "Caleb Williams",
-  "SEA": "Sam Darnold",
+  "SEA": "Drew Lock",
   "SF": "Brock Purdy",
   "PHI": "Jalen Hurts",
   "GB": "Jordan Love",
