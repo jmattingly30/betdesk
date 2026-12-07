@@ -13,8 +13,8 @@ Books a sport never prices (no prices in its first 40 games) are dropped for tha
 Shared key: the job pauses while any "Bet Desk ..." workflow run is in progress or queued (the morning/noon/night
 sweeps and the 4:30 am closing-line pull use the same OddsPapi key).
 
-Order (J 2026-12-07): CBB, CFB, NHL, NFL, NBA, MLB last; inside a sport the current season (newest first) before
-January-June 2026.
+Order (J 2026-12-07): pass 1 = each sport's CURRENT season (newest first) in the order CBB, CFB, NHL, NFL, NBA, so every
+sport's research thread gets usable data early; pass 2 = January-June 2026 for the same sports; MLB (2026 season) last.
 
 STATE (small, kept in the Actions cache): per sport fixtures.json, meta.json, done_g<k>.txt (fixture ids pulled per group).
 OUT (this chunk's data only; the workflow uploads it as artifact "odds-history-<run id>"): <OUT>/<lg>/g<k>_<run>.jsonl.gz
@@ -119,11 +119,12 @@ def slim(h, start):
     return out
 
 
-def run_league(lg, tids):
+def run_league(lg, tids, phase):
     os.makedirs(f'{STATE}/{lg}', exist_ok=True)
     F = [f for f in fixtures(lg, tids) if f.get('hasOdds', True) and SINCE <= f['startTime'] and ts(f['startTime']) < now - 6 * 3600]
     cur = SEASON_START[lg]
-    F.sort(key=lambda f: (f['startTime'] < cur, -ts(f['startTime'])))   # current season newest first, then Jan-Jun 2026
+    F = [f for f in F if (f['startTime'] >= cur) == (phase == 'current') or lg == 'mlb']
+    F.sort(key=lambda f: -ts(f['startTime']))   # newest first
     meta_p = f'{STATE}/{lg}/meta.json'
     meta = json.load(open(meta_p)) if os.path.exists(meta_p) else {'seen': {}, 'priced': {}, 'dropped': []}
     todo = []
@@ -131,8 +132,8 @@ def run_league(lg, tids):
         p = f'{STATE}/{lg}/done_g{k}.txt'
         done = set(open(p).read().split()) if os.path.exists(p) else set()
         todo += [(k, f) for f in F if f['fixtureId'] not in done]
-    todo.sort(key=lambda kf: (kf[1]['startTime'] < cur, -ts(kf[1]['startTime']), kf[0]))
-    print(lg, 'fixtures', len(F), 'calls left', len(todo), 'dropped groups', meta['dropped'], flush=True)
+    todo.sort(key=lambda kf: (-ts(kf[1]['startTime']), kf[0]))
+    print(lg, phase, 'fixtures', len(F), 'calls left', len(todo), 'dropped groups', meta['dropped'], flush=True)
     lk, wl = threading.Lock(), threading.Lock(); nxt = [0.0]; n = [0]
 
     def job(kf):
@@ -171,8 +172,9 @@ def run_league(lg, tids):
 
 if __name__ == '__main__':
     all_done = True
-    for lg, tids in LEAGUES:
+    plan = [(lg, t, 'current') for lg, t in LEAGUES if lg != 'mlb'] + [(lg, t, 'older') for lg, t in LEAGUES if lg != 'mlb'] + [('mlb', [109], 'all')]
+    for lg, tids, phase in plan:
         if time.time() > END: all_done = False; break
-        if not run_league(lg, tids): all_done = False; break
+        if not run_league(lg, tids, phase): all_done = False; break
     if all_done: open(f'{STATE}/DONE', 'w').write(dt.datetime.utcnow().isoformat())
     print('all done' if all_done else 'more to pull next chunk', flush=True)
