@@ -52,8 +52,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 90
           compression-level: 0
-      - if: always()
-        name: start the next piece, or turn off when complete
+      - name: start the next piece, or turn off when complete   # only after a clean piece, so a crash can't loop fast
         run: |
           if [ -f "$STATE/DONE" ]; then
             gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/odds-history.yml/disable" && echo "all sports pulled; schedule turned off"
