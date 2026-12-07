@@ -546,11 +546,19 @@ def model_probs(stat, s, L):
 def cond(stat, s, L):
     po, pu, pp = model_probs(stat, s, L); return po / max(po + pu, 1e-9), pp
 
-def prop_trust(sp):
+def prop_trust(sp, stat=None):
+    """per-stat trust where the real-close test set one (J 2026-12-07, NFL), else the sport's"""
+    t = ((CFG['props'].get('by_stat') or {}).get(sp) or {}).get(stat)
+    if t: return t['trust']
     return (CFG['props'].get('by_sport') or {}).get(sp, CFG['props']['default'])['trust']
 
-def prop_caps(sp, stat, side):
-    for c in CFG['props']['caps']:
+def prop_trust_prev(sp, stat):
+    """the rule before 2026-12-07, kept for the old-vs-new comparison: None when the stat has no per-stat trust"""
+    t = ((CFG['props'].get('by_stat') or {}).get(sp) or {}).get(stat)
+    return t.get('prev') if t else None
+
+def prop_caps(sp, stat, side, key='caps'):
+    for c in CFG['props'][key]:
         if c['sp'] != sp: continue
         if 'stats' in c and stat not in c['stats']: continue
         if 'not_stats' in c and stat in c['not_stats']: continue
@@ -618,7 +626,7 @@ def props(sp, demote):
     old = {}
     for r in (jload(f"{APP}/prop_picks.json") or {}).get('rows') or []:
         old['|'.join(str(r.get(x)) for x in ('sp', 'g', 'n', 'k', 'side'))] = {'proven': 'Bet', 'flag': 'Bet', 'lean': 'Lean', 'unproven': 'Pass', 'check': 'Pass'}.get(r.get('kind'))
-    trust = prop_trust(sp); out = []; n_pass = 0; quiet = []
+    out = []; n_pass = 0; quiet = []
     for p in PJ.get('players') or []:
         cand = idx.get('f:' + norm(p['n']), []) + idx.get('i:' + init(p['n']), [])
         ok = [x for x in cand if (_team_ok(p['t'], x[0]['h']) and _team_ok(p['o'], x[0]['a'])) or (_team_ok(p['t'], x[0]['a']) and _team_ok(p['o'], x[0]['h']))]
@@ -628,7 +636,7 @@ def props(sp, demote):
         if not k or k <= NOW: continue
         for stat, s in (p.get('s') or {}).items():
             if not s.get('c'): continue
-            allr = prop_rows(sp, P, stat, s)
+            allr = prop_rows(sp, P, stat, s); trust = prop_trust(sp, stat); trust_prev = prop_trust_prev(sp, stat)
             mine = [r for r in allr if r['b'] in CO_BOOKS]
             if not mine: continue
             ml = sorted(r['L'] for r in allr if r['main'] and not r['odd']); med = ml[len(ml) >> 1] if ml else None
@@ -672,13 +680,24 @@ def props(sp, demote):
                 cap_lab, cap_why = prop_caps(sp, stat, side); gd = []
                 if best['fair_from'] != 'two-sided' and cap_lab != 'Pass':   # ladders / anytime scorer: the fair price is a guess
                     cap_lab, cap_why = 'Lean', 'only one-sided prices are posted, so the books\' fair price is an estimate'; gd.append('one_sided')
+                prev = None
+                if trust_prev is not None:   # the old rule on the same line and price (J 2026-12-07: run both, compare all season)
+                    pc_lab, pc_why = prop_caps(sp, stat, side, 'caps_prev')
+                    if best['fair_from'] != 'two-sided' and pc_lab != 'Pass': pc_lab, pc_why = 'Lean', cap_why
+                    tr0, ev0, eo0, pw0, pl0, d0 = price_row(best['ours'], best['fair'], best['push'], trust_prev, best['price'])
+                    q = finish(dict(best, trusted=round(tr0, 4), ev=round(ev0, 4), ev_ours=round(eo0, 4), trust=trust_prev, _pw=pw0, _pl=pl0, _d=d0, guards=None),
+                               pc_lab, pc_why, demote.get((sp, 'props')), list(gd))
+                    prev = dict(label=q['label'], ev=q['ev'], stake_u=q['stake_u'], trust=trust_prev)
                 best = finish(best, cap_lab, cap_why, demote.get((sp, 'props')), gd)
+                if prev is not None:
+                    if r_far and prev['label'] != 'Pass': prev.update(label='Pass', stake_u=0.0)
+                    best['prev'] = prev
                 if r_far and 'far' not in best['guards']: best['guards'].append('far_proj')
                 if r_far and best['label'] != 'Pass':
                     best['label'], best['stake_u'] = 'Pass', 0.0
                     best['reason'] = f"We project {s['m']} against a line of {best['line']}: a gap this size usually means news we are missing, so no bet"
                 best.update(tag, old=old.get('|'.join(str(x) for x in (sp, p.get('g'), p['n'], stat, side))) or 'Pass')
-                if best['label'] == 'Pass' and best['old'] == 'Pass' and best['would_be'] == 'Pass': n_pass += 1; quiet.append(best); continue   # keep the file small: quiet passes counted only
+                if best['label'] == 'Pass' and best['old'] == 'Pass' and best['would_be'] == 'Pass' and (best.get('prev') or {}).get('label', 'Pass') == 'Pass': n_pass += 1; quiet.append(best); continue   # keep the file small: quiet passes counted only
                 out.append(best)
     return out, n_pass, quiet
 
@@ -833,7 +852,7 @@ def main():
         key = hkey(r)
         if any(x in r['guards'] for x in ('off_line', 'long')): key += '|' + ('off_line' if 'off_line' in r['guards'] else 'long')   # a second row for the same bet
         first = (H.get(key) or {}).get('first') or dict(made=out['made'], **{x: r.get(x) for x in ('label', 'would_be', 'guards', 'line', 'book', 'price', 'ev', 'ev_ours',
-                                                                                                 'ours', 'fair', 'trusted', 'push', 'trust', 'timing', 'stake_u', 'conf')})
+                                                                                                 'ours', 'fair', 'trusted', 'push', 'trust', 'timing', 'stake_u', 'conf', 'prev')})
         was = H.get(key) or {}
         H[key] = {**{x: v for x, v in r.items() if x not in ('books', 'conf_why')}, 'made': out['made'], 'first': first,
                   # a fixture id seen on an earlier run stays (the live pull only lists games the books have posted right now)

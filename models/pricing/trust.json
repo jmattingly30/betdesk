@@ -402,10 +402,12 @@
     "sp": "NFL",
     "side": "Over",
     "not_stats": [
-     "rec"
+     "rec",
+     "pass_yds",
+     "cmp"
     ],
     "cap": "Lean",
-    "why": "NFL overs other than receptions: 53.5% at the opener, 43% at the close"
+    "why": "NFL overs other than receptions, passing yards and completions: 53.5% at the opener, 43% at the close"
    },
    {
     "sp": "NBA",
@@ -465,7 +467,88 @@
      "date": "2026-12-07"
     }
    }
-  }
+  },
+  "caps_prev": [
+   {
+    "sp": "NFL",
+    "stats": [
+     "pass_att",
+     "rush_yds",
+     "carries"
+    ],
+    "cap": "Pass",
+    "why": "lost in testing (NFL props tier C)"
+   },
+   {
+    "sp": "NFL",
+    "side": "Over",
+    "not_stats": [
+     "rec"
+    ],
+    "cap": "Lean",
+    "why": "NFL overs other than receptions: 53.5% at the opener, 43% at the close"
+   },
+   {
+    "sp": "NBA",
+    "stats": [
+     "blk",
+     "stl"
+    ],
+    "cap": "Pass",
+    "why": "blocks and steals lost in testing"
+   },
+   {
+    "sp": "NBA",
+    "side": "Over",
+    "stats": [
+     "reb",
+     "tov"
+    ],
+    "cap": "Lean",
+    "why": "rebound and turnover overs lost at 5%+ EV"
+   },
+   {
+    "sp": "NBA",
+    "side": "Under",
+    "cap": "Pass",
+    "why": "NBA unders held back: no edge in the 2026 test, CLV negative"
+   }
+  ],
+  "by_stat": {
+   "NFL": {
+    "pass_yds": {
+     "trust": 0.7,
+     "prev": 0.5,
+     "n": 671,
+     "src": "2026 real closes (OddsPapi Pinnacle/DK/FD, 200 games): best log-loss trust 0.7, same on odd/even-week halves; MAE vs close -6.0%"
+    },
+    "cmp": {
+     "trust": 0.6,
+     "prev": 0.5,
+     "n": 610,
+     "src": "2026 real closes: best trust 0.6 (halves 0.4 / 0.85); MAE vs close -5.4%"
+    },
+    "pass_td": {
+     "trust": 0.8,
+     "prev": 0.5,
+     "n": 969,
+     "src": "2026 real closes: best trust 0.9 (halves 0.95 / 0.75), set 0.8"
+    },
+    "rec_yds": {
+     "trust": 0.1,
+     "prev": 0.5,
+     "n": 5062,
+     "src": "2026 real closes: best trust 0.1 (halves 0.2 / 0.0); trust 0.5 scored worse than the books alone"
+    },
+    "rec": {
+     "trust": 0.2,
+     "prev": 0.5,
+     "n": 6079,
+     "src": "2026 real closes: best trust 0.2 on both halves"
+    }
+   }
+  },
+  "by_stat_note": "J 2026-12-07: per-stat NFL prop trust from the real-close test (edges-research/nfl/trust_fit.py). Not touched by refit.py. Every row in these stats also carries 'prev' = the label under the old rule (sport trust 0.5 + caps_prev); grade.py compares new-rule Bets with old-rule Bets (bucket rule_test)."
  },
  "refit": {
   "date": "2026-12-07",
