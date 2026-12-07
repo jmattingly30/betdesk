@@ -81,6 +81,7 @@ C4d. CBB projection + price check (J 2026-11-02, after B5 and C2): `python3 mode
 C4e. NFL projection + price check (J 2026-11-05 rollout, after B8 shadow.py and C2): `python3 models/nfl_game/live.py` -> app/data/nfl_game.json. It prints games,
     tiers and the slate total guard; report if it errors or prints 0 games with lines while NFL has lines. Then
     `python3 models/nfl_game/grade.py /tmp/claude-0/nfldl/games.csv` (nflverse finals -> models/nfl_game/history/grade.json).
+B8a. NBA RAPM ratings (NBA game 2.3, J 2026-12-07): `python3 models/nba_game/rapm_layer.py refit` (monthly refit on the 1st, no-op other days).
 C4f. NBA projection + price check (J 2026-11-05 rollout, after B8 live_lineup.py + shadow.py nba and C2): `python3 models/nba_game/live.py` (about 1 min; needs scipy)
     -> app/data/nba_game.json. It prints games, lineup feed True/False, data-through date, tiers and the slate total gap; report if it errors, prints
     0 games with lines while NBA has lines, or 'data through' is 2+ days before yesterday. Then `python3 models/nba_game/grade.py` (-> models/nba_game/history/grade.json).

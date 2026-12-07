@@ -1,6 +1,20 @@
 # NBA projection + price check (J 2026-11-05 rollout; third sport on the projection + tiers system after CBB and NFL)
 
-> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** NBA game Version 2.2 (live): rebuild stack with injury scan. 2.0 = rebuild stack, 2.1 = component fix and sim ranges (was "NBA Model A"); 3.0 = possession sim (challenger). The A/B/C tiers below are Price check 2.0/2.1 (retired: the desk prices through `models/pricing`, Price check 3.2). Folder renamed 2026-12-05 from `models/nba_ab`.
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** NBA game Version 2.3 (live): rebuild stack with injury scan + RAPM line-up layer (2.2 = without the layer). 2.0 = rebuild stack, 2.1 = component fix and sim ranges (was "NBA Model A"); 3.0 = possession sim (challenger). The A/B/C tiers below are Price check 2.0/2.1 (retired: the desk prices through `models/pricing`, Price check 3.2). Folder renamed 2026-12-05 from `models/nba_ab`.
+**Version 2.3 (2026-12-07, J "Build the rapm layer"): RAPM line-up layer** (`rapm_layer.py`, data in `rapm/`). After the
+component fix, each team's score moves by `k1 (dO_own) + k2 (LO_own) + k3 (dD_opp) + k4 (LD_opp)` (centred, clipped to +-4):
+LO/LD = tonight's expected players' offense/defense RAPM (points per 100 possessions, ridge pulled toward a box-score prior,
+refit on the 1st of each month from ESPN play-by-play stints, 3 seasons back, half-life 1 season, lambda 1500), weighted
+by recent minutes; dO/dD = that minus the team's last 10 line-ups at tonight's ratings. Expected players = available in
+one of the team's last two games, minus injury-scan outs (p <= 0.25) and players no longer on the team (same rule as the
+history fit: no hindsight). k = 0.35 / 0.09 / 0.43 / 0.09 (`rapm/coef.json`). Tests (stack residual, 2017-18..2025-26):
+team MAE -0.39% LOSO (8 of 9 seasons), walk-forward -0.44% (7 of 7), margin -0.58%, total -0.29%, placebo +0.008%;
+2026-27 desk out of sample (215 games) -0.77% (CI touches 0). The close prices ~70% of it: an accuracy gain, not a bet.
+Research + stress tests: https://claude.ai/artifact/NXRckEKxXmhWGspMvMbwuE, scripts /mnt/project-files/edges-research/nba/.
+Morning step B8a runs `rapm_layer.py refit` (no-op except the 1st of the month); live.py runs without the layer if the
+ratings or coefficients are missing. `rapm/stints_YYYY.parquet` = last 3 seasons' stints (rebuild any season with
+`rapm_layer.py stints YYYY <pbp parquet>`; refit k's with `rapm_layer.py fit-coef <stack parquet> <monthly ratings parquet>`).
+
 Pattern copied from models/cbb_game and models/nfl_game. The projection = projected numbers, graded on J's yardstick (closing team totals +
 player prop closes). The old price-check tiers = bets built on the projection (edge, confidence tier A bet / B lean / C pass).
 

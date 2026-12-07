@@ -569,7 +569,7 @@
     "app/data/nba_game.json",
     "models/rebuild/shadow"
    ],
-   "live": "2.2",
+   "live": "2.3",
    "versions": [
     {
      "v": "1.0",
@@ -611,8 +611,18 @@
      ],
      "date": "2026-11-06",
      "change": "Players with 25% or lower chance to play leave the known lineup.",
-     "status": "live",
+     "status": "superseded",
      "pr": 10
+    },
+    {
+     "v": "2.3",
+     "subtitle": "RAPM line-up layer",
+     "was": [
+      "box-prior O/D RAPM layer"
+     ],
+     "date": "2026-12-07",
+     "change": "Offense/defense RAPM (box-score prior, refit monthly) corrects each score for tonight's available players vs recent line-ups; history team MAE -0.39%, 2026-27 desk -0.77%.",
+     "status": "live"
     },
     {
      "v": "3.0",
