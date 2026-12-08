@@ -142,7 +142,7 @@ def slim(h, start):
 TOTAL = [0]
 
 
-def run_league(lg, tids, phase):
+def run_league(lg, tids, phase, ks=(0, 1, 2, 3)):
     os.makedirs(f'{STATE}/{lg}', exist_ok=True)
     F = [f for f in fixtures(lg, tids) if f.get('statusId') == 2 and SINCE <= f['startTime'] and ts(f['startTime']) < now - 6 * 3600]
     cur = SEASON_START[lg]
@@ -152,17 +152,24 @@ def run_league(lg, tids, phase):
     meta = json.load(open(meta_p)) if os.path.exists(meta_p) else {'seen': {}, 'priced': {}, 'dropped': []}
     todo = []
     for k, grp in enumerate(GROUPS):
+        if k not in ks: continue
         p = f'{STATE}/{lg}/done_g{k}.txt'
         done = set(open(p).read().split()) if os.path.exists(p) else set()
         todo += [(k, f) for f in F if f['fixtureId'] not in done]
     todo.sort(key=lambda kf: (-ts(kf[1]['startTime']), kf[0]))
     TOTAL[0] += len(F)
-    print(lg, phase, 'fixtures', len(F), 'calls left', len(todo), 'dropped groups', meta['dropped'], flush=True)
+    print(lg, phase, 'groups', list(ks), 'fixtures', len(F), 'calls left', len(todo), 'dropped groups', meta['dropped'], flush=True)
     lk, wl = threading.Lock(), threading.Lock(); nxt = [0.0]; n = [0]
 
-    def job(kf):
+    nop = f'{STATE}/{lg}/noodds.txt'
+    noodds = set(open(nop).read().split()) if os.path.exists(nop) else set()
+
+    def job(kf, skip=False):
         k, f = kf
         if time.time() > END or k in meta['dropped']: return
+        if skip:   # the first group already got 404 (OddsPapi has no odds for this game at all): record it without a call
+            h = {'_error': 404, 'skipped': True}
+            return _save(k, f, h)
         with lk:
             wait_desk()
             w = nxt[0] - time.time()
@@ -171,6 +178,9 @@ def run_league(lg, tids, phase):
         if time.time() > END: return
         grp = [b for b in GROUPS[k]]
         h = get('/historical-odds', fixtureId=f['fixtureId'], bookmakers=','.join(grp))
+        return _save(k, f, h)
+
+    def _save(k, f, h):
         rec = {'fid': f['fixtureId'], 'start': f['startTime'], 'p1': f.get('participant1Name'), 'p2': f.get('participant2Name'), 't': f.get('tournamentId')}
         if '_error' in h:
             if h['_error'] in ('net', 429) or (isinstance(h['_error'], int) and h['_error'] >= 500): return   # retry next chunk
@@ -187,8 +197,22 @@ def run_league(lg, tids, phase):
             json.dump(meta, open(meta_p, 'w'))
             n[0] += 1
             if n[0] % 100 == 0: print(lg, n[0], f['startTime'], time.strftime('%H:%M:%S'), flush=True)
+            if h.get('_error') == 404 and not h.get('skipped') and f['fixtureId'] not in noodds:
+                noodds.add(f['fixtureId'])
+                with open(nop, 'a') as fh: fh.write(f['fixtureId'] + '\n')
+        return h.get('_error')
 
-    with ThreadPoolExecutor(W) as ex: list(ex.map(job, todo))
+    # one worker per game, groups in order: a 404 on the first call means no odds anywhere, so the other groups are skipped
+    # (2026-12-08: ~53% of CBB listings are 404, and each used to cost 4 calls of ~5.3 s)
+    by_fx = {}
+    for k, f in todo: by_fx.setdefault(f['fixtureId'], []).append((k, f))
+
+    def fx_job(items):
+        for kf in sorted(items, key=lambda x: x[0]):
+            if time.time() > END: return
+            job(kf, skip=kf[1]["fixtureId"] in noodds)
+
+    with ThreadPoolExecutor(W) as ex: list(ex.map(fx_job, list(by_fx.values())))
     left = sum(1 for k, f in todo if k not in meta['dropped']) - n[0]
     print(lg, 'pulled', n[0], 'left', max(left, 0), flush=True)
     return left <= 0
@@ -196,10 +220,12 @@ def run_league(lg, tids, phase):
 
 if __name__ == '__main__':
     all_done = True
-    plan = [(lg, t, 'current') for lg, t in LEAGUES if lg != 'mlb'] + [(lg, t, 'older') for lg, t in LEAGUES if lg != 'mlb'] + [('mlb', [109], 'all')]
-    for lg, tids, phase in plan:
+    # J 2026-12-08 (option on the card): Pinnacle/DK/FD (group 0) for every sport first, then the other 9 books
+    base = [(lg, t, 'current') for lg, t in LEAGUES if lg != 'mlb'] + [(lg, t, 'older') for lg, t in LEAGUES if lg != 'mlb'] + [('mlb', [109], 'all')]
+    plan = [(lg, t, ph, (0,)) for lg, t, ph in base] + [(lg, t, ph, (1, 2, 3)) for lg, t, ph in base]
+    for lg, tids, phase, ks in plan:
         if time.time() > END: all_done = False; break
-        try: ok = run_league(lg, tids, phase)
+        try: ok = run_league(lg, tids, phase, ks)
         except FixtureError as e:
             # an empty or failed fixture list is NOT "done": stop this piece without the DONE flag (exit 3 = retry later)
             print('STOP:', e, '- not marking done; the next piece or the cron retries', flush=True); sys.exit(3)
