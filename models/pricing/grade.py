@@ -98,12 +98,17 @@ def main():
     for sp in ('NFL', 'NBA', 'NHL'):
         if any(r['sp'] == sp and r['market'] == 'prop' for r in H.values()): RES[sp] = G.results(sp, G.fetch(sp))
     rows, pending = [], 0
+    # auto-settle (J 2026-12-05): actual result per priced bet key, so the owner desk can settle a logged bet at the
+    # line and price the person actually got (it settles from the actuals, not from our first-line W/L)
+    SETTLE = {}
     for key, r in H.items():
         f = r.get('first') or {}
         if f.get('price') is None or f.get('line') is None and r['market'] != 'ml': continue
         if r['market'] == 'prop': res, act = prop_result(r, RES)
         else:
             y = FIN.get(r['sp'], {}).get(str(r['game'])); res, act = (game_result(r, y), list(y)) if y else (None, None)
+        if act is not None and '|off_line' not in key and '|long' not in key and r['k'][:10] >= (NOW - dt.timedelta(days=21)).strftime('%Y-%m-%d'):
+            SETTLE[key] = dict(act=act)
         if res is None:
             pending += dt.datetime.fromisoformat(r['k'].replace('Z', '+00:00')) > NOW - dt.timedelta(days=4); continue
         d = DV.dec_from_am(f['price']); u = {'W': d - 1, 'L': -1.0, 'P': 0.0}[res]; c, cp = clv(r)
@@ -135,7 +140,9 @@ def main():
     # graded rows for the refit (trust needs every row with its snapshot chances) and the monitor
     json.dump(rows, gzip.open(f"{HERE}/history/graded.json.gz", 'wt'), separators=(',', ':'))
     json.dump(dict(out, rows=sorted(rows, key=lambda x: x['d'], reverse=True)[:400]), open(f"{APP}/price_grades.json", 'w'), separators=(',', ':'))
-    print('price check graded', len(rows), 'pending', pending)
+    json.dump(dict(made=NOW.strftime('%Y-%m-%d %H:%M UTC'), note='act = [home, away] final score for game bets, the stat value for props',
+                   rows=SETTLE), open(f"{APP}/settled.json", 'w'), separators=(',', ':'))
+    print('price check graded', len(rows), 'pending', pending, 'settle keys', len(SETTLE))
     for k, v in out['staked'].items(): print(' Bet', k, v)
     for k, v in out['guard'].items(): print(' guard', k, v)
     for k, v in out['rule_test'].items(): print(' rule test', k, v)
