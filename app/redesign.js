@@ -298,7 +298,7 @@ function openGame(sp, x){
   if (old) old.click(); drawSheet();
   setTimeout(() => { const el = $('#gameSheet'); if (el && !el.hidden) el.scrollIntoView({block:'start'}); }, 0);
 }
-function closeGame(){ SHEET = null; drawSheet(); window.scrollTo(0, 0); }
+function closeGame(){ SHEET = null; drawSheet(); deskTop(); }
 // J 2026-10-30: one game list (the A/B score rows); the old list stays hidden (its rows still fill the desk card), and the desk
 // card (explanation, edges, your own prices) moves inside the game tile under the A/B boxes, prop leans and book prices
 function drawSheet(){
@@ -575,7 +575,7 @@ function renderTennis(){
     <div class="chips" role="group">${cats.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === TEN_CAT}">${esc(c)}</button>`).join('')}</div>
     ${L.length ? `<p class="small muted ablg"><b class="ka">%</b> our model <b class="kb">$</b> best price</p><div class="elist">${L.slice(0, 120).map(row).join('')}</div>` : '<div class="empty">No matches today in this category.</div>'}`;
   out.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { TEN_CAT = b.dataset.c; lsSet('betdesk.tencat', TEN_CAT); renderTennis(); });
-  out.querySelectorAll('.erow[data-i]').forEach(b => b.onclick = () => { TSHEET = L[+b.dataset.i].fid; renderTennis(); window.scrollTo(0, 0); });
+  out.querySelectorAll('.erow[data-i]').forEach(b => b.onclick = () => { TSHEET = L[+b.dataset.i].fid; renderTennis(); deskTop(); });
 }
 function tenTile(out, m){
   const {best, nv} = tenPrice(m), z = tenModel(m) || {}, pm = z.p_model, pb = z.p_blend, N = [tenName(m.p1), tenName(m.p2)];
