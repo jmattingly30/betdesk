@@ -7,5 +7,7 @@ step "ESPN DraftKings lines (free)" bash -c "cd app && python3 espn_odds.py"
 step "MLB slate (J's efficiency model)" timeout 12m node models/mlb/live.js
 step "slates (saved odds + ESPN, no credits)" bash -c "cd app && ODDS_FORCE= ODDS_API_KEY= python3 export_slates.py"
 step "line tools" bash -c "cd app && python3 line_tools.py"
+# CBB referee crews (J 2026-12-07): crews post ~15-30 min before tip; re-project CBB when one appeared (crew.yml covers the other slots)
+step "referee crews (ESPN, free)" bash -c "if python3 models/cbb_game/crew.py near | grep -q CHANGED; then python3 models/cbb_game/live.py; fi"
 step "Price check" python3 models/pricing/price.py
 publish; commit "hourly ESPN lines" || echo "commit" >> "$FAILS"; finish

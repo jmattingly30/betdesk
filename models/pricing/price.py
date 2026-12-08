@@ -119,6 +119,13 @@ def price_row(ours_c, fair_c, push, trust, am):
     ev = lambda c: c * nb * (d - 1) - (1 - c) * nb
     return tr, ev(tr), ev(ours_c), tr * nb, (1 - tr) * nb, d
 
+def crew_fair(fc, shift, sd, j):
+    """CBB referee crew (J 2026-12-07): the books' chance moved as if their total were `shift` pts higher. The closing total
+    misses the crew as fully as our model does (k .477 vs .464, 2015-26), so the whole shift counts on top of the market.
+    j = 0 Over, 1 Under."""
+    z = statistics.NormalDist().inv_cdf(fc) + (shift if j == 0 else -shift) / sd
+    return min(max(statistics.NormalDist().cdf(z), 1e-4), 1 - 1e-4)
+
 def pct(p): return f"{100 * p:.0f}%"
 def amS(a): return f"+{a}" if a > 0 else str(a)
 
@@ -129,6 +136,8 @@ def reason(r):
     if k == 'long': return f"Price {amS(r['price'])} is longer than +300: our long-shot chances are untested"
     if k == 'demoted': return f"Held to Lean: {r['demoted']}"
     if k == 'capped': return f"Held to {r['label']}: {r['cap_why']}"
+    if r.get('crew') and r['label'] in ('Bet', 'Lean'):
+        return f"Referee crew moves the total {r['crew']:+.1f} (books don't price crews): {r['ev']:+.1%} at {r['book_name']} {amS(r['price'])}" + ("" if r['label'] == 'Bet' else ", tracked, not staked")
     if r['label'] == 'Bet': return f"We have {pct(r['ours'])}, the books {pct(r['fair'])}; after the price check it is still {r['ev']:+.1%} at {r['book_name']} {amS(r['price'])}"
     if r['label'] == 'Lean': return f"Small edge after the price check ({r['ev']:+.1%} at {r['book_name']} {amS(r['price'])}): tracked, not staked"
     if r['ev_ours'] >= LAB['bet_ev']: return f"Our number likes it ({r['ev_ours']:+.1%}) but the market has been right more often here: {r['ev']:+.1%} after the price check"
@@ -251,7 +260,8 @@ def price_game(sp, g, ours, dist_mkt, demote):
                       books={NAMES.get(b, b): bk[b] for b in list(CO_BOOKS) + ['pinnacle'] if bk.get(b)},
                       move=g.get('move') or _move(sp, g['id']),
                       # likely final (J 2026-12-03, restored from the full desk): display only, grading keeps hs/as
-                      lf=(lambda v: [int(v[0]), int(v[1])] if v and len(v) == 2 else None)(getattr(ours, 'lf', None))))
+                      lf=(lambda v: [int(v[0]), int(v[1])] if v and len(v) == 2 else None)(getattr(ours, 'lf', None)),
+                      **({'crew': g['crew']} if g.get('crew') else {})))   # CBB referee crew shift on the total (pts), already in hs/as
     names = {'home': g['h'], 'away': g['a'], 'Over': 'Over', 'Under': 'Under'}
     for market, idx, sides in (('spread', 0, ('home', 'away')), ('total', 3, ('Over', 'Under'))):
         lines = [r[idx] for r in bk.values() if r and r[idx] is not None and r[idx + 1] and r[idx + 2]]
@@ -277,11 +287,13 @@ def price_game(sp, g, ours, dist_mkt, demote):
                 win, push = ours.side(market, s, pt); lose = 1 - win - push
                 oc = win / max(win + lose, 1e-9); fc = f1 if j == 0 else 1 - f1
                 oc, fc = min(max(oc, 1e-4), 1 - 1e-4), min(max(fc, 1e-4), 1 - 1e-4)
-                tr, ev_t, ev_o, pw, pl, d = price_row(oc, fc, push, trust, am)
+                fcc = crew_fair(fc, g.get('crew'), GRID[sp][4], j) if market == 'total' and g.get('crew') else fc
+                tr, ev_t, ev_o, pw, pl, d = price_row(oc, fcc, push, trust, am)
                 line = (pt if s == 'home' else -pt) if market == 'spread' else pt
                 row = dict(market=market, side=s, pick=names[s], line=line, book=b, book_name=NAMES.get(b, b), price=am,
                            ours=round(oc, 4), fair=round(fc, 4), trusted=round(tr, 4), push=round(push, 4), ev=round(ev_t, 4), ev_ours=round(ev_o, 4),
                            trust=trust, _pw=pw, _pl=pl, _d=d)
+                if fcc != fc: row['crew'] = g['crew']; row['fair_crew'] = round(fcc, 4); row['ev_no_crew'] = round(price_row(oc, fc, push, trust, am)[1], 4)
                 B = best_off if off else best
                 if s not in B or row['ev'] > B[s]['ev']: B[s] = row
         if best:   # one row per market: the side with the better price-checked EV (the old tiers were one per market too)
@@ -331,6 +343,7 @@ def ab_games(sp, fname, slate, demote):
             mt = market_mean(bk, 'total', sdt, 3) if market == 'total' else mu_t
             return None if mm is None or mt is None else Dist.normal(sp, mm, mt)
         g = dict(id=str(gid), k=x['k'], h=x['h'], a=x['a'], bk=x['ln']['bk'])
+        if (A.get('crew') or {}).get('shift'): g['crew'] = A['crew']['shift']   # CBB referee crew, total pts (cbb_game/crew.py)
         g['timing'] = timing(sp, k, first_seen(sp, gid))
         for r in price_game(sp, g, ours, dist_mkt, demote):
             r['old'] = old_game_label(v, r['market']); r['ctx'] = context(v, r, MW.get(sp, set())); rows.append(r)
