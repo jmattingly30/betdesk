@@ -1,13 +1,13 @@
 {
- "made": "2026-12-07 13:48 UTC",
+ "made": "2026-12-08 13:40 UTC",
  "A": {
-  "team_scores": 430,
-  "MAE": 9.31,
-  "base_MAE": 9.36,
-  "line_team_scores": 430,
-  "line_MAE": 9.13,
-  "MAE_same_games": 9.31,
-  "A_closer_share": 0.458
+  "team_scores": 438,
+  "MAE": 9.34,
+  "base_MAE": 9.4,
+  "line_team_scores": 438,
+  "line_MAE": 9.16,
+  "MAE_same_games": 9.34,
+  "A_closer_share": 0.461
  },
  "B": {
   "spread_B": {
@@ -25,39 +25,39 @@
    "clv_n": 29
   },
   "ml_B": {
-   "n": 10,
-   "win": 0.4,
-   "roi": -0.102,
+   "n": 11,
+   "win": 0.364,
+   "roi": -0.184,
    "clv_pts": null,
    "clv_n": 0
   },
   "total_B": {
-   "n": 22,
-   "win": 0.591,
-   "roi": 0.136,
-   "clv_pts": 0.13,
-   "clv_n": 22
+   "n": 23,
+   "win": 0.565,
+   "roi": 0.087,
+   "clv_pts": 0.17,
+   "clv_n": 23
   },
   "spread_A": {
-   "n": 1,
-   "win": 0.0,
-   "roi": -1.0,
-   "clv_pts": 0.33,
-   "clv_n": 1
+   "n": 2,
+   "win": 0.5,
+   "roi": -0.069,
+   "clv_pts": 0.01,
+   "clv_n": 2
   },
   "ml_U_watch": {
-   "n": 140,
-   "win": 0.307,
-   "roi": 0.019,
+   "n": 142,
+   "win": 0.31,
+   "roi": 0.02,
    "clv_pts": null,
    "clv_n": 0
   },
   "spread_U_watch": {
-   "n": 100,
-   "win": 0.52,
-   "roi": -0.005,
+   "n": 101,
+   "win": 0.525,
+   "roi": 0.004,
    "clv_pts": 0.07,
-   "clv_n": 100
+   "clv_n": 101
   },
   "total_U_watch": {
    "n": 85,
@@ -67,11 +67,11 @@
    "clv_n": 85
   },
   "total_U_skip": {
-   "n": 118,
-   "win": 0.475,
-   "roi": -0.091,
-   "clv_pts": 0.2,
-   "clv_n": 118
+   "n": 122,
+   "win": 0.467,
+   "roi": -0.105,
+   "clv_pts": 0.17,
+   "clv_n": 122
   },
   "total_U_play": {
    "n": 10,
@@ -81,16 +81,16 @@
    "clv_n": 10
   },
   "spread_U_skip": {
-   "n": 114,
-   "win": 0.509,
-   "roi": -0.03,
+   "n": 117,
+   "win": 0.521,
+   "roi": -0.005,
    "clv_pts": 0.17,
-   "clv_n": 114
+   "clv_n": 117
   },
   "ml_U_skip": {
-   "n": 75,
-   "win": 0.507,
-   "roi": -0.097,
+   "n": 77,
+   "win": 0.506,
+   "roi": -0.096,
    "clv_pts": null,
    "clv_n": 0
   }
