@@ -8,8 +8,8 @@ name: Odds history pull (research)
 # Order: every sport's current season first (CBB, CFB, NHL, NFL, NBA), then Jan-Jun 2026, MLB last. It pauses while any Bet Desk run is going (same OddsPapi key).
 # Each chunk uploads ONLY its new data as a private run file (artifact "odds-history-<run id>", kept 90 days), NEVER committed:
 # the repo is public. The cache keeps just the small resume index. Research threads copy the data out well inside 90 days.
-# 2026-12-08: first run got no network reply from OddsPapi via curl and wrongly marked itself done (cache v1 holds that
-# DONE flag, so the key is now v2). Requests now use urllib like the desk's op_live.py, and a failed fixture list stops the piece.
+# 2026-12-08: first run got no network reply from OddsPapi via curl and wrongly marked itself done (caches v1-v2 hold that
+# DONE flag, so the key is now v3). Requests use urllib; past games are picked by statusId 2 (hasOdds is false on old games); a failed or empty list never counts as done.
 # Download: tools/get_odds_history.sh <dir> [sport]. Details: models/oddspapi/history_all.py.
 on:
   schedule:
@@ -32,8 +32,8 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: odds_state
-          key: odds-state-v2-${{ github.run_id }}
-          restore-keys: odds-state-v2-
+          key: odds-state-v3-${{ github.run_id }}
+          restore-keys: odds-state-v3-
       - name: pull a chunk
         run: |
           mkdir -p "$STATE" "$OUT"
@@ -45,7 +45,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: odds_state
-          key: odds-state-v2-${{ github.run_id }}
+          key: odds-state-v3-${{ github.run_id }}
       - if: always()
         name: upload this chunk's data
         uses: actions/upload-artifact@v4

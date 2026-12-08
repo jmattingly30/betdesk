@@ -139,9 +139,12 @@ def slim(h, start):
     return out
 
 
+TOTAL = [0]
+
+
 def run_league(lg, tids, phase):
     os.makedirs(f'{STATE}/{lg}', exist_ok=True)
-    F = [f for f in fixtures(lg, tids) if f.get('hasOdds', True) and SINCE <= f['startTime'] and ts(f['startTime']) < now - 6 * 3600]
+    F = [f for f in fixtures(lg, tids) if f.get('statusId') == 2 and SINCE <= f['startTime'] and ts(f['startTime']) < now - 6 * 3600]
     cur = SEASON_START[lg]
     F = [f for f in F if (f['startTime'] >= cur) == (phase == 'current') or lg == 'mlb']
     F.sort(key=lambda f: -ts(f['startTime']))   # newest first
@@ -153,6 +156,7 @@ def run_league(lg, tids, phase):
         done = set(open(p).read().split()) if os.path.exists(p) else set()
         todo += [(k, f) for f in F if f['fixtureId'] not in done]
     todo.sort(key=lambda kf: (-ts(kf[1]['startTime']), kf[0]))
+    TOTAL[0] += len(F)
     print(lg, phase, 'fixtures', len(F), 'calls left', len(todo), 'dropped groups', meta['dropped'], flush=True)
     lk, wl = threading.Lock(), threading.Lock(); nxt = [0.0]; n = [0]
 
@@ -200,5 +204,7 @@ if __name__ == '__main__':
             # an empty or failed fixture list is NOT "done": stop this piece without the DONE flag (exit 3 = retry later)
             print('STOP:', e, '- not marking done; the next piece or the cron retries', flush=True); sys.exit(3)
         if not ok: all_done = False; break
+    if all_done and TOTAL[0] == 0:
+        print('STOP: zero settled fixtures across every sport - something is wrong, not marking done', flush=True); sys.exit(3)
     if all_done: open(f'{STATE}/DONE', 'w').write(dt.datetime.utcnow().isoformat())
     print('all done' if all_done else 'more to pull next chunk', flush=True)
