@@ -18,13 +18,6 @@
   }
  },
  "upcoming": {
-  "2026_13_DAL_SEA": [
-   2,
-   0,
-   "Sam Darnold",
-   "Dak Prescott",
-   0.032
-  ],
   "2026_14_MIN_NE": [
    2,
    2,
@@ -103,11 +96,11 @@
    0.098
   ],
   "2026_14_NYG_SEA": [
-   2,
+   0,
    0,
    "Sam Darnold",
    "J.J. McCarthy",
-   0.032
+   0.0
   ],
   "2026_14_TB_BAL": [
    2,
@@ -146,10 +139,10 @@
   ],
   "2026_15_SEA_PHI": [
    2,
-   2,
+   0,
    "Joe Milton III",
    "Sam Darnold",
-   -0.159
+   -0.126
   ],
   "2026_15_ATL_WAS": [
    0,
@@ -264,11 +257,11 @@
    0.0
   ],
   "2026_16_LA_SEA": [
-   2,
+   0,
    0,
    "Sam Darnold",
    "Matthew Stafford",
-   0.032
+   0.0
   ],
   "2026_16_ARI_NO": [
    2,
@@ -447,10 +440,10 @@
   ],
   "2026_17_SEA_CAR": [
    0,
-   2,
+   0,
    "Bryce Young",
    "Sam Darnold",
-   -0.032
+   0.0
   ],
   "2026_17_WAS_JAX": [
    0,
@@ -552,10 +545,10 @@
   ],
   "2026_18_SEA_LA": [
    0,
-   2,
+   0,
    "Matthew Stafford",
    "Sam Darnold",
-   -0.032
+   0.0
   ],
   "2026_18_SF_ARI": [
    2,
@@ -600,7 +593,7 @@
   "NO": "Tyler Shough",
   "BAL": "Lamar Jackson",
   "CHI": "Caleb Williams",
-  "SEA": "Drew Lock",
+  "SEA": "Sam Darnold",
   "SF": "Brock Purdy",
   "PHI": "Jalen Hurts",
   "GB": "Jordan Love",
