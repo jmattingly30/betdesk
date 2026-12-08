@@ -8,6 +8,8 @@ name: Odds history pull (research)
 # Order: every sport's current season first (CBB, CFB, NHL, NFL, NBA), then Jan-Jun 2026, MLB last. It pauses while any Bet Desk run is going (same OddsPapi key).
 # Each chunk uploads ONLY its new data as a private run file (artifact "odds-history-<run id>", kept 90 days), NEVER committed:
 # the repo is public. The cache keeps just the small resume index. Research threads copy the data out well inside 90 days.
+# 2026-12-08: first run got no network reply from OddsPapi via curl and wrongly marked itself done (cache v1 holds that
+# DONE flag, so the key is now v2). Requests now use urllib like the desk's op_live.py, and a failed fixture list stops the piece.
 # Download: tools/get_odds_history.sh <dir> [sport]. Details: models/oddspapi/history_all.py.
 on:
   schedule:
@@ -30,19 +32,20 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: odds_state
-          key: odds-state-v1-${{ github.run_id }}
-          restore-keys: odds-state-v1-
+          key: odds-state-v2-${{ github.run_id }}
+          restore-keys: odds-state-v2-
       - name: pull a chunk
         run: |
           mkdir -p "$STATE" "$OUT"
           if [ -f "$STATE/DONE" ]; then echo "already complete"; exit 0; fi
+          # exit 3 = no fixture list (network/API trouble): fail this piece WITHOUT marking done; the 6-hourly cron retries
           python3 models/oddspapi/history_all.py "$STATE" "$OUT" 335
           du -sh "$OUT"/* || true
       - if: always()
         uses: actions/cache/save@v4
         with:
           path: odds_state
-          key: odds-state-v1-${{ github.run_id }}
+          key: odds-state-v2-${{ github.run_id }}
       - if: always()
         name: upload this chunk's data
         uses: actions/upload-artifact@v4
@@ -57,5 +60,5 @@ jobs:
           if [ -f "$STATE/DONE" ]; then
             gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/odds-history.yml/disable" && echo "all sports pulled; schedule turned off"
           else
-            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/odds-history.yml/dispatches" -f ref=main && echo "next piece started"
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/odds-history.yml/dispatches" -f ref="$GITHUB_REF_NAME" && echo "next piece started on $GITHUB_REF_NAME"
           fi
