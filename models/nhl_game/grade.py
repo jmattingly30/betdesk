@@ -40,6 +40,19 @@ if len(D):
                     for tm, d in D.groupby("team")}
     out["recent"] = [{"id": r.id, "d": r.d, "h": r.h, "a": r.a, "ps": r.ps, "fs": r.fs, "l": r.lhl, "tl": r.tl if pd.notna(r.tl) else None}
                      for r in H.sort_values("d").tail(30).itertuples()][::-1]
+# NHL game 3.1 vs 3.0 (J 2026-12-08: new version live, old one graded in the background). Same games: rows that carry both.
+V = []
+for gid, r in last.items():
+    if gid in fin and r.get("b"):
+        y = [float(fin[gid][0]), float(fin[gid][1])]; n_, o_ = [r["hs"], r["as"]], [r["b"]["hs"], r["b"]["as"]]
+        V.append({"new_team": (abs(n_[0] - y[0]) + abs(n_[1] - y[1])) / 2, "old_team": (abs(o_[0] - y[0]) + abs(o_[1] - y[1])) / 2,
+                  "new_total": abs(sum(n_) - sum(y)), "old_total": abs(sum(o_) - sum(y)),
+                  "new_margin": abs((n_[0] - n_[1]) - (y[0] - y[1])), "old_margin": abs((o_[0] - o_[1]) - (y[0] - y[1]))})
+if V:
+    V = pd.DataFrame(V)
+    out["versions"] = {"new": "nhl_game@3.1", "old": "nhl_game@3.0", "games": len(V),
+                       **{f"{w}_{m}": round(float(V[f"{w}_{m}"].mean()), 4) for w in ("new", "old") for m in ("team", "total", "margin")},
+                       "note": "average miss on the same games; lower is better. 3.0 = sim without the skater-rating layer."}
 out["made"] = pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds")
 json.dump(out, open(f"{HERE}/history/grade.json", "w"), indent=1)
 try:      # the desk reads the grade from nhl_game.json (live.py also copies it in on every run)

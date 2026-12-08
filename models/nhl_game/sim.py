@@ -37,6 +37,8 @@ def run(G, base, P, N=400, seed=0):
     off_h *= hfa; off_a /= hfa
     if "rest_h" in G:      # rest lowers a tired team's whole attack: even strength, power play, overtime
         rh, ra = rep("rest_h"), rep("rest_a"); off_h *= rh; off_a *= ra; pp_h *= rh; pp_a *= ra
+    if "lu_h" in G:        # NHL game 3.1 skater-rating (RAPM) line-up layer: same channels as rest (rapm_layer.py)
+        lh, la = rep("lu_h"), rep("lu_a"); off_h *= lh; off_a *= la; pp_h *= lh; pp_a *= la
     sh = np.zeros(M, int); sa = np.zeros(M, int)
     ph = np.zeros((M, 2)); pa = np.zeros((M, 2))   # remaining penalty seconds (two slots)
     sog_h = np.zeros(M); sog_a = np.zeros(M)

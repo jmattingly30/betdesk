@@ -1,0 +1,11 @@
+{
+ "b_delta": 3.0827,
+ "b_level": 1.3006,
+ "elasticity": 1.0,
+ "lineup_rule": "skaters who dressed in the team's last game, weighted by expected 5v5 share (0.8/0.2 running mean)",
+ "fit": "least squares, no intercept, (actual team goals - NHL game 3.0 sim mean) on [own off DELTA + opp def DELTA, own off LV + opp def LV]; 14,082 team-games 2021-22..2026-12-06; LOSO coefficients 2.73-3.34 / 1.21-1.40",
+ "ratings": "monthly ridge RAPM, 5v5 xG/60, lambda 300, half-life 365 days, walk-forward (ratings for month m use games before m)",
+ "source": "/mnt/project-files/edges-research/nhl/build_3_1/ (fitcoef.py on r2_l_prev.parquet + stack.parquet)",
+ "made": "2026-12-08",
+ "elasticity_note": "1.0 = multiplier (1 + shift / 3.0 mean). In the sim this delivers 0.87 of the shift (empty-net goals and shootouts are not scaled); tested that way: in-sim history 2021-26 team MAE -0.26%, total -0.26%, margin -0.63%, home-win log loss .6621 -> .6603, 6/6 seasons."
+}

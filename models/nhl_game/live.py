@@ -100,15 +100,31 @@ def main():
                           "b2b_h": [float((h, d) in yest) for h, d in zip(up.home_team_abbr, up.date)],
                           "b2b_a": [float((a, d) in yest) for a, d in zip(up.away_team_abbr, up.date)]})
         G = lib.frame(g, rt("home_team_abbr"), rt("away_team_abbr"))
-        o = sim.run(G, lib.sim_base(bases), {**lib.PARAMS, "dist": 1}, N=NSIM, seed=int(now.timestamp()) % 100000)
+        seed = int(now.timestamp()) % 100000
+        o0 = sim.run(G, lib.sim_base(bases), {**lib.PARAMS, "dist": 1}, N=NSIM, seed=seed)     # NHL game 3.0 (kept in the background)
+        o, lu, ver = o0, None, VER
+        try:      # NHL game 3.1 (J 2026-12-08): skater-rating line-up layer, see rapm_layer.py; falls back to 3.0 if it fails
+            import rapm_layer as RL
+            C = RL.coef(); det = RL.shifts(SP, set(up.home_team_abbr) | set(up.away_team_abbr), cur_path=f"{dl}/pbp_{FILE_YEAR}.parquet")
+            lu = [(RL.team_shift(det, h, a, C), RL.team_shift(det, a, h, C)) for h, a in zip(up.home_team_abbr, up.away_team_abbr)]
+            G["lu_h"] = [1 + s_[0] / (float(p_) * C["elasticity"]) for s_, p_ in zip(lu, o0.pred_h)]
+            G["lu_a"] = [1 + s_[1] / (float(p_) * C["elasticity"]) for s_, p_ in zip(lu, o0.pred_a)]
+            o = sim.run(G, lib.sim_base(bases), {**lib.PARAMS, "dist": 1}, N=NSIM, seed=seed)      # same random numbers: only the layer differs
+            print("NHL 3.1 layer:", sum(t in det for t in set(up.home_team_abbr) | set(up.away_team_abbr)), "teams rated, shifts",
+                  [round(x, 2) for p_ in lu for x in p_], flush=True)
+        except Exception as e:
+            print("::warning::NHL RAPM layer failed, publishing NHL game 3.0:", repr(e), flush=True); lu = None; ver = "nhl_game@3.0"
         mk = market(f"{SA}/app/data/odds/NHL.json")
         for i, r in up.iterrows():
             x = o.iloc[i]
-            row = {"id": str(int(r.game_id)), "made": made, "ver": VER, "k": r.k.isoformat(timespec="seconds"), "d": str(r.game_date)[:10], "h": r.home_team_abbr, "a": r.away_team_abbr,
+            row = {"id": str(int(r.game_id)), "made": made, "ver": ver, "k": r.k.isoformat(timespec="seconds"), "d": str(r.game_date)[:10], "h": r.home_team_abbr, "a": r.away_team_abbr,
                    "hs": round(float(x.pred_h), 2), "as": round(float(x.pred_a), 2), "pw": round(float(x.p_home), 3), "pot": round(float(x.p_ot), 3),
                    "dh": [round(float(v), 4) for v in x.dist_h], "da": [round(float(v), 4) for v in x.dist_a],
                    "dt": [round(float(v), 4) for v in x.dist_t], "pl": [round(float(x.p_h2), 3), round(float(x.p_a2), 3)],
                    "b2b": [int(G.b2b_h[i]), int(G.b2b_a[i])], "gk": [usual.get(r.home_team_abbr), usual.get(r.away_team_abbr)]}
+            if lu is not None:     # the layer's goal shift, and NHL game 3.0's numbers for the background grade
+                x0 = o0.iloc[i]; row["lu"] = [round(lu[i][0], 3), round(lu[i][1], 3)]
+                row["b"] = {"ver": "nhl_game@3.0", "hs": round(float(x0.pred_h), 2), "as": round(float(x0.pred_a), 2), "pw": round(float(x0.p_home), 3)}
             m = mk.get((f"{r.home_team_name}", f"{r.away_team_name}", str(r.k)[:10]))
             if m is None:      # odds feed uses full names ("New York Rangers"); match on the city / place part
                 for (hn, an, d_), v in mk.items():

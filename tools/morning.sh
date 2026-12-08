@@ -68,6 +68,9 @@ step "C4 line tools" python3 app/line_tools.py
 step "C4d CBB projection + tiers" bash -c "python3 models/cbb_game/live.py && python3 models/cbb_game/grade.py"
 step "C4e NFL projection + tiers" bash -c "python3 models/nfl_game/live.py && python3 models/nfl_game/grade.py $DL/nfldl/games.csv"
 step "C4f NBA projection + tiers" bash -c "python3 models/nba_game/live.py && python3 models/nba_game/grade.py"
+# C4g2 NHL game 3.1 (J 2026-12-08): skater RAPM ratings for the line-up layer, refit on the 1st of each month (no-op other
+# days; downloads 4 seasons of NHL play-by-play from sportsdataverse, ~40 s). live.py falls back to NHL game 3.0 if this fails.
+step "C4g2 NHL RAPM ratings (monthly refit)" python3 models/nhl_game/rapm_layer.py refit ${RUNNER_TEMP:-/tmp}
 step "C4h NHL projection (sim)" bash -c "python3 models/nhl_game/live.py ${RUNNER_TEMP:-/tmp} && python3 models/nhl_game/grade.py ${RUNNER_TEMP:-/tmp}"
 step "C4a CFB usage" bash -c "cd models/oddspapi && python3 cfb_usage.py"
 step "C4b CFB v4 ratings" bash models/rebuild/football/cfb_gap/live/run_live.sh

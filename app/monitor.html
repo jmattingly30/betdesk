@@ -261,7 +261,7 @@ function renderAcc(){
   $('#accTable').innerHTML = table(['Sport', 'Games', 'Ours vs result', 'Line vs result', 'Ours vs line', 'Ours closer'],
     show.map(sp => { const a = accAgg(R.filter(r => r[0] === sp)); return [sp, a.n, f2(a.model), f2(a.line), f2(a.ml), a.closer == null ? '–' : Math.round(a.closer * 100) + '%']; }));
   // by version (J 2026-12-05 rollout step 3): column 8 = version stamp, e.g. nfl_game@2.4
-  const VK = {}; R.filter(r => show.includes(r[0])).forEach(r => { const k = r[0] + '|' + (r[8] || ''); (VK[k] = VK[k] || []).push(r); });
+  const VK = {}; R.concat(D.accuracy.bg || []).filter(r => show.includes(r[0])).forEach(r => { const k = r[0] + '|' + (r[8] || ''); (VK[k] = VK[k] || []).push(r); });
   const vnum = v => (String(v).split('@')[1] || '0').split('.').map(Number);
   const vrows = Object.keys(VK).sort((x, y) => { const [sx, vx] = x.split('|'), [sy, vy] = y.split('|'); if (sx !== sy) return sps.indexOf(sx) - sps.indexOf(sy);
     const a = vnum(vx), b = vnum(vy); return (b[0] - a[0]) || (b[1] - a[1]); });

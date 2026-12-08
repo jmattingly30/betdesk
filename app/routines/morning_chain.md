@@ -90,6 +90,7 @@ C4b. CFB projection: `bash /mnt/project-files/sports-analytics/models/rebuild/fo
 C4g. CFB projection + price check (J 2026-11-05 rollout, after C4a and C4b): `python3 models/cfb_game/live.py` (about 15 s) -> app/data/cfb_game.json. It prints games, tiers,
     usage matches and every missing starter it priced ('OUT ...'); report if it errors or prints 0 games with lines while CFB has lines. Manual absences live in
     models/cfb_game/absences.json (team, player, kind qb/skill, until date). Then `python3 models/cfb_game/grade.py` (-> models/cfb_game/history/grade.json).
+C4g2. NHL RAPM ratings (NHL game 3.1, J 2026-12-08): `python3 models/nhl_game/rapm_layer.py refit <scratchpad>` (monthly refit on the 1st, no-op other days; ~40 s). NHL live.py publishes 3.0 if the ratings are missing.
 C4h. NHL sim (2026-11-16, after C2): `python3 models/nhl_game/live.py <scratchpad> && python3 models/nhl_game/grade.py <scratchpad>` (about 30 s; downloads this
     season's play-by-play) -> app/data/nhl_game.json (with the grade inside), models/nhl_game/history/log.jsonl + grade.json. On the desk since 2026-11-17 (NHL Games tab): publish nhl_game.json in D.
 C4c. `python3 app/export_projections.py` (after B8 and C4b) -> app/data/projections.json.

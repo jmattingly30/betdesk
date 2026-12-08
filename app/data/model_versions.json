@@ -724,7 +724,7 @@
     "models/nhl_game",
     "app/data/nhl_game.json"
    ],
-   "live": "3.0",
+   "live": "3.1",
    "versions": [
     {
      "v": "1.0",
@@ -757,8 +757,18 @@
      ],
      "date": "2026-11-17",
      "change": "Shot-state sim, starting-goalie rating, back-to-back rest 0.92.",
-     "status": "live",
+     "status": "superseded",
      "pr": 35
+    },
+    {
+     "v": "3.1",
+     "subtitle": "Skater RAPM line-up layer",
+     "was": [
+      "NHL RAPM line-up layer"
+     ],
+     "date": "2026-12-08",
+     "change": "Skater offence/defence RAPM (5v5 xG, refit monthly) shifts each team's scoring for the last game's line-up; history team MAE -0.24%, margin -0.70%, total -0.24% without hindsight. 3.0 still graded in the background.",
+     "status": "live"
     }
    ]
   },

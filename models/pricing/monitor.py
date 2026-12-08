@@ -65,6 +65,7 @@ def last_rows(path):
         if (B.get('spread') or {}).get('market') is not None and (B.get('total') or {}).get('market') is not None: M[r['id']] = r
     return L, M
 
+BG = []      # old versions graded in the background: same game rows, shown only in 'Average miss by version'
 def accuracy():
     out = []
     for sp, f in (('NFL', 'nfl_game'), ('NBA', 'nba_game'), ('CBB', 'cbb_game'), ('CFB', 'cfb_game')):
@@ -96,6 +97,7 @@ def accuracy():
     for gid, r in L.items():
         y = NF.get(str(gid))
         if y: out.append(['NHL', r.get('d') or '', r['hs'], r['as'], r.get('lh'), r.get('la'), y[0], y[1], VER_AT('NHL', r, r.get('d'))])
+        if y and r.get('b'): BG.append(['NHL', r.get('d') or '', r['b']['hs'], r['b']['as'], r.get('lh'), r.get('la'), y[0], y[1], r['b'].get('ver')])   # NHL 3.0 in the background (J 2026-12-08)
     # MLB: the graded game snapshots (J's eff model, last pregame projection) with the closing line the grader attached
     # (models/grading/grade.py mlb_close_lines: total split by the no-vig moneyline), finals from MLB_FINALS.json.gz
     G = jl(f"{ROOT}/models/grading/history/GAMES.json.gz", {}) or {}; MF = jl(f"{ROOT}/models/grading/history/MLB_FINALS.json.gz", {}) or {}
@@ -130,7 +132,7 @@ def main():
     try: acc = accuracy()
     except Exception as e: print('accuracy failed', repr(e)); acc = []
     out = dict(made=NOW.strftime('%Y-%m-%d %H:%M UTC'),
-               accuracy=dict(cols=['sp', 'd', 'pred_home', 'pred_away', 'line_home', 'line_away', 'act_home', 'act_away', 'ver'], rows=acc,
+               accuracy=dict(cols=['sp', 'd', 'pred_home', 'pred_away', 'line_home', 'line_away', 'act_home', 'act_away', 'ver'], rows=acc, bg=BG,
                              mlb=[g for g in SC.get('games') or [] if g.get('sport') == 'MLB'], nhl_game=NS.get('grade')),
                props=dict(stats=SC.get('props') or [], calib=SC.get('calib') or [], note='Projections vs actual results. Prop LINES are not graded yet (props_vs_close.json last built 2026-10-28).'),
                challengers=dict(scorecard=SC.get('games') or [], model_a=(MA.get('grade') or {}).get('sports') or {}),
