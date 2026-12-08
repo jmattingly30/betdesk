@@ -24,6 +24,7 @@ Only pre-game prices; consecutive repeats (same price and active flag) dropped; 
 are dropped (moneylines always kept). Market ids -> names: op/markets.json.
   python3 models/oddspapi/history_all.py STATE_DIR OUT_DIR MINUTES
 """
+import urllib.request, urllib.parse, urllib.error
 import os, sys, json, gzip, time, threading, subprocess, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 
@@ -42,18 +43,32 @@ now = time.time()
 
 
 def get(path, **q):
+    """GET with retries. Uses urllib (the same client the desk's op_live.py uses successfully from GitHub runners);
+    falls back to curl. Prints the first network error of each call so a failed run says why."""
     q['apiKey'] = KEY
-    url = BASE + path + '?' + '&'.join(f'{k}={v}' for k, v in q.items())
+    url = BASE + path + '?' + urllib.parse.urlencode(q, safe=',')
+    last = ''
     for i in range(4):
-        r = subprocess.run(['curl', '-sS', '--max-time', '120', '-w', '\n%{http_code}', url], capture_output=True, text=True)
-        body, _, code = r.stdout.rpartition('\n')
-        if code == '200':
+        code, body = None, ''
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'betdesk-research/1.0', 'Accept': 'application/json'})
+            with urllib.request.urlopen(req, timeout=120) as r: code, body = r.status, r.read().decode()
+        except urllib.error.HTTPError as e:
+            code, body = e.code, (e.read() or b'').decode(errors='replace')
+        except Exception as e:
+            last = f'urllib {type(e).__name__}: {e}'
+            r = subprocess.run(['curl', '-sS', '--max-time', '120', '-w', '\n%{http_code}', url], capture_output=True, text=True)
+            b, _, c = r.stdout.rpartition('\n')
+            if c not in ('000', ''): code, body = int(c), b
+            else: last += f' | curl: {r.stderr.strip()[:200]}'
+        if code == 200:
             try: return json.loads(body)
-            except ValueError: pass
-        elif code == '429': time.sleep(10 * (i + 1)); continue
-        elif code == '404': return {'_error': 404}
-        elif code not in ('000', ''): return {'_error': int(code), 'body': body[:200]}
-        time.sleep(10)
+            except ValueError: last = 'bad json'
+        elif code == 429: time.sleep(10 * (i + 1)); continue
+        elif code == 404: return {'_error': 404}
+        elif code is not None: return {'_error': code, 'body': body[:200]}
+        time.sleep(10 * (i + 1))
+    print('network error', path, last.replace(KEY, '***')[:300], flush=True)
     return {'_error': 'net'}
 
 
@@ -76,17 +91,22 @@ def wait_desk():
         time.sleep(60)
 
 
+class FixtureError(Exception):
+    pass
+
+
 def fixtures(lg, tids):
     path = f'{STATE}/{lg}/fixtures.json'
     if os.path.exists(path) and now - os.path.getmtime(path) < 3 * 86400: return json.load(open(path))
-    F = []
+    F, bad = [], []
     for t in tids:
         d = get('/fixtures', tournamentId=t)
         if isinstance(d, list): F += d
-        else: print(lg, t, 'fixture list error', str(d)[:200], flush=True)
+        else: bad.append(t); print(lg, t, 'fixture list error', str(d)[:200], flush=True)
         time.sleep(GAP)
-    if F: json.dump(F, open(path, 'w'))
-    elif os.path.exists(path): return json.load(open(path))
+    if F and not bad: json.dump(F, open(path, 'w')); return F
+    if os.path.exists(path): return json.load(open(path))
+    if bad: raise FixtureError(f'{lg}: no fixture list for tournaments {bad}')
     return F
 
 
@@ -119,9 +139,12 @@ def slim(h, start):
     return out
 
 
+TOTAL = [0]
+
+
 def run_league(lg, tids, phase):
     os.makedirs(f'{STATE}/{lg}', exist_ok=True)
-    F = [f for f in fixtures(lg, tids) if f.get('hasOdds', True) and SINCE <= f['startTime'] and ts(f['startTime']) < now - 6 * 3600]
+    F = [f for f in fixtures(lg, tids) if f.get('statusId') == 2 and SINCE <= f['startTime'] and ts(f['startTime']) < now - 6 * 3600]
     cur = SEASON_START[lg]
     F = [f for f in F if (f['startTime'] >= cur) == (phase == 'current') or lg == 'mlb']
     F.sort(key=lambda f: -ts(f['startTime']))   # newest first
@@ -133,6 +156,7 @@ def run_league(lg, tids, phase):
         done = set(open(p).read().split()) if os.path.exists(p) else set()
         todo += [(k, f) for f in F if f['fixtureId'] not in done]
     todo.sort(key=lambda kf: (-ts(kf[1]['startTime']), kf[0]))
+    TOTAL[0] += len(F)
     print(lg, phase, 'fixtures', len(F), 'calls left', len(todo), 'dropped groups', meta['dropped'], flush=True)
     lk, wl = threading.Lock(), threading.Lock(); nxt = [0.0]; n = [0]
 
@@ -175,6 +199,12 @@ if __name__ == '__main__':
     plan = [(lg, t, 'current') for lg, t in LEAGUES if lg != 'mlb'] + [(lg, t, 'older') for lg, t in LEAGUES if lg != 'mlb'] + [('mlb', [109], 'all')]
     for lg, tids, phase in plan:
         if time.time() > END: all_done = False; break
-        if not run_league(lg, tids, phase): all_done = False; break
+        try: ok = run_league(lg, tids, phase)
+        except FixtureError as e:
+            # an empty or failed fixture list is NOT "done": stop this piece without the DONE flag (exit 3 = retry later)
+            print('STOP:', e, '- not marking done; the next piece or the cron retries', flush=True); sys.exit(3)
+        if not ok: all_done = False; break
+    if all_done and TOTAL[0] == 0:
+        print('STOP: zero settled fixtures across every sport - something is wrong, not marking done', flush=True); sys.exit(3)
     if all_done: open(f'{STATE}/DONE', 'w').write(dt.datetime.utcnow().isoformat())
     print('all done' if all_done else 'more to pull next chunk', flush=True)
