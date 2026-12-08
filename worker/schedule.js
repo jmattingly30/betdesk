@@ -22,6 +22,9 @@ export const RUNS = [
   { wf: 'night.yml', at: '22:15' },
   // J 2026-12-03: hourly ESPN DraftKings lines (free), 7:40 am to 11:40 pm; skips itself while another Bet Desk run is going
   ...Array.from({ length: 17 }, (_, i) => ({ wf: 'hourly.yml', at: `${String(7 + i).padStart(2, '0')}:40` })),
+  // J 2026-12-07: CBB referee crews (ESPN posts them ~15-30 min before tip) every 10 min 9:30 am-10 pm, :40 left to hourly.yml
+  ...Array.from({ length: 13 }, (_, i) => 9 + i).flatMap(h => ['00', '10', '20', '30', '50'].map(m => `${String(h).padStart(2, '0')}:${m}`))
+    .filter(t => t >= '09:30' && t <= '22:00').map(at => ({ wf: 'crew.yml', at })),
 ];
 const REPO = 'jmattingly30/betdesk';
 

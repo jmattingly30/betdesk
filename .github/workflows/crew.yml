@@ -1,0 +1,13 @@
+name: Crew near-tip CBB
+# J 2026-12-07: CBB referee crews move the total and the books don't price them (models/cbb_game/crew.py). The Cloudflare
+# Worker (worker/schedule.js) starts this every 10 minutes on game days, 9:30 am to 10 pm Denver; most runs find no new crew
+# and end in about a minute without publishing. Named outside "Bet Desk ..." so the hourly check never skips because of it;
+# busy_skip makes it step aside for any Bet Desk run (hourly.sh runs the crew check itself at :40).
+on:
+  workflow_dispatch: {}
+jobs:
+  run:
+    uses: ./.github/workflows/run.yml
+    permissions: { contents: write, actions: read }
+    secrets: inherit
+    with: { script: "tools/crew.sh", cron_mdt: "-", cron_mst: "-", timeout: 15, playwright: false, odds: false, busy_skip: true }

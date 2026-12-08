@@ -147,8 +147,15 @@ def main():
     # pattern: totals minus the slate's median gap; spreads minus the slate's excess squeeze vs history. Model A is untouched.
     LG = level_guard(V, slate)
     out["level_guard"] = LG
+    # referee crew (J 2026-12-07, crew.py): once ESPN lists the crew (~15-30 min before tip) the total moves by k x crew rating,
+    # split evenly between the teams. The model without it stays in A.base and in the run log (A0) so both keep being graded.
+    try: CREW = json.load(open(f"{HERE}/crew/today.json"))
+    except Exception: CREW = {}
     for gid, v in V["games"].items():
         hs, as_, poss = v["hs"], v["as"], v.get("poss") or 68
+        cw = CREW.get(str(gid)); base = None
+        if cw and cw.get("shift") is not None:
+            base = [hs, as_]; hs, as_ = round(hs + cw["shift"] / 2, 2), round(as_ + cw["shift"] / 2, 2)
         H, A = sim_game(hs, as_, poss, SD_M, SD_T, n=4000, seed=int(gid) % 100000)
         m, t = H - A, H + A
         pq = lambda x, q: round(float(np.percentile(x, q)), 1)
@@ -156,6 +163,7 @@ def main():
                   m10=pq(m, 10), m90=pq(m, 90), t10=pq(t, 10), t90=pq(t, 90), h10=pq(H, 10), h90=pq(H, 90), a10=pq(A, 10), a90=pq(A, 90),
                   today=[v.get("today_hs"), v.get("today_as")], rb=[v.get("rb_hs"), v.get("rb_as")], poss=poss)
         GA["as"] = GA.pop("as_")
+        if base: GA["base"] = base; GA["crew"] = {x: cw.get(x) for x in ("refs", "rating", "shift", "seen")}
         rec = {"h": v["h"], "a": v["a"], "d": v["d"], "n": v.get("n", 0), "A": GA, "B": None}
         x = slate.get(gid); ln = x and x.get("ln")
         if ln and ln.get("bk"):
@@ -236,7 +244,7 @@ def main():
         for gid, g in out["games"].items():
             k = (slate.get(gid) or {}).get("k"); age = hours_since(k)
             if (age is not None and age >= 0) or (age is None and g["d"] < mt_today): skipped += 1; continue
-            fh.write(json.dumps({"t": out["made"], "ver": out.get("ver"), "id": gid, "k": k, "h": g["h"], "a": g["a"], "d": g["d"], "A": [g["A"]["hs"], g["A"]["as"]],
+            fh.write(json.dumps({"t": out["made"], "ver": out.get("ver"), "id": gid, "k": k, "h": g["h"], "a": g["a"], "d": g["d"], "A": [g["A"]["hs"], g["A"]["as"]], **({"A0": g["A"]["base"], "crew": g["A"]["crew"]["shift"]} if g["A"].get("base") else {}),
                                  "B": {k: {kk: z[kk] for kk in ("market", "gap", "real", "fresh", "tier", "side", "bet")} for k, z in (g["B"] or {}).items() if isinstance(z, dict)}}) + "\n")
     n = len(out["games"]); nb = sum(1 for g in out["games"].values() if g["B"])
     tiers = {}

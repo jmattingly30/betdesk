@@ -65,6 +65,10 @@ for i, f in fin.items():
     if not r: continue
     fh, fa = sc(f, r); oh, oa = r["A"]
     A["team"] += [abs(oh - fh), abs(oa - fa)]
+    if r.get("A0"):   # referee crew games (crew.py, J 2026-12-07): the same game without the crew, kept for the side-by-side
+        A["crew_with"].append(abs((oh + oa) - (fh + fa))); A["crew_without"].append(abs(sum(r["A0"]) - (fh + fa)))
+        if abs(r.get("crew") or 0) >= 1.0 and (mt0 := (r["B"].get("total") or {}).get("market")) is not None and fh + fa != mt0:
+            A["crew_vs_mkt"].append(float((fh + fa > mt0) == (r["crew"] > 0)))
     ms = (r["B"].get("spread") or {}).get("market"); mt = (r["B"].get("total") or {}).get("market")
     if ms is None or mt is None: continue
     lh, la = (mt + ms) / 2, (mt - ms) / 2     # the market's implied team scores (spread market is the home margin)
@@ -80,6 +84,9 @@ if A["team"]:
                 "lined": {"games": len(A["margin_ours"]), "team_MAE": mae(A["team_l_ours"]), "line_team_MAE": mae(A["team_l_line"]),
                           "margin_MAE": mae(A["margin_ours"]), "line_margin_MAE": mae(A["margin_line"]),
                           "total_MAE": mae(A["total_ours"]), "line_total_MAE": mae(A["total_line"]), "total_bias": mae(A["total_bias"])},
+                # referee crew games: total MAE with vs without the crew, and how often the crew's side beat the last pre-tip total (shift 1+)
+                "crew": {"games": len(A["crew_with"]), "total_MAE_with": mae(A["crew_with"]), "total_MAE_without": mae(A["crew_without"]),
+                         "shift1_vs_market_n": len(A["crew_vs_mkt"]), "shift1_vs_market_hit": round(sum(A["crew_vs_mkt"]) / len(A["crew_vs_mkt"]), 3) if A["crew_vs_mkt"] else None},
                 # ours_vs_line / result_vs_line: points toward the favourite (negative = short of the line)
                 "by_line": {b: {"games": len(v["ours"]), "margin_MAE": mae(v["ours"]), "line_margin_MAE": mae(v["line"]), "ours_vs_line": mae(v["short"]), "result_vs_line": mae(v["result"])}
                             for b in ("under 7", "7 to 14", "14 to 21", "21 and up") if (v := BK.get(b))}}
