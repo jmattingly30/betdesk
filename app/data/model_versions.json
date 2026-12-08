@@ -547,7 +547,9 @@
     {
      "v": "2.5",
      "subtitle": "Referee crew on the total",
-     "was": [],
+     "was": [
+      "referee crew adjustment"
+     ],
      "date": "2026-12-07",
      "change": "2.4 plus the referee crew's free-throw tendency on the total (k 0.464 x crew rating), applied when ESPN lists the crew about 15-30 min before tip; the books' total is moved by the same shift in the price check. 2.4 stays logged beside it (A0).",
      "status": "live"
