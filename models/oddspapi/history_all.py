@@ -142,7 +142,7 @@ def slim(h, start):
 TOTAL = [0]
 
 
-def run_league(lg, tids, phase):
+def run_league(lg, tids, phase, ks=(0, 1, 2, 3)):
     os.makedirs(f'{STATE}/{lg}', exist_ok=True)
     F = [f for f in fixtures(lg, tids) if f.get('statusId') == 2 and SINCE <= f['startTime'] and ts(f['startTime']) < now - 6 * 3600]
     cur = SEASON_START[lg]
@@ -152,12 +152,13 @@ def run_league(lg, tids, phase):
     meta = json.load(open(meta_p)) if os.path.exists(meta_p) else {'seen': {}, 'priced': {}, 'dropped': []}
     todo = []
     for k, grp in enumerate(GROUPS):
+        if k not in ks: continue
         p = f'{STATE}/{lg}/done_g{k}.txt'
         done = set(open(p).read().split()) if os.path.exists(p) else set()
         todo += [(k, f) for f in F if f['fixtureId'] not in done]
     todo.sort(key=lambda kf: (-ts(kf[1]['startTime']), kf[0]))
     TOTAL[0] += len(F)
-    print(lg, phase, 'fixtures', len(F), 'calls left', len(todo), 'dropped groups', meta['dropped'], flush=True)
+    print(lg, phase, 'groups', list(ks), 'fixtures', len(F), 'calls left', len(todo), 'dropped groups', meta['dropped'], flush=True)
     lk, wl = threading.Lock(), threading.Lock(); nxt = [0.0]; n = [0]
 
     nop = f'{STATE}/{lg}/noodds.txt'
@@ -219,10 +220,12 @@ def run_league(lg, tids, phase):
 
 if __name__ == '__main__':
     all_done = True
-    plan = [(lg, t, 'current') for lg, t in LEAGUES if lg != 'mlb'] + [(lg, t, 'older') for lg, t in LEAGUES if lg != 'mlb'] + [('mlb', [109], 'all')]
-    for lg, tids, phase in plan:
+    # J 2026-12-08 (option on the card): Pinnacle/DK/FD (group 0) for every sport first, then the other 9 books
+    base = [(lg, t, 'current') for lg, t in LEAGUES if lg != 'mlb'] + [(lg, t, 'older') for lg, t in LEAGUES if lg != 'mlb'] + [('mlb', [109], 'all')]
+    plan = [(lg, t, ph, (0,)) for lg, t, ph in base] + [(lg, t, ph, (1, 2, 3)) for lg, t, ph in base]
+    for lg, tids, phase, ks in plan:
         if time.time() > END: all_done = False; break
-        try: ok = run_league(lg, tids, phase)
+        try: ok = run_league(lg, tids, phase, ks)
         except FixtureError as e:
             # an empty or failed fixture list is NOT "done": stop this piece without the DONE flag (exit 3 = retry later)
             print('STOP:', e, '- not marking done; the next piece or the cron retries', flush=True); sys.exit(3)
