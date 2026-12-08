@@ -431,6 +431,33 @@ function clvOf(b){
   if (b.lastFair != null && (b.lastLine == null || num(b.lastLine) === num(b.line))) return b.lastFair * d - 1;
   return null;
 }
+// ---------- auto-settle (J 2026-12-05) ----------
+// Bets logged from a pick carry its key (sp|game|market|stat|side). The morning grading run publishes settled.json with the
+// final score (or the player's stat) per key; the bet is settled at the line the person actually logged. Bets typed in by
+// hand on the full desk have no key and stay manual. Never touches a bet that is already settled.
+function settleOf(b){
+  const x = S.ST && S.ST.rows && b.pkey && S.ST.rows[b.pkey]; if (!x || x.act == null) return null;
+  const P = b.pkey.split('|'), market = P[2], side = P[P.length - 1], L = b.line === '' || b.line == null ? null : +b.line;
+  let v;
+  if (market === 'prop'){ if (L == null || !isFinite(L)) return null; v = (+x.act - L) * (side === 'Over' ? 1 : -1); }
+  else {
+    const [h, a] = x.act; if (!isFinite(h) || !isFinite(a)) return null;
+    const m = side === 'home' ? h - a : a - h;
+    if (market === 'spread'){ if (L == null) return null; v = m + L; }
+    else if (market === 'total'){ if (L == null) return null; v = side === 'Over' ? h + a - L : L - h - a; }
+    else if (market === 'ml') v = m;
+    else return null;
+  }
+  return {result: v > 0 ? 'win' : v < 0 ? 'loss' : 'push', act: x.act};
+}
+async function autoSettle(){
+  const todo = S.bets.filter(b => b.result === 'pending' && b.pkey).map(b => [b, settleOf(b)]).filter(([, s]) => s);
+  let n = 0;
+  for (const [b, s] of todo){
+    try { await saveBet({...b, result: s.result, actual: Array.isArray(s.act) ? s.act.join('-') : String(s.act), settledBy: 'auto', updated: new Date().toISOString()}); n++; } catch (e) {}
+  }
+  if (n) toast(`Settled ${n} bet${n === 1 ? '' : 's'} from final scores`);
+}
 async function snapClose(){   // keep the latest no-vig chance for open bets whose game has not started (auto CLV)
   for (const b of S.bets.filter(b => b.result === 'pending' && b.pkey)){
     const r = (S.P.bets || []).find(x => key(x) === b.pkey);
@@ -461,7 +488,7 @@ function renderBets(){
   const rows = Object.entries(grp).sort((a, b) => b[1].length - a[1].length).slice(0, 12).map(([k, L]) => { const u = L.reduce((a, b) => a + calc(b), 0), rk = L.filter(b => b.result !== 'push').reduce((a, b) => a + (+b.units || 0), 0), c = L.map(clvOf).filter(x => x != null);
     return `<span>${esc(k)}</span><span>${L.length}</span><span class="${u >= 0 ? 'pos' : 'neg'}">${rk ? sgn(u / rk) : '–'}</span><span>${c.length ? sgn(c.reduce((a, x) => a + x, 0) / c.length) : '–'}</span>`; }).join('');
   const row = b => { const c = clvOf(b); return `<div class="pick"><div class="row1">${b.label ? `<span class="lab ${esc(b.label)}">${esc(b.label.toUpperCase())}</span>` : ''}<span class="ttl">${esc(b.desc || b.player || 'Bet')}</span></div><span></span>
-    <div class="sub" style="grid-column:1/-1">${esc(b.sport || '')} · ${esc(b.date || '')} · ${esc(b.book || '')} <span class="num">${amS(+b.odds)}</span> · ${esc(b.units)}u${c != null ? ` · <span class="${c >= 0 ? 'pos' : 'neg'}">CLV ${sgn(c)}${b.result === 'pending' ? ' so far' : ''}</span>` : ''}</div>
+    <div class="sub" style="grid-column:1/-1">${esc(b.sport || '')} · ${esc(b.date || '')} · ${esc(b.book || '')} <span class="num">${amS(+b.odds)}</span> · ${esc(b.units)}u${c != null ? ` · <span class="${c >= 0 ? 'pos' : 'neg'}">CLV ${sgn(c)}${b.result === 'pending' ? ' so far' : ''}</span>` : ''}${b.settledBy === 'auto' ? ` · settled from the final${b.actual ? ' (' + esc(b.actual) + ')' : ''}` : ''}</div>
     ${b.result === 'pending' ? `<div class="btns"><button class="btn ghost" type="button" data-res="win" data-id="${esc(b.id)}">Won</button><button class="btn ghost" type="button" data-res="loss" data-id="${esc(b.id)}">Lost</button><button class="btn ghost" type="button" data-res="push" data-id="${esc(b.id)}">Push</button></div>`
       : `<div class="price" style="grid-column:1/-1;display:flex;justify-content:space-between"><span class="sub">${esc({win: 'Won', loss: 'Lost', push: 'Push', void: 'Void'}[b.result] || b.result)}</span><span class="num ${calc(b) >= 0 ? 'pos' : 'neg'}">${calc(b) >= 0 ? '+' : ''}${calc(b).toFixed(2)}u</span></div>`}</div>`; };
   $('#v-bets').innerHTML = `${S.api === false ? '<p class="sub">Saved on this phone.</p>' : ''}
@@ -535,8 +562,9 @@ async function start(){
   catch (e){ $('#v-today').innerHTML = `<div class="empty">Could not load today's prices (${esc(e.message)}). Try again in a minute.</div>`; }
   await loadBets();
   const opt = async f => { try { const r = await fetch(f, {cache: 'no-cache'}); return r.ok ? await r.json() : null; } catch (e) { return null; } };
-  [S.G, S.INJ, MVJ] = await Promise.all([opt('price_grades.json'), opt('injuries.json'), opt('model_versions.json')]);
+  [S.G, S.INJ, MVJ, S.ST] = await Promise.all([opt('price_grades.json'), opt('injuries.json'), opt('model_versions.json'), opt('settled.json')]);
   if (S.P) snapClose();
+  await autoSettle();
   $('#menuMade').textContent = S.P ? 'Prices from ' + S.P.made : '';
   const m = S.P && Date.parse(String(S.P.made).replace(' UTC', 'Z').replace(' ', 'T'));
   if (m){ const mins = Math.max(0, Math.round((Date.now() - m) / 6e4)); $('#age').textContent = 'odds ' + (mins < 60 ? mins + 'm' : mins < 2880 ? Math.round(mins / 60) + 'h' : Math.round(mins / 1440) + 'd') + ' ago'; }
