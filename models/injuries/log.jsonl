@@ -3329,3 +3329,11 @@
 {"t": "2026-12-09 05:16 UTC", "lg": "NFL", "team": "SF", "n": "De'Zhaun Stribling", "from": 0.0, "to": "absent"}
 {"t": "2026-12-09 05:16 UTC", "lg": "NFL", "team": "TB", "n": "Benjamin Morrison", "from": "absent", "to": 0.0}
 {"t": "2026-12-09 13:31 UTC", "lg": "NFL", "team": "TB", "n": "Benjamin Morrison", "from": 0.0, "to": "absent"}
+{"t": "2026-12-09 19:06 UTC", "lg": "NBA", "team": "CHI", "n": "Josh Giddey", "from": 0.0, "to": null}
+{"t": "2026-12-09 19:06 UTC", "lg": "NBA", "team": "MIA", "n": "Giannis Antetokounmpo", "from": 0.0, "to": 0.5}
+{"t": "2026-12-09 19:06 UTC", "lg": "NBA", "team": "MIA", "n": "Klay Thompson", "from": null, "to": 0.5}
+{"t": "2026-12-09 19:06 UTC", "lg": "NFL", "team": "ATL", "n": "Brian Robinson Jr.", "from": "absent", "to": 0.0}
+{"t": "2026-12-09 19:06 UTC", "lg": "NFL", "team": "CHI", "n": "Josh Blackwell", "from": "absent", "to": 0.0}
+{"t": "2026-12-09 19:06 UTC", "lg": "NFL", "team": "HOU", "n": "Aireontae Ersery", "from": "absent", "to": 0.25}
+{"t": "2026-12-09 19:06 UTC", "lg": "NFL", "team": "HOU", "n": "David Montgomery", "from": "absent", "to": 0.0}
+{"t": "2026-12-09 19:06 UTC", "lg": "NFL", "team": "KC", "n": "Jalen Royals", "from": 0.0, "to": "absent"}
