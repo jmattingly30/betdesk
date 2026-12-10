@@ -1,33 +1,33 @@
 {
- "games": 163,
+ "games": 166,
  "team_goals": {
-  "n": 326,
-  "sim_miss": 1.392,
-  "sim_bias": -0.173,
-  "lined": 290,
-  "sim_miss_lined": 1.366,
-  "line_miss": 1.371,
-  "line_bias": -0.101
+  "n": 332,
+  "sim_miss": 1.398,
+  "sim_bias": -0.177,
+  "lined": 296,
+  "sim_miss_lined": 1.374,
+  "line_miss": 1.379,
+  "line_bias": -0.103
  },
  "second_night": {
-  "n": 49,
-  "sim_miss": 1.362,
-  "sim_bias": -0.021,
-  "lined": 39,
-  "sim_miss_lined": 1.294,
-  "line_miss": 1.347,
-  "line_bias": 0.175
+  "n": 50,
+  "sim_miss": 1.347,
+  "sim_bias": -0.032,
+  "lined": 40,
+  "sim_miss_lined": 1.277,
+  "line_miss": 1.321,
+  "line_bias": 0.163
  },
  "total": {
-  "n": 163,
-  "sim_miss": 1.98,
-  "lined": 145,
-  "sim_miss_lined": 1.927,
-  "line_miss": 1.931
+  "n": 166,
+  "sim_miss": 1.991,
+  "lined": 148,
+  "sim_miss_lined": 1.94,
+  "line_miss": 1.943
  },
- "winners": 0.62,
+ "winners": 0.627,
  "first": "2026-11-17",
- "last": "2026-12-08",
+ "last": "2026-12-09",
  "teams": {
   "ANA": {
    "n": 11,
@@ -86,18 +86,18 @@
    "line_miss": 1.44
   },
   "DAL": {
-   "n": 9,
+   "n": 10,
    "proj": 3.14,
-   "act": 3.56,
-   "miss": 1.51,
-   "line_miss": 1.63
+   "act": 3.5,
+   "miss": 1.37,
+   "line_miss": 1.5
   },
   "DET": {
-   "n": 8,
-   "proj": 3.02,
-   "act": 2.0,
+   "n": 9,
+   "proj": 2.94,
+   "act": 1.89,
    "miss": 1.38,
-   "line_miss": 1.44
+   "line_miss": 1.45
   },
   "EDM": {
    "n": 11,
@@ -114,11 +114,11 @@
    "line_miss": 1.77
   },
   "LAK": {
-   "n": 9,
-   "proj": 2.85,
-   "act": 3.56,
-   "miss": 1.06,
-   "line_miss": 0.85
+   "n": 10,
+   "proj": 2.93,
+   "act": 3.8,
+   "miss": 1.19,
+   "line_miss": 1.0
   },
   "MIN": {
    "n": 11,
@@ -135,11 +135,11 @@
    "line_miss": 0.34
   },
   "NJD": {
-   "n": 10,
-   "proj": 3.29,
-   "act": 4.7,
-   "miss": 2.03,
-   "line_miss": 1.93
+   "n": 11,
+   "proj": 3.31,
+   "act": 4.91,
+   "miss": 2.16,
+   "line_miss": 2.07
   },
   "NSH": {
    "n": 10,
@@ -191,11 +191,11 @@
    "line_miss": 1.17
   },
   "SJS": {
-   "n": 11,
-   "proj": 2.81,
-   "act": 2.73,
-   "miss": 1.02,
-   "line_miss": 0.99
+   "n": 12,
+   "proj": 2.78,
+   "act": 2.75,
+   "miss": 0.98,
+   "line_miss": 0.94
   },
   "STL": {
    "n": 11,
@@ -212,11 +212,11 @@
    "line_miss": 1.5
   },
   "TOR": {
-   "n": 9,
-   "proj": 2.91,
-   "act": 2.78,
-   "miss": 0.61,
-   "line_miss": 0.64
+   "n": 10,
+   "proj": 2.87,
+   "act": 2.5,
+   "miss": 0.8,
+   "line_miss": 0.84
   },
   "UTA": {
    "n": 10,
@@ -255,6 +255,63 @@
   }
  },
  "recent": [
+  {
+   "id": "2026020498",
+   "d": "2026-12-09",
+   "h": "LAK",
+   "a": "SJS",
+   "ps": [
+    3.58,
+    2.4
+   ],
+   "fs": [
+    6,
+    3
+   ],
+   "l": [
+    3.75,
+    2.7
+   ],
+   "tl": 6.5
+  },
+  {
+   "id": "2026020497",
+   "d": "2026-12-09",
+   "h": "DAL",
+   "a": "TOR",
+   "ps": [
+    3.14,
+    2.51
+   ],
+   "fs": [
+    3,
+    0
+   ],
+   "l": [
+    3.51,
+    2.65
+   ],
+   "tl": 6.0
+  },
+  {
+   "id": "2026020496",
+   "d": "2026-12-09",
+   "h": "NJD",
+   "a": "DET",
+   "ps": [
+    3.57,
+    2.35
+   ],
+   "fs": [
+    7,
+    1
+   ],
+   "l": [
+    3.66,
+    2.57
+   ],
+   "tl": 6.0
+  },
   {
    "id": "2026020495",
    "d": "2026-12-08",
@@ -767,76 +824,19 @@
     3.34
    ],
    "tl": 6.0
-  },
-  {
-   "id": "2026020468",
-   "d": "2026-12-05",
-   "h": "CGY",
-   "a": "WSH",
-   "ps": [
-    2.62,
-    3.4
-   ],
-   "fs": [
-    3,
-    10
-   ],
-   "l": [
-    2.85,
-    3.52
-   ],
-   "tl": 6.5
-  },
-  {
-   "id": "2026020467",
-   "d": "2026-12-05",
-   "h": "PIT",
-   "a": "NJD",
-   "ps": [
-    2.79,
-    3.42
-   ],
-   "fs": [
-    4,
-    7
-   ],
-   "l": [
-    3.05,
-    3.53
-   ],
-   "tl": 6.5
-  },
-  {
-   "id": "2026020466",
-   "d": "2026-12-05",
-   "h": "NSH",
-   "a": "CBJ",
-   "ps": [
-    3.36,
-    2.87
-   ],
-   "fs": [
-    1,
-    2
-   ],
-   "l": [
-    3.31,
-    2.94
-   ],
-   "tl": 6.0
   }
  ],
  "versions": {
   "new": "nhl_game@3.1",
   "old": "nhl_game@3.0",
-  "games": 10,
-  "new_team": 1.639,
-  "new_total": 1.818,
-  "new_margin": 2.682,
-  "old_team": 1.628,
-  "old_total": 1.844,
-  "old_margin": 2.686,
+  "games": 13,
+  "new_team": 1.6627,
+  "new_total": 1.9946,
+  "new_margin": 2.7531,
+  "old_team": 1.6596,
+  "old_total": 2.0162,
+  "old_margin": 2.7608,
   "note": "average miss on the same games; lower is better. 3.0 = sim without the skater-rating layer."
  },
- "made": "2026-12-09T13:49:08+00:00"
+ "made": "2026-12-10T13:41:35+00:00"
 }
