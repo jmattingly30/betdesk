@@ -15,9 +15,28 @@ on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch: {}
-concurrency: { group: odds-history, cancel-in-progress: false }
+env:
+  CHAIN: claude/project-thread-bmkbhe   # the pieces run on this branch: its Actions cache holds the resume index (main can't read it)
 jobs:
+  # 2026-12-10: the 6-hourly backup used to pull on main, but main can't see the branch's cache, so it restarted from zero
+  # (4.5 h wasted). Now the backup only restarts the chain on its branch when no piece is running or queued.
+  kick:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions: { actions: write, contents: read }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - run: |
+          busy=0
+          for st in in_progress queued; do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/odds-history.yml/runs?status=$st&per_page=20" --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length")
+            busy=$((busy + n))
+          done
+          if [ "$busy" -gt 0 ]; then echo "a piece is running or queued; nothing to do"; exit 0; fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/odds-history.yml/dispatches" -f ref="$CHAIN" && echo "chain restarted on $CHAIN"
   pull:
+    if: github.event_name != 'schedule'
+    concurrency: { group: odds-history, cancel-in-progress: false }
     runs-on: ubuntu-latest
     timeout-minutes: 355
     permissions: { actions: write, contents: read }
@@ -60,5 +79,9 @@ jobs:
           if [ -f "$STATE/DONE" ]; then
             gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/odds-history.yml/disable" && echo "all sports pulled; schedule turned off"
           else
-            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/odds-history.yml/dispatches" -f ref="$GITHUB_REF_NAME" && echo "next piece started on $GITHUB_REF_NAME"
+            for i in 1 2 3 4 5; do   # 2026-12-10: one failed hand-off stopped the chain; retry
+              gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/odds-history.yml/dispatches" -f ref="$GITHUB_REF_NAME" && { echo "next piece started on $GITHUB_REF_NAME"; exit 0; }
+              sleep $((30 * i))
+            done
+            echo "hand-off failed 5 times; the 6-hourly backup restarts the chain"; exit 1
           fi
