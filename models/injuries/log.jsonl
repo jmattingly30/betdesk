@@ -3429,3 +3429,24 @@
 {"t": "2026-12-11 05:16 UTC", "lg": "NFL", "team": "NYG", "n": "Jaxson Dart", "from": 0.0, "to": "absent"}
 {"t": "2026-12-11 05:16 UTC", "lg": "NFL", "team": "PIT", "n": "Donte Kent", "from": "absent", "to": 0.0}
 {"t": "2026-12-11 13:31 UTC", "lg": "NBA", "team": "GS", "n": "De'Anthony Melton", "from": 0.0, "to": null}
+{"t": "2026-12-11 19:06 UTC", "lg": "NBA", "team": "CLE", "n": "Norchad Omier", "from": 0.0, "to": "absent"}
+{"t": "2026-12-11 19:06 UTC", "lg": "NBA", "team": "GS", "n": "De'Anthony Melton", "from": null, "to": 0.5}
+{"t": "2026-12-11 19:06 UTC", "lg": "NBA", "team": "GS", "n": "Charles Bassey", "from": "absent", "to": 0.5}
+{"t": "2026-12-11 19:06 UTC", "lg": "NBA", "team": "GS", "n": "Draymond Green", "from": 0.0, "to": 0.5}
+{"t": "2026-12-11 19:06 UTC", "lg": "NBA", "team": "SA", "n": "Victor Wembanyama", "from": 0.5, "to": null}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "ATL", "n": "Beaux Collins", "from": "absent", "to": 0.0}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "ATL", "n": "Billy Bowman Jr.", "from": "absent", "to": 0.0}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "ATL", "n": "LaCale London", "from": "absent", "to": 0.0}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "BAL", "n": "Trey Hendrickson", "from": "absent", "to": 0.0}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "BUF", "n": "Greg Rousseau", "from": "absent", "to": 0.0}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "CAR", "n": "Patrick Jones II", "from": "absent", "to": 0.0}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "CLE", "n": "Quinshon Judkins", "from": "absent", "to": 0.0}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "DET", "n": "Jack Campbell", "from": 0.0, "to": "absent"}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "IND", "n": "Arden Key", "from": "absent", "to": 0.0}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "IND", "n": "Will Mallory", "from": "absent", "to": 0.0}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "MIA", "n": "Ollie Gordon II", "from": "absent", "to": 0.25}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "PHI", "n": "Dallas Goedert", "from": "absent", "to": 0.25}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "TEN", "n": "Dan Moore Jr.", "from": "absent", "to": 0.0}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "TEN", "n": "Truman Jones", "from": "absent", "to": 0.0}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "WAS", "n": "Charles Omenihu", "from": "absent", "to": 0.0}
+{"t": "2026-12-11 19:06 UTC", "lg": "NFL", "team": "WAS", "n": "Luke McCaffrey", "from": "absent", "to": 0.0}
