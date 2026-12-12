@@ -1,28 +1,29 @@
 team,spread,total,out,q
-ATL,,,Luguentz Dort;Asa Newell;CJ McCollum;Mouhamed Gueye;Henri Veesaar,
+ATL,,,Mouhamed Gueye;Luguentz Dort;Asa Newell;CJ McCollum;Henri Veesaar,
 BKN,,,Moritz Wagner;Nolan Traore,
 CHA,,,Kon Knueppel,
 CHI,,,Caleb Wilson,
-CLE,,,Meleek Thomas;Craig Porter Jr.;Nae'Qwan Tomlin,
+CLE,,,Nae'Qwan Tomlin,Craig Porter Jr.:0.5;Meleek Thomas:0.5
 DAL,,,Dereck Lively II;Tarik Biberovic;Sergio de Larrea,
 DEN,,,Spencer Jones,
-DET,,,Paul Reed;Javonte Green;Cade Cunningham;Jalen Duren;Taurean Prince,
+DET,,,Jalen Duren;Paul Reed;Javonte Green;Cade Cunningham;Taurean Prince,
 GS,,,Moses Moody;Jimmy Butler III;Kristaps Porzingis,De'Anthony Melton:0.5;Charles Bassey:0.5;Draymond Green:0.5
 IND,,,Quenton Jackson;Ben Sheppard,
 LAC,,,Yanic Konan Niederhauser;Bradley Beal;Jordan Miller,
 LAL,,,Luka Doncic,
-MEM,,,Ty Jerome;Jerami Grant;Cameron Boozer;GG Jackson;Richie Saunders,
-MIL,,,Gary Trent Jr.;Myles Turner,
-MIN,,,Joan Beringer;Jaylen Clark;LaMelo Ball;Donte DiVincenzo;Anthony Edwards,
+MEM,,,Ty Jerome;Cameron Boozer;GG Jackson;Richie Saunders,
+MIA,,,,Pelle Larsson:0.25
+MIL,,,Kyle Kuzma;Myles Turner,Gary Trent Jr.:0.5
+MIN,,,Jaylen Clark;LaMelo Ball;Donte DiVincenzo;Anthony Edwards,Joan Beringer:0.5
 NO,,,Karlo Matkovic;Bennedict Mathurin,
-NY,,,OG Anunoby;Jordan Clarkson,
+NY,,,Miles McBride;Jordan Clarkson,OG Anunoby:0.5
 OKC,,,Jaylin Williams;Jalen Williams;Thomas Sorber;Cason Wallace;Chet Holmgren,
-ORL,,,Izaiyah Nelson;Noah Penda;Jonathan Isaac;Paolo Banchero,
+ORL,,,Izaiyah Nelson;Noah Penda;Jonathan Isaac;Paolo Banchero,Alex Morales:0.5
 PHI,,,Dean Wade;Jaylen Brown;Ariel Hukporti,
-PHX,,,Luke Kennard;Mark Williams,
+PHX,,,Mark Williams,Luke Kennard:0.25
 POR,,,Jrue Holiday;Damian Lillard;Vit Krejci;Shaedon Sharpe,
-SA,,,Luke Kornet;Tobias Harris;Keldon Johnson;Jayden Quaintance,Dylan Harper:0.5
+SA,,,De'Aaron Fox;Luke Kornet;Tobias Harris;Keldon Johnson;Jayden Quaintance,
 SAC,,,Zach LaVine;Ben Simmons,
 TOR,,,Kawhi Leonard;Trayce Jackson-Davis,
-UTAH,,,Svi Mykhailiuk;Jaren Jackson Jr.;Josh Green,
+UTAH,,,Svi Mykhailiuk;Jaren Jackson Jr.;Josh Green,Jusuf Nurkic:0.5
 WSH,,,Tristan Vukcevic;Felix Okpara;Justin Champagnie;Jamir Watkins,
