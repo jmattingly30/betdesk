@@ -1,13 +1,13 @@
 {
- "made": "2026-12-12 13:41 UTC",
+ "made": "2026-12-13 13:41 UTC",
  "A": {
   "A": {
-   "n": 544,
-   "MAE": 8.936
+   "n": 546,
+   "MAE": 8.908
   },
   "v4": {
-   "n": 544,
-   "MAE": 8.954
+   "n": 546,
+   "MAE": 8.927
   },
   "line": {
    "n": 540,
@@ -96,9 +96,9 @@
    "clv_pts": 2.03
   },
   "spread_U_play": {
-   "n": 89,
-   "win": 0.472,
-   "roi": -0.096,
+   "n": 90,
+   "win": 0.478,
+   "roi": -0.084,
    "clv_pts": 0.16
   },
   "spread_U_play_late": {
@@ -168,9 +168,9 @@
    "clv_pts": 0.08
   },
   "ml_U_skip": {
-   "n": 106,
-   "win": 0.453,
-   "roi": -0.15,
+   "n": 107,
+   "win": 0.458,
+   "roi": -0.14,
    "clv_pts": 0.0
   },
   "ml_U_skip_late": {
@@ -180,9 +180,9 @@
    "clv_pts": 0.0
   },
   "total_U_watch": {
-   "n": 131,
-   "win": 0.481,
-   "roi": -0.078,
+   "n": 132,
+   "win": 0.485,
+   "roi": -0.07,
    "clv_pts": 0.2
   },
   "total_U_watch_late": {
@@ -192,9 +192,9 @@
    "clv_pts": 0.2
   },
   "total_U_watch_early": {
-   "n": 83,
-   "win": 0.494,
-   "roi": -0.052,
+   "n": 84,
+   "win": 0.5,
+   "roi": -0.04,
    "clv_pts": 0.2
   },
   "spread_U_skip_early": {
@@ -210,9 +210,9 @@
    "clv_pts": 0.61
   },
   "ml_U_skip_early": {
-   "n": 76,
-   "win": 0.434,
-   "roi": -0.121,
+   "n": 77,
+   "win": 0.442,
+   "roi": -0.107,
    "clv_pts": 0.0
   },
   "total_U_skip_early": {
@@ -234,9 +234,9 @@
    "clv_pts": 0.1
   },
   "spread_U_play_early": {
-   "n": 48,
-   "win": 0.458,
-   "roi": -0.118,
+   "n": 49,
+   "win": 0.469,
+   "roi": -0.096,
    "clv_pts": -0.05
   }
  }

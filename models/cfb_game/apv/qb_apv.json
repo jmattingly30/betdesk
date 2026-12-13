@@ -1,6 +1,6 @@
 {
-"made": "2026-12-06 21:38 UTC",
-"through_week": 13,
+"made": "2026-12-13 13:36 UTC",
+"through_week": 17,
 "replacement_v": -0.05,
 "shrink_plays": 203,
 "pts_per_value": 16.7,
@@ -11,7 +11,7 @@
 {
 "pid": "4880272.0",
 "name": "Byrum Brown",
-"v": 0.0237,
+"v": 0.0233,
 "plays": 526,
 "passes": 357,
 "games": 12,
@@ -20,7 +20,7 @@
 {
 "pid": "5210501.0",
 "name": "Tristan Ti'a",
-"v": 0.0421,
+"v": 0.0418,
 "plays": 47,
 "passes": 37,
 "games": 6,
@@ -29,7 +29,7 @@
 {
 "pid": "5269110.0",
 "name": "Rhys Brush",
-"v": -0.0609,
+"v": -0.061,
 "plays": 15,
 "passes": 12,
 "games": 1,
@@ -52,7 +52,7 @@
 {
 "pid": "5057381.0",
 "name": "Ryder Burton",
-"v": -0.1549,
+"v": -0.1559,
 "plays": 379,
 "passes": 321,
 "games": 12,
@@ -61,7 +61,7 @@
 {
 "pid": "4897730.0",
 "name": "Bam McReynolds",
-"v": -0.0708,
+"v": -0.0712,
 "plays": 124,
 "passes": 1,
 "games": 12,
@@ -70,7 +70,7 @@
 {
 "pid": "5197123.0",
 "name": "Nate Rogers",
-"v": -0.0363,
+"v": -0.0364,
 "plays": 19,
 "passes": 5,
 "games": 9,
@@ -84,7 +84,7 @@
 {
 "pid": "4869553.0",
 "name": "Bishop Davenport",
-"v": 0.1204,
+"v": 0.12,
 "plays": 212,
 "passes": 159,
 "games": 6,
@@ -93,7 +93,7 @@
 {
 "pid": "5148858.0",
 "name": "Jared Hollins",
-"v": -0.0113,
+"v": -0.013,
 "plays": 206,
 "passes": 165,
 "games": 8,
@@ -107,16 +107,16 @@
 {
 "pid": "5079516.0",
 "name": "KJ Jackson",
-"v": 0.0162,
-"plays": 484,
-"passes": 393,
+"v": 0.0143,
+"plays": 483,
+"passes": 392,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5141473.0",
 "name": "AJ Hill",
-"v": -0.001,
+"v": -0.0012,
 "plays": 34,
 "passes": 32,
 "games": 3,
@@ -125,7 +125,7 @@
 {
 "pid": "5280168.0",
 "name": "Hank Hendrix",
-"v": -0.044,
+"v": -0.0446,
 "plays": 11,
 "passes": 11,
 "games": 1,
@@ -148,7 +148,7 @@
 {
 "pid": "5209295.0",
 "name": "Jake Fette",
-"v": -0.0143,
+"v": -0.0147,
 "plays": 247,
 "passes": 202,
 "games": 7,
@@ -157,7 +157,7 @@
 {
 "pid": "5141378.0",
 "name": "Cutter Boley",
-"v": -0.0058,
+"v": -0.0062,
 "plays": 215,
 "passes": 184,
 "games": 7,
@@ -166,7 +166,7 @@
 {
 "pid": "5209382.0",
 "name": "Cardae Mack",
-"v": 0.0607,
+"v": 0.0608,
 "plays": 163,
 "passes": 4,
 "games": 11,
@@ -184,7 +184,7 @@
 {
 "pid": "4597499.0",
 "name": "Mikey Keene",
-"v": 0.0286,
+"v": 0.0289,
 "plays": 70,
 "passes": 67,
 "games": 5,
@@ -216,7 +216,7 @@
 {
 "pid": "4801717.0",
 "name": "Noah Fifita",
-"v": 0.236,
+"v": 0.2358,
 "plays": 513,
 "passes": 439,
 "games": 12,
@@ -239,7 +239,7 @@
 {
 "pid": "5219586.0",
 "name": "Anthony Grigsby Jr.",
-"v": 0.0041,
+"v": 0.0038,
 "plays": 50,
 "passes": 44,
 "games": 1,
@@ -253,7 +253,7 @@
 {
 "pid": "5158748.0",
 "name": "Jackson Sharman",
-"v": -0.1232,
+"v": -0.1239,
 "plays": 301,
 "passes": 274,
 "games": 9,
@@ -262,7 +262,7 @@
 {
 "pid": "5401458.0",
 "name": "Brian Salazar Jr.",
-"v": -0.0701,
+"v": -0.0703,
 "plays": 100,
 "passes": 84,
 "games": 7,
@@ -292,36 +292,36 @@
 "name": "San Diego State",
 "qbs": [
 {
+"pid": "5141664.0",
+"name": "Stone Saunders",
+"v": -0.0776,
+"plays": 204,
+"passes": 186,
+"games": 8,
+"last_wk": 14
+},
+{
+"pid": "4912453.0",
+"name": "Lucky Sutton",
+"v": -0.0207,
+"plays": 177,
+"passes": 9,
+"games": 10,
+"last_wk": 14
+},
+{
 "pid": "4685311.0",
 "name": "Jayden Denegal",
-"v": -0.0819,
+"v": -0.0826,
 "plays": 176,
 "passes": 158,
 "games": 8,
 "last_wk": 13
 },
 {
-"pid": "5141664.0",
-"name": "Stone Saunders",
-"v": -0.0445,
-"plays": 175,
-"passes": 164,
-"games": 7,
-"last_wk": 13
-},
-{
-"pid": "4912453.0",
-"name": "Lucky Sutton",
-"v": -0.021,
-"plays": 165,
-"passes": 4,
-"games": 9,
-"last_wk": 13
-},
-{
 "pid": "5302259.0",
 "name": "Draiden Trudeau",
-"v": -0.029,
+"v": -0.0291,
 "plays": 15,
 "passes": 14,
 "games": 3,
@@ -330,7 +330,7 @@
 {
 "pid": "4916888.0",
 "name": "Bert Emanuel Jr.",
-"v": -0.0907,
+"v": -0.0908,
 "plays": 12,
 "passes": 2,
 "games": 7,
@@ -362,7 +362,7 @@
 {
 "pid": "5295238.0",
 "name": "Luke Weaver",
-"v": -0.0012,
+"v": -0.0016,
 "plays": 433,
 "passes": 373,
 "games": 11,
@@ -371,7 +371,7 @@
 {
 "pid": "5215357.0",
 "name": "Daniel Rolovich",
-"v": -0.0811,
+"v": -0.0806,
 "plays": 77,
 "passes": 61,
 "games": 4,
@@ -380,7 +380,7 @@
 {
 "pid": "5205684.0",
 "name": "Robert McDaniel",
-"v": -0.0985,
+"v": -0.0986,
 "plays": 19,
 "passes": 16,
 "games": 1,
@@ -389,7 +389,7 @@
 {
 "pid": "5161012.0",
 "name": "Carson Clark",
-"v": -0.044,
+"v": -0.0441,
 "plays": 4,
 "passes": 1,
 "games": 3,
@@ -412,7 +412,7 @@
 {
 "pid": "4878681.0",
 "name": "Davis Warren",
-"v": 0.053,
+"v": 0.0515,
 "plays": 446,
 "passes": 423,
 "games": 12,
@@ -421,7 +421,7 @@
 {
 "pid": "5143191.0",
 "name": "Micah Ford",
-"v": 0.0073,
+"v": 0.0071,
 "plays": 228,
 "passes": 2,
 "games": 12,
@@ -430,7 +430,7 @@
 {
 "pid": "5211073.0",
 "name": "Michael Mitchell Jr.",
-"v": -0.0576,
+"v": -0.0577,
 "plays": 12,
 "passes": 11,
 "games": 4,
@@ -439,7 +439,7 @@
 {
 "pid": "4914482.0",
 "name": "Charlie Mirer",
-"v": -0.0739,
+"v": -0.074,
 "plays": 3,
 "passes": 2,
 "games": 2,
@@ -462,7 +462,7 @@
 {
 "pid": "5164313.0",
 "name": "Jaron-Keawe Sagapolutele",
-"v": -0.0269,
+"v": -0.0275,
 "plays": 387,
 "passes": 372,
 "games": 11,
@@ -471,9 +471,9 @@
 {
 "pid": "5054036.0",
 "name": "Jackson Brousseau",
-"v": -0.0158,
-"plays": 145,
-"passes": 137,
+"v": -0.0173,
+"plays": 144,
+"passes": 136,
 "games": 8,
 "last_wk": 13
 },
@@ -498,7 +498,7 @@
 {
 "pid": "5165154.0",
 "name": "Mason Mini",
-"v": -0.0683,
+"v": -0.0684,
 "plays": 7,
 "passes": 3,
 "games": 5,
@@ -521,16 +521,16 @@
 {
 "pid": "5092275.0",
 "name": "Ty Dieffenbach",
-"v": -0.0279,
-"plays": 253,
-"passes": 210,
-"games": 8,
-"last_wk": 13
+"v": -0.0268,
+"plays": 299,
+"passes": 256,
+"games": 9,
+"last_wk": 14
 },
 {
 "pid": "4870799.0",
 "name": "Nico Iamaleava",
-"v": -0.0664,
+"v": -0.0667,
 "plays": 160,
 "passes": 123,
 "games": 5,
@@ -539,16 +539,16 @@
 {
 "pid": "5083175.0",
 "name": "Anthony Woods",
-"v": -0.0081,
-"plays": 103,
+"v": -0.008,
+"plays": 106,
 "passes": 1,
-"games": 12,
-"last_wk": 13
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5142594.0",
 "name": "Madden Iamaleava",
-"v": -0.0851,
+"v": -0.0843,
 "plays": 14,
 "passes": 10,
 "games": 4,
@@ -571,7 +571,7 @@
 {
 "pid": "4685454.0",
 "name": "Jayden Maiava",
-"v": 0.2036,
+"v": 0.203,
 "plays": 428,
 "passes": 409,
 "games": 12,
@@ -594,7 +594,7 @@
 {
 "pid": "5079443.0",
 "name": "Hauss Hejny",
-"v": 0.1444,
+"v": 0.1453,
 "plays": 337,
 "passes": 268,
 "games": 9,
@@ -603,7 +603,7 @@
 {
 "pid": "5212610.0",
 "name": "K'saan Farrar",
-"v": 0.0006,
+"v": 0.0224,
 "plays": 173,
 "passes": 157,
 "games": 7,
@@ -612,7 +612,7 @@
 {
 "pid": "5122401.0",
 "name": "Darius Curry",
-"v": -0.0214,
+"v": -0.0215,
 "plays": 11,
 "passes": 8,
 "games": 1,
@@ -621,7 +621,7 @@
 {
 "pid": "5193168.0",
 "name": "Terrence Smith Jr.",
-"v": -0.0436,
+"v": -0.0435,
 "plays": 7,
 "passes": 4,
 "games": 6,
@@ -644,7 +644,7 @@
 {
 "pid": "5079771.0",
 "name": "Isaac Wilson",
-"v": 0.0248,
+"v": 0.0241,
 "plays": 316,
 "passes": 257,
 "games": 10,
@@ -653,16 +653,16 @@
 {
 "pid": "5159016.0",
 "name": "Julian Lewis",
-"v": -0.033,
-"plays": 108,
-"passes": 101,
+"v": -0.0332,
+"plays": 107,
+"passes": 100,
 "games": 4,
 "last_wk": 4
 },
 {
 "pid": "5214655.0",
 "name": "Kaneal Sweetwyne",
-"v": -0.024,
+"v": -0.0241,
 "plays": 36,
 "passes": 24,
 "games": 5,
@@ -671,7 +671,7 @@
 {
 "pid": "5189530.0",
 "name": "Joseph Williams",
-"v": -0.0542,
+"v": -0.0543,
 "plays": 4,
 "passes": 3,
 "games": 3,
@@ -686,8 +686,8 @@
 "pid": "5079619.0",
 "name": "Kalieb Osborne",
 "v": 0.1177,
-"plays": 463,
-"passes": 346,
+"plays": 461,
+"passes": 345,
 "games": 12,
 "last_wk": 13
 },
@@ -708,7 +708,7 @@
 {
 "pid": "5087297.0",
 "name": "Ja'Shawn Scroggins",
-"v": -0.1088,
+"v": -0.109,
 "plays": 39,
 "passes": 34,
 "games": 2,
@@ -740,7 +740,7 @@
 {
 "pid": "5153846.0",
 "name": "Nick Minicucci",
-"v": 0.1364,
+"v": 0.1361,
 "plays": 404,
 "passes": 362,
 "games": 10,
@@ -749,7 +749,7 @@
 {
 "pid": "5289314.0",
 "name": "Tyler Bell",
-"v": -0.0184,
+"v": -0.0188,
 "plays": 75,
 "passes": 56,
 "games": 3,
@@ -758,7 +758,7 @@
 {
 "pid": "5161800.0",
 "name": "Viron Ellison Jr.",
-"v": -0.0669,
+"v": -0.067,
 "plays": 57,
 "passes": 1,
 "games": 12,
@@ -767,16 +767,16 @@
 {
 "pid": "5224762.0",
 "name": "Braden Streeter",
-"v": -0.1098,
-"plays": 44,
-"passes": 39,
+"v": -0.1106,
+"plays": 43,
+"passes": 38,
 "games": 4,
 "last_wk": 5
 },
 {
 "pid": "5296312.0",
 "name": "EJ Archield Jr.",
-"v": -0.073,
+"v": -0.0731,
 "plays": 23,
 "passes": 19,
 "games": 1,
@@ -808,7 +808,7 @@
 {
 "pid": "4431976.0",
 "name": "Dustin Fletcher",
-"v": -0.0266,
+"v": -0.0268,
 "plays": 25,
 "passes": 19,
 "games": 1,
@@ -817,7 +817,7 @@
 {
 "pid": "5442040.0",
 "name": "Armond Parker",
-"v": -0.0402,
+"v": -0.0403,
 "plays": 7,
 "passes": 7,
 "games": 1,
@@ -840,9 +840,9 @@
 {
 "pid": "4838679.0",
 "name": "Ashton Daniels",
-"v": 0.0305,
-"plays": 477,
-"passes": 360,
+"v": 0.03,
+"plays": 476,
+"passes": 359,
 "games": 12,
 "last_wk": 13
 },
@@ -863,11 +863,11 @@
 {
 "pid": "5122157.0",
 "name": "Caden Creel",
-"v": 0.1082,
-"plays": 497,
-"passes": 337,
-"games": 12,
-"last_wk": 13
+"v": 0.1176,
+"plays": 545,
+"passes": 370,
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5087930.0",
@@ -913,7 +913,7 @@
 {
 "pid": "5132812.0",
 "name": "Aaron Philo",
-"v": 0.0962,
+"v": 0.094,
 "plays": 306,
 "passes": 231,
 "games": 10,
@@ -922,7 +922,7 @@
 {
 "pid": "5295814.0",
 "name": "Tramell Jones Jr.",
-"v": -0.0167,
+"v": -0.0171,
 "plays": 158,
 "passes": 125,
 "games": 8,
@@ -945,7 +945,7 @@
 {
 "pid": "5079542.0",
 "name": "Luke Kromenhoek",
-"v": 0.0189,
+"v": 0.0178,
 "plays": 258,
 "passes": 176,
 "games": 10,
@@ -954,7 +954,7 @@
 {
 "pid": "5079620.0",
 "name": "Michael Van Buren Jr.",
-"v": -0.0339,
+"v": -0.0343,
 "plays": 238,
 "passes": 193,
 "games": 8,
@@ -995,7 +995,7 @@
 {
 "pid": "5191162.0",
 "name": "Alberto Mendoza",
-"v": -0.0516,
+"v": -0.0525,
 "plays": 340,
 "passes": 310,
 "games": 11,
@@ -1004,7 +1004,7 @@
 {
 "pid": "5207610.0",
 "name": "Grady Adamson",
-"v": 0.0117,
+"v": 0.0115,
 "plays": 108,
 "passes": 57,
 "games": 6,
@@ -1013,7 +1013,7 @@
 {
 "pid": "5103639.0",
 "name": "Trelain Maddox",
-"v": 0.0159,
+"v": 0.0158,
 "plays": 88,
 "passes": 1,
 "games": 11,
@@ -1022,7 +1022,7 @@
 {
 "pid": "5146575.0",
 "name": "Graham Knowles",
-"v": -0.0665,
+"v": -0.0666,
 "plays": 17,
 "passes": 12,
 "games": 2,
@@ -1045,16 +1045,16 @@
 {
 "pid": "4685578.0",
 "name": "Gunner Stockton",
-"v": 0.1312,
-"plays": 335,
-"passes": 281,
-"games": 12,
-"last_wk": 13
+"v": 0.1448,
+"plays": 372,
+"passes": 307,
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5079679.0",
 "name": "Ryan Puglisi",
-"v": -0.0163,
+"v": -0.0165,
 "plays": 54,
 "passes": 44,
 "games": 9,
@@ -1095,25 +1095,25 @@
 {
 "pid": "5101124.0",
 "name": "Micah Alejado",
-"v": -0.0414,
-"plays": 513,
-"passes": 477,
+"v": -0.0406,
+"plays": 512,
+"passes": 476,
 "games": 11,
 "last_wk": 12
 },
 {
 "pid": "5211117.0",
 "name": "Bjorn Jurgensen",
-"v": -0.0404,
-"plays": 84,
-"passes": 73,
+"v": -0.0371,
+"plays": 83,
+"passes": 72,
 "games": 7,
 "last_wk": 13
 },
 {
 "pid": "5218881.0",
 "name": "Tama Uiliata",
-"v": -0.0285,
+"v": -0.0283,
 "plays": 17,
 "passes": 4,
 "games": 8,
@@ -1127,16 +1127,16 @@
 {
 "pid": "5080403.0",
 "name": "Jaylen Raynor",
-"v": 0.0162,
-"plays": 392,
-"passes": 305,
+"v": 0.0141,
+"plays": 391,
+"passes": 304,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5219258.0",
 "name": "Aiden Flora",
-"v": 0.1136,
+"v": 0.1138,
 "plays": 234,
 "passes": 4,
 "games": 12,
@@ -1159,16 +1159,16 @@
 {
 "pid": "4870513.0",
 "name": "Maddux Madsen",
-"v": 0.1706,
-"plays": 373,
-"passes": 323,
-"games": 11,
-"last_wk": 13
+"v": 0.1542,
+"plays": 409,
+"passes": 352,
+"games": 12,
+"last_wk": 14
 },
 {
 "pid": "5160730.0",
 "name": "Max Cutforth",
-"v": 0.0437,
+"v": 0.0415,
 "plays": 37,
 "passes": 33,
 "games": 2,
@@ -1177,11 +1177,20 @@
 {
 "pid": "5239556.0",
 "name": "Cash Herrera",
-"v": -0.0534,
+"v": -0.0535,
 "plays": 3,
 "passes": 1,
 "games": 2,
 "last_wk": 13
+},
+{
+"pid": "5295045.0",
+"name": "Zeke Martinez",
+"v": -0.0435,
+"plays": 1,
+"passes": 1,
+"games": 1,
+"last_wk": 14
 }
 ]
 },
@@ -1214,7 +1223,7 @@
 {
 "pid": "5075805.0",
 "name": "Aidan Chiles",
-"v": 0.1881,
+"v": 0.1876,
 "plays": 291,
 "passes": 222,
 "games": 8,
@@ -1223,7 +1232,7 @@
 {
 "pid": "4685459.0",
 "name": "Nicco Marchiol",
-"v": 0.0264,
+"v": 0.0266,
 "plays": 163,
 "passes": 123,
 "games": 6,
@@ -1246,7 +1255,7 @@
 {
 "pid": "4697094.0",
 "name": "DJ Williams",
-"v": -0.0629,
+"v": -0.0631,
 "plays": 45,
 "passes": 39,
 "games": 1,
@@ -1278,11 +1287,11 @@
 {
 "pid": "4685401.0",
 "name": "Josh Hoover",
-"v": 0.0966,
-"plays": 283,
-"passes": 251,
-"games": 11,
-"last_wk": 13
+"v": 0.1036,
+"plays": 300,
+"passes": 266,
+"games": 12,
+"last_wk": 14
 },
 {
 "pid": "4695867.0",
@@ -1296,7 +1305,7 @@
 {
 "pid": "5145553.0",
 "name": "Tyler Cherry",
-"v": -0.0668,
+"v": -0.0669,
 "plays": 3,
 "passes": 3,
 "games": 1,
@@ -1310,7 +1319,7 @@
 {
 "pid": "5079369.0",
 "name": "CJ Carr",
-"v": 0.1581,
+"v": 0.1571,
 "plays": 386,
 "passes": 348,
 "games": 12,
@@ -1319,7 +1328,7 @@
 {
 "pid": "5159115.0",
 "name": "Noah Grubbs",
-"v": -0.0445,
+"v": -0.0447,
 "plays": 32,
 "passes": 30,
 "games": 6,
@@ -1328,7 +1337,7 @@
 {
 "pid": "5280155.0",
 "name": "Teddy Jarrard",
-"v": -0.0471,
+"v": -0.0472,
 "plays": 5,
 "passes": 2,
 "games": 2,
@@ -1342,7 +1351,7 @@
 {
 "pid": "5193343.0",
 "name": "Jim Ogle",
-"v": -0.0437,
+"v": -0.0438,
 "plays": 38,
 "passes": 37,
 "games": 2,
@@ -1374,16 +1383,16 @@
 {
 "pid": "4918099.0",
 "name": "Kenny Minchey",
-"v": 0.0317,
-"plays": 422,
-"passes": 375,
+"v": 0.0423,
+"plays": 419,
+"passes": 372,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "4870609.0",
 "name": "CJ Baxter",
-"v": 0.0503,
+"v": 0.051,
 "plays": 110,
 "passes": 1,
 "games": 10,
@@ -1392,7 +1401,7 @@
 {
 "pid": "4879824.0",
 "name": "Callum Wither",
-"v": -0.057,
+"v": -0.0571,
 "plays": 4,
 "passes": 1,
 "games": 2,
@@ -1406,7 +1415,7 @@
 {
 "pid": "5078278.0",
 "name": "Lincoln Kienholz",
-"v": 0.115,
+"v": 0.1145,
 "plays": 468,
 "passes": 361,
 "games": 12,
@@ -1447,7 +1456,7 @@
 {
 "pid": "4920158.0",
 "name": "Brock Glenn",
-"v": 0.016,
+"v": 0.0154,
 "plays": 445,
 "passes": 297,
 "games": 12,
@@ -1456,9 +1465,9 @@
 {
 "pid": "5196864.0",
 "name": "Rodney Tisdale Jr.",
-"v": -0.0482,
-"plays": 208,
-"passes": 173,
+"v": -0.0465,
+"plays": 207,
+"passes": 172,
 "games": 9,
 "last_wk": 13
 },
@@ -1497,16 +1506,16 @@
 {
 "pid": "5078810.0",
 "name": "Sam Leavitt",
-"v": 0.115,
-"plays": 532,
-"passes": 439,
+"v": 0.1154,
+"plays": 531,
+"passes": 438,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5079482.0",
 "name": "Dilin Jones",
-"v": -0.0193,
+"v": -0.0188,
 "plays": 224,
 "passes": 1,
 "games": 12,
@@ -1515,7 +1524,7 @@
 {
 "pid": "5224789.0",
 "name": "Landen Clark",
-"v": -0.038,
+"v": -0.0382,
 "plays": 56,
 "passes": 34,
 "games": 7,
@@ -1524,7 +1533,7 @@
 {
 "pid": "5141563.0",
 "name": "Husan Longstreet",
-"v": -0.0417,
+"v": -0.0418,
 "plays": 29,
 "passes": 13,
 "games": 3,
@@ -1533,7 +1542,7 @@
 {
 "pid": "4921154.0",
 "name": "Eugene Wilson III",
-"v": -0.057,
+"v": -0.0569,
 "plays": 11,
 "passes": 1,
 "games": 7,
@@ -1556,9 +1565,9 @@
 {
 "pid": "5307005.0",
 "name": "Mason McKenzie",
-"v": -0.0777,
-"plays": 471,
-"passes": 323,
+"v": -0.0786,
+"plays": 470,
+"passes": 322,
 "games": 12,
 "last_wk": 13
 },
@@ -1581,15 +1590,6 @@
 "last_wk": 10
 },
 {
-"pid": "5146747.0",
-"name": "Javarius Green",
-"v": -0.0486,
-"plays": 3,
-"passes": 1,
-"games": 2,
-"last_wk": 10
-},
-{
 "pid": "5144853.0",
 "name": "Landon Wright",
 "v": -0.0526,
@@ -1597,6 +1597,15 @@
 "passes": 1,
 "games": 2,
 "last_wk": 5
+},
+{
+"pid": "5146747.0",
+"name": "Javarius Green",
+"v": -0.0486,
+"plays": 3,
+"passes": 1,
+"games": 2,
+"last_wk": 10
 }
 ]
 },
@@ -1606,7 +1615,7 @@
 {
 "pid": "5154302.0",
 "name": "David Lynch",
-"v": -0.042,
+"v": -0.0421,
 "plays": 28,
 "passes": 26,
 "games": 1,
@@ -1620,11 +1629,20 @@
 {
 "pid": "5299776.0",
 "name": "Charlie Smith",
-"v": -0.0063,
-"plays": 29,
-"passes": 24,
+"v": -0.0228,
+"plays": 58,
+"passes": 50,
+"games": 2,
+"last_wk": 14
+},
+{
+"pid": "5174062.0",
+"name": "Dante Torres",
+"v": -0.0579,
+"plays": 9,
+"passes": 6,
 "games": 1,
-"last_wk": 13
+"last_wk": 14
 }
 ]
 },
@@ -1634,16 +1652,16 @@
 {
 "pid": "4920153.0",
 "name": "William Watson III",
-"v": -0.0466,
-"plays": 212,
-"passes": 175,
+"v": -0.0473,
+"plays": 211,
+"passes": 174,
 "games": 8,
 "last_wk": 11
 },
 {
 "pid": "5298739.0",
 "name": "Logan Inagawa",
-"v": -0.037,
+"v": -0.0372,
 "plays": 165,
 "passes": 107,
 "games": 7,
@@ -1652,7 +1670,7 @@
 {
 "pid": "5327585.0",
 "name": "Aedan McCarthy",
-"v": -0.1034,
+"v": -0.1037,
 "plays": 52,
 "passes": 41,
 "games": 3,
@@ -1666,7 +1684,7 @@
 {
 "pid": "5301657.0",
 "name": "Andrew Indorf",
-"v": 0.0328,
+"v": 0.0326,
 "plays": 55,
 "passes": 53,
 "games": 2,
@@ -1675,7 +1693,7 @@
 {
 "pid": "5405931.0",
 "name": "Jacob Davis",
-"v": -0.0439,
+"v": -0.044,
 "plays": 12,
 "passes": 7,
 "games": 2,
@@ -1689,16 +1707,16 @@
 {
 "pid": "5141695.0",
 "name": "Malik Washington",
-"v": -0.0053,
-"plays": 430,
-"passes": 380,
+"v": -0.015,
+"plays": 429,
+"passes": 379,
 "games": 11,
 "last_wk": 13
 },
 {
 "pid": "5295550.0",
 "name": "DeJuan Williams",
-"v": -0.0195,
+"v": 0.0018,
 "plays": 134,
 "passes": 2,
 "games": 9,
@@ -1748,7 +1766,7 @@
 {
 "pid": "5146670.0",
 "name": "Alessio Milivojevic",
-"v": 0.0115,
+"v": 0.0104,
 "plays": 275,
 "passes": 247,
 "games": 9,
@@ -1757,7 +1775,7 @@
 {
 "pid": "5266583.0",
 "name": "Kayd Coffman",
-"v": -0.0397,
+"v": -0.04,
 "plays": 85,
 "passes": 70,
 "games": 5,
@@ -1766,7 +1784,7 @@
 {
 "pid": "4700135.0",
 "name": "Cam Fancher",
-"v": -0.0794,
+"v": -0.0795,
 "plays": 49,
 "passes": 36,
 "games": 6,
@@ -1775,7 +1793,7 @@
 {
 "pid": "5164308.0",
 "name": "Leo Hannan",
-"v": -0.0275,
+"v": -0.0274,
 "plays": 20,
 "passes": 20,
 "games": 2,
@@ -1784,7 +1802,7 @@
 {
 "pid": "4911541.0",
 "name": "Carson Gulker",
-"v": -0.044,
+"v": -0.0439,
 "plays": 12,
 "passes": 1,
 "games": 7,
@@ -1798,7 +1816,7 @@
 {
 "pid": "5141741.0",
 "name": "Bryce Underwood",
-"v": -0.0171,
+"v": -0.0177,
 "plays": 251,
 "passes": 186,
 "games": 10,
@@ -1807,7 +1825,7 @@
 {
 "pid": "5269403.0",
 "name": "Tommy Carr",
-"v": -0.0503,
+"v": -0.0504,
 "plays": 153,
 "passes": 114,
 "games": 6,
@@ -1821,7 +1839,7 @@
 {
 "pid": "5144959.0",
 "name": "Drake Lindsey",
-"v": -0.046,
+"v": -0.0472,
 "plays": 417,
 "passes": 400,
 "games": 12,
@@ -1830,7 +1848,7 @@
 {
 "pid": "4920901.0",
 "name": "Darius Taylor",
-"v": -0.0679,
+"v": -0.0671,
 "plays": 130,
 "passes": 1,
 "games": 11,
@@ -1871,16 +1889,16 @@
 {
 "pid": "5141684.0",
 "name": "Austin Simmons",
-"v": 0.1368,
-"plays": 386,
-"passes": 366,
+"v": 0.1366,
+"plays": 385,
+"passes": 365,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5195300.0",
 "name": "Matt Zollers",
-"v": -0.0568,
+"v": -0.0569,
 "plays": 24,
 "passes": 18,
 "games": 4,
@@ -1912,16 +1930,16 @@
 {
 "pid": "4911529.0",
 "name": "Trinidad Chambliss",
-"v": 0.1585,
+"v": 0.1574,
 "plays": 495,
-"passes": 431,
+"passes": 430,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5141506.0",
 "name": "Deuce Knight",
-"v": -0.0191,
+"v": -0.0192,
 "plays": 32,
 "passes": 18,
 "games": 5,
@@ -1937,15 +1955,6 @@
 "last_wk": 12
 },
 {
-"pid": "4870912.0",
-"name": "Traylon Ray",
-"v": -0.0534,
-"plays": 1,
-"passes": 1,
-"games": 1,
-"last_wk": 9
-},
-{
 "pid": "4870797.0",
 "name": "Luke Hasz",
 "v": -0.0546,
@@ -1953,6 +1962,15 @@
 "passes": 1,
 "games": 1,
 "last_wk": 12
+},
+{
+"pid": "4870912.0",
+"name": "Traylon Ray",
+"v": -0.0534,
+"plays": 1,
+"passes": 1,
+"games": 1,
+"last_wk": 9
 }
 ]
 },
@@ -1962,11 +1980,29 @@
 {
 "pid": "4684502.0",
 "name": "Justin Lamson",
-"v": -0.013,
-"plays": 33,
-"passes": 26,
+"v": -0.0004,
+"plays": 93,
+"passes": 70,
+"games": 3,
+"last_wk": 15
+},
+{
+"pid": "5172597.0",
+"name": "Patrick Duchien",
+"v": -0.0603,
+"plays": 5,
+"passes": 3,
+"games": 2,
+"last_wk": 15
+},
+{
+"pid": "5224371.0",
+"name": "Dane Steel",
+"v": -0.0429,
+"plays": 2,
+"passes": 1,
 "games": 1,
-"last_wk": 2
+"last_wk": 14
 }
 ]
 },
@@ -1976,20 +2012,20 @@
 {
 "pid": "5153708.0",
 "name": "Keali'i Ah Yat",
-"v": 0.006,
-"plays": 85,
-"passes": 81,
-"games": 2,
-"last_wk": 13
+"v": 0.0082,
+"plays": 130,
+"passes": 122,
+"games": 3,
+"last_wk": 14
 },
 {
 "pid": "5225217.0",
 "name": "Luke Flowers",
-"v": -0.07,
-"plays": 6,
-"passes": 6,
-"games": 1,
-"last_wk": 3
+"v": -0.0706,
+"plays": 13,
+"passes": 13,
+"games": 2,
+"last_wk": 14
 }
 ]
 },
@@ -1999,7 +2035,7 @@
 {
 "pid": "4694149.0",
 "name": "Walker Eget",
-"v": 0.0303,
+"v": 0.0296,
 "plays": 346,
 "passes": 338,
 "games": 12,
@@ -2008,7 +2044,7 @@
 {
 "pid": "5164332.0",
 "name": "Nate Sheppard",
-"v": 0.0592,
+"v": 0.0591,
 "plays": 256,
 "passes": 9,
 "games": 12,
@@ -2017,7 +2053,7 @@
 {
 "pid": "5185699.0",
 "name": "Dan Mahan",
-"v": -0.0748,
+"v": -0.075,
 "plays": 64,
 "passes": 47,
 "games": 10,
@@ -2049,7 +2085,7 @@
 {
 "pid": "5075800.0",
 "name": "Emory Williams",
-"v": -0.1663,
+"v": -0.1666,
 "plays": 267,
 "passes": 225,
 "games": 10,
@@ -2058,7 +2094,7 @@
 {
 "pid": "4433829.0",
 "name": "Mitch Griffis",
-"v": -0.1025,
+"v": -0.1033,
 "plays": 212,
 "passes": 172,
 "games": 10,
@@ -2067,7 +2103,7 @@
 {
 "pid": "5291709.0",
 "name": "Trey Burke",
-"v": -0.0552,
+"v": -0.0555,
 "plays": 8,
 "passes": 7,
 "games": 2,
@@ -2076,7 +2112,7 @@
 {
 "pid": "5226083.0",
 "name": "Jason Dickerson",
-"v": -0.0265,
+"v": -0.0266,
 "plays": 4,
 "passes": 2,
 "games": 4,
@@ -2090,16 +2126,16 @@
 {
 "pid": "5079301.0",
 "name": "CJ Bailey",
-"v": 0.0689,
-"plays": 459,
-"passes": 386,
+"v": 0.0679,
+"plays": 458,
+"passes": 385,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5148611.0",
 "name": "Will Wilson",
-"v": -0.0229,
+"v": -0.0231,
 "plays": 66,
 "passes": 18,
 "games": 9,
@@ -2131,7 +2167,7 @@
 {
 "pid": "4592532.0",
 "name": "Billy Edwards Jr.",
-"v": 0.0777,
+"v": 0.0769,
 "plays": 339,
 "passes": 307,
 "games": 11,
@@ -2140,7 +2176,7 @@
 {
 "pid": "5199937.0",
 "name": "Travis Burgess",
-"v": 0.0538,
+"v": 0.0536,
 "plays": 120,
 "passes": 96,
 "games": 3,
@@ -2163,16 +2199,16 @@
 {
 "pid": "4920227.0",
 "name": "Gio Lopez",
-"v": 0.2487,
-"plays": 393,
-"passes": 308,
-"games": 11,
-"last_wk": 13
+"v": 0.2784,
+"plays": 428,
+"passes": 328,
+"games": 12,
+"last_wk": 14
 },
 {
 "pid": "5186586.0",
 "name": "Ty Clark III",
-"v": -0.0142,
+"v": -0.0145,
 "plays": 112,
 "passes": 1,
 "games": 11,
@@ -2181,7 +2217,7 @@
 {
 "pid": "5141634.0",
 "name": "Steele Pizzella",
-"v": 0.034,
+"v": 0.0336,
 "plays": 72,
 "passes": 42,
 "games": 8,
@@ -2190,7 +2226,7 @@
 {
 "pid": "5289364.0",
 "name": "Gannon Jones",
-"v": -0.0394,
+"v": -0.0395,
 "plays": 5,
 "passes": 4,
 "games": 1,
@@ -2199,7 +2235,7 @@
 {
 "pid": "5290250.0",
 "name": "Grant Lawless",
-"v": -0.047,
+"v": -0.0471,
 "plays": 3,
 "passes": 2,
 "games": 1,
@@ -2213,11 +2249,20 @@
 {
 "pid": "5155528.0",
 "name": "Jerry Kaminski",
-"v": -0.0142,
-"plays": 68,
-"passes": 50,
-"games": 2,
-"last_wk": 13
+"v": -0.0544,
+"plays": 114,
+"passes": 89,
+"games": 3,
+"last_wk": 14
+},
+{
+"pid": "4920196.0",
+"name": "Javance Tupou'ata-Johnson",
+"v": -0.0453,
+"plays": 11,
+"passes": 2,
+"games": 3,
+"last_wk": 14
 },
 {
 "pid": "5155530.0",
@@ -2236,16 +2281,16 @@
 {
 "pid": "5044387.0",
 "name": "Anthony Colandrea",
-"v": 0.087,
-"plays": 498,
-"passes": 408,
+"v": 0.0875,
+"plays": 497,
+"passes": 407,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5141556.0",
 "name": "TJ Lateef",
-"v": -0.0375,
+"v": -0.0376,
 "plays": 17,
 "passes": 13,
 "games": 3,
@@ -2254,7 +2299,7 @@
 {
 "pid": "5126471.0",
 "name": "Daniel Kaelin",
-"v": -0.0592,
+"v": -0.0593,
 "plays": 3,
 "passes": 2,
 "games": 1,
@@ -2300,7 +2345,7 @@
 {
 "pid": "5079717.0",
 "name": "AJ Surace",
-"v": -0.036,
+"v": -0.0367,
 "plays": 229,
 "passes": 208,
 "games": 10,
@@ -2350,7 +2395,7 @@
 {
 "pid": "5224084.0",
 "name": "Trey Hedden",
-"v": -0.0247,
+"v": -0.0252,
 "plays": 276,
 "passes": 257,
 "games": 9,
@@ -2359,7 +2404,7 @@
 {
 "pid": "5152503.0",
 "name": "Adam Damante",
-"v": -0.0854,
+"v": -0.0855,
 "plays": 133,
 "passes": 124,
 "games": 6,
@@ -2377,7 +2422,7 @@
 {
 "pid": "5384718.0",
 "name": "Kalani McLeod",
-"v": -0.0069,
+"v": -0.007,
 "plays": 21,
 "passes": 20,
 "games": 1,
@@ -2400,20 +2445,29 @@
 {
 "pid": "5261479.0",
 "name": "Toa Fa'avae",
-"v": -0.0848,
-"plays": 239,
-"passes": 158,
+"v": -0.0864,
+"plays": 237,
+"passes": 157,
 "games": 11,
 "last_wk": 12
 },
 {
 "pid": "5122887.0",
 "name": "Luke Moga",
-"v": 0.0184,
-"plays": 122,
-"passes": 109,
-"games": 7,
-"last_wk": 13
+"v": 0.0091,
+"plays": 168,
+"passes": 153,
+"games": 8,
+"last_wk": 14
+},
+{
+"pid": "5146726.0",
+"name": "Kiefer Sibley",
+"v": 0.0064,
+"plays": 160,
+"passes": 1,
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5228804.0",
@@ -2427,11 +2481,11 @@
 {
 "pid": "5326947.0",
 "name": "Bailen George",
-"v": -0.0192,
-"plays": 4,
-"passes": 3,
-"games": 4,
-"last_wk": 13
+"v": -0.0171,
+"plays": 5,
+"passes": 4,
+"games": 5,
+"last_wk": 14
 },
 {
 "pid": "5323149.0",
@@ -2450,7 +2504,7 @@
 {
 "pid": "4685694.0",
 "name": "Steve Angeli",
-"v": -0.0007,
+"v": -0.0012,
 "plays": 304,
 "passes": 289,
 "games": 8,
@@ -2459,7 +2513,7 @@
 {
 "pid": "4870928.0",
 "name": "Malachi Nelson",
-"v": 0.0236,
+"v": 0.0234,
 "plays": 135,
 "passes": 125,
 "games": 5,
@@ -2475,15 +2529,6 @@
 "last_wk": 5
 },
 {
-"pid": "5086156.0",
-"name": "Danny Lauter",
-"v": -0.0209,
-"plays": 13,
-"passes": 13,
-"games": 2,
-"last_wk": 7
-},
-{
 "pid": "5216837.0",
 "name": "Rich Belin",
 "v": -0.0306,
@@ -2491,6 +2536,15 @@
 "passes": 6,
 "games": 2,
 "last_wk": 13
+},
+{
+"pid": "5086156.0",
+"name": "Danny Lauter",
+"v": -0.0209,
+"plays": 13,
+"passes": 13,
+"games": 2,
+"last_wk": 7
 },
 {
 "pid": "5159036.0",
@@ -2527,16 +2581,16 @@
 {
 "pid": "5385753.0",
 "name": "Jay Kastantin",
-"v": -0.0276,
-"plays": 290,
-"passes": 241,
+"v": -0.0275,
+"plays": 289,
+"passes": 240,
 "games": 9,
 "last_wk": 9
 },
 {
 "pid": "4912647.0",
 "name": "Austin Novosad",
-"v": -0.075,
+"v": -0.0752,
 "plays": 74,
 "passes": 73,
 "games": 5,
@@ -2559,7 +2613,7 @@
 {
 "pid": "5388435.0",
 "name": "Caleb Heavner",
-"v": -0.1177,
+"v": -0.1178,
 "plays": 200,
 "passes": 152,
 "games": 9,
@@ -2568,7 +2622,7 @@
 {
 "pid": "5193270.0",
 "name": "D'Shawntae Jones",
-"v": -0.0449,
+"v": -0.0451,
 "plays": 128,
 "passes": 2,
 "games": 12,
@@ -2577,7 +2631,7 @@
 {
 "pid": "5141549.0",
 "name": "David McComb",
-"v": 0.06,
+"v": 0.0598,
 "plays": 119,
 "passes": 107,
 "games": 4,
@@ -2586,7 +2640,7 @@
 {
 "pid": "5280838.0",
 "name": "Drew Bellisari",
-"v": 0.0583,
+"v": 0.0566,
 "plays": 74,
 "passes": 55,
 "games": 3,
@@ -2618,7 +2672,7 @@
 {
 "pid": "5079712.0",
 "name": "Julian Sayin",
-"v": 0.1527,
+"v": 0.1522,
 "plays": 232,
 "passes": 206,
 "games": 7,
@@ -2627,7 +2681,7 @@
 {
 "pid": "5214646.0",
 "name": "Luke Fahey",
-"v": 0.1231,
+"v": 0.1223,
 "plays": 225,
 "passes": 203,
 "games": 8,
@@ -2650,29 +2704,29 @@
 {
 "pid": "5228762.0",
 "name": "Nick Poulos",
-"v": -0.0237,
+"v": -0.024,
 "plays": 260,
 "passes": 190,
 "games": 9,
 "last_wk": 13
 },
 {
-"pid": "5171031.0",
-"name": "Matt Vezza",
-"v": -0.0398,
-"plays": 100,
-"passes": 70,
-"games": 6,
-"last_wk": 7
-},
-{
 "pid": "5244755.0",
 "name": "Levi Davis",
-"v": 0.0977,
+"v": 0.0976,
 "plays": 100,
 "passes": 65,
 "games": 9,
 "last_wk": 13
+},
+{
+"pid": "5171031.0",
+"name": "Matt Vezza",
+"v": -0.0388,
+"plays": 99,
+"passes": 69,
+"games": 6,
+"last_wk": 7
 },
 {
 "pid": "4875744.0",
@@ -2691,7 +2745,7 @@
 {
 "pid": "5219834.0",
 "name": "Drew Mestemaker",
-"v": 0.1723,
+"v": 0.1717,
 "plays": 477,
 "passes": 441,
 "games": 12,
@@ -2700,7 +2754,7 @@
 {
 "pid": "5258016.0",
 "name": "Caleb Hawkins",
-"v": 0.0727,
+"v": 0.073,
 "plays": 239,
 "passes": 2,
 "games": 12,
@@ -2732,7 +2786,7 @@
 {
 "pid": "4915980.0",
 "name": "John Mateer",
-"v": 0.0613,
+"v": 0.0592,
 "plays": 516,
 "passes": 391,
 "games": 12,
@@ -2773,7 +2827,7 @@
 {
 "pid": "5224011.0",
 "name": "Baylor Hayes",
-"v": 0.0297,
+"v": 0.0278,
 "plays": 375,
 "passes": 330,
 "games": 10,
@@ -2782,7 +2836,7 @@
 {
 "pid": "4565355.0",
 "name": "Dexter Williams II",
-"v": -0.0956,
+"v": -0.0959,
 "plays": 77,
 "passes": 63,
 "games": 7,
@@ -2791,7 +2845,7 @@
 {
 "pid": "4710860.0",
 "name": "Oran Singleton Jr.",
-"v": -0.0434,
+"v": -0.0436,
 "plays": 13,
 "passes": 3,
 "games": 9,
@@ -2823,7 +2877,7 @@
 {
 "pid": "5212654.0",
 "name": "Braden Atkinson",
-"v": 0.0893,
+"v": 0.0886,
 "plays": 409,
 "passes": 383,
 "games": 9,
@@ -2832,7 +2886,7 @@
 {
 "pid": "4685497.0",
 "name": "Maalik Murphy",
-"v": 0.1113,
+"v": 0.1121,
 "plays": 124,
 "passes": 115,
 "games": 6,
@@ -2841,7 +2895,7 @@
 {
 "pid": "4917981.0",
 "name": "AJ Newberry",
-"v": -0.0028,
+"v": 0.0275,
 "plays": 92,
 "passes": 1,
 "games": 12,
@@ -2864,16 +2918,16 @@
 {
 "pid": "4801299.0",
 "name": "Rocco Becht",
-"v": 0.0376,
-"plays": 438,
-"passes": 353,
+"v": 0.0362,
+"plays": 437,
+"passes": 352,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5077502.0",
 "name": "Carson Hansen",
-"v": 0.0096,
+"v": 0.01,
 "plays": 115,
 "passes": 1,
 "games": 10,
@@ -2923,7 +2977,7 @@
 {
 "pid": "5077787.0",
 "name": "Jaxon Smolik",
-"v": -0.0236,
+"v": -0.0246,
 "plays": 157,
 "passes": 114,
 "games": 8,
@@ -2932,7 +2986,7 @@
 {
 "pid": "5089003.0",
 "name": "Colin Chase",
-"v": 0.0179,
+"v": 0.0178,
 "plays": 16,
 "passes": 4,
 "games": 9,
@@ -2946,7 +3000,7 @@
 {
 "pid": "5208095.0",
 "name": "Mason Heintschel",
-"v": 0.0485,
+"v": 0.0477,
 "plays": 182,
 "passes": 153,
 "games": 5,
@@ -2955,7 +3009,7 @@
 {
 "pid": "4714300.0",
 "name": "Holden Geriner",
-"v": -0.124,
+"v": -0.1248,
 "plays": 177,
 "passes": 158,
 "games": 7,
@@ -2964,7 +3018,7 @@
 {
 "pid": "5207640.0",
 "name": "Corey Dailey",
-"v": -0.0656,
+"v": -0.0672,
 "plays": 131,
 "passes": 112,
 "games": 7,
@@ -2978,7 +3032,7 @@
 {
 "pid": "4875733.0",
 "name": "Pat McQuaide",
-"v": 0.0058,
+"v": 0.0055,
 "plays": 34,
 "passes": 32,
 "games": 1,
@@ -2987,7 +3041,7 @@
 {
 "pid": "5402290.0",
 "name": "Nolan DiLucia",
-"v": -0.0441,
+"v": -0.0442,
 "plays": 4,
 "passes": 3,
 "games": 1,
@@ -3015,7 +3069,7 @@
 {
 "pid": "5159078.0",
 "name": "Tait Reynolds",
-"v": -0.0839,
+"v": -0.0849,
 "plays": 358,
 "passes": 269,
 "games": 10,
@@ -3024,7 +3078,7 @@
 {
 "pid": "5081434.0",
 "name": "Trent Pearman",
-"v": -0.0568,
+"v": -0.0569,
 "plays": 92,
 "passes": 73,
 "games": 5,
@@ -3033,7 +3087,7 @@
 {
 "pid": "4899369.0",
 "name": "Christopher Vizzina",
-"v": -0.1611,
+"v": -0.1613,
 "plays": 65,
 "passes": 55,
 "games": 3,
@@ -3097,20 +3151,20 @@
 {
 "pid": "5302115.0",
 "name": "Austyn Modrzewski",
-"v": -0.0227,
-"plays": 30,
-"passes": 29,
-"games": 1,
-"last_wk": 3
+"v": 0.0548,
+"plays": 105,
+"passes": 91,
+"games": 3,
+"last_wk": 15
 },
 {
 "pid": "4878223.0",
 "name": "Jackson Proctor",
-"v": -0.0525,
-"plays": 1,
+"v": -0.0434,
+"plays": 7,
 "passes": 1,
-"games": 1,
-"last_wk": 3
+"games": 3,
+"last_wk": 15
 }
 ]
 },
@@ -3120,7 +3174,7 @@
 {
 "pid": "5165807.0",
 "name": "Marcus Stokes",
-"v": 0.0699,
+"v": 0.0691,
 "plays": 440,
 "passes": 362,
 "games": 12,
@@ -3129,7 +3183,7 @@
 {
 "pid": "5079548.0",
 "name": "Air Noland",
-"v": -0.0429,
+"v": -0.0428,
 "plays": 15,
 "passes": 9,
 "games": 3,
@@ -3166,7 +3220,7 @@
 {
 "pid": "5158948.0",
 "name": "Jared Curtis",
-"v": -0.0303,
+"v": -0.0305,
 "plays": 433,
 "passes": 351,
 "games": 11,
@@ -3175,7 +3229,7 @@
 {
 "pid": "5121691.0",
 "name": "Blaze Berlowitz",
-"v": -0.017,
+"v": -0.0172,
 "plays": 77,
 "passes": 53,
 "games": 4,
@@ -3216,7 +3270,7 @@
 {
 "pid": "5079555.0",
 "name": "DJ Lagway",
-"v": -0.0233,
+"v": -0.0244,
 "plays": 472,
 "passes": 416,
 "games": 10,
@@ -3225,7 +3279,7 @@
 {
 "pid": "5295723.0",
 "name": "Caden Knighten",
-"v": -0.011,
+"v": -0.0105,
 "plays": 98,
 "passes": 1,
 "games": 12,
@@ -3234,7 +3288,7 @@
 {
 "pid": "5159106.0",
 "name": "Ryelan Morris",
-"v": -0.0517,
+"v": -0.0515,
 "plays": 75,
 "passes": 1,
 "games": 11,
@@ -3243,7 +3297,7 @@
 {
 "pid": "5145459.0",
 "name": "Nate Bennett",
-"v": -0.0639,
+"v": -0.0644,
 "plays": 68,
 "passes": 66,
 "games": 4,
@@ -3252,7 +3306,7 @@
 {
 "pid": "5213685.0",
 "name": "Edward Griffin",
-"v": -0.0824,
+"v": -0.0825,
 "plays": 7,
 "passes": 6,
 "games": 1,
@@ -3266,7 +3320,7 @@
 {
 "pid": "4685291.0",
 "name": "Jacurri Brown",
-"v": -0.009,
+"v": -0.0092,
 "plays": 223,
 "passes": 94,
 "games": 11,
@@ -3275,7 +3329,7 @@
 {
 "pid": "5145788.0",
 "name": "Gael Ochoa",
-"v": -0.0239,
+"v": -0.0242,
 "plays": 139,
 "passes": 76,
 "games": 8,
@@ -3284,7 +3338,7 @@
 {
 "pid": "5265447.0",
 "name": "Patrick Crayton Jr.",
-"v": 0.0024,
+"v": 0.0023,
 "plays": 36,
 "passes": 24,
 "games": 5,
@@ -3316,7 +3370,7 @@
 {
 "pid": "4870971.0",
 "name": "Marcel Reed",
-"v": -0.0914,
+"v": -0.0932,
 "plays": 371,
 "passes": 302,
 "games": 11,
@@ -3325,7 +3379,7 @@
 {
 "pid": "5295969.0",
 "name": "Brady Hart",
-"v": -0.0396,
+"v": -0.0409,
 "plays": 88,
 "passes": 84,
 "games": 6,
@@ -3348,7 +3402,7 @@
 {
 "pid": "4685574.0",
 "name": "Conner Weigman",
-"v": 0.2103,
+"v": 0.2099,
 "plays": 383,
 "passes": 310,
 "games": 10,
@@ -3357,7 +3411,7 @@
 {
 "pid": "5159035.0",
 "name": "Keisean Henderson",
-"v": 0.0467,
+"v": 0.0464,
 "plays": 96,
 "passes": 71,
 "games": 4,
@@ -3371,54 +3425,54 @@
 {
 "pid": "4801307.0",
 "name": "Tayven Jackson",
-"v": 0.1567,
-"plays": 356,
-"passes": 324,
+"v": 0.1551,
+"plays": 355,
+"passes": 323,
 "games": 10,
 "last_wk": 11
 },
 {
 "pid": "4911971.0",
 "name": "Jahiem White",
-"v": 0.057,
-"plays": 212,
+"v": 0.0469,
+"plays": 224,
 "passes": 1,
-"games": 12,
-"last_wk": 13
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5238020.0",
 "name": "Brendon Haygood",
-"v": -0.0248,
-"plays": 106,
+"v": -0.0101,
+"plays": 113,
 "passes": 1,
-"games": 10,
-"last_wk": 13
+"games": 11,
+"last_wk": 14
+},
+{
+"pid": "5159360.0",
+"name": "James Tyre",
+"v": 0.0169,
+"plays": 73,
+"passes": 37,
+"games": 3,
+"last_wk": 14
 },
 {
 "pid": "5175092.0",
 "name": "Chris Jimerson Jr.",
-"v": -0.0431,
+"v": -0.0432,
 "plays": 63,
 "passes": 34,
 "games": 7,
 "last_wk": 12
 },
 {
-"pid": "5159360.0",
-"name": "James Tyre",
-"v": -0.015,
-"plays": 38,
-"passes": 18,
-"games": 2,
-"last_wk": 13
-},
-{
 "pid": "5215310.0",
 "name": "Chaston Ditta",
-"v": -0.0789,
-"plays": 31,
-"passes": 22,
+"v": -0.076,
+"plays": 30,
+"passes": 21,
 "games": 4,
 "last_wk": 6
 }
@@ -3430,11 +3484,20 @@
 {
 "pid": "4870906.0",
 "name": "Arch Manning",
-"v": -0.0065,
-"plays": 457,
-"passes": 387,
-"games": 12,
-"last_wk": 13
+"v": -0.0106,
+"plays": 500,
+"passes": 425,
+"games": 13,
+"last_wk": 14
+},
+{
+"pid": "4685268.0",
+"name": "Raleek Brown",
+"v": -0.0244,
+"plays": 143,
+"passes": 1,
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5141509.0",
@@ -3453,7 +3516,7 @@
 {
 "pid": "5141367.0",
 "name": "Bear Bachmeier",
-"v": 0.1419,
+"v": 0.1414,
 "plays": 446,
 "passes": 329,
 "games": 12,
@@ -3485,7 +3548,7 @@
 {
 "pid": "5151171.0",
 "name": "Will Burns",
-"v": -0.0189,
+"v": -0.0191,
 "plays": 31,
 "passes": 26,
 "games": 1,
@@ -3517,29 +3580,29 @@
 {
 "pid": "5105849.0",
 "name": "Devon Dampier",
-"v": 0.1329,
-"plays": 481,
-"passes": 347,
-"games": 12,
-"last_wk": 13
+"v": 0.1458,
+"plays": 545,
+"passes": 393,
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5173431.0",
 "name": "Wayshawn Parker",
-"v": 0.0418,
-"plays": 131,
+"v": 0.0355,
+"plays": 144,
 "passes": 1,
-"games": 12,
-"last_wk": 13
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5294263.0",
 "name": "Byrd Ficklin",
-"v": -0.0899,
-"plays": 68,
+"v": -0.0905,
+"plays": 69,
 "passes": 31,
-"games": 10,
-"last_wk": 13
+"games": 11,
+"last_wk": 14
 },
 {
 "pid": "4804885.0",
@@ -3567,7 +3630,7 @@
 {
 "pid": "5153978.0",
 "name": "Camden Coleman",
-"v": 0.0263,
+"v": 0.0259,
 "plays": 297,
 "passes": 255,
 "games": 11,
@@ -3585,7 +3648,7 @@
 {
 "pid": "5147757.0",
 "name": "Arrington Maiden",
-"v": -0.0306,
+"v": -0.0307,
 "plays": 13,
 "passes": 9,
 "games": 2,
@@ -3608,7 +3671,7 @@
 {
 "pid": "5083373.0",
 "name": "Ashten Snelsire",
-"v": -0.0766,
+"v": -0.0768,
 "plays": 23,
 "passes": 23,
 "games": 1,
@@ -3631,7 +3694,7 @@
 {
 "pid": "4685696.0",
 "name": "Beau Pribula",
-"v": -0.0215,
+"v": -0.0229,
 "plays": 410,
 "passes": 310,
 "games": 12,
@@ -3640,9 +3703,9 @@
 {
 "pid": "4870819.0",
 "name": "Eli Holstein",
-"v": -0.0241,
-"plays": 52,
-"passes": 47,
+"v": -0.0249,
+"plays": 51,
+"passes": 46,
 "games": 6,
 "last_wk": 13
 },
@@ -3663,7 +3726,7 @@
 {
 "pid": "5144078.0",
 "name": "Ethan Grunkemeyer",
-"v": 0.0254,
+"v": 0.0238,
 "plays": 507,
 "passes": 446,
 "games": 12,
@@ -3672,7 +3735,7 @@
 {
 "pid": "5141366.0",
 "name": "Bryce Baker",
-"v": -0.0295,
+"v": -0.0296,
 "plays": 23,
 "passes": 18,
 "games": 3,
@@ -3695,16 +3758,16 @@
 {
 "pid": "5079653.0",
 "name": "Demond Williams Jr.",
-"v": 0.0756,
-"plays": 431,
-"passes": 360,
+"v": 0.0753,
+"plays": 430,
+"passes": 359,
 "games": 11,
 "last_wk": 13
 },
 {
 "pid": "5079318.0",
 "name": "Elijah Brown",
-"v": 0.0598,
+"v": 0.0596,
 "plays": 107,
 "passes": 105,
 "games": 4,
@@ -3727,16 +3790,16 @@
 {
 "pid": "5263246.0",
 "name": "Owen Eshelman",
-"v": 0.035,
-"plays": 260,
-"passes": 192,
+"v": 0.0277,
+"plays": 259,
+"passes": 191,
 "games": 6,
 "last_wk": 13
 },
 {
 "pid": "5226019.0",
 "name": "Caden Pinnick",
-"v": -0.0878,
+"v": -0.0884,
 "plays": 250,
 "passes": 196,
 "games": 6,
@@ -3745,7 +3808,7 @@
 {
 "pid": "5155864.0",
 "name": "Julian Dugger",
-"v": 0.0086,
+"v": 0.0083,
 "plays": 45,
 "passes": 10,
 "games": 4,
@@ -3759,7 +3822,7 @@
 {
 "pid": "5125715.0",
 "name": "Colton Joseph",
-"v": 0.0553,
+"v": 0.0549,
 "plays": 350,
 "passes": 231,
 "games": 11,
@@ -3768,7 +3831,7 @@
 {
 "pid": "5079378.0",
 "name": "Darrion Dupree",
-"v": -0.0506,
+"v": -0.0507,
 "plays": 112,
 "passes": 1,
 "games": 11,
@@ -3777,7 +3840,7 @@
 {
 "pid": "5210475.0",
 "name": "Ryan Hopkins",
-"v": -0.0587,
+"v": -0.0589,
 "plays": 77,
 "passes": 65,
 "games": 5,
@@ -3818,7 +3881,7 @@
 {
 "pid": "4685697.0",
 "name": "Zion Turner",
-"v": -0.0901,
+"v": -0.0907,
 "plays": 159,
 "passes": 130,
 "games": 8,
@@ -3827,19 +3890,10 @@
 {
 "pid": "5158251.0",
 "name": "Khalil Wilkins",
-"v": -0.0434,
+"v": -0.0433,
 "plays": 70,
 "passes": 23,
 "games": 10,
-"last_wk": 11
-},
-{
-"pid": "5296702.0",
-"name": "Cooper Heimbach",
-"v": -0.0336,
-"plays": 1,
-"passes": 1,
-"games": 1,
 "last_wk": 11
 },
 {
@@ -3850,6 +3904,15 @@
 "passes": 1,
 "games": 1,
 "last_wk": 5
+},
+{
+"pid": "5296702.0",
+"name": "Cooper Heimbach",
+"v": -0.0336,
+"plays": 1,
+"passes": 1,
+"games": 1,
+"last_wk": 11
 }
 ]
 },
@@ -3859,16 +3922,16 @@
 {
 "pid": "5079465.0",
 "name": "Michael Hawkins Jr.",
-"v": 0.1606,
-"plays": 460,
-"passes": 255,
+"v": 0.1603,
+"plays": 459,
+"passes": 254,
 "games": 11,
 "last_wk": 12
 },
 {
 "pid": "5164314.0",
 "name": "Scotty Fox Jr.",
-"v": 0.0356,
+"v": 0.0358,
 "plays": 50,
 "passes": 35,
 "games": 3,
@@ -3891,7 +3954,7 @@
 {
 "pid": "5010409.0",
 "name": "Jayden Mandal",
-"v": 0.0934,
+"v": 0.0916,
 "plays": 424,
 "passes": 351,
 "games": 12,
@@ -3900,7 +3963,7 @@
 {
 "pid": "5146667.0",
 "name": "Khristian Martin",
-"v": -0.07,
+"v": -0.0709,
 "plays": 32,
 "passes": 25,
 "games": 5,
@@ -3946,7 +4009,7 @@
 {
 "pid": "5106897.0",
 "name": "Jack O'Connell",
-"v": -0.1105,
+"v": -0.1106,
 "plays": 47,
 "passes": 42,
 "games": 2,
@@ -3969,43 +4032,43 @@
 {
 "pid": "4685740.0",
 "name": "Max Johnson",
-"v": 0.1017,
-"plays": 414,
-"passes": 384,
-"games": 12,
-"last_wk": 13
-},
-{
-"pid": "5151112.0",
-"name": "David Mbadinga",
-"v": -0.0472,
-"plays": 74,
-"passes": 1,
-"games": 11,
-"last_wk": 13
+"v": 0.117,
+"plays": 446,
+"passes": 415,
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5212641.0",
 "name": "Weston Bryan",
-"v": 0.0352,
-"plays": 73,
-"passes": 21,
+"v": 0.0411,
+"plays": 87,
+"passes": 27,
+"games": 13,
+"last_wk": 14
+},
+{
+"pid": "5151112.0",
+"name": "David Mbadinga",
+"v": -0.0505,
+"plays": 79,
+"passes": 1,
 "games": 12,
-"last_wk": 13
+"last_wk": 14
 },
 {
 "pid": "5155780.0",
 "name": "Taeo Todd",
-"v": -0.0402,
-"plays": 56,
+"v": -0.0426,
+"plays": 59,
 "passes": 1,
-"games": 12,
-"last_wk": 13
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "4912238.0",
 "name": "Turner Helton",
-"v": 0.0314,
+"v": 0.0332,
 "plays": 46,
 "passes": 41,
 "games": 4,
@@ -4014,7 +4077,7 @@
 {
 "pid": "5123988.0",
 "name": "Taylor Bradshaw",
-"v": -0.0512,
+"v": -0.0511,
 "plays": 5,
 "passes": 1,
 "games": 4,
@@ -4069,16 +4132,16 @@
 {
 "pid": "5193346.0",
 "name": "Quinn Henicle",
-"v": -0.0678,
-"plays": 235,
-"passes": 146,
+"v": -0.0688,
+"plays": 234,
+"passes": 145,
 "games": 9,
 "last_wk": 13
 },
 {
 "pid": "5091836.0",
 "name": "Jaxon Potter",
-"v": -0.1462,
+"v": -0.1473,
 "plays": 218,
 "passes": 210,
 "games": 6,
@@ -4087,7 +4150,7 @@
 {
 "pid": "5295919.0",
 "name": "Ryan Huff",
-"v": -0.1568,
+"v": -0.1573,
 "plays": 83,
 "passes": 77,
 "games": 4,
@@ -4110,7 +4173,7 @@
 {
 "pid": "5298853.0",
 "name": "Treynor Cleeland",
-"v": -0.0602,
+"v": -0.0605,
 "plays": 29,
 "passes": 28,
 "games": 1,
@@ -4119,7 +4182,7 @@
 {
 "pid": "5164325.0",
 "name": "Jackson Kollock",
-"v": -0.0341,
+"v": -0.0342,
 "plays": 10,
 "passes": 10,
 "games": 1,
@@ -4142,7 +4205,7 @@
 {
 "pid": "5224050.0",
 "name": "Davis Harsin",
-"v": -0.0345,
+"v": -0.0347,
 "plays": 67,
 "passes": 55,
 "games": 2,
@@ -4183,7 +4246,7 @@
 {
 "pid": "4871091.0",
 "name": "Lunch Winfield",
-"v": 0.0114,
+"v": 0.0216,
 "plays": 423,
 "passes": 280,
 "games": 12,
@@ -4215,9 +4278,9 @@
 {
 "pid": "5226632.0",
 "name": "Eddie Buehler",
-"v": -0.0444,
-"plays": 73,
-"passes": 71,
+"v": -0.0454,
+"plays": 72,
+"passes": 70,
 "games": 2,
 "last_wk": 3
 }
@@ -4252,16 +4315,16 @@
 {
 "pid": "5296439.0",
 "name": "Deuce Bailey",
-"v": -0.0508,
-"plays": 425,
-"passes": 346,
+"v": -0.0515,
+"plays": 423,
+"passes": 344,
 "games": 11,
 "last_wk": 12
 },
 {
 "pid": "5211952.0",
 "name": "Osiris Lopez",
-"v": -0.0042,
+"v": -0.0045,
 "plays": 47,
 "passes": 40,
 "games": 2,
@@ -4270,7 +4333,7 @@
 {
 "pid": "5152029.0",
 "name": "Tre Guerra",
-"v": -0.0938,
+"v": -0.0939,
 "plays": 13,
 "passes": 13,
 "games": 3,
@@ -4284,7 +4347,7 @@
 {
 "pid": "5148803.0",
 "name": "Brad Jackson",
-"v": 0.205,
+"v": 0.2037,
 "plays": 479,
 "passes": 363,
 "games": 12,
@@ -4302,7 +4365,7 @@
 {
 "pid": "5236321.0",
 "name": "Tucker Cusano",
-"v": -0.0679,
+"v": -0.0678,
 "plays": 1,
 "passes": 1,
 "games": 1,
@@ -4316,16 +4379,16 @@
 {
 "pid": "5081197.0",
 "name": "Grady Brosterhous",
-"v": -0.0572,
-"plays": 286,
-"passes": 201,
+"v": -0.0576,
+"plays": 285,
+"passes": 200,
 "games": 8,
 "last_wk": 13
 },
 {
 "pid": "4923285.0",
 "name": "McCae Hillstead",
-"v": -0.0481,
+"v": -0.0502,
 "plays": 252,
 "passes": 188,
 "games": 7,
@@ -4334,7 +4397,7 @@
 {
 "pid": "5151339.0",
 "name": "Anthony Garcia",
-"v": -0.0459,
+"v": -0.046,
 "plays": 10,
 "passes": 4,
 "games": 6,
@@ -4348,16 +4411,16 @@
 {
 "pid": "5152110.0",
 "name": "Nate Bell",
-"v": -0.0022,
-"plays": 43,
-"passes": 27,
+"v": -0.0028,
+"plays": 42,
+"passes": 26,
 "games": 1,
 "last_wk": 3
 },
 {
 "pid": "5146672.0",
 "name": "Jake Schakel",
-"v": -0.0445,
+"v": -0.0446,
 "plays": 5,
 "passes": 5,
 "games": 1,
@@ -4371,16 +4434,16 @@
 {
 "pid": "5141629.0",
 "name": "Keelon Russell",
-"v": 0.1165,
-"plays": 412,
-"passes": 345,
+"v": 0.1159,
+"plays": 409,
+"passes": 343,
 "games": 11,
 "last_wk": 13
 },
 {
 "pid": "5079508.0",
 "name": "Austin Mack",
-"v": 0.0042,
+"v": 0.0039,
 "plays": 42,
 "passes": 30,
 "games": 5,
@@ -4389,7 +4452,7 @@
 {
 "pid": "5271184.0",
 "name": "Jett Thomalla",
-"v": -0.0332,
+"v": -0.0333,
 "plays": 7,
 "passes": 5,
 "games": 1,
@@ -4403,7 +4466,7 @@
 {
 "pid": "4870645.0",
 "name": "Rickie Collins",
-"v": -0.0401,
+"v": -0.0406,
 "plays": 331,
 "passes": 249,
 "games": 9,
@@ -4412,9 +4475,9 @@
 {
 "pid": "5382898.0",
 "name": "Landon Varnes",
-"v": 0.0339,
-"plays": 188,
-"passes": 169,
+"v": 0.0337,
+"plays": 187,
+"passes": 168,
 "games": 6,
 "last_wk": 13
 },
@@ -4444,7 +4507,7 @@
 {
 "pid": "5177084.0",
 "name": "Kamario Taylor",
-"v": 0.1004,
+"v": 0.0979,
 "plays": 204,
 "passes": 175,
 "games": 6,
@@ -4453,16 +4516,16 @@
 {
 "pid": "5294646.0",
 "name": "Parker Puckett",
-"v": -0.1013,
-"plays": 193,
-"passes": 161,
+"v": -0.1022,
+"plays": 192,
+"passes": 160,
 "games": 8,
 "last_wk": 13
 },
 {
 "pid": "5081405.0",
 "name": "AJ Swann",
-"v": -0.0437,
+"v": -0.0436,
 "plays": 73,
 "passes": 70,
 "games": 3,
@@ -4471,9 +4534,9 @@
 {
 "pid": "4907671.0",
 "name": "Anthony Evans III",
-"v": -0.0617,
+"v": -0.0623,
 "plays": 8,
-"passes": 3,
+"passes": 2,
 "games": 5,
 "last_wk": 13
 },
@@ -4512,38 +4575,38 @@
 {
 "pid": "5150297.0",
 "name": "Cale Hellums",
-"v": 0.0844,
-"plays": 334,
-"passes": 112,
-"games": 11,
-"last_wk": 13
-},
-{
-"pid": "5150316.0",
-"name": "Samari Howard",
-"v": 0.0271,
-"plays": 53,
-"passes": 1,
-"games": 11,
-"last_wk": 13
+"v": 0.0897,
+"plays": 351,
+"passes": 116,
+"games": 12,
+"last_wk": 15
 },
 {
 "pid": "5293684.0",
 "name": "Bryson Luter",
-"v": 0.0042,
-"plays": 39,
-"passes": 6,
-"games": 8,
-"last_wk": 13
+"v": 0.0468,
+"plays": 60,
+"passes": 8,
+"games": 9,
+"last_wk": 15
+},
+{
+"pid": "5150316.0",
+"name": "Samari Howard",
+"v": 0.0198,
+"plays": 55,
+"passes": 1,
+"games": 12,
+"last_wk": 15
 },
 {
 "pid": "5082118.0",
 "name": "Zach Mundell",
-"v": 0.0649,
-"plays": 28,
+"v": 0.0675,
+"plays": 29,
 "passes": 3,
-"games": 10,
-"last_wk": 13
+"games": 11,
+"last_wk": 15
 },
 {
 "pid": "5219408.0",
@@ -4562,7 +4625,7 @@
 {
 "pid": "4795295.0",
 "name": "Katin Houser",
-"v": 0.0864,
+"v": 0.0858,
 "plays": 378,
 "passes": 339,
 "games": 10,
@@ -4571,7 +4634,7 @@
 {
 "pid": "5198286.0",
 "name": "Michael Clayton II",
-"v": -0.0365,
+"v": -0.0366,
 "plays": 32,
 "passes": 28,
 "games": 2,
@@ -4580,7 +4643,7 @@
 {
 "pid": "5196352.0",
 "name": "Carson Boyd",
-"v": -0.0535,
+"v": -0.0536,
 "plays": 29,
 "passes": 16,
 "games": 5,
@@ -4589,7 +4652,7 @@
 {
 "pid": "5369892.0",
 "name": "Dane Eisenmenger",
-"v": -0.0176,
+"v": -0.0178,
 "plays": 15,
 "passes": 14,
 "games": 1,
@@ -4603,7 +4666,7 @@
 {
 "pid": "5095216.0",
 "name": "Kai Colon",
-"v": -0.065,
+"v": -0.0651,
 "plays": 70,
 "passes": 59,
 "games": 2,
@@ -4640,7 +4703,7 @@
 {
 "pid": "5306440.0",
 "name": "Evan Medders",
-"v": 0.1501,
+"v": 0.1503,
 "plays": 180,
 "passes": 53,
 "games": 10,
@@ -4649,7 +4712,7 @@
 {
 "pid": "5238868.0",
 "name": "Liam Szarka",
-"v": 0.0086,
+"v": 0.0072,
 "plays": 124,
 "passes": 40,
 "games": 4,
@@ -4658,7 +4721,7 @@
 {
 "pid": "5223112.0",
 "name": "Kemper Hodges",
-"v": 0.0377,
+"v": 0.0375,
 "plays": 122,
 "passes": 4,
 "games": 10,
@@ -4667,7 +4730,7 @@
 {
 "pid": "5295010.0",
 "name": "Gage LaDue",
-"v": -0.0314,
+"v": -0.0313,
 "plays": 78,
 "passes": 1,
 "games": 11,
@@ -4676,7 +4739,7 @@
 {
 "pid": "5449066.0",
 "name": "Howard Fisher IV",
-"v": -0.0356,
+"v": -0.0355,
 "plays": 32,
 "passes": 15,
 "games": 6,
@@ -4717,7 +4780,7 @@
 {
 "pid": "5198324.0",
 "name": "Cibastian Broughton",
-"v": -0.06,
+"v": -0.0599,
 "plays": 237,
 "passes": 172,
 "games": 7,
@@ -4726,7 +4789,7 @@
 {
 "pid": "5146903.0",
 "name": "Brayden Roggow",
-"v": -0.0674,
+"v": -0.0679,
 "plays": 225,
 "passes": 204,
 "games": 9,
@@ -4735,7 +4798,7 @@
 {
 "pid": "5084582.0",
 "name": "Jordan Gant",
-"v": 0.0116,
+"v": 0.0114,
 "plays": 193,
 "passes": 1,
 "games": 12,
@@ -4767,7 +4830,7 @@
 {
 "pid": "4887151.0",
 "name": "Andrew Body",
-"v": -0.0658,
+"v": -0.066,
 "plays": 38,
 "passes": 27,
 "games": 1,
@@ -4776,7 +4839,7 @@
 {
 "pid": "5441396.0",
 "name": "Aaron Frye",
-"v": -0.0526,
+"v": -0.0527,
 "plays": 4,
 "passes": 1,
 "games": 1,
@@ -4813,16 +4876,16 @@
 {
 "pid": "4870999.0",
 "name": "Malachi Singleton",
-"v": -0.022,
-"plays": 434,
-"passes": 375,
+"v": -0.0209,
+"plays": 433,
+"passes": 374,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5146664.0",
 "name": "Henry Hasselbeck",
-"v": -0.0166,
+"v": -0.0171,
 "plays": 99,
 "passes": 35,
 "games": 12,
@@ -4854,9 +4917,9 @@
 {
 "pid": "5303364.0",
 "name": "Garrison Davis",
-"v": -0.0805,
-"plays": 16,
-"passes": 15,
+"v": -0.0634,
+"plays": 15,
+"passes": 14,
 "games": 1,
 "last_wk": 1
 },
@@ -4886,7 +4949,7 @@
 {
 "pid": "5123665.0",
 "name": "Trey Owens",
-"v": -0.009,
+"v": -0.0094,
 "plays": 434,
 "passes": 361,
 "games": 12,
@@ -4909,11 +4972,20 @@
 {
 "pid": "4870889.0",
 "name": "Chris Parson",
-"v": -0.0294,
-"plays": 85,
-"passes": 63,
-"games": 2,
-"last_wk": 13
+"v": 0.0408,
+"plays": 167,
+"passes": 123,
+"games": 4,
+"last_wk": 15
+},
+{
+"pid": "5162646.0",
+"name": "Marvin Sims",
+"v": -0.0435,
+"plays": 1,
+"passes": 1,
+"games": 1,
+"last_wk": 15
 }
 ]
 },
@@ -4923,9 +4995,9 @@
 {
 "pid": "5075392.0",
 "name": "Keldric Luster",
-"v": -0.0384,
-"plays": 451,
-"passes": 353,
+"v": -0.0488,
+"plays": 448,
+"passes": 350,
 "games": 11,
 "last_wk": 13
 },
@@ -4941,7 +5013,7 @@
 {
 "pid": "5222761.0",
 "name": "Jamarion McDougle",
-"v": -0.0615,
+"v": -0.0616,
 "plays": 4,
 "passes": 1,
 "games": 4,
@@ -4987,7 +5059,7 @@
 {
 "pid": "5402059.0",
 "name": "Emmett Dowling",
-"v": -0.078,
+"v": -0.0781,
 "plays": 23,
 "passes": 21,
 "games": 1,
@@ -5010,25 +5082,25 @@
 {
 "pid": "5222591.0",
 "name": "Jason Wright",
-"v": -0.0234,
-"plays": 354,
-"passes": 291,
-"games": 11,
-"last_wk": 13
+"v": -0.0302,
+"plays": 392,
+"passes": 322,
+"games": 12,
+"last_wk": 14
 },
 {
 "pid": "5151369.0",
 "name": "Messiah Burch",
-"v": 0.004,
-"plays": 247,
+"v": -0.0036,
+"plays": 258,
 "passes": 2,
-"games": 12,
-"last_wk": 13
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5328086.0",
 "name": "Elijah Holmes",
-"v": -0.0497,
+"v": -0.0499,
 "plays": 71,
 "passes": 64,
 "games": 2,
@@ -5042,7 +5114,7 @@
 {
 "pid": "5154962.0",
 "name": "Kamden Sixkiller",
-"v": -0.0711,
+"v": -0.0713,
 "plays": 32,
 "passes": 32,
 "games": 1,
@@ -5065,7 +5137,7 @@
 {
 "pid": "5416075.0",
 "name": "Donovyn Omolo",
-"v": -0.0746,
+"v": -0.0749,
 "plays": 38,
 "passes": 33,
 "games": 1,
@@ -5079,7 +5151,7 @@
 {
 "pid": "4711410.0",
 "name": "Brett Griffis",
-"v": -0.0598,
+"v": -0.0599,
 "plays": 23,
 "passes": 18,
 "games": 1,
@@ -5088,7 +5160,7 @@
 {
 "pid": "5105336.0",
 "name": "Conner Kenyon",
-"v": -0.045,
+"v": -0.0451,
 "plays": 16,
 "passes": 16,
 "games": 1,
@@ -5102,7 +5174,7 @@
 {
 "pid": "4911929.0",
 "name": "Alonza Barnett III",
-"v": -0.0406,
+"v": -0.0411,
 "plays": 232,
 "passes": 188,
 "games": 7,
@@ -5111,7 +5183,7 @@
 {
 "pid": "5085337.0",
 "name": "Keyone Jenkins",
-"v": 0.0234,
+"v": 0.0219,
 "plays": 227,
 "passes": 189,
 "games": 9,
@@ -5129,7 +5201,7 @@
 {
 "pid": "5154248.0",
 "name": "Kaleb Annett",
-"v": -0.0577,
+"v": -0.0578,
 "plays": 5,
 "passes": 3,
 "games": 2,
@@ -5143,16 +5215,16 @@
 {
 "pid": "5084769.0",
 "name": "Angel Flores",
-"v": -0.0903,
-"plays": 223,
-"passes": 104,
+"v": -0.1002,
+"plays": 222,
+"passes": 103,
 "games": 7,
 "last_wk": 7
 },
 {
 "pid": "5149056.0",
 "name": "Jadyn Glasser",
-"v": -0.0285,
+"v": -0.0277,
 "plays": 203,
 "passes": 162,
 "games": 11,
@@ -5161,7 +5233,7 @@
 {
 "pid": "5295480.0",
 "name": "Marcus Beamon",
-"v": -0.0652,
+"v": -0.0653,
 "plays": 17,
 "passes": 16,
 "games": 4,
@@ -5184,7 +5256,7 @@
 {
 "pid": "5224320.0",
 "name": "Jared Echols",
-"v": -0.0779,
+"v": -0.0756,
 "plays": 27,
 "passes": 22,
 "games": 2,
@@ -5208,15 +5280,15 @@
 "pid": "4685345.0",
 "name": "JC French IV",
 "v": 0.0427,
-"plays": 452,
-"passes": 332,
+"plays": 451,
+"passes": 330,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5089327.0",
 "name": "Samaj Jones",
-"v": -0.0101,
+"v": -0.0102,
 "plays": 14,
 "passes": 4,
 "games": 4,
@@ -5225,7 +5297,7 @@
 {
 "pid": "5084404.0",
 "name": "Liam O'Brien",
-"v": -0.068,
+"v": -0.0681,
 "plays": 11,
 "passes": 7,
 "games": 2,
@@ -5248,7 +5320,7 @@
 {
 "pid": "5089309.0",
 "name": "Jake Stearney",
-"v": -0.0673,
+"v": -0.0676,
 "plays": 37,
 "passes": 32,
 "games": 1,
@@ -5262,7 +5334,7 @@
 {
 "pid": "5154881.0",
 "name": "Bryce Schondelmyer",
-"v": -0.0934,
+"v": -0.0936,
 "plays": 29,
 "passes": 28,
 "games": 1,
@@ -5271,7 +5343,7 @@
 {
 "pid": "5156755.0",
 "name": "Gavin Lochow",
-"v": -0.0421,
+"v": -0.0422,
 "plays": 5,
 "passes": 2,
 "games": 1,
@@ -5285,7 +5357,7 @@
 {
 "pid": "5150645.0",
 "name": "Ui Ale",
-"v": 0.0599,
+"v": 0.0598,
 "plays": 26,
 "passes": 23,
 "games": 1,
@@ -5317,7 +5389,7 @@
 {
 "pid": "4695784.0",
 "name": "Carson Camp",
-"v": -0.0998,
+"v": -0.0999,
 "plays": 43,
 "passes": 38,
 "games": 2,
@@ -5340,7 +5412,7 @@
 {
 "pid": "5164309.0",
 "name": "Mason Mims",
-"v": 0.0119,
+"v": 0.0116,
 "plays": 35,
 "passes": 35,
 "games": 1,
@@ -5391,7 +5463,7 @@
 {
 "pid": "4690158.0",
 "name": "Noah Kim",
-"v": -0.0613,
+"v": -0.0616,
 "plays": 316,
 "passes": 293,
 "games": 8,
@@ -5400,7 +5472,7 @@
 {
 "pid": "5094040.0",
 "name": "Brogan McCaughey",
-"v": -0.1105,
+"v": -0.1101,
 "plays": 126,
 "passes": 112,
 "games": 5,
@@ -5409,7 +5481,7 @@
 {
 "pid": "5144207.0",
 "name": "Jace Stuckey",
-"v": -0.0903,
+"v": -0.0899,
 "plays": 35,
 "passes": 25,
 "games": 4,
@@ -5437,16 +5509,16 @@
 {
 "pid": "4869991.0",
 "name": "Caden Veltkamp",
-"v": 0.1197,
-"plays": 531,
-"passes": 483,
+"v": 0.1239,
+"plays": 529,
+"passes": 481,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5219898.0",
 "name": "Drew Devillier",
-"v": -0.0243,
+"v": -0.0244,
 "plays": 22,
 "passes": 19,
 "games": 5,
@@ -5464,7 +5536,7 @@
 {
 "pid": "4914830.0",
 "name": "Easton Messer",
-"v": -0.0415,
+"v": -0.0416,
 "plays": 7,
 "passes": 3,
 "games": 4,
@@ -5473,7 +5545,7 @@
 {
 "pid": "5302741.0",
 "name": "Jeremiah Daoud",
-"v": -0.0557,
+"v": -0.0558,
 "plays": 5,
 "passes": 4,
 "games": 1,
@@ -5487,16 +5559,16 @@
 {
 "pid": "4870883.0",
 "name": "JJ Kohl",
-"v": -0.0001,
-"plays": 454,
-"passes": 409,
+"v": -0.0011,
+"plays": 451,
+"passes": 407,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5153845.0",
 "name": "Zach Marker",
-"v": -0.046,
+"v": -0.0462,
 "plays": 20,
 "passes": 15,
 "games": 4,
@@ -5537,7 +5609,7 @@
 {
 "pid": "4812381.0",
 "name": "Gunnar Smith",
-"v": -0.09,
+"v": -0.0902,
 "plays": 58,
 "passes": 49,
 "games": 2,
@@ -5560,7 +5632,7 @@
 {
 "pid": "4869817.0",
 "name": "Cole Pennington",
-"v": -0.0169,
+"v": -0.0172,
 "plays": 80,
 "passes": 76,
 "games": 2,
@@ -5574,16 +5646,16 @@
 {
 "pid": "5083490.0",
 "name": "Ayden Pereira",
-"v": -0.0208,
-"plays": 251,
-"passes": 194,
+"v": -0.0209,
+"plays": 250,
+"passes": 193,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5193926.0",
 "name": "Cameran Brown",
-"v": 0.1254,
+"v": 0.125,
 "plays": 209,
 "passes": 172,
 "games": 8,
@@ -5679,7 +5751,7 @@
 {
 "pid": "4833241.0",
 "name": "Gage Roy",
-"v": 0.0213,
+"v": 0.0209,
 "plays": 63,
 "passes": 60,
 "games": 2,
@@ -5688,7 +5760,7 @@
 {
 "pid": "5227699.0",
 "name": "Beckham Pellant",
-"v": -0.1227,
+"v": -0.1228,
 "plays": 13,
 "passes": 12,
 "games": 2,
@@ -5720,7 +5792,7 @@
 {
 "pid": "5089314.0",
 "name": "Hank Brown",
-"v": 0.0648,
+"v": 0.0638,
 "plays": 322,
 "passes": 275,
 "games": 11,
@@ -5729,7 +5801,7 @@
 {
 "pid": "5121030.0",
 "name": "Jeremy Hecklinski",
-"v": -0.0582,
+"v": -0.0584,
 "plays": 67,
 "passes": 66,
 "games": 5,
@@ -5752,7 +5824,7 @@
 {
 "pid": "5079604.0",
 "name": "Isaiah Marshall",
-"v": 0.0421,
+"v": 0.0404,
 "plays": 449,
 "passes": 311,
 "games": 11,
@@ -5761,16 +5833,16 @@
 {
 "pid": "5151060.0",
 "name": "Cole Ballard",
-"v": 0.0328,
-"plays": 59,
-"passes": 45,
+"v": 0.0312,
+"plays": 58,
+"passes": 44,
 "games": 5,
 "last_wk": 12
 },
 {
 "pid": "4986096.0",
 "name": "Chase Jenkins",
-"v": -0.0293,
+"v": -0.0294,
 "plays": 9,
 "passes": 3,
 "games": 3,
@@ -5793,7 +5865,7 @@
 {
 "pid": "4870857.0",
 "name": "Avery Johnson",
-"v": 0.0619,
+"v": 0.061,
 "plays": 238,
 "passes": 191,
 "games": 6,
@@ -5811,7 +5883,7 @@
 {
 "pid": "5124584.0",
 "name": "Blake Barnett",
-"v": -0.062,
+"v": -0.0622,
 "plays": 99,
 "passes": 69,
 "games": 4,
@@ -5820,7 +5892,7 @@
 {
 "pid": "5164321.0",
 "name": "Dillon Duff",
-"v": 0.0014,
+"v": 0.0012,
 "plays": 92,
 "passes": 76,
 "games": 4,
@@ -5829,7 +5901,7 @@
 {
 "pid": "4736246.0",
 "name": "Jacob Knuth",
-"v": -0.0466,
+"v": -0.0467,
 "plays": 54,
 "passes": 45,
 "games": 2,
@@ -5843,7 +5915,7 @@
 {
 "pid": "5119841.0",
 "name": "Dru DeShields",
-"v": -0.0856,
+"v": -0.0847,
 "plays": 399,
 "passes": 329,
 "games": 11,
@@ -5852,7 +5924,7 @@
 {
 "pid": "5388310.0",
 "name": "Ethan Thanthanavong",
-"v": -0.1264,
+"v": -0.1265,
 "plays": 38,
 "passes": 32,
 "games": 3,
@@ -5861,7 +5933,7 @@
 {
 "pid": "5222633.0",
 "name": "Nolan Good",
-"v": -0.0927,
+"v": -0.0923,
 "plays": 36,
 "passes": 22,
 "games": 6,
@@ -5902,11 +5974,11 @@
 {
 "pid": "5154911.0",
 "name": "Aiden McCown",
-"v": -0.0701,
-"plays": 31,
-"passes": 28,
-"games": 1,
-"last_wk": 1
+"v": 0.0363,
+"plays": 80,
+"passes": 65,
+"games": 2,
+"last_wk": 14
 },
 {
 "pid": "5301719.0",
@@ -5925,11 +5997,11 @@
 {
 "pid": "5402237.0",
 "name": "Patrick Coan",
-"v": -0.0528,
-"plays": 24,
-"passes": 19,
-"games": 1,
-"last_wk": 13
+"v": -0.0238,
+"plays": 58,
+"passes": 46,
+"games": 2,
+"last_wk": 14
 }
 ]
 },
@@ -5939,25 +6011,25 @@
 {
 "pid": "5138131.0",
 "name": "Deshawn Purdie",
-"v": 0.1202,
-"plays": 320,
-"passes": 261,
-"games": 12,
-"last_wk": 13
+"v": 0.1011,
+"plays": 346,
+"passes": 280,
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5079364.0",
 "name": "Kam Davis",
-"v": 0.0958,
-"plays": 145,
+"v": 0.1126,
+"plays": 159,
 "passes": 1,
-"games": 12,
-"last_wk": 13
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "4602923.0",
 "name": "Jaylen Henderson",
-"v": -0.026,
+"v": -0.0261,
 "plays": 31,
 "passes": 18,
 "games": 7,
@@ -5966,11 +6038,11 @@
 {
 "pid": "4832918.0",
 "name": "Ethan Vasko",
-"v": -0.0231,
-"plays": 28,
+"v": -0.0204,
+"plays": 29,
 "passes": 7,
-"games": 10,
-"last_wk": 13
+"games": 11,
+"last_wk": 14
 },
 {
 "pid": "5295943.0",
@@ -5989,7 +6061,7 @@
 {
 "pid": "4837195.0",
 "name": "Luca Stanzani",
-"v": -0.0344,
+"v": -0.0343,
 "plays": 95,
 "passes": 67,
 "games": 3,
@@ -6021,61 +6093,61 @@
 {
 "pid": "5150998.0",
 "name": "Blake Baker",
-"v": 0.0758,
-"plays": 311,
-"passes": 253,
-"games": 11,
-"last_wk": 13
+"v": 0.0572,
+"plays": 353,
+"passes": 287,
+"games": 12,
+"last_wk": 14
 },
 {
 "pid": "5296376.0",
 "name": "Trey Kukuk",
-"v": 0.0246,
-"plays": 188,
-"passes": 118,
-"games": 11,
-"last_wk": 13
+"v": 0.0237,
+"plays": 195,
+"passes": 121,
+"games": 12,
+"last_wk": 14
 },
 {
 "pid": "5296374.0",
 "name": "Andrew Burnette",
-"v": -0.0577,
-"plays": 107,
+"v": 0.0076,
+"plays": 111,
 "passes": 1,
-"games": 12,
-"last_wk": 13
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5296386.0",
 "name": "Dylone Brooks",
-"v": -0.0502,
-"plays": 34,
+"v": -0.0491,
+"plays": 37,
 "passes": 1,
-"games": 7,
-"last_wk": 13
+"games": 8,
+"last_wk": 14
 },
 {
 "pid": "4919037.0",
 "name": "Sergio Snider",
-"v": -0.0609,
-"plays": 33,
+"v": -0.058,
+"plays": 34,
 "passes": 1,
-"games": 11,
-"last_wk": 13
+"games": 12,
+"last_wk": 14
 },
 {
 "pid": "5224217.0",
 "name": "Marcus Calwise Jr.",
-"v": 0.0033,
-"plays": 9,
-"passes": 3,
-"games": 6,
-"last_wk": 13
+"v": 0.001,
+"plays": 10,
+"passes": 4,
+"games": 7,
+"last_wk": 14
 },
 {
 "pid": "5184630.0",
 "name": "Jackson Bradley",
-"v": -0.0925,
+"v": -0.0924,
 "plays": 8,
 "passes": 4,
 "games": 2,
@@ -6107,7 +6179,7 @@
 {
 "pid": "4915622.0",
 "name": "Jake Strong",
-"v": -0.077,
+"v": -0.0776,
 "plays": 14,
 "passes": 12,
 "games": 1,
@@ -6116,7 +6188,7 @@
 {
 "pid": "5275329.0",
 "name": "Brady Barrier",
-"v": -0.0261,
+"v": -0.0264,
 "plays": 10,
 "passes": 8,
 "games": 1,
@@ -6130,20 +6202,29 @@
 {
 "pid": "5193282.0",
 "name": "JP Pickles",
-"v": -0.0438,
-"plays": 22,
-"passes": 13,
-"games": 1,
-"last_wk": 3
+"v": 0.0358,
+"plays": 76,
+"passes": 51,
+"games": 3,
+"last_wk": 15
 },
 {
 "pid": "5152839.0",
 "name": "Jaylen King",
-"v": -0.0616,
-"plays": 8,
-"passes": 4,
+"v": -0.0594,
+"plays": 28,
+"passes": 23,
+"games": 3,
+"last_wk": 15
+},
+{
+"pid": "5234394.0",
+"name": "Adrian Parker",
+"v": -0.053,
+"plays": 3,
+"passes": 1,
 "games": 1,
-"last_wk": 3
+"last_wk": 15
 }
 ]
 },
@@ -6153,7 +6234,7 @@
 {
 "pid": "5227557.0",
 "name": "Alex Gevaudan",
-"v": 0.0,
+"v": -0.0,
 "plays": 68,
 "passes": 66,
 "games": 2,
@@ -6162,7 +6243,7 @@
 {
 "pid": "5186736.0",
 "name": "Anthony Wolter",
-"v": -0.0893,
+"v": -0.0895,
 "plays": 25,
 "passes": 24,
 "games": 2,
@@ -6194,16 +6275,16 @@
 {
 "pid": "5121169.0",
 "name": "Darian Mensah",
-"v": 0.2936,
-"plays": 447,
-"passes": 406,
-"games": 12,
-"last_wk": 13
+"v": 0.2987,
+"plays": 486,
+"passes": 439,
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5141605.0",
 "name": "Luke Nickel",
-"v": -0.0543,
+"v": -0.0545,
 "plays": 21,
 "passes": 20,
 "games": 3,
@@ -6212,7 +6293,7 @@
 {
 "pid": "5161816.0",
 "name": "Dereon Coleman",
-"v": -0.0633,
+"v": -0.0634,
 "plays": 8,
 "passes": 4,
 "games": 1,
@@ -6226,7 +6307,7 @@
 {
 "pid": "5194626.0",
 "name": "Roman Gagliano",
-"v": 0.0165,
+"v": 0.0185,
 "plays": 463,
 "passes": 399,
 "games": 12,
@@ -6272,7 +6353,7 @@
 {
 "pid": "5226663.0",
 "name": "Frankie Weaver",
-"v": -0.0161,
+"v": -0.0165,
 "plays": 96,
 "passes": 95,
 "games": 2,
@@ -6281,7 +6362,7 @@
 {
 "pid": "5300971.0",
 "name": "Kenny Smith Jr.",
-"v": -0.0299,
+"v": -0.03,
 "plays": 36,
 "passes": 1,
 "games": 2,
@@ -6336,20 +6417,20 @@
 {
 "pid": "5220473.0",
 "name": "Jackson Gutierrez",
-"v": 0.1311,
-"plays": 378,
-"passes": 116,
-"games": 11,
-"last_wk": 13
+"v": 0.1319,
+"plays": 424,
+"passes": 137,
+"games": 12,
+"last_wk": 15
 },
 {
 "pid": "5158343.0",
 "name": "Braxton Woodson",
-"v": 0.0152,
-"plays": 75,
+"v": 0.0138,
+"plays": 76,
 "passes": 25,
-"games": 7,
-"last_wk": 10
+"games": 8,
+"last_wk": 15
 }
 ]
 },
@@ -6382,16 +6463,16 @@
 {
 "pid": "4801306.0",
 "name": "Conner Harrell",
-"v": -0.0319,
-"plays": 278,
-"passes": 237,
+"v": -0.032,
+"plays": 277,
+"passes": 236,
 "games": 9,
 "last_wk": 13
 },
 {
 "pid": "5089540.0",
 "name": "Cole Gonzales",
-"v": -0.1222,
+"v": -0.1226,
 "plays": 140,
 "passes": 128,
 "games": 5,
@@ -6414,7 +6495,7 @@
 {
 "pid": "5122054.0",
 "name": "Aidan Armenta",
-"v": -0.0099,
+"v": 0.0117,
 "plays": 271,
 "passes": 227,
 "games": 10,
@@ -6423,7 +6504,7 @@
 {
 "pid": "5207934.0",
 "name": "Austin Carlisle",
-"v": -0.0522,
+"v": -0.0511,
 "plays": 243,
 "passes": 143,
 "games": 10,
@@ -6446,17 +6527,17 @@
 {
 "pid": "4870607.0",
 "name": "Jackson Arnold",
-"v": 0.0907,
+"v": 0.0973,
 "plays": 483,
-"passes": 331,
+"passes": 332,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "4685495.0",
 "name": "Alex Orji",
-"v": -0.0737,
-"plays": 28,
+"v": -0.074,
+"plays": 27,
 "passes": 12,
 "games": 8,
 "last_wk": 12
@@ -6478,7 +6559,7 @@
 {
 "pid": "4819250.0",
 "name": "AJ Bianco",
-"v": -0.0519,
+"v": -0.0521,
 "plays": 224,
 "passes": 169,
 "games": 9,
@@ -6496,7 +6577,7 @@
 {
 "pid": "5205097.0",
 "name": "Carter Jones",
-"v": -0.1124,
+"v": -0.1071,
 "plays": 118,
 "passes": 96,
 "games": 4,
@@ -6505,7 +6586,7 @@
 {
 "pid": "5077500.0",
 "name": "Luke Duncan",
-"v": -0.1192,
+"v": -0.1195,
 "plays": 62,
 "passes": 57,
 "games": 5,
@@ -6537,7 +6618,7 @@
 {
 "pid": "5164893.0",
 "name": "Ean Rodrigue",
-"v": -0.1349,
+"v": -0.135,
 "plays": 48,
 "passes": 42,
 "games": 2,
@@ -6592,11 +6673,11 @@
 {
 "pid": "5087156.0",
 "name": "Nathan Hayes",
-"v": 0.0529,
-"plays": 331,
-"passes": 283,
-"games": 11,
-"last_wk": 12
+"v": 0.0547,
+"plays": 382,
+"passes": 322,
+"games": 12,
+"last_wk": 14
 },
 {
 "pid": "5297927.0",
@@ -6624,7 +6705,7 @@
 {
 "pid": "5150426.0",
 "name": "Deljay Bailey",
-"v": -0.0997,
+"v": -0.0999,
 "plays": 71,
 "passes": 50,
 "games": 2,
@@ -6633,7 +6714,7 @@
 {
 "pid": "5439441.0",
 "name": "Da'Jean Golmond",
-"v": -0.0426,
+"v": -0.0427,
 "plays": 9,
 "passes": 6,
 "games": 1,
@@ -6642,7 +6723,7 @@
 {
 "pid": "5439443.0",
 "name": "Ty Jackson",
-"v": -0.0586,
+"v": -0.0587,
 "plays": 5,
 "passes": 3,
 "games": 1,
@@ -6679,7 +6760,7 @@
 {
 "pid": "5219929.0",
 "name": "Kenny Lueth",
-"v": -0.029,
+"v": -0.0292,
 "plays": 30,
 "passes": 24,
 "games": 1,
@@ -6702,7 +6783,7 @@
 {
 "pid": "4881032.0",
 "name": "Taron Dickens",
-"v": 0.0328,
+"v": 0.0325,
 "plays": 471,
 "passes": 408,
 "games": 12,
@@ -6720,7 +6801,7 @@
 {
 "pid": "4884086.0",
 "name": "Jalen Macon",
-"v": -0.0929,
+"v": -0.093,
 "plays": 24,
 "passes": 15,
 "games": 3,
@@ -6761,7 +6842,7 @@
 {
 "pid": "4826635.0",
 "name": "Jaxon Dailey",
-"v": -0.047,
+"v": -0.0472,
 "plays": 33,
 "passes": 30,
 "games": 1,
@@ -6784,11 +6865,11 @@
 {
 "pid": "5225414.0",
 "name": "Ty Pennington",
-"v": -0.0052,
-"plays": 61,
-"passes": 53,
-"games": 2,
-"last_wk": 13
+"v": 0.0091,
+"plays": 104,
+"passes": 85,
+"games": 3,
+"last_wk": 14
 },
 {
 "pid": "5405896.0",
@@ -6798,6 +6879,15 @@
 "passes": 6,
 "games": 2,
 "last_wk": 13
+},
+{
+"pid": "5300700.0",
+"name": "Joey Stout",
+"v": -0.0319,
+"plays": 3,
+"passes": 1,
+"games": 2,
+"last_wk": 14
 }
 ]
 },
@@ -6830,17 +6920,17 @@
 {
 "pid": "5079572.0",
 "name": "Dylan Raiola",
-"v": 0.057,
-"plays": 304,
-"passes": 288,
+"v": 0.0565,
+"plays": 303,
+"passes": 287,
 "games": 10,
 "last_wk": 13
 },
 {
 "pid": "4870921.0",
 "name": "Dante Moore",
-"v": 0.0519,
-"plays": 111,
+"v": 0.0522,
+"plays": 110,
 "passes": 106,
 "games": 4,
 "last_wk": 4
@@ -6848,7 +6938,7 @@
 {
 "pid": "5158446.0",
 "name": "Brock Thomas",
-"v": -0.112,
+"v": -0.1121,
 "plays": 47,
 "passes": 42,
 "games": 3,
@@ -6864,15 +6954,6 @@
 "last_wk": 3
 },
 {
-"pid": "4685565.0",
-"name": "Evan Stewart",
-"v": -0.0591,
-"plays": 2,
-"passes": 1,
-"games": 1,
-"last_wk": 1
-},
-{
 "pid": "4922988.0",
 "name": "Jamari Johnson",
 "v": -0.0592,
@@ -6880,6 +6961,15 @@
 "passes": 1,
 "games": 2,
 "last_wk": 13
+},
+{
+"pid": "4685565.0",
+"name": "Evan Stewart",
+"v": -0.0591,
+"plays": 2,
+"passes": 1,
+"games": 1,
+"last_wk": 1
 },
 {
 "pid": "4871005.0",
@@ -6912,20 +7002,20 @@
 {
 "pid": "4801301.0",
 "name": "Tevin Carter",
-"v": -0.0595,
-"plays": 32,
-"passes": 28,
-"games": 1,
-"last_wk": 2
+"v": 0.0158,
+"plays": 68,
+"passes": 56,
+"games": 2,
+"last_wk": 17
 },
 {
 "pid": "5425111.0",
 "name": "Kaeden Smith",
-"v": -0.0514,
-"plays": 8,
+"v": -0.0505,
+"plays": 9,
 "passes": 5,
-"games": 1,
-"last_wk": 2
+"games": 2,
+"last_wk": 17
 }
 ]
 },
@@ -6935,7 +7025,7 @@
 {
 "pid": "5104738.0",
 "name": "Ryan Browne",
-"v": 0.052,
+"v": 0.0513,
 "plays": 428,
 "passes": 382,
 "games": 12,
@@ -6944,7 +7034,7 @@
 {
 "pid": "5149006.0",
 "name": "Evans Chuba",
-"v": -0.0055,
+"v": -0.0056,
 "plays": 40,
 "passes": 32,
 "games": 6,
@@ -6958,7 +7048,7 @@
 {
 "pid": "4832789.0",
 "name": "Carson Haggard",
-"v": -0.0188,
+"v": -0.019,
 "plays": 66,
 "passes": 60,
 "games": 2,
@@ -6981,7 +7071,7 @@
 {
 "pid": "5225700.0",
 "name": "Poochie Snyder",
-"v": -0.0711,
+"v": -0.0712,
 "plays": 22,
 "passes": 15,
 "games": 1,
@@ -6990,7 +7080,7 @@
 {
 "pid": "5298400.0",
 "name": "Dameon Crosby",
-"v": -0.0062,
+"v": -0.0063,
 "plays": 8,
 "passes": 4,
 "games": 1,
@@ -7022,16 +7112,16 @@
 {
 "pid": "5148427.0",
 "name": "Landyn Locke",
-"v": -0.0886,
-"plays": 322,
-"passes": 295,
+"v": -0.0901,
+"plays": 321,
+"passes": 294,
 "games": 10,
 "last_wk": 12
 },
 {
 "pid": "5220425.0",
 "name": "DJ Bailey",
-"v": -0.08,
+"v": -0.0801,
 "plays": 71,
 "passes": 61,
 "games": 4,
@@ -7040,7 +7130,7 @@
 {
 "pid": "5384797.0",
 "name": "Brett Holloway",
-"v": -0.0784,
+"v": -0.0785,
 "plays": 47,
 "passes": 21,
 "games": 9,
@@ -7049,16 +7139,16 @@
 {
 "pid": "5212648.0",
 "name": "Mason Holtzclaw",
-"v": -0.0722,
-"plays": 41,
-"passes": 39,
+"v": -0.0731,
+"plays": 40,
+"passes": 38,
 "games": 2,
 "last_wk": 13
 },
 {
 "pid": "5384798.0",
 "name": "Shaan Patel",
-"v": -0.0921,
+"v": -0.092,
 "plays": 14,
 "passes": 14,
 "games": 1,
@@ -7072,7 +7162,7 @@
 {
 "pid": "5441449.0",
 "name": "Will Shields",
-"v": -0.0418,
+"v": -0.0417,
 "plays": 37,
 "passes": 35,
 "games": 1,
@@ -7081,7 +7171,7 @@
 {
 "pid": "4870864.0",
 "name": "Gabarri Johnson",
-"v": -0.0806,
+"v": -0.0803,
 "plays": 34,
 "passes": 31,
 "games": 1,
@@ -7113,7 +7203,7 @@
 {
 "pid": "4685440.0",
 "name": "Kyle Lowe",
-"v": 0.0143,
+"v": 0.0142,
 "plays": 46,
 "passes": 45,
 "games": 2,
@@ -7141,29 +7231,29 @@
 {
 "pid": "5084084.0",
 "name": "Kevin Jennings",
-"v": 0.1589,
-"plays": 483,
-"passes": 420,
+"v": 0.1574,
+"plays": 482,
+"passes": 419,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5141487.0",
 "name": "Ty Hawkins",
-"v": -0.0383,
+"v": -0.0385,
 "plays": 21,
 "passes": 15,
 "games": 3,
 "last_wk": 10
 },
 {
-"pid": "5381520.0",
-"name": "Wiley Olson",
-"v": -0.0661,
+"pid": "5084086.0",
+"name": "Charlie Fiser",
+"v": -0.0567,
 "plays": 1,
 "passes": 1,
 "games": 1,
-"last_wk": 12
+"last_wk": 2
 },
 {
 "pid": "5161878.0",
@@ -7175,13 +7265,27 @@
 "last_wk": 2
 },
 {
-"pid": "5084086.0",
-"name": "Charlie Fiser",
-"v": -0.0567,
+"pid": "5381520.0",
+"name": "Wiley Olson",
+"v": -0.0661,
 "plays": 1,
 "passes": 1,
 "games": 1,
-"last_wk": 2
+"last_wk": 12
+}
+]
+},
+"2569": {
+"name": "South Carolina State",
+"qbs": [
+{
+"pid": "5096134.0",
+"name": "Keely Watson",
+"v": -0.0799,
+"plays": 53,
+"passes": 48,
+"games": 1,
+"last_wk": 17
 }
 ]
 },
@@ -7191,11 +7295,20 @@
 {
 "pid": "5085784.0",
 "name": "Chase Mason",
-"v": -0.0398,
-"plays": 62,
-"passes": 50,
+"v": -0.0583,
+"plays": 117,
+"passes": 96,
+"games": 3,
+"last_wk": 15
+},
+{
+"pid": "5151506.0",
+"name": "Josh Holst",
+"v": -0.0419,
+"plays": 3,
+"passes": 2,
 "games": 1,
-"last_wk": 1
+"last_wk": 14
 }
 ]
 },
@@ -7205,7 +7318,7 @@
 {
 "pid": "4833635.0",
 "name": "Landry Lyddy",
-"v": -0.0688,
+"v": -0.0678,
 "plays": 239,
 "passes": 215,
 "games": 8,
@@ -7214,7 +7327,7 @@
 {
 "pid": "5079628.0",
 "name": "John White",
-"v": -0.0539,
+"v": -0.0551,
 "plays": 178,
 "passes": 158,
 "games": 5,
@@ -7223,7 +7336,7 @@
 {
 "pid": "4618083.0",
 "name": "Ethan Hampton",
-"v": -0.0881,
+"v": -0.0884,
 "plays": 82,
 "passes": 76,
 "games": 3,
@@ -7232,7 +7345,7 @@
 {
 "pid": "5394605.0",
 "name": "Dusty Zimmer",
-"v": -0.0025,
+"v": -0.0026,
 "plays": 2,
 "passes": 1,
 "games": 2,
@@ -7241,7 +7354,7 @@
 {
 "pid": "5394591.0",
 "name": "Eelijah Singleton",
-"v": -0.0624,
+"v": -0.0625,
 "plays": 2,
 "passes": 2,
 "games": 2,
@@ -7250,7 +7363,7 @@
 {
 "pid": "5218891.0",
 "name": "Mario Sanders",
-"v": -0.0085,
+"v": -0.0086,
 "plays": 2,
 "passes": 1,
 "games": 2,
@@ -7264,7 +7377,7 @@
 {
 "pid": "4875127.0",
 "name": "LaNorris Sellers",
-"v": 0.0974,
+"v": 0.0972,
 "plays": 454,
 "passes": 343,
 "games": 11,
@@ -7273,7 +7386,7 @@
 {
 "pid": "5164334.0",
 "name": "Cutter Woods",
-"v": -0.1047,
+"v": -0.1049,
 "plays": 67,
 "passes": 61,
 "games": 5,
@@ -7296,16 +7409,16 @@
 {
 "pid": "5442202.0",
 "name": "Christian Johnson",
-"v": -0.0946,
+"v": -0.0944,
 "plays": 14,
-"passes": 14,
+"passes": 13,
 "games": 1,
 "last_wk": 2
 },
 {
 "pid": "5308438.0",
 "name": "Ashton Strother",
-"v": -0.0684,
+"v": -0.0685,
 "plays": 5,
 "passes": 5,
 "games": 1,
@@ -7322,13 +7435,36 @@
 }
 ]
 },
+"2617": {
+"name": "Stephen F. Austin",
+"qbs": [
+{
+"pid": "5169036.0",
+"name": "Gavin Rutherford",
+"v": 0.071,
+"plays": 63,
+"passes": 57,
+"games": 2,
+"last_wk": 15
+},
+{
+"pid": "5303186.0",
+"name": "JT Kitna",
+"v": -0.0593,
+"plays": 10,
+"passes": 8,
+"games": 1,
+"last_wk": 14
+}
+]
+},
 "2619": {
 "name": "Stony Brook",
 "qbs": [
 {
 "pid": "5226896.0",
 "name": "Quinn Boyd",
-"v": -0.0911,
+"v": -0.0913,
 "plays": 43,
 "passes": 36,
 "games": 1,
@@ -7351,16 +7487,16 @@
 {
 "pid": "4685252.0",
 "name": "Henry Belin IV",
-"v": 0.0112,
-"plays": 314,
-"passes": 280,
+"v": 0.0126,
+"plays": 312,
+"passes": 278,
 "games": 11,
 "last_wk": 13
 },
 {
 "pid": "5083042.0",
 "name": "Skyler Locklear",
-"v": -0.0226,
+"v": -0.023,
 "plays": 141,
 "passes": 117,
 "games": 5,
@@ -7401,11 +7537,20 @@
 {
 "pid": "4899468.0",
 "name": "Kaden Anderson",
-"v": -0.0525,
-"plays": 30,
-"passes": 25,
+"v": -0.0306,
+"plays": 103,
+"passes": 94,
+"games": 3,
+"last_wk": 15
+},
+{
+"pid": "5163588.0",
+"name": "James Paige",
+"v": -0.0408,
+"plays": 11,
+"passes": 6,
 "games": 1,
-"last_wk": 1
+"last_wk": 14
 }
 ]
 },
@@ -7415,7 +7560,7 @@
 {
 "pid": "5083569.0",
 "name": "Jaden Craig",
-"v": -0.005,
+"v": -0.0057,
 "plays": 428,
 "passes": 371,
 "games": 10,
@@ -7424,7 +7569,7 @@
 {
 "pid": "5141643.0",
 "name": "Adam Schobel",
-"v": -0.0408,
+"v": -0.0404,
 "plays": 102,
 "passes": 73,
 "games": 5,
@@ -7447,7 +7592,7 @@
 {
 "pid": "5299226.0",
 "name": "Tate Surber",
-"v": -0.0013,
+"v": -0.0016,
 "plays": 65,
 "passes": 60,
 "games": 2,
@@ -7479,7 +7624,7 @@
 {
 "pid": "5141571.0",
 "name": "George MacIntyre",
-"v": -0.0879,
+"v": -0.0886,
 "plays": 210,
 "passes": 193,
 "games": 10,
@@ -7488,7 +7633,7 @@
 {
 "pid": "5158973.0",
 "name": "Faizon Brandon",
-"v": -0.0633,
+"v": -0.0636,
 "plays": 181,
 "passes": 125,
 "games": 9,
@@ -7497,7 +7642,7 @@
 {
 "pid": "5132629.0",
 "name": "Braylon Staley",
-"v": -0.0384,
+"v": -0.0385,
 "plays": 3,
 "passes": 1,
 "games": 3,
@@ -7552,16 +7697,16 @@
 {
 "pid": "5027925.0",
 "name": "Jax Leatherwood",
-"v": 0.0189,
-"plays": 84,
-"passes": 82,
-"games": 2,
-"last_wk": 13
+"v": 0.0604,
+"plays": 128,
+"passes": 121,
+"games": 3,
+"last_wk": 14
 },
 {
 "pid": "5164721.0",
 "name": "Zolten Osborne",
-"v": -0.072,
+"v": -0.0721,
 "plays": 10,
 "passes": 8,
 "games": 1,
@@ -7584,25 +7729,25 @@
 {
 "pid": "4775136.0",
 "name": "Owen McCown",
-"v": 0.0059,
-"plays": 422,
-"passes": 372,
-"games": 12,
-"last_wk": 13
+"v": -0.0177,
+"plays": 467,
+"passes": 408,
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "4918111.0",
 "name": "A'Marion Peterson",
-"v": 0.1419,
-"plays": 84,
-"passes": 1,
-"games": 11,
-"last_wk": 12
+"v": 0.1598,
+"plays": 94,
+"passes": 2,
+"games": 12,
+"last_wk": 14
 },
 {
 "pid": "5151316.0",
 "name": "Brandon Tennison",
-"v": -0.0738,
+"v": -0.074,
 "plays": 8,
 "passes": 5,
 "games": 2,
@@ -7627,6 +7772,15 @@
 "last_wk": 12
 },
 {
+"pid": "5084802.0",
+"name": "AJ Wilson",
+"v": -0.0529,
+"plays": 2,
+"passes": 1,
+"games": 2,
+"last_wk": 14
+},
+{
 "pid": "5124002.0",
 "name": "Joel Rogers",
 "v": -0.0342,
@@ -7643,7 +7797,7 @@
 {
 "pid": "5232049.0",
 "name": "Raymond Moore III",
-"v": -0.0875,
+"v": -0.0876,
 "plays": 289,
 "passes": 190,
 "games": 12,
@@ -7652,7 +7806,7 @@
 {
 "pid": "5141395.0",
 "name": "EJ Colson Jr.",
-"v": -0.1506,
+"v": -0.1512,
 "plays": 183,
 "passes": 121,
 "games": 7,
@@ -7668,15 +7822,6 @@
 "last_wk": 11
 },
 {
-"pid": "5390014.0",
-"name": "Braesen Leon",
-"v": -0.0556,
-"plays": 2,
-"passes": 2,
-"games": 1,
-"last_wk": 5
-},
-{
 "pid": "5327568.0",
 "name": "Bodey Weaver",
 "v": -0.0507,
@@ -7684,6 +7829,15 @@
 "passes": 1,
 "games": 2,
 "last_wk": 12
+},
+{
+"pid": "5390014.0",
+"name": "Braesen Leon",
+"v": -0.0556,
+"plays": 2,
+"passes": 2,
+"games": 1,
+"last_wk": 5
 },
 {
 "pid": "5197115.0",
@@ -7702,16 +7856,16 @@
 {
 "pid": "4917305.0",
 "name": "Cam'Ron McCoy",
-"v": -0.091,
-"plays": 63,
-"passes": 48,
+"v": -0.0773,
+"plays": 62,
+"passes": 47,
 "games": 2,
 "last_wk": 5
 },
 {
 "pid": "5442341.0",
 "name": "Nelson Peterson Jr.",
-"v": -0.063,
+"v": -0.0631,
 "plays": 9,
 "passes": 6,
 "games": 2,
@@ -7723,40 +7877,31 @@
 "name": "Texas Tech",
 "qbs": [
 {
+"pid": "4773919.0",
+"name": "Thomas Castellanos",
+"v": 0.1347,
+"plays": 270,
+"passes": 172,
+"games": 10,
+"last_wk": 14
+},
+{
 "pid": "5126468.0",
 "name": "Will Hammond",
-"v": -0.0102,
+"v": -0.0114,
 "plays": 246,
 "passes": 216,
 "games": 9,
 "last_wk": 13
 },
 {
-"pid": "4773919.0",
-"name": "Thomas Castellanos",
-"v": 0.1232,
-"plays": 220,
-"passes": 136,
-"games": 9,
-"last_wk": 13
-},
-{
 "pid": "5086393.0",
 "name": "J'Koby Williams",
-"v": 0.0589,
-"plays": 166,
+"v": 0.0466,
+"plays": 179,
 "passes": 1,
-"games": 12,
-"last_wk": 13
-},
-{
-"pid": "4916941.0",
-"name": "Coy Eakin",
-"v": -0.055,
-"plays": 1,
-"passes": 1,
-"games": 1,
-"last_wk": 9
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5151618.0",
@@ -7766,6 +7911,15 @@
 "passes": 1,
 "games": 1,
 "last_wk": 1
+},
+{
+"pid": "4916941.0",
+"name": "Coy Eakin",
+"v": -0.055,
+"plays": 1,
+"passes": 1,
+"games": 1,
+"last_wk": 9
 }
 ]
 },
@@ -7807,16 +7961,16 @@
 {
 "pid": "5082330.0",
 "name": "John Alan Richter",
-"v": -0.0009,
-"plays": 402,
-"passes": 370,
-"games": 12,
-"last_wk": 13
+"v": 0.0012,
+"plays": 443,
+"passes": 407,
+"games": 13,
+"last_wk": 14
 },
 {
 "pid": "5394415.0",
 "name": "Khamoni Robinson",
-"v": -0.0612,
+"v": -0.0613,
 "plays": 13,
 "passes": 6,
 "games": 4,
@@ -7839,7 +7993,7 @@
 {
 "pid": "4431633.0",
 "name": "Goose Crowder",
-"v": -0.0738,
+"v": -0.0752,
 "plays": 357,
 "passes": 296,
 "games": 10,
@@ -7848,7 +8002,7 @@
 {
 "pid": "4912119.0",
 "name": "Tucker Kilcrease",
-"v": -0.1044,
+"v": -0.1062,
 "plays": 121,
 "passes": 86,
 "games": 6,
@@ -7871,7 +8025,7 @@
 {
 "pid": "5291713.0",
 "name": "Trace Johnson",
-"v": -0.0539,
+"v": -0.0538,
 "plays": 267,
 "passes": 233,
 "games": 8,
@@ -7880,7 +8034,7 @@
 {
 "pid": "5091890.0",
 "name": "Kadin Semonza",
-"v": -0.1348,
+"v": -0.1352,
 "plays": 152,
 "passes": 132,
 "games": 5,
@@ -7953,7 +8107,7 @@
 {
 "pid": "5302638.0",
 "name": "Benjamin Newman",
-"v": -0.0203,
+"v": -0.0206,
 "plays": 57,
 "passes": 51,
 "games": 2,
@@ -7985,11 +8139,11 @@
 {
 "pid": "5439505.0",
 "name": "Nate Dahle",
-"v": 0.0596,
-"plays": 100,
-"passes": 88,
-"games": 2,
-"last_wk": 13
+"v": 0.0423,
+"plays": 164,
+"passes": 143,
+"games": 3,
+"last_wk": 14
 },
 {
 "pid": "5151291.0",
@@ -8008,7 +8162,7 @@
 {
 "pid": "4880196.0",
 "name": "Colton Fitzgerald",
-"v": -0.0622,
+"v": -0.0624,
 "plays": 32,
 "passes": 31,
 "games": 2,
@@ -8017,7 +8171,7 @@
 {
 "pid": "5157481.0",
 "name": "Collin Hurst",
-"v": -0.0945,
+"v": -0.0946,
 "plays": 29,
 "passes": 25,
 "games": 2,
@@ -8026,7 +8180,7 @@
 {
 "pid": "5194695.0",
 "name": "Luke Marble",
-"v": -0.0455,
+"v": -0.0456,
 "plays": 12,
 "passes": 4,
 "games": 2,
@@ -8049,7 +8203,7 @@
 {
 "pid": "5165011.0",
 "name": "Kennedy McGill",
-"v": 0.0102,
+"v": 0.0099,
 "plays": 101,
 "passes": 61,
 "games": 2,
@@ -8072,16 +8226,16 @@
 {
 "pid": "5074245.0",
 "name": "Broc Lowry",
-"v": -0.0605,
+"v": -0.061,
 "plays": 373,
-"passes": 268,
+"passes": 267,
 "games": 12,
 "last_wk": 13
 },
 {
 "pid": "5126475.0",
 "name": "Trey Petty",
-"v": -0.0034,
+"v": -0.0035,
 "plays": 20,
 "passes": 8,
 "games": 3,
@@ -8113,7 +8267,7 @@
 {
 "pid": "4875128.0",
 "name": "Lex Thomas",
-"v": -0.0234,
+"v": -0.0237,
 "plays": 37,
 "passes": 32,
 "games": 1,
@@ -8168,7 +8322,7 @@
 {
 "pid": "5203716.0",
 "name": "Ethan Drumm",
-"v": -0.1144,
+"v": -0.1146,
 "plays": 42,
 "passes": 35,
 "games": 2,
@@ -8186,7 +8340,7 @@
 {
 "pid": "5156255.0",
 "name": "J.T. Fayard",
-"v": -0.0911,
+"v": -0.0912,
 "plays": 13,
 "passes": 12,
 "games": 1,
@@ -8209,7 +8363,7 @@
 {
 "pid": "4838536.0",
 "name": "Tyler Hughes",
-"v": 0.0063,
+"v": 0.0059,
 "plays": 294,
 "passes": 197,
 "games": 9,
@@ -8227,7 +8381,7 @@
 {
 "pid": "5296625.0",
 "name": "Landon Sims",
-"v": -0.0764,
+"v": -0.0763,
 "plays": 119,
 "passes": 92,
 "games": 6,
@@ -8259,11 +8413,20 @@
 {
 "pid": "5109518.0",
 "name": "Beau Brungard",
-"v": 0.0106,
-"plays": 47,
-"passes": 36,
-"games": 1,
-"last_wk": 1
+"v": 0.0678,
+"plays": 132,
+"passes": 91,
+"games": 3,
+"last_wk": 15
+},
+{
+"pid": "5406177.0",
+"name": "Lynn Wyche-El",
+"v": -0.0371,
+"plays": 6,
+"passes": 1,
+"games": 3,
+"last_wk": 15
 },
 {
 "pid": "5300743.0",
@@ -8282,18 +8445,9 @@
 {
 "pid": "5151696.0",
 "name": "Reginald Johnson",
-"v": -0.0005,
+"v": -0.0007,
 "plays": 23,
 "passes": 22,
-"games": 1,
-"last_wk": 2
-},
-{
-"pid": "5085259.0",
-"name": "Ashton Frye",
-"v": -0.073,
-"plays": 3,
-"passes": 2,
 "games": 1,
 "last_wk": 2
 },
@@ -8301,6 +8455,15 @@
 "pid": "4949488.0",
 "name": "Jacobe Robinson",
 "v": -0.0585,
+"plays": 3,
+"passes": 2,
+"games": 1,
+"last_wk": 2
+},
+{
+"pid": "5085259.0",
+"name": "Ashton Frye",
+"v": -0.073,
 "plays": 3,
 "passes": 2,
 "games": 1,
@@ -8323,7 +8486,7 @@
 {
 "pid": "5146355.0",
 "name": "AJ Hairston Jr",
-"v": -0.1262,
+"v": -0.1263,
 "plays": 57,
 "passes": 50,
 "games": 2,
@@ -8369,7 +8532,7 @@
 {
 "pid": "5225648.0",
 "name": "Pops Battle",
-"v": -0.0448,
+"v": -0.045,
 "plays": 41,
 "passes": 28,
 "games": 2,
@@ -8392,7 +8555,7 @@
 {
 "pid": "5151407.0",
 "name": "Jack Jacobs",
-"v": -0.0541,
+"v": -0.0542,
 "plays": 24,
 "passes": 23,
 "games": 1,
@@ -8401,7 +8564,7 @@
 {
 "pid": "5441947.0",
 "name": "Reese Mooney",
-"v": -0.0537,
+"v": -0.0538,
 "plays": 19,
 "passes": 19,
 "games": 1,
@@ -8415,7 +8578,7 @@
 {
 "pid": "5085112.0",
 "name": "Emmett Brown",
-"v": -0.0254,
+"v": -0.0252,
 "plays": 117,
 "passes": 103,
 "games": 2,
