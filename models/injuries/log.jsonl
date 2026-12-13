@@ -3552,3 +3552,7 @@
 {"t": "2026-12-13 05:16 UTC", "lg": "NFL", "team": "PHI", "n": "Tank Bigsby", "from": 0.0, "to": "absent"}
 {"t": "2026-12-13 05:16 UTC", "lg": "NFL", "team": "PIT", "n": "Brandin Echols", "from": "absent", "to": 0.0}
 {"t": "2026-12-13 05:16 UTC", "lg": "NFL", "team": "PIT", "n": "Jack Sawyer", "from": "absent", "to": 0.0}
+{"t": "2026-12-13 16:01 UTC", "lg": "NBA", "team": "ATL", "n": "Jalen Johnson", "from": 0.0, "to": null}
+{"t": "2026-12-13 16:01 UTC", "lg": "NBA", "team": "BOS", "n": "Payton Pritchard", "from": "absent", "to": 0.0}
+{"t": "2026-12-13 16:01 UTC", "lg": "NBA", "team": "ORL", "n": "Franz Wagner", "from": 0.0, "to": null}
+{"t": "2026-12-13 16:01 UTC", "lg": "NFL", "team": "DEN", "n": "Taylor Rapp", "from": "absent", "to": 0.0}
