@@ -1,229 +1,12 @@
 {
- "made": "2026-12-14 14:25 UTC",
+ "made": "2026-12-14 19:30 UTC",
  "note": "Correlated same-game stacks from our projections. Lines are our guess at the book line (recent and season average, nearest .5): type the real line and the book SGP price before betting. fair_odds = our true price; bet only at bet_if_at_least or longer (+5% EV). ev_est = edge if the book hangs each leg at -110 and prices only the obvious links (same player, QB with his receivers). hidden_mult = how much the links books ignore add. line_type fair = our projection rounded to .5; flag = the leg passes the Bet Desk flag rule and the line is set at the player average.",
  "sports": {
   "NBA": {
-   "made_from": "2026-12-14 14:11 UTC",
+   "made_from": "2026-12-14 19:20 UTC",
    "week": "2026-12-14 to 2026-12-16",
    "correlation": [],
    "flag": [
-    {
-     "k": 4,
-     "legs": [
-      {
-       "player": "Scottie Barnes",
-       "team": "TOR",
-       "stat": "points",
-       "role": "P1_pts",
-       "dir": "under",
-       "line": 30.5,
-       "p": 0.823,
-       "dz": 0,
-       "proj": 22.1,
-       "line_type": "flag",
-       "avgs": [
-        32.9,
-        28.72
-       ]
-      },
-      {
-       "player": "Jakob Poeltl",
-       "team": "TOR",
-       "stat": "blocks",
-       "role": "P5_blk",
-       "dir": "under",
-       "line": 1.5,
-       "p": 0.719,
-       "dz": 0,
-       "proj": 1.1,
-       "line_type": "fair",
-       "avgs": [
-        1.3,
-        1.05
-       ]
-      },
-      {
-       "player": "Kawhi Leonard",
-       "team": "TOR",
-       "stat": "points",
-       "role": "P2_pts",
-       "dir": "under",
-       "line": 24.5,
-       "p": 0.71,
-       "dz": 0,
-       "proj": 20.2,
-       "line_type": "flag",
-       "avgs": [
-        23.8,
-        26.97
-       ]
-      },
-      {
-       "player": "Jakob Poeltl",
-       "team": "TOR",
-       "stat": "assists",
-       "role": "P5_ast",
-       "dir": "under",
-       "line": 2.5,
-       "p": 0.671,
-       "dz": 0,
-       "proj": 2.0,
-       "line_type": "fair",
-       "avgs": [
-        2.6,
-        2.1
-       ]
-      }
-     ],
-     "fair_joint": 0.2971,
-     "corr_mult": 1.054,
-     "hidden_mult": 1.026,
-     "ev_est": 1.003,
-     "book_proxy_odds": "+574",
-     "fair_odds": "+237",
-     "bet_if_at_least": "+253",
-     "kind": "flag",
-     "why": "Jakob Poeltl blocks under and Jakob Poeltl assists under move together (latent r 0.11)",
-     "all_under": true,
-     "conditions": {
-      "CHA": [
-       "home"
-      ],
-      "TOR": []
-     },
-     "game": 1,
-     "teams": [
-      "CHA",
-      "TOR"
-     ],
-     "date": "2026-12-14"
-    },
-    {
-     "k": 2,
-     "legs": [
-      {
-       "player": "Mitchell Robinson",
-       "team": "BOS",
-       "stat": "rebounds",
-       "role": "P5_reb",
-       "dir": "over",
-       "line": 7.5,
-       "p": 0.777,
-       "dz": 0,
-       "proj": 11.5,
-       "line_type": "flag",
-       "avgs": [
-        8.6,
-        5.4
-       ]
-      },
-      {
-       "player": "Mitchell Robinson",
-       "team": "BOS",
-       "stat": "points",
-       "role": "P5_pts",
-       "dir": "over",
-       "line": 6.5,
-       "p": 0.666,
-       "dz": 0,
-       "proj": 10.1,
-       "line_type": "flag",
-       "avgs": [
-        7.4,
-        5.6
-       ]
-      }
-     ],
-     "fair_joint": 0.5484,
-     "corr_mult": 1.06,
-     "hidden_mult": 1.0,
-     "ev_est": 0.725,
-     "book_proxy_odds": "+215",
-     "fair_odds": "-121",
-     "bet_if_at_least": "-109",
-     "kind": "flag",
-     "why": "Mitchell Robinson rebounds over and Mitchell Robinson points over move together (latent r 0.27)",
-     "all_under": false,
-     "conditions": {
-      "BOS": [
-       "fav 10+",
-       "home"
-      ],
-      "WSH": [
-       "dog 10+"
-      ]
-     },
-     "game": 4,
-     "teams": [
-      "BOS",
-      "WSH"
-     ],
-     "date": "2026-12-14"
-    },
-    {
-     "k": 2,
-     "legs": [
-      {
-       "player": "Julius Randle",
-       "team": "BKN",
-       "stat": "points",
-       "role": "P1_pts",
-       "dir": "under",
-       "line": 23.5,
-       "p": 0.735,
-       "dz": 0.0,
-       "proj": 18.9,
-       "line_type": "flag",
-       "avgs": [
-        25.3,
-        22.58
-       ]
-      },
-      {
-       "player": "Julius Randle",
-       "team": "BKN",
-       "stat": "threes",
-       "role": "P1_3pm",
-       "dir": "under",
-       "line": 1.5,
-       "p": 0.684,
-       "dz": 0.0,
-       "proj": 1.21,
-       "line_type": "fair",
-       "avgs": [
-        1.7,
-        1.67
-       ]
-      }
-     ],
-     "fair_joint": 0.5859,
-     "corr_mult": 1.165,
-     "hidden_mult": 1.0,
-     "ev_est": 0.291,
-     "book_proxy_odds": "+120",
-     "fair_odds": "-141",
-     "bet_if_at_least": "-126",
-     "kind": "flag",
-     "why": "Julius Randle points under and Julius Randle threes under move together (latent r 0.62)",
-     "all_under": true,
-     "conditions": {
-      "BKN": [
-       "dog 10+",
-       "total bottom 20%"
-      ],
-      "DET": [
-       "fav 10+",
-       "total bottom 20%",
-       "home"
-      ]
-     },
-     "game": 2,
-     "teams": [
-      "BKN",
-      "DET"
-     ],
-     "date": "2026-12-14"
-    },
     {
      "k": 3,
      "legs": [
@@ -234,7 +17,7 @@
        "role": "P1_stl",
        "dir": "under",
        "line": 1.5,
-       "p": 0.709,
+       "p": 0.71,
        "dz": 0,
        "proj": 1.1,
        "line_type": "fair",
@@ -250,7 +33,7 @@
        "role": "P1_pts",
        "dir": "under",
        "line": 30.5,
-       "p": 0.692,
+       "p": 0.693,
        "dz": 0,
        "proj": 26.1,
        "line_type": "flag",
@@ -276,13 +59,13 @@
        ]
       }
      ],
-     "fair_joint": 0.3434,
+     "fair_joint": 0.3443,
      "corr_mult": 1.062,
      "hidden_mult": 1.031,
-     "ev_est": 0.229,
+     "ev_est": 0.233,
      "book_proxy_odds": "+258",
-     "fair_odds": "+191",
-     "bet_if_at_least": "+206",
+     "fair_odds": "+190",
+     "bet_if_at_least": "+205",
      "kind": "flag",
      "why": "Stephen Curry steals under and Stephen Curry points under move together (latent r 0.12)",
      "all_under": true,
@@ -378,35 +161,113 @@
      "k": 4,
      "legs": [
       {
+       "player": "Jonathan Kuminga",
+       "team": "MIN",
+       "stat": "steals",
+       "role": "P4_stl",
+       "dir": "under",
+       "line": 1.5,
+       "p": 0.695,
+       "dz": 0,
+       "proj": 1.1,
+       "line_type": "fair",
+       "avgs": [
+        0.9,
+        0.96
+       ]
+      },
+      {
+       "player": "Zyon Pullin",
+       "team": "MIN",
+       "stat": "points",
+       "role": "P5_pts",
+       "dir": "under",
+       "line": 14.5,
+       "p": 0.668,
+       "dz": 0,
+       "proj": 12.0,
+       "line_type": "flag",
+       "avgs": [
+        14.67,
+        14.67
+       ]
+      },
+      {
+       "player": "Keyonte George",
+       "team": "UTAH",
+       "stat": "threes",
+       "role": "P1_3pm",
+       "dir": "under",
+       "line": 2.5,
+       "p": 0.663,
+       "dz": 0,
+       "proj": 2.2,
+       "line_type": "fair",
+       "avgs": [
+        2.4,
+        2.32
+       ]
+      },
+      {
+       "player": "Darryn Peterson",
+       "team": "UTAH",
+       "stat": "turnovers",
+       "role": "P3_tov",
+       "dir": "under",
+       "line": 2.5,
+       "p": 0.651,
+       "dz": 0,
+       "proj": 2.1,
+       "line_type": "fair",
+       "avgs": [
+        2.3,
+        2.04
+       ]
+      }
+     ],
+     "fair_joint": 0.2122,
+     "corr_mult": 1.059,
+     "hidden_mult": 1.059,
+     "ev_est": 0.175,
+     "book_proxy_odds": "+454",
+     "fair_odds": "+371",
+     "bet_if_at_least": "+395",
+     "kind": "flag",
+     "why": "Jonathan Kuminga steals under and Darryn Peterson turnovers under move together (latent r 0.08)",
+     "all_under": true,
+     "conditions": {
+      "MIN": [
+       "total top 20%"
+      ],
+      "UTAH": [
+       "total top 20%",
+       "home"
+      ]
+     },
+     "game": 10,
+     "teams": [
+      "MIN",
+      "UTAH"
+     ],
+     "date": "2026-12-14"
+    },
+    {
+     "k": 4,
+     "legs": [
+      {
        "player": "Kevin Durant",
        "team": "HOU",
        "stat": "threes",
        "role": "P1_3pm",
        "dir": "under",
        "line": 2.5,
-       "p": 0.722,
+       "p": 0.696,
        "dz": 0,
-       "proj": 2.0,
+       "proj": 2.1,
        "line_type": "fair",
        "avgs": [
         2.1,
         1.72
-       ]
-      },
-      {
-       "player": "Alperen Sengun",
-       "team": "HOU",
-       "stat": "assists",
-       "role": "P2_ast",
-       "dir": "under",
-       "line": 7.5,
-       "p": 0.688,
-       "dz": 0,
-       "proj": 6.2,
-       "line_type": "flag",
-       "avgs": [
-        8.0,
-        7.82
        ]
       },
       {
@@ -416,7 +277,7 @@
        "role": "P3_ast",
        "dir": "under",
        "line": 2.5,
-       "p": 0.657,
+       "p": 0.658,
        "dz": 0,
        "proj": 2.1,
        "line_type": "fair",
@@ -432,7 +293,7 @@
        "role": "P3_3pm",
        "dir": "under",
        "line": 2.5,
-       "p": 0.651,
+       "p": 0.655,
        "dz": 0,
        "proj": 2.2,
        "line_type": "fair",
@@ -440,15 +301,31 @@
         2.4,
         2.16
        ]
+      },
+      {
+       "player": "Alperen Sengun",
+       "team": "HOU",
+       "stat": "assists",
+       "role": "P2_ast",
+       "dir": "under",
+       "line": 7.5,
+       "p": 0.652,
+       "dz": 0,
+       "proj": 6.6,
+       "line_type": "flag",
+       "avgs": [
+        8.0,
+        7.82
+       ]
       }
      ],
-     "fair_joint": 0.2235,
-     "corr_mult": 1.052,
-     "hidden_mult": 1.028,
-     "ev_est": 0.179,
-     "book_proxy_odds": "+427",
-     "fair_odds": "+347",
-     "bet_if_at_least": "+370",
+     "fair_joint": 0.2065,
+     "corr_mult": 1.056,
+     "hidden_mult": 1.032,
+     "ev_est": 0.122,
+     "book_proxy_odds": "+443",
+     "fair_odds": "+384",
+     "bet_if_at_least": "+409",
      "kind": "flag",
      "why": "OG Anunoby assists under and OG Anunoby threes under move together (latent r 0.07)",
      "all_under": true,
@@ -465,84 +342,6 @@
      "teams": [
       "HOU",
       "NY"
-     ],
-     "date": "2026-12-14"
-    },
-    {
-     "k": 3,
-     "legs": [
-      {
-       "player": "Darryn Peterson",
-       "team": "UTAH",
-       "stat": "steals",
-       "role": "P3_stl",
-       "dir": "under",
-       "line": 1.5,
-       "p": 0.663,
-       "dz": 0,
-       "proj": 1.2,
-       "line_type": "fair",
-       "avgs": [
-        1.4,
-        1.23
-       ]
-      },
-      {
-       "player": "Keyonte George",
-       "team": "UTAH",
-       "stat": "threes",
-       "role": "P1_3pm",
-       "dir": "under",
-       "line": 2.5,
-       "p": 0.658,
-       "dz": 0,
-       "proj": 2.2,
-       "line_type": "fair",
-       "avgs": [
-        2.4,
-        2.32
-       ]
-      },
-      {
-       "player": "Bones Hyland",
-       "team": "MIN",
-       "stat": "turnovers",
-       "role": "P2_tov",
-       "dir": "under",
-       "line": 2.5,
-       "p": 0.638,
-       "dz": 0,
-       "proj": 2.1,
-       "line_type": "flag",
-       "avgs": [
-        2.6,
-        2.62
-       ]
-      }
-     ],
-     "fair_joint": 0.2956,
-     "corr_mult": 1.062,
-     "hidden_mult": 1.062,
-     "ev_est": 0.177,
-     "book_proxy_odds": "+298",
-     "fair_odds": "+238",
-     "bet_if_at_least": "+255",
-     "kind": "flag",
-     "why": "Darryn Peterson steals under and Bones Hyland turnovers under move together (latent r 0.11)",
-     "all_under": true,
-     "conditions": {
-      "MIN": [
-       "total top 20%"
-      ],
-      "UTAH": [
-       "total top 20%",
-       "home"
-      ]
-     },
-     "game": 10,
-     "teams": [
-      "MIN",
-      "UTAH"
      ],
      "date": "2026-12-14"
     }
@@ -1774,7 +1573,7 @@
    ]
   },
   "NHL": {
-   "made_from": "2026-12-14 14:09 UTC",
+   "made_from": "2026-12-14 19:18 UTC",
    "week": "2026-12-14 to 2026-12-16",
    "correlation": [
     {

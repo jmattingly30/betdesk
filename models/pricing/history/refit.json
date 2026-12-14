@@ -865,5 +865,24 @@
    "MLB total close: 0 graded"
   ],
   "caps_ready": []
+ },
+ {
+  "made": "2026-12-14",
+  "prior_sd": 0.15,
+  "min_n": 30,
+  "changes": [],
+  "held": [
+   "NFL spread close: 19 graded",
+   "CFB spread open: 12 graded",
+   "CFB total open: 11 graded",
+   "CFB ml open: 11 graded",
+   "MLB ml open: 0 graded",
+   "MLB ml close: 0 graded",
+   "MLB spread open: 0 graded",
+   "MLB spread close: 0 graded",
+   "MLB total open: 0 graded",
+   "MLB total close: 0 graded"
+  ],
+  "caps_ready": []
  }
 ]
