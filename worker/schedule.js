@@ -8,11 +8,15 @@
 // Setup (J, once): a GitHub fine-grained token for jmattingly30/betdesk with "Actions: Read and write", saved as the
 // Worker secret GH_DISPATCH_TOKEN (Cloudflare > Workers > betdesk > Settings > Variables and secrets). Without the
 // secret this does nothing, so the GitHub schedules carry on alone.
+// J 2026-12-14: the APV stats site's daily refresh (jmattingly30/apv-stats refresh.yml) is started here too, because GitHub
+// started it 14-17 h late every day. The same token must also list jmattingly30/apv-stats with "Actions: Read and write".
 
 // Denver times. dow: 0 = Sunday .. 6 = Saturday (omit = every day).
 export const RUNS = [
   // J 2026-12-04: true closing lines for last night's finished games from OddsPapi's free price history, before the morning grade
   { wf: 'closes.yml', at: '04:30' },
+  // J 2026-12-14: APV stats site daily refresh (nflverse play-by-play is updated overnight); its own GitHub cron is the backup
+  { wf: 'refresh.yml', at: '04:30', repo: 'jmattingly30/apv-stats' },
   { wf: 'morning.yml', at: '06:30' },
   { wf: 'noon.yml', at: '12:05' },
   // J 2026-12-04: Sunday 9 am NFL injury refresh before the 11 am kickoffs (ESPN outs -> game score + sim), no odds budget
@@ -26,7 +30,7 @@ export const RUNS = [
   ...Array.from({ length: 13 }, (_, i) => 9 + i).flatMap(h => ['00', '10', '20', '30', '50'].map(m => `${String(h).padStart(2, '0')}:${m}`))
     .filter(t => t >= '09:30' && t <= '22:00').map(at => ({ wf: 'crew.yml', at })),
 ];
-const REPO = 'jmattingly30/betdesk';
+const REPO = 'jmattingly30/betdesk';   // default; a run can name another repo
 
 function denver(ms) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
@@ -43,11 +47,11 @@ export async function scheduled(event, env) {
   if (!due.length) return;
   if (!env.GH_DISPATCH_TOKEN) { console.log('schedule: GH_DISPATCH_TOKEN not set; leaving', due.map(r => r.wf).join(', '), 'to the GitHub schedule'); return; }
   for (const r of due) {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${r.wf}/dispatches`, {
+    const res = await fetch(`https://api.github.com/repos/${r.repo || REPO}/actions/workflows/${r.wf}/dispatches`, {
       method: 'POST',
       headers: { authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'betdesk-worker', 'content-type': 'application/json' },
       body: JSON.stringify({ ref: 'main' }),
     });
-    console.log('schedule:', r.wf, hm, res.status === 204 ? 'started' : `GitHub said ${res.status} ${await res.text()}`);
+    console.log('schedule:', r.repo || REPO, r.wf, hm, res.status === 204 ? 'started' : `GitHub said ${res.status} ${await res.text()}`);
   }
 }
