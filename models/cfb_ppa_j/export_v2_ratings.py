@@ -54,11 +54,15 @@ def main(season, week, out="cfb_v2.json"):
         L = t.get("L")
         teams.append([name, _r(off[0]), _r(dfn[0]), _r(L, 2) if L is not None else None, c, 1])
 
-    slate = v2.run_week(cfbd, season, week, refresh=False)       # same data, already cached above
+    # run_week projects regular-season games only. In bowl season (week past the last regular week) there are none,
+    # and run_week crashes on an empty slate, so write the ratings with an empty slate instead (2026-12-14).
+    g = v2.games_frame(raw)
+    has_games = bool(((g["week"] == week) & (g["seasonType"] == "regular")).any())
+    slate = v2.run_week(cfbd, season, week, refresh=False) if has_games else []   # same data, already cached above
     keep = ["home", "away", "neutral", "spreadOpen", "overUnderOpen", "proj_margin", "proj_total",
             "spread_bet", "spread_side", "spread_edge", "total_bet", "total_side", "total_edge"]
     rows = []
-    for _, g in slate.iterrows():
+    for _, g in (slate.iterrows() if has_games else []):
         r = {}
         for k in keep:
             v = g.get(k)
