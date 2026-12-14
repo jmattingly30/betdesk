@@ -1,9 +1,9 @@
 {
- "made": "2026-12-14 13:50 UTC",
+ "made": "2026-12-14 14:25 UTC",
  "note": "Correlated same-game stacks from our projections. Lines are our guess at the book line (recent and season average, nearest .5): type the real line and the book SGP price before betting. fair_odds = our true price; bet only at bet_if_at_least or longer (+5% EV). ev_est = edge if the book hangs each leg at -110 and prices only the obvious links (same player, QB with his receivers). hidden_mult = how much the links books ignore add. line_type fair = our projection rounded to .5; flag = the leg passes the Bet Desk flag rule and the line is set at the player average.",
  "sports": {
   "NBA": {
-   "made_from": "2026-12-14 13:34 UTC",
+   "made_from": "2026-12-14 14:11 UTC",
    "week": "2026-12-14 to 2026-12-16",
    "correlation": [],
    "flag": [
@@ -446,7 +446,7 @@
      "corr_mult": 1.052,
      "hidden_mult": 1.028,
      "ev_est": 0.179,
-     "book_proxy_odds": "+428",
+     "book_proxy_odds": "+427",
      "fair_odds": "+347",
      "bet_if_at_least": "+370",
      "kind": "flag",
@@ -520,7 +520,7 @@
        ]
       }
      ],
-     "fair_joint": 0.2955,
+     "fair_joint": 0.2956,
      "corr_mult": 1.062,
      "hidden_mult": 1.062,
      "ev_est": 0.177,
@@ -1315,7 +1315,7 @@
        "role": "RB1_rec",
        "dir": "under",
        "line": 3.5,
-       "p": 0.584,
+       "p": 0.583,
        "dz": 0,
        "proj": 3.2,
        "line_type": "fair",
@@ -1341,13 +1341,13 @@
        ]
       }
      ],
-     "fair_joint": 0.3509,
-     "corr_mult": 1.313,
+     "fair_joint": 0.3505,
+     "corr_mult": 1.314,
      "hidden_mult": 1.016,
-     "ev_est": 0.428,
+     "ev_est": 0.426,
      "book_proxy_odds": "+307",
      "fair_odds": "+185",
-     "bet_if_at_least": "+199",
+     "bet_if_at_least": "+200",
      "kind": "flag",
      "why": "Chuba Hubbard receptions under and Chuba Hubbard rec yds under move together (latent r 0.60)",
      "all_under": true,
@@ -1774,7 +1774,7 @@
    ]
   },
   "NHL": {
-   "made_from": "2026-12-14 13:32 UTC",
+   "made_from": "2026-12-14 14:09 UTC",
    "week": "2026-12-14 to 2026-12-16",
    "correlation": [
     {
@@ -1846,8 +1846,8 @@
       }
      ],
      "fair_joint": 0.4192,
-     "corr_mult": 1.179,
-     "hidden_mult": 1.179,
+     "corr_mult": 1.18,
+     "hidden_mult": 1.18,
      "ev_est": 0.061,
      "book_proxy_odds": "+153",
      "fair_odds": "+139",
