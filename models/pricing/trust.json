@@ -38,7 +38,7 @@
     }
    },
    "total": {
-    "open": 0.08,
+    "open": 0.09,
     "close": 0.08,
     "cap": "Lean",
     "why": "NFL game lines are a lean at most: our total gaps have not held up at the close (2018-26)",
@@ -46,11 +46,19 @@
     "seed": {
      "open": 0.08,
      "close": 0.08
+    },
+    "fit": {
+     "open": {
+      "n": 40,
+      "data_only": 1.0,
+      "close_says": 0.0,
+      "date": "2026-12-14"
+     }
     }
    },
    "ml": {
-    "open": 0.35,
-    "close": 0.13,
+    "open": 0.36,
+    "close": 0.15,
     "cap": "Lean",
     "why": "Moneylines are a lean at most until live bets test them",
     "src": "spread trust; moneyline untested -> Lean max",
@@ -60,17 +68,23 @@
     },
     "fit": {
      "close": {
-      "n": 38,
-      "data_only": 0.0,
+      "n": 49,
+      "data_only": 0.33,
       "close_says": null,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
+     },
+     "open": {
+      "n": 32,
+      "data_only": 0.65,
+      "close_says": 0.06,
+      "date": "2026-12-14"
      }
     }
    }
   },
   "NBA": {
    "spread": {
-    "open": 0.18,
+    "open": 0.19,
     "close": 0.09,
     "src": "model-b-confidence b opener .18 / close .04",
     "seed": {
@@ -79,21 +93,21 @@
     },
     "fit": {
      "open": {
-      "n": 69,
-      "data_only": 0.26,
-      "close_says": 0.01,
-      "date": "2026-12-07"
+      "n": 119,
+      "data_only": 0.36,
+      "close_says": 0.03,
+      "date": "2026-12-14"
      },
      "close": {
-      "n": 80,
+      "n": 112,
       "data_only": 1.0,
       "close_says": null,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
      }
     }
    },
    "total": {
-    "open": 0.26,
+    "open": 0.24,
     "close": 0.0,
     "src": "b opener .30 / close -.06 -> 0",
     "seed": {
@@ -102,22 +116,22 @@
     },
     "fit": {
      "open": {
-      "n": 68,
+      "n": 123,
       "data_only": 0.0,
-      "close_says": 0.0,
-      "date": "2026-12-07"
+      "close_says": 0.02,
+      "date": "2026-12-14"
      },
      "close": {
-      "n": 82,
+      "n": 111,
       "data_only": 0.0,
       "close_says": null,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
      }
     }
    },
    "ml": {
-    "open": 0.17,
-    "close": 0.04,
+    "open": 0.16,
+    "close": 0.03,
     "cap": "Lean",
     "why": "Moneylines are a lean at most until live bets test them",
     "src": "spread trust; moneyline untested",
@@ -127,24 +141,24 @@
     },
     "fit": {
      "close": {
-      "n": 86,
-      "data_only": 0.03,
+      "n": 145,
+      "data_only": 0.0,
       "close_says": null,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
      },
      "open": {
-      "n": 69,
+      "n": 121,
       "data_only": 0.0,
-      "close_says": 0.03,
-      "date": "2026-12-07"
+      "close_says": 0.02,
+      "date": "2026-12-14"
      }
     }
    }
   },
   "CBB": {
    "spread": {
-    "open": 0.47,
-    "close": 0.12,
+    "open": 0.43,
+    "close": 0.14,
     "src": "cbb_ab: opener confidence share (avg ~.5, capped .85), close .13",
     "seed": {
      "open": 0.5,
@@ -152,21 +166,21 @@
     },
     "fit": {
      "open": {
-      "n": 377,
-      "data_only": 0.3,
-      "close_says": 0.04,
-      "date": "2026-12-07"
+      "n": 685,
+      "data_only": 0.22,
+      "close_says": 0.06,
+      "date": "2026-12-14"
      },
      "close": {
-      "n": 444,
-      "data_only": 0.08,
+      "n": 665,
+      "data_only": 0.19,
       "close_says": null,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
      }
     }
    },
    "total": {
-    "open": 0.48,
+    "open": 0.4,
     "close": 0.0,
     "src": "cbb_ab B_TOT_OPEN .505; close 0",
     "seed": {
@@ -175,22 +189,22 @@
     },
     "fit": {
      "open": {
-      "n": 391,
-      "data_only": 0.31,
-      "close_says": 0.02,
-      "date": "2026-12-07"
+      "n": 680,
+      "data_only": 0.0,
+      "close_says": 0.05,
+      "date": "2026-12-14"
      },
      "close": {
-      "n": 549,
+      "n": 813,
       "data_only": 0.0,
       "close_says": null,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
      }
     }
    },
    "ml": {
-    "open": 0.4,
-    "close": 0.06,
+    "open": 0.38,
+    "close": 0.03,
     "cap": "Lean",
     "why": "Moneylines are a lean at most until live bets test them",
     "src": "spread trust; moneyline untested on CBB openers",
@@ -200,16 +214,16 @@
     },
     "fit": {
      "open": {
-      "n": 359,
+      "n": 602,
       "data_only": 0.0,
-      "close_says": 0.01,
-      "date": "2026-12-07"
+      "close_says": 0.02,
+      "date": "2026-12-14"
      },
      "close": {
-      "n": 530,
+      "n": 825,
       "data_only": 0.0,
       "close_says": null,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
      }
     }
    }
@@ -217,7 +231,7 @@
   "CFB": {
    "spread": {
     "open": 0.441,
-    "close": 0.28,
+    "close": 0.29,
     "src": "cfb_ab model_b_test b_v4 open .441 / close .339",
     "seed": {
      "open": 0.441,
@@ -225,16 +239,16 @@
     },
     "fit": {
      "close": {
-      "n": 77,
+      "n": 80,
       "data_only": 0.0,
       "close_says": null,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
      }
     }
    },
    "total": {
     "open": 0.212,
-    "close": 0.01,
+    "close": 0.03,
     "src": "cfb_ab b_total_v4 open .212; close 0",
     "seed": {
      "open": 0.212,
@@ -242,16 +256,16 @@
     },
     "fit": {
      "close": {
-      "n": 121,
-      "data_only": 0.14,
+      "n": 132,
+      "data_only": 0.31,
       "close_says": null,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
      }
     }
    },
    "ml": {
     "open": 0.441,
-    "close": 0.33,
+    "close": 0.35,
     "cap": "Lean",
     "why": "Moneylines are a lean at most until live bets test them",
     "src": "spread trust; moneyline untested",
@@ -261,10 +275,10 @@
     },
     "fit": {
      "close": {
-      "n": 81,
-      "data_only": 0.13,
+      "n": 95,
+      "data_only": 0.47,
       "close_says": null,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
      }
     }
    }
@@ -272,7 +286,7 @@
   "NHL": {
    "ml": {
     "open": 0.17,
-    "close": 0.17,
+    "close": 0.13,
     "cap": "Lean",
     "why": "NHL game lines are new: a lean at most until 100 live bets",
     "src": "no market research yet; new in step 1, Lean max until 100 live bets",
@@ -282,21 +296,21 @@
     },
     "fit": {
      "open": {
-      "n": 73,
+      "n": 75,
       "data_only": 1.0,
       "close_says": 0.02,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
      },
      "close": {
-      "n": 99,
-      "data_only": 1.0,
+      "n": 170,
+      "data_only": 0.0,
       "close_says": null,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
      }
     }
    },
    "spread": {
-    "open": 0.16,
+    "open": 0.17,
     "close": 0.16,
     "cap": "Lean",
     "why": "NHL game lines are new: a lean at most until 100 live bets",
@@ -307,22 +321,22 @@
     },
     "fit": {
      "open": {
-      "n": 70,
-      "data_only": 0.9,
-      "close_says": 0.04,
-      "date": "2026-12-07"
+      "n": 87,
+      "data_only": 1.0,
+      "close_says": 0.03,
+      "date": "2026-12-14"
      },
      "close": {
-      "n": 96,
-      "data_only": 1.0,
+      "n": 163,
+      "data_only": 0.65,
       "close_says": null,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
      }
     }
    },
    "total": {
     "open": 0.2,
-    "close": 0.18,
+    "close": 0.16,
     "cap": "Lean",
     "why": "NHL game lines are new: a lean at most until 100 live bets",
     "src": "as above",
@@ -332,16 +346,16 @@
     },
     "fit": {
      "open": {
-      "n": 75,
+      "n": 108,
       "data_only": 1.0,
       "close_says": 0.0,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
      },
      "close": {
-      "n": 89,
-      "data_only": 1.0,
+      "n": 145,
+      "data_only": 0.45,
       "close_says": null,
-      "date": "2026-12-07"
+      "date": "2026-12-14"
      }
     }
    }
@@ -437,34 +451,33 @@
   ],
   "by_sport": {
    "NFL": {
-    "trust": 0.5,
+    "trust": 0.41,
     "seed": 0.5,
     "fit": {
-     "n": 124,
-     "data_only": 1.0,
-     "close_says": 0.21,
-     "date": "2026-11-30",
-     "reset": "2026-12-04: fit used prop rows whose first price belonged to another player (history key bug); back to seed until clean rows refit it"
+     "n": 968,
+     "data_only": 0.28,
+     "close_says": 0.04,
+     "date": "2026-12-14"
     }
    },
    "NBA": {
-    "trust": 0.1,
+    "trust": 0.35,
     "seed": 0.5,
     "fit": {
-     "n": 1004,
-     "data_only": 0.0,
-     "close_says": 0.0,
-     "date": "2026-12-07"
+     "n": 6623,
+     "data_only": 0.29,
+     "close_says": 0.03,
+     "date": "2026-12-14"
     }
    },
    "NHL": {
-    "trust": 0.33,
+    "trust": 0.31,
     "seed": 0.5,
     "fit": {
-     "n": 1681,
-     "data_only": 0.07,
-     "close_says": 0.04,
-     "date": "2026-12-07"
+     "n": 6781,
+     "data_only": 0.24,
+     "close_says": 0.0,
+     "date": "2026-12-14"
     }
    }
   },
@@ -551,7 +564,7 @@
   "by_stat_note": "J 2026-12-07: per-stat NFL prop trust from the real-close test (edges-research/nfl/trust_fit.py). Not touched by refit.py. Every row in these stats also carries 'prev' = the label under the old rule (sport trust 0.5 + caps_prev); grade.py compares new-rule Bets with old-rule Bets (bucket rule_test)."
  },
  "refit": {
-  "date": "2026-12-07",
-  "changes": 16
+  "date": "2026-12-14",
+  "changes": 21
  }
 }
