@@ -1,30 +1,29 @@
 team,spread,total,out,q
 ATL,,,Luguentz Dort;Jalen Johnson;Mouhamed Gueye;Asa Newell;CJ McCollum;Henri Veesaar,
-BKN,,,Grant Nelson;Moritz Wagner;Nolan Traore,
-BOS,,,Neemias Queta;Paul George;Payton Pritchard,
+BKN,,,Trey Murphy III;Moritz Wagner;Nolan Traore,
+BOS,,,Mitchell Robinson;Payton Pritchard;Jayson Tatum,
 CHA,,,Kon Knueppel,
-CHI,,,Leonard Miller;Norman Powell;Caleb Wilson,
+CHI,,,Caleb Wilson,Leonard Miller:0.25
 CLE,,,Nae'Qwan Tomlin,
 DAL,,,Sergio de Larrea;Dereck Lively II;Tarik Biberovic,Kyrie Irving:0.25;Moussa Cisse:0.5
 DEN,,,Spencer Jones,
-DET,,,Paul Reed;Javonte Green;Jalen Duren;Cade Cunningham;Taurean Prince,
+DET,,,Javonte Green;Paul Reed;Jalen Duren;Cade Cunningham;Taurean Prince,
 GS,,,Moses Moody;Jimmy Butler III;Kristaps Porzingis,Gary Payton II:0.5;Draymond Green:0.5
 IND,,,Tyrese Haliburton;Quenton Jackson;Ben Sheppard,
-LAC,,,Yanic Konan Niederhauser;Bradley Beal;Jordan Miller,
+LAC,,,Bradley Beal;Jordan Miller,
 LAL,,,Luka Doncic,
-MEM,,,Ty Jerome;Cameron Boozer;GG Jackson;Richie Saunders,
-MIA,,,,Pelle Larsson:0.5
+MEM,,,Karim Lopez;Ty Jerome;Cameron Boozer;GG Jackson;Richie Saunders,
 MIL,,,Myles Turner,Gary Trent Jr.:0.9;Kyle Kuzma:0.5
-MIN,,,LaMelo Ball;Jaylen Clark;Donte DiVincenzo;Anthony Edwards,Terrence Shannon Jr.:0.5;Joan Beringer:0.5
+MIN,,,Jaylen Clark;Terrence Shannon Jr.;LaMelo Ball;Donte DiVincenzo;Anthony Edwards,Joan Beringer:0.5
 NO,,,Bennedict Mathurin;Karlo Matkovic,
-NY,,,Miles McBride;Jordan Clarkson,Jalen Brunson:0.5
+NY,,,Miles McBride;Jordan Clarkson,Andre Drummond:0.5;Jalen Brunson:0.5
 OKC,,,Isaiah Hartenstein;Jalen Williams;Thomas Sorber;Cason Wallace;Chet Holmgren,
 ORL,,,Franz Wagner;Izaiyah Nelson;Noah Penda;Jonathan Isaac;Paolo Banchero,
-PHI,,,Jaylen Brown;Dean Wade;Ariel Hukporti,Dominick Barlow:0.9
+PHI,,,Jaylen Brown;Dean Wade;Ariel Hukporti,Joel Embiid:0.9;Dominick Barlow:0.9
 PHX,,,Luke Kennard;Mark Williams,Khaman Maluach:0.5
 POR,,,Damian Lillard;Jrue Holiday;Vit Krejci;Shaedon Sharpe,
-SA,,,Dylan Harper;De'Aaron Fox;Keldon Johnson;Jayden Quaintance,
+SA,,,De'Aaron Fox;Dylan Harper;Keldon Johnson;Jayden Quaintance,
 SAC,,,Keegan Murray;Ben Simmons,
-TOR,,,Collin Murray-Boyles;Trayce Jackson-Davis,
+TOR,,,RJ Barrett;Trayce Jackson-Davis,Collin Murray-Boyles:0.5
 UTAH,,,Jaren Jackson Jr.;Josh Green,
 WSH,,,Tristan Vukcevic;Justin Champagnie;Jamir Watkins,Kyshawn George:0.5
