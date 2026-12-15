@@ -51,7 +51,7 @@
    2,
    "Mason Rudolph",
    "Jacoby Brissett",
-   0.139
+   0.123
   ],
   "2026_15_CIN_CAR": [
    0,
@@ -119,9 +119,9 @@
   "2026_15_NYJ_ARI": [
    2,
    0,
-   "Kedon Slovis",
+   "Carson Beck",
    "Geno Smith",
-   -0.037
+   -0.097
   ],
   "2026_15_NE_KC": [
    0,
@@ -176,15 +176,15 @@
    2,
    2,
    "Spencer Rattler",
-   "Kedon Slovis",
-   -0.046
+   "Carson Beck",
+   0.014
   ],
   "2026_16_CAR_PIT": [
    2,
    0,
    "Mason Rudolph",
    "Bryce Young",
-   -0.018
+   -0.033
   ],
   "2026_16_CLE_BAL": [
    2,
@@ -294,9 +294,9 @@
   "2026_17_LV_ARI": [
    2,
    2,
-   "Kedon Slovis",
+   "Carson Beck",
    "Fernando Mendoza",
-   0.085
+   0.024
   ],
   "2026_17_MIN_NYJ": [
    0,
@@ -331,7 +331,7 @@
    2,
    "Cam Ward",
    "Mason Rudolph",
-   0.018
+   0.033
   ],
   "2026_17_SEA_CAR": [
    0,
@@ -436,7 +436,7 @@
    2,
    "Jacoby Brissett",
    "Mason Rudolph",
-   -0.139
+   -0.123
   ],
   "2026_18_SEA_LA": [
    0,
@@ -448,9 +448,9 @@
   "2026_18_SF_ARI": [
    2,
    0,
-   "Kedon Slovis",
+   "Carson Beck",
    "Brock Purdy",
-   -0.037
+   -0.097
   ],
   "2026_18_TB_NO": [
    2,
