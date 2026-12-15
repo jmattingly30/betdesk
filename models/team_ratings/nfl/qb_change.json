@@ -18,13 +18,6 @@
   }
  },
  "upcoming": {
-  "2026_14_PIT_JAX": [
-   0,
-   2,
-   "Trevor Lawrence",
-   "Mason Rudolph",
-   0.018
-  ],
   "2026_15_SF_LAC": [
    0,
    0,
@@ -165,6 +158,20 @@
    "Matthew Stafford",
    0.0
   ],
+  "2026_16_CIN_IND": [
+   2,
+   0,
+   "Anthony Richardson Sr.",
+   "Joe Burrow",
+   0.008
+  ],
+  "2026_16_WAS_MIN": [
+   2,
+   0,
+   "Kirk Cousins",
+   "Jayden Daniels",
+   0.019
+  ],
   "2026_16_ARI_NO": [
    2,
    2,
@@ -178,13 +185,6 @@
    "Mason Rudolph",
    "Bryce Young",
    -0.018
-  ],
-  "2026_16_CIN_IND": [
-   2,
-   0,
-   "Anthony Richardson Sr.",
-   "Joe Burrow",
-   0.008
   ],
   "2026_16_CLE_BAL": [
    2,
@@ -234,13 +234,6 @@
    "Fernando Mendoza",
    "Cam Ward",
    -0.121
-  ],
-  "2026_16_WAS_MIN": [
-   2,
-   0,
-   "Kirk Cousins",
-   "Jayden Daniels",
-   0.019
   ],
   "2026_16_NYG_DET": [
    0,
