@@ -83,6 +83,9 @@ step "C7 snapshots" bash -c "node models/grading/snap_games.js && node models/gr
 # C7 refit (step 2, Mondays): trust per sport x market x timing from last week's graded price checks, before pricing today
 if [ "$DOW" = 1 ]; then step "C7 trust refit (weekly)" python3 models/pricing/refit.py; fi
 step "C7a price check (shadow)" python3 models/pricing/price.py
+# C7b Watchlist angles (J 2026-12-16): ESPN news sweep (head-coach exits, QB news, forecasts) then flags + paper tracking. Free.
+step "C7b news sweep" python3 models/angles/news.py
+step "C7c Watchlist angle flags" python3 models/angles/flags.py $DL/nfldl/games.csv
 step "C8 grade" python3 models/grading/grade.py
 step "C8a grade the price check (Bet/Lean/Pass, guards, big dogs)" python3 models/pricing/grade.py
 step "C8b player props vs the close (daily, free: graded props + true closes)" python3 models/pricing/props_close.py
