@@ -32,5 +32,8 @@ if [ "$T" = noon ] || [ "$T" = night ]; then step "CFB projection re-priced (cfb
 # Tennis projection + tiers and grading held (J 2026-11-11: tennis off the desk; models/tennis_match kept for later)
 if [ "$T" != nflinj ]; then step "Guest prop picks (headless desk)" node models/grading/snap_flags.js --picks-only; fi
 step "Price check (shadow, desk simplification step 1)" python3 models/pricing/price.py
+# Watchlist angles (J 2026-12-16): ESPN news sweep + flags + paper tracking (free)
+step "news sweep (ESPN headlines + forecasts)" python3 models/angles/news.py
+step "Watchlist angle flags" python3 models/angles/flags.py $NFLDL/games.csv
 if [ "$T" = nfl ] || [ "$T" = nflinj ]; then step "Watch the sim (NFL)" python3 models/sims/build.py NFL; else step "Watch the sim" python3 models/sims/build.py NBA CBB NFL CFB; fi
 publish; commit "$T pull" || echo "commit" >> "$FAILS"; finish

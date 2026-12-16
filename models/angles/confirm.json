@@ -1,0 +1,5 @@
+{
+ "note": "Confirmed news for the Watchlist angles (models/angles/flags.py). A flag built from a headline alone shows 'check'; listing the team here makes it 'confirmed'. Use the team name exactly as the desk shows it. 'until' = last day it applies (YYYY-MM-DD, the game day). coach_left = the head coach will NOT coach this game (angle C13). backup_qb = the usual starting QB will NOT start (angle C23). Example: {\"team\": \"Wake Forest\", \"until\": \"2026-12-31\", \"why\": \"Jake Dickert won't coach Wake Forest in the CFP (ESPN 2026-12-15)\"}",
+ "coach_left": [],
+ "backup_qb": []
+}

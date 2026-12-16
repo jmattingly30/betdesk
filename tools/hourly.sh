@@ -10,4 +10,6 @@ step "line tools" bash -c "cd app && python3 line_tools.py"
 # CBB referee crews (J 2026-12-07): crews post ~15-30 min before tip; re-project CBB when one appeared (crew.yml covers the other slots)
 step "referee crews (ESPN, free)" bash -c "if python3 models/cbb_game/crew.py near | grep -q CHANGED; then python3 models/cbb_game/live.py; fi"
 step "Price check" python3 models/pricing/price.py
+# Watchlist angles on the new prices; uses the last news sweep (morning/noon/night) and grades finished games
+step "Watchlist angle flags" python3 models/angles/flags.py
 publish; commit "hourly ESPN lines" || echo "commit" >> "$FAILS"; finish
