@@ -67,6 +67,10 @@ h1{font-family:var(--f-logo);font-weight:400;font-size:24px;white-space:nowrap;m
 .lab{flex:none;font:600 9px var(--f-body);letter-spacing:.05em;padding:3px 8px;border-radius:999px}
 .lab.Live{background:var(--warn);color:#2a1e00} .lab.Final{background:var(--pass);color:var(--soft)} .lab.NoLine{background:transparent;color:var(--muted);border:1px solid var(--line)} .lab.Early{background:transparent;color:var(--lean);border:1px solid var(--lean)}
 .game.started{opacity:.82}
+.lab.Angle{background:transparent;color:var(--warn);border:1px dashed var(--warn)}
+.ang{border-left:2px dashed var(--warn);padding:6px 0 6px 10px;margin:8px 0}
+.ang .st{font:600 9px var(--f-body);letter-spacing:.05em;text-transform:uppercase;margin-left:6px;color:var(--muted)} .ang .st.check{color:var(--warn)}
+.ang a{color:var(--accent)}
 .lab.Bet{background:var(--accent);color:var(--accent-ink)} .lab.Lean{background:var(--lean);color:var(--lean-ink)} .lab.Pass{background:var(--pass);color:var(--pass-ink)}
 .log{min-height:44px;min-width:52px;border:0;background:none;color:var(--accent);font:600 11px var(--f-body);letter-spacing:.04em;cursor:pointer;padding:0 0 0 8px;text-align:right}
 .log:disabled{color:var(--muted);cursor:default}
@@ -289,6 +293,7 @@ function details(r){
     ${pr.length ? `<div><div class="kick" style="margin-bottom:4px">Every Colorado book</div><div class="bk" style="grid-template-columns:minmax(0,1fr) auto auto">${pr.map(([b, L, p]) =>
       `<span class="${b === 'Pinnacle' ? 'ref' : dec(p) === bestD ? 'best' : ''}">${esc(b)}${b === 'Pinnacle' ? ' (sharp, not in CO)' : ''}</span><span>${L == null ? '' : esc(L > 0 && r.market === 'spread' ? '+' + L : L)}</span><span class="${b === 'Pinnacle' ? 'ref' : dec(p) === bestD ? 'best' : ''}">${amS(p)}</span>`).join('')}</div></div>` : ''}
     ${mv ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="kick">Line since first seen</div><div class="note" style="color:var(--ink)">${esc(mv.txt)}</div></div>${spark(mv.vals, mv.lab + ' ' + mv.txt)}</div>` : ''}
+    ${flagsOfPick(r).length ? `<div><div class="kick">Watchlist angle on this side (unproven, not counted in the label)</div>${flagsOfPick(r).map(f => angleHTML(f, {short: true})).join('')}</div>` : ''}
     <div class="note"><b>Checks:</b> ${guards.length ? esc(guards.join('; ')) : 'no guards hit'}${r.big_dog ? ' · big underdog' : ''}${r.demoted ? ' · ' + esc(r.demoted) : ''}</div>
     <div class="note"><b>This kind of bet:</b> ${G && G.n ? `${esc(r.sp)} ${MKW[r.market]} ${r.label}s ${G.w}-${G.l}${G.p ? '-' + G.p : ''}, ${G.units >= 0 ? '+' : ''}${G.units}u${G.roi != null ? ', ROI ' + sgn(G.roi) : ''}${G.clv != null ? ', CLV ' + sgn(G.clv) : ''} (${G.n} graded)` : 'not graded yet under the new labels.'}</div>
   </div>`;
@@ -300,6 +305,41 @@ const sc = x => x == null || !isFinite(x) ? '–' : (+x).toFixed(1);
 // every chance on the desk use the averages (g.hs, g.as_). Other sports keep the average.
 const scH = g => g.lf ? String(g.lf[0]) : sc(g.hs), scA = g => g.lf ? String(g.lf[1]) : sc(g.as_);
 const key = r => (r.market === 'prop' ? [r.sp, r.game, r.market, r.stat || '', r.player || '', r.side] : [r.sp, r.game, r.market, r.stat || '', r.side]).join('|');   // props carry the player (two players' Overs used to share a key)
+
+// ---------- Watchlist angles (J 2026-12-16): unproven postseason angles from models/angles, attention only ----------
+// angle_flags.json: flags never change a label, stake or confidence; each one is paper-tracked at the first price seen.
+const flagsOf = g => ((S.AF && S.AF.flags) || []).filter(f => f.sp === g.sp && f.gid === String(g.id));
+const flagsOfPick = r => ((S.AF && S.AF.flags) || []).filter(f => f.sp === r.sp && f.gid === String(r.gid || r.game) && f.market === r.market && f.side === r.side);
+const ST_TXT = {on: 'from data', check: 'news: check it', confirmed: 'news confirmed'};
+function angPick(f){
+  const L = f.line == null ? '' : f.market === 'total' ? ' ' + f.line : ' ' + (f.line > 0 ? '+' + f.line : f.line);
+  return f.market === 'total' ? `${f.side}${L}` : f.market === 'ml' ? `${f.team} to win` : `${f.team}${L}`;
+}
+function angRes(id){
+  const a = (S.AF.angles || {})[id] || {}, x = a.research || {}, R = (S.AF.record || {})[id];
+  const ci = x.ci ? ` (95% range ${sgn(x.ci[0])} to ${sgn(x.ci[1])})` : '';
+  const live = R && R.n ? ` Live so far: ${R.w}-${R.l}${R.p ? '-' + R.p : ''}, ${R.units >= 0 ? '+' : ''}${R.units}u${R.clv_pts != null ? ', CLV ' + (R.clv_pts >= 0 ? '+' : '') + R.clv_pts + ' pts' : ''}.` : ' Live: none graded yet.';
+  return `Past: ${x.n} bets, ROI ${sgn(x.roi)}${ci}, left-out seasons ${sgn(x.loso_roi)}, ${esc(x.clv_label || '')}; about ${x.bets_to_confirm ? Math.round(x.bets_to_confirm) : '?'} bets needed to confirm.${live}`;
+}
+function angleHTML(f, opts = {}){
+  const news = (f.news || []).slice(0, 3).map(n => `<div class="note">· ${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.h)}</a>` : esc(n.h)} <span style="color:var(--muted)">${esc((n.t || '').slice(0, 10))}</span></div>`).join('');
+  return `<div class="ang"><div style="font-size:12px"><b>${esc(f.angle)}</b> · ${esc(angPick(f))}${f.price != null ? ` <span class="sub">${amS(f.price)} ${esc(f.book || '')}</span>` : ''}<span class="st ${esc(f.status)}">${esc(ST_TXT[f.status] || f.status)}</span></div>
+    <div class="note" style="color:var(--ink)">${esc(f.why)}</div>${opts.short ? '' : `<div class="note">${esc(f.rule)}</div><div class="note">${angRes(f.angle)}</div><div class="note" style="color:var(--warn)">${esc(f.caveat)}</div>`}${news}</div>`;
+}
+function anglesBlock(g){
+  const F = flagsOf(g); if (!F.length) return '';
+  return `<div class="hrow"><h2>Watchlist angles</h2><span class="sub">unproven · not bets · tracked</span></div><div class="card" style="padding:4px 12px">
+    <div class="note" style="margin-top:8px">Postseason ideas that made money in past seasons but did not pass the significance test. They never change a label, stake or confidence. Each is paper-tracked at the first price shown. <a href="${esc(S.AF.report || '#')}" target="_blank" rel="noopener">Research</a></div>
+    ${clash(F)}${F.map(f => angleHTML(f)).join('')}</div>`;
+}
+// two angles on opposite sides of the same market cancel out: say so instead of letting the reader pick the one they like
+function clash(F){
+  const opp = {home: 'away', away: 'home', Over: 'Under', Under: 'Over'}, seen = [];
+  F.forEach(f => F.forEach(h => { if (f.angle < h.angle && f.market === h.market && opp[f.side] === h.side) seen.push(`${f.angle} and ${h.angle}`); }));
+  return seen.length ? `<div class="note" style="color:var(--warn);margin-top:6px"><b>Conflict:</b> ${esc(seen.join('; '))} point to opposite sides of the same bet. Treat them as cancelling out.</div>` : '';
+}
+const wxOf = g => S.AF && S.AF.weather ? S.AF.weather[`${g.sp}|${g.id}`] : null;
+const wxTxt = w => !w ? '' : w.indoor ? `Indoors (${w.venue || 'dome'})` : w.temp == null ? '' : `${w.temp}°F, ${w.cond || ''} at ${w.venue || ''} (ESPN forecast)`;
 
 // ---------- Today ----------
 const tm = k => new Date(k).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
@@ -314,7 +354,7 @@ function gameRow(g){
   const nb = picks.filter(r => r.label === 'Bet').length, nl = picks.filter(r => r.label === 'Lean').length, st = stTag(g);
   const noScore = g.hs == null || g.as_ == null;
   return `<button class="game${st ? ' started' : ''}" type="button" data-game="${esc(g.sp + '|' + g.id)}"><span class="t">${esc(g.a)} @ ${esc(g.h)}</span><span class="sc"${g.lf ? ` title="Likely final; average ${sc(g.as_)} – ${sc(g.hs)}"` : ''}>${noScore ? '–' : `${scA(g)} – ${scH(g)}`}</span>
-    <span class="m">${esc([g.sp, tm(g.k), g.nl ? '' : mkt(g) + (st ? ' (pregame)' : '')].filter(Boolean).join(' · '))}</span><span class="tags">${st ? `<span class="lab ${g.fs ? 'Final' : 'Live'}">${esc(st)}</span>` : ''}${g.nl ? '<span class="lab NoLine">NO LINE YET</span>' : ''}${!st && !g.nl && earlyOnly(g) ? '<span class="lab Early">EARLY</span>' : ''}${nb ? `<span class="lab Bet">${nb} BET${nb > 1 ? 'S' : ''}</span>` : ''}${nl ? `<span class="lab Lean">${nl} LEAN${nl > 1 ? 'S' : ''}</span>` : ''}</span></button>`;
+    <span class="m">${esc([g.sp, tm(g.k), g.nl ? '' : mkt(g) + (st ? ' (pregame)' : '')].filter(Boolean).join(' · '))}</span><span class="tags">${st ? `<span class="lab ${g.fs ? 'Final' : 'Live'}">${esc(st)}</span>` : ''}${g.nl ? '<span class="lab NoLine">NO LINE YET</span>' : ''}${!st && !g.nl && earlyOnly(g) ? '<span class="lab Early">EARLY</span>' : ''}${nb ? `<span class="lab Bet">${nb} BET${nb > 1 ? 'S' : ''}</span>` : ''}${nl ? `<span class="lab Lean">${nl} LEAN${nl > 1 ? 'S' : ''}</span>` : ''}${(na => na ? `<span class="lab Angle" title="Watchlist angles (unproven)">${na} ANGLE${na > 1 ? 'S' : ''}</span>` : '')(flagsOf(g).length)}</span></button>`;
 }
 function stripHTML(){
   const cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
@@ -324,6 +364,14 @@ function stripHTML(){
   const c = st.map(clvOf).filter(x => x != null), clv = c.length ? c.reduce((a, x) => a + x, 0) / c.length : null;
   const w = st.filter(b => b.result === 'win').length, l = st.filter(b => b.result === 'loss').length, cls = x => x == null ? '' : x >= 0 ? 'pos' : 'neg';
   return `<div class="strip"><div><div class="k">30 days</div><div class="v">${w}-${l}</div></div><div><div class="k">Units</div><div class="v ${cls(pl)}">${pl >= 0 ? '+' : ''}${pl.toFixed(1)}</div></div><div><div class="k">ROI</div><div class="v ${cls(pl)}">${risk ? sgn(pl / risk) : '–'}</div></div><div><div class="k">CLV</div><div class="v ${cls(clv)}">${clv == null ? '–' : sgn(clv)}</div></div></div>`;
+}
+function todayAngles(){
+  const F = ((S.AF && S.AF.flags) || []).filter(f => live(f) && inSport(f) && Date.parse(f.k) - Date.now() < 72 * 36e5).sort((a, b) => a.k.localeCompare(b.k));
+  if (!F.length) return '';
+  const chk = F.filter(f => f.status === 'check').length;
+  return `<div class="card list"><details><summary>Watchlist angles, next 3 days: ${F.length}${chk ? ` (${chk} need a news check)` : ''}</summary>
+    <div class="note" style="margin:6px 0">Unproven postseason angles. Attention only: never a bet by themselves. Tap a game for the research and headlines.</div>
+    ${F.map(f => `<div class="note" style="color:var(--ink)">· <b>${esc(f.angle)}</b> ${esc(angPick(f))}${f.price != null ? ' ' + amS(f.price) : ''} · ${esc(f.matchup)} · ${esc(when(f.k))}${f.status !== 'on' ? ` <span style="color:var(--warn)">(${esc(ST_TXT[f.status])})</span>` : ''}</div>`).join('')}</details></div>`;
 }
 function renderToday(){
   const B = (S.P.bets || []).filter(r => live(r) && inSport(r));
@@ -344,6 +392,7 @@ function renderToday(){
       ${bet.map(r => pickRow(r)).join('') || '<div class="empty">No bets right now.</div>'}
       ${lean.length ? `<details><summary>Show ${n(lean.length, 'lean')}</summary>${lean.slice(0, 40).map(r => pickRow(r)).join('')}</details>` : ''}
     </div>
+    ${todayAngles()}
     ${todayG.length ? `<div class="hrow"><h2>${first === 'Today' ? "Today's games" : esc(first) + "'s games"}</h2><span class="sub">our projected score</span></div>
       <div class="games">${todayG.map(gameRow).join('')}</div>` : ''}
     ${nextAll.length ? `<div class="hrow"><h2>Tomorrow: early lines</h2><span class="sub">${nextG.length ? n(nextG.length, 'game') + ' with a line' : 'no lines posted yet'}${nextNo ? ` · ${nextNo} waiting on a line` : ''}</span></div>
@@ -393,6 +442,7 @@ function renderGame(g){
     <div class="hrow"><h2>Bets in this game</h2></div>
     <div class="card list">${shown.map(r => pickRow(r, {noGame: true})).join('') || `<div class="empty" style="padding:14px 4px">${g.nl ? 'Waiting on a line.' : 'No game line clears the price check.'}</div>`}
       ${passes.length ? `<details><summary>Show ${passes.length} pass${passes.length === 1 ? '' : 'es'}</summary>${passes.map(r => pickRow(r, {noGame: true})).join('')}</details>` : ''}</div>
+    ${anglesBlock(g)}
     ${allProps.length ? `<div class="hrow"><h2>Player props</h2><span class="sub">our projection vs the line</span></div><div class="card list">${props.map(r => pickRow(r, {noGame: true})).join('')}
       ${propPass.length ? `<details><summary>All ${allProps.length} props in this game</summary>${propPass.map(r => pickRow(r, {noGame: true})).join('')}</details>` : ''}</div>` : ''}`;
 }
@@ -414,6 +464,7 @@ function gameDetails(g){
       <div class="note" style="margin-top:4px">Best price in green (home side, over, home moneyline). Pinnacle is the sharp reference; not bettable in Colorado.</div>` : ''}
     ${mv ? `<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">${sp.some(x => x != null) && !['NHL', 'MLB'].includes(g.sp) ? `<div><div class="kick">${esc(g.h)} spread since first seen</div>${spark(sp, 'spread ' + ends(sp))}<div class="note">${ends(sp)}</div></div>` : ''}${tt.some(x => x != null) ? `<div><div class="kick">Total since first seen</div>${spark(tt, 'total ' + ends(tt))}<div class="note">${ends(tt)}</div></div>` : ''}</div>` : ''}
     <div class="note" style="margin-top:8px">Timing: ${esc(g.timing || '–')} · starts ${esc(when(g.k))}</div>
+    ${wxTxt(wxOf(g)) ? `<div class="note">Weather: ${esc(wxTxt(wxOf(g)))}</div>` : ''}
     ${injTxt ? `<div class="kick" style="margin-top:10px">Injuries</div>${injTxt}` : ''}
     <a class="linkbtn" href="desk">Watch the sim on the full desk</a>
   </details>`;
@@ -562,7 +613,7 @@ async function start(){
   catch (e){ $('#v-today').innerHTML = `<div class="empty">Could not load today's prices (${esc(e.message)}). Try again in a minute.</div>`; }
   await loadBets();
   const opt = async f => { try { const r = await fetch(f, {cache: 'no-cache'}); return r.ok ? await r.json() : null; } catch (e) { return null; } };
-  [S.G, S.INJ, MVJ, S.ST] = await Promise.all([opt('price_grades.json'), opt('injuries.json'), opt('model_versions.json'), opt('settled.json')]);
+  [S.G, S.INJ, MVJ, S.ST, S.AF] = await Promise.all([opt('price_grades.json'), opt('injuries.json'), opt('model_versions.json'), opt('settled.json'), opt('angle_flags.json')]);
   if (S.P) snapClose();
   await autoSettle();
   $('#menuMade').textContent = S.P ? 'Prices from ' + S.P.made : '';

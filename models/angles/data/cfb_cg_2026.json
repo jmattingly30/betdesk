@@ -1,0 +1,185 @@
+{
+ "games": [
+  {
+   "id": "401869533",
+   "k": "2026-12-05T01:00Z",
+   "note": "Edward Jones Big 12 Championship",
+   "done": true,
+   "home": {
+    "id": "254",
+    "name": "Utah",
+    "winner": true,
+    "score": "34"
+   },
+   "away": {
+    "id": "2641",
+    "name": "Texas Tech",
+    "winner": false,
+    "score": "33"
+   }
+  },
+  {
+   "id": "401869535",
+   "k": "2026-12-04T23:00Z",
+   "note": "Conference USA Championship",
+   "done": true,
+   "home": {
+    "id": "2335",
+    "name": "Liberty",
+    "winner": false,
+    "score": "17"
+   },
+   "away": {
+    "id": "55",
+    "name": "Jacksonville State",
+    "winner": true,
+    "score": "20"
+   }
+  },
+  {
+   "id": "401869546",
+   "k": "2026-12-05T00:00Z",
+   "note": "Sun Belt Championship",
+   "done": true,
+   "home": {
+    "id": "290",
+    "name": "Georgia Southern",
+    "winner": true,
+    "score": "41"
+   },
+   "away": {
+    "id": "2348",
+    "name": "Louisiana Tech",
+    "winner": false,
+    "score": "17"
+   }
+  },
+  {
+   "id": "401869542",
+   "k": "2026-12-05T01:00Z",
+   "note": "Pac-12 Championship",
+   "done": true,
+   "home": {
+    "id": "68",
+    "name": "Boise State",
+    "winner": true,
+    "score": "28"
+   },
+   "away": {
+    "id": "21",
+    "name": "San Diego State",
+    "winner": false,
+    "score": "17"
+   }
+  },
+  {
+   "id": "401874049",
+   "k": "2026-12-05T02:00Z",
+   "note": "Mountain West Championship",
+   "done": true,
+   "home": {
+    "id": "167",
+    "name": "New Mexico",
+    "winner": true,
+    "score": "30"
+   },
+   "away": {
+    "id": "2449",
+    "name": "North Dakota State",
+    "winner": false,
+    "score": "27"
+   }
+  },
+  {
+   "id": "401869545",
+   "k": "2026-12-05T21:00Z",
+   "note": "SEC Championship",
+   "done": true,
+   "home": {
+    "id": "61",
+    "name": "Georgia",
+    "winner": true,
+    "score": "34"
+   },
+   "away": {
+    "id": "251",
+    "name": "Texas",
+    "winner": false,
+    "score": "17"
+   }
+  },
+  {
+   "id": "401858318",
+   "k": "2026-12-05T17:00Z",
+   "note": "ACC Championship",
+   "done": true,
+   "home": {
+    "id": "2390",
+    "name": "Miami",
+    "winner": false,
+    "score": "31"
+   },
+   "away": {
+    "id": "154",
+    "name": "Wake Forest",
+    "winner": true,
+    "score": "34"
+   }
+  },
+  {
+   "id": "401869534",
+   "k": "2026-12-06T01:00Z",
+   "note": "Big Ten Championship",
+   "done": true,
+   "home": {
+    "id": "84",
+    "name": "Indiana",
+    "winner": true,
+    "score": "31"
+   },
+   "away": {
+    "id": "26",
+    "name": "UCLA",
+    "winner": false,
+    "score": "21"
+   }
+  },
+  {
+   "id": "401869536",
+   "k": "2026-12-05T17:00Z",
+   "note": "MAC Championship",
+   "done": true,
+   "home": {
+    "id": "2084",
+    "name": "Buffalo",
+    "winner": false,
+    "score": "16"
+   },
+   "away": {
+    "id": "2649",
+    "name": "Toledo",
+    "winner": true,
+    "score": "17"
+   }
+  },
+  {
+   "id": "401869532",
+   "k": "2026-12-06T01:00Z",
+   "note": "American Championship",
+   "done": true,
+   "home": {
+    "id": "2636",
+    "name": "UTSA",
+    "winner": true,
+    "score": "39"
+   },
+   "away": {
+    "id": "249",
+    "name": "North Texas",
+    "winner": false,
+    "score": "38"
+   }
+  }
+ ],
+ "final": true
+}
