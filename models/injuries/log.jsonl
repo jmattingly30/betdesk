@@ -4149,3 +4149,38 @@
 {"t": "2026-12-17 18:37 UTC", "lg": "NFL", "team": "PIT", "n": "Zach Frazier", "from": 0.25, "to": "absent"}
 {"t": "2026-12-17 19:06 UTC", "lg": "NBA", "team": "CHI", "n": "Noa Essengue", "from": null, "to": 0.9}
 {"t": "2026-12-17 19:06 UTC", "lg": "NBA", "team": "DAL", "n": "Tobi Lawal", "from": 0.0, "to": 0.5}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "BOS", "n": "Baylor Scheierman", "from": "absent", "to": 0.5}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "BOS", "n": "Derrick White", "from": 0.0, "to": "absent"}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "BOS", "n": "Paul George", "from": 0.0, "to": "absent"}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "CHA", "n": "Coby White", "from": "absent", "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "DAL", "n": "Tobi Lawal", "from": 0.5, "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "DEN", "n": "Derrick Jones Jr.", "from": null, "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "DEN", "n": "Kris Dunn", "from": null, "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "DEN", "n": "Rui Hachimura", "from": null, "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "DET", "n": "Isaiah Joe", "from": 0.0, "to": 0.5}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "GS", "n": "De'Anthony Melton", "from": 0.0, "to": 0.5}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "GS", "n": "Draymond Green", "from": "absent", "to": 0.5}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "GS", "n": "Stephen Curry", "from": 0.0, "to": 0.5}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "LAC", "n": "Aaron Gordon", "from": null, "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "LAC", "n": "Yanic Konan Niederhauser", "from": 0.0, "to": "absent"}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "LAC", "n": "Zeke Nnaji", "from": null, "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "NO", "n": "Bryce McGowens", "from": "absent", "to": 0.5}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "OKC", "n": "Alex Caruso", "from": null, "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "OKC", "n": "Isaiah Hartenstein", "from": 0.0, "to": "absent"}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "PHI", "n": "Jabari Walker", "from": 0.5, "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "PHI", "n": "Labaron Philon Jr.", "from": 0.9, "to": "absent"}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "SAC", "n": "Keegan Murray", "from": "absent", "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "TOR", "n": "Jamison Battle", "from": 0.0, "to": 0.5}
+{"t": "2026-12-17 22:47 UTC", "lg": "NBA", "team": "TOR", "n": "Scottie Barnes", "from": null, "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NFL", "team": "BAL", "n": "Bilhal Kone", "from": 0.0, "to": "absent"}
+{"t": "2026-12-17 22:47 UTC", "lg": "NFL", "team": "CAR", "n": "Darren Waller", "from": "absent", "to": 0.25}
+{"t": "2026-12-17 22:47 UTC", "lg": "NFL", "team": "CHI", "n": "Cam Lewis", "from": 0.25, "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NFL", "team": "CHI", "n": "Clark Phillips III", "from": "absent", "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NFL", "team": "CHI", "n": "Ozzy Trapilo", "from": "absent", "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NFL", "team": "LAC", "n": "Derwin James Jr.", "from": 0.0, "to": "absent"}
+{"t": "2026-12-17 22:47 UTC", "lg": "NFL", "team": "PHI", "n": "Dallas Goedert", "from": "absent", "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NFL", "team": "PHI", "n": "Darius Cooper", "from": "absent", "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NFL", "team": "PHI", "n": "Kelee Ringo", "from": "absent", "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NFL", "team": "PHI", "n": "Riq Woolen", "from": "absent", "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NFL", "team": "SEA", "n": "DeMarcus Lawrence", "from": "absent", "to": 0.0}
+{"t": "2026-12-17 22:47 UTC", "lg": "NFL", "team": "SEA", "n": "Nehemiah Pritchett", "from": "absent", "to": 0.0}
