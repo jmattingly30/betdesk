@@ -4147,3 +4147,5 @@
 {"t": "2026-12-17 18:37 UTC", "lg": "NFL", "team": "CAR", "n": "Xavier Legette", "from": "absent", "to": 0.0}
 {"t": "2026-12-17 18:37 UTC", "lg": "NFL", "team": "NYG", "n": "Bryan Hudson", "from": 0.25, "to": 0.0}
 {"t": "2026-12-17 18:37 UTC", "lg": "NFL", "team": "PIT", "n": "Zach Frazier", "from": 0.25, "to": "absent"}
+{"t": "2026-12-17 19:06 UTC", "lg": "NBA", "team": "CHI", "n": "Noa Essengue", "from": null, "to": 0.9}
+{"t": "2026-12-17 19:06 UTC", "lg": "NBA", "team": "DAL", "n": "Tobi Lawal", "from": 0.0, "to": 0.5}
