@@ -1,57 +1,57 @@
 {
- "made": "2026-12-16 13:46 UTC",
+ "made": "2026-12-17 13:48 UTC",
  "rule": "rows logged before the game started only",
- "games_final": 1858,
- "games_graded": 1856,
+ "games_final": 1901,
+ "games_graded": 1899,
  "games_without_pregame_row": 2,
  "A": {
-  "team_scores": 3712,
-  "MAE": 8.47,
+  "team_scores": 3798,
+  "MAE": 8.46,
   "lined": {
-   "games": 1734,
-   "team_MAE": 8.46,
+   "games": 1777,
+   "team_MAE": 8.45,
    "line_team_MAE": 8.16,
-   "margin_MAE": 9.78,
-   "line_margin_MAE": 9.35,
-   "total_MAE": 13.63,
-   "line_total_MAE": 13.21,
-   "total_bias": -0.41
+   "margin_MAE": 9.77,
+   "line_margin_MAE": 9.34,
+   "total_MAE": 13.64,
+   "line_total_MAE": 13.24,
+   "total_bias": -0.44
   },
   "crew": {
-   "games": 260,
-   "total_MAE_with": 13.82,
-   "total_MAE_without": 13.86,
-   "shift1_vs_market_n": 100,
-   "shift1_vs_market_hit": 0.57
+   "games": 301,
+   "total_MAE_with": 13.92,
+   "total_MAE_without": 13.97,
+   "shift1_vs_market_n": 117,
+   "shift1_vs_market_hit": 0.581
   },
   "by_line": {
    "under 7": {
-    "games": 775,
-    "margin_MAE": 9.31,
-    "line_margin_MAE": 9.05,
-    "ours_vs_line": -0.46,
-    "result_vs_line": -1.19
+    "games": 786,
+    "margin_MAE": 9.28,
+    "line_margin_MAE": 9.02,
+    "ours_vs_line": -0.45,
+    "result_vs_line": -1.15
    },
    "7 to 14": {
-    "games": 398,
-    "margin_MAE": 9.55,
-    "line_margin_MAE": 9.22,
-    "ours_vs_line": -0.27,
+    "games": 408,
+    "margin_MAE": 9.49,
+    "line_margin_MAE": 9.16,
+    "ours_vs_line": -0.25,
     "result_vs_line": -1.52
    },
    "14 to 21": {
-    "games": 198,
-    "margin_MAE": 10.45,
-    "line_margin_MAE": 9.94,
-    "ours_vs_line": -1.24,
-    "result_vs_line": 1.21
+    "games": 206,
+    "margin_MAE": 10.41,
+    "line_margin_MAE": 9.89,
+    "ours_vs_line": -1.2,
+    "result_vs_line": 1.01
    },
    "21 and up": {
-    "games": 363,
-    "margin_MAE": 10.7,
-    "line_margin_MAE": 9.82,
-    "ours_vs_line": -3.01,
-    "result_vs_line": 0.07
+    "games": 377,
+    "margin_MAE": 10.74,
+    "line_margin_MAE": 9.91,
+    "ours_vs_line": -2.93,
+    "result_vs_line": 0.01
    }
   }
  },
@@ -71,18 +71,18 @@
    "clv_n": 106
   },
   "spread_B": {
-   "n": 224,
+   "n": 228,
    "win": 0.5,
-   "roi": -0.031,
-   "clv_pts": 0.53,
-   "clv_n": 196
+   "roi": -0.032,
+   "clv_pts": 0.52,
+   "clv_n": 200
   },
   "spread_B_fav": {
-   "n": 78,
-   "win": 0.449,
-   "roi": -0.14,
+   "n": 81,
+   "win": 0.457,
+   "roi": -0.125,
    "clv_pts": 0.35,
-   "clv_n": 68
+   "clv_n": 71
   },
   "spread_A_bigdog20": {
    "n": 26,
@@ -92,23 +92,23 @@
    "clv_n": 25
   },
   "spread_B_dog": {
-   "n": 146,
-   "win": 0.527,
-   "roi": 0.027,
-   "clv_pts": 0.62,
-   "clv_n": 128
+   "n": 147,
+   "win": 0.524,
+   "roi": 0.02,
+   "clv_pts": 0.61,
+   "clv_n": 129
   },
   "ml_B": {
-   "n": 102,
-   "win": 0.441,
-   "roi": 0.081,
+   "n": 103,
+   "win": 0.437,
+   "roi": 0.07,
    "clv_pts": null,
    "clv_n": 0
   },
   "ml_B_dog": {
-   "n": 84,
-   "win": 0.44,
-   "roi": 0.162,
+   "n": 85,
+   "win": 0.435,
+   "roi": 0.148,
    "clv_pts": null,
    "clv_n": 0
   },
@@ -127,11 +127,11 @@
    "clv_n": 99
   },
   "total_B": {
-   "n": 383,
-   "win": 0.501,
-   "roi": -0.037,
-   "clv_pts": -0.04,
-   "clv_n": 329
+   "n": 394,
+   "win": 0.503,
+   "roi": -0.035,
+   "clv_pts": -0.03,
+   "clv_n": 340
   },
   "spread_B_bigdog20": {
    "n": 68,
@@ -162,18 +162,18 @@
    "clv_n": 68
   },
   "spread_U_skip": {
-   "n": 766,
+   "n": 794,
    "win": 0.5,
    "roi": -0.041,
-   "clv_pts": 0.06,
-   "clv_n": 681
+   "clv_pts": 0.05,
+   "clv_n": 709
   },
   "spread_U_skip_fav": {
-   "n": 364,
-   "win": 0.467,
-   "roi": -0.106,
+   "n": 379,
+   "win": 0.464,
+   "roi": -0.111,
    "clv_pts": -0.01,
-   "clv_n": 325
+   "clv_n": 340
   },
   "spread_U_play_dog": {
    "n": 213,
@@ -183,18 +183,18 @@
    "clv_n": 181
   },
   "spread_U_watch": {
-   "n": 537,
-   "win": 0.495,
-   "roi": -0.052,
+   "n": 551,
+   "win": 0.494,
+   "roi": -0.055,
    "clv_pts": 0.22,
-   "clv_n": 460
+   "clv_n": 474
   },
   "spread_U_watch_fav": {
-   "n": 228,
-   "win": 0.447,
-   "roi": -0.147,
+   "n": 238,
+   "win": 0.445,
+   "roi": -0.151,
    "clv_pts": 0.08,
-   "clv_n": 201
+   "clv_n": 211
   },
   "spread_U_play_bigdog20": {
    "n": 58,
@@ -204,67 +204,67 @@
    "clv_n": 52
   },
   "spread_U_skip_dog": {
-   "n": 402,
-   "win": 0.53,
-   "roi": 0.018,
-   "clv_pts": 0.12,
-   "clv_n": 356
+   "n": 415,
+   "win": 0.533,
+   "roi": 0.023,
+   "clv_pts": 0.11,
+   "clv_n": 369
   },
   "ml_U_watch": {
-   "n": 613,
-   "win": 0.418,
-   "roi": -0.096,
+   "n": 618,
+   "win": 0.421,
+   "roi": -0.093,
    "clv_pts": null,
    "clv_n": 0
   },
   "ml_U_watch_fav": {
-   "n": 240,
-   "win": 0.596,
-   "roi": -0.066,
+   "n": 243,
+   "win": 0.601,
+   "roi": -0.06,
    "clv_pts": null,
    "clv_n": 0
   },
   "ml_U_skip": {
-   "n": 1054,
-   "win": 0.447,
-   "roi": -0.227,
+   "n": 1092,
+   "win": 0.448,
+   "roi": -0.234,
    "clv_pts": null,
    "clv_n": 0
   },
   "ml_U_skip_dog": {
-   "n": 586,
-   "win": 0.189,
-   "roi": -0.374,
+   "n": 602,
+   "win": 0.184,
+   "roi": -0.391,
    "clv_pts": null,
    "clv_n": 0
   },
   "ml_U_watch_dog": {
-   "n": 373,
-   "win": 0.303,
-   "roi": -0.116,
+   "n": 375,
+   "win": 0.304,
+   "roi": -0.115,
    "clv_pts": null,
    "clv_n": 0
   },
   "ml_U_skip_fav": {
-   "n": 468,
-   "win": 0.769,
+   "n": 490,
+   "win": 0.771,
    "roi": -0.042,
    "clv_pts": null,
    "clv_n": 0
   },
   "total_U_skip": {
-   "n": 882,
-   "win": 0.529,
-   "roi": 0.013,
-   "clv_pts": 0.02,
-   "clv_n": 799
+   "n": 920,
+   "win": 0.528,
+   "roi": 0.01,
+   "clv_pts": 0.04,
+   "clv_n": 837
   },
   "total_U_watch": {
-   "n": 605,
-   "win": 0.489,
-   "roi": -0.063,
+   "n": 610,
+   "win": 0.49,
+   "roi": -0.061,
    "clv_pts": -0.01,
-   "clv_n": 470
+   "clv_n": 475
   },
   "total_U_play": {
    "n": 170,
@@ -274,25 +274,25 @@
    "clv_n": 146
   },
   "spread_U_skip_bigdog20": {
-   "n": 97,
-   "win": 0.526,
-   "roi": 0.028,
-   "clv_pts": 0.02,
-   "clv_n": 83
+   "n": 101,
+   "win": 0.545,
+   "roi": 0.064,
+   "clv_pts": -0.0,
+   "clv_n": 87
   },
   "spread_U_watch_dog": {
-   "n": 309,
-   "win": 0.531,
-   "roi": 0.018,
-   "clv_pts": 0.32,
-   "clv_n": 259
+   "n": 313,
+   "win": 0.53,
+   "roi": 0.017,
+   "clv_pts": 0.33,
+   "clv_n": 263
   },
   "spread_U_watch_bigdog20": {
-   "n": 77,
-   "win": 0.571,
-   "roi": 0.098,
-   "clv_pts": 0.14,
-   "clv_n": 67
+   "n": 79,
+   "win": 0.57,
+   "roi": 0.094,
+   "clv_pts": 0.15,
+   "clv_n": 69
   }
  }
 }
