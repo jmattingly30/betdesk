@@ -4,7 +4,7 @@ Write-up with every formula explained: https://claude.ai/artifact/GtGqQFj25M8oe5
   tstat(xs, ds)        mean / standard error, plain and with bets on one date pooled (cluster-robust)
   sd_unit(d, roi)      spread of one bet's result per unit staked at decimal price d and true ROI roi
   n_needed(roi, s)     bets for a one-sided test at z_a (2.33 = 1%) with power z_b (0.84 = 80%; 0 = the guide's 50%)
-  shrink(roi, se, tau) empirical-Bayes pull of a measured ROI toward 0 for being picked from many ideas
+  shrink(roi, se, tau, mu) empirical-Bayes pull of a measured ROI toward the average idea for being picked from many ideas
   cluster_boot(...)    bootstrap that resamples whole dates, not single bets"""
 import math, random
 import numpy as np
@@ -38,12 +38,12 @@ def n_needed(roi, s, z_a=Z_A, z_b=Z_B):
 
 def se_from_ci(lo, hi): return (hi - lo) / 3.92          # a 95% range is mean +/- 1.96 se
 
-def shrink(roi, se, tau):
-    """posterior mean with a normal prior centred on 0 (most ideas have no edge) and spread tau:
-    roi x tau^2 / (tau^2 + se^2). tau = how much true ROIs really differ between ideas of this kind"""
+def shrink(roi, se, tau, mu=0.0):
+    """posterior mean with a normal prior centred on mu (where an average idea lands; selection_tau.json, about -2%) and
+    spread tau (how much true ROIs really differ between ideas): mu + (roi - mu) x tau^2 / (tau^2 + se^2)"""
     if roi is None or se is None or tau is None: return None
     w = tau ** 2 / (tau ** 2 + se ** 2) if tau > 0 else 0.0
-    return roi * w
+    return mu + (roi - mu) * w
 
 def cluster_boot(xs, ds, stat=np.mean, B=2000, seed=7):
     """resample whole dates with replacement; returns (2.5%, 50%, 97.5%) of stat. Same-date bets stay together."""

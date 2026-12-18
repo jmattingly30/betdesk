@@ -5,7 +5,9 @@ For every angle in angles.json (19 watchlist angles + A04e):
   REGISTERED once, then frozen (pre-registration: the plan can't be bent to fit later results)
     research_roi, se      measured ROI and its standard error (from the 95% range)
     tau                   how much true ROIs differ between ideas of this sport (selection_tau.json; step 5 estimates it)
-    planned_roi           research ROI shrunk for having been picked from many ideas: roi x tau^2 / (tau^2 + se^2)
+    mu                    where an average idea of this sport lands (about -2%: most ideas don't beat the vig)
+    planned_roi           research ROI shrunk for having been picked from many ideas: mu + (roi - mu) x tau^2 / (tau^2 + se^2)
+                          (<= 0 means: after shrinkage we don't expect it to win; it stays a flag, no bet count can confirm it)
     price, s              typical price and the spread of one bet's result per unit at that price
     n50, n80              bets to reach t 2.33 at 50% / 80% power if the planned ROI is true
     old_bets_to_confirm   what angles.json said before (raw ROI, 50% power) - kept to show the difference
@@ -23,16 +25,16 @@ jl = lambda p, d=None: json.load(open(p)) if os.path.exists(p) else d
 A = jl(f"{HERE}/angles.json")['angles']; TR = jl(f"{HERE}/history/track.json", {}) or {}
 CARDS_F = f"{HERE}/cards.json"; CARDS = jl(CARDS_F, {}) or {}
 TAU = jl(f"{ROOT}/models/pricing/shared/selection_tau.json", {}) or {}
-TAU_DEFAULT = 0.03      # provisional until selection_tau.json has the sport (step 5)
+TAU_DEFAULT = 0.0193    # all-sport tau (selection_tau.json "all") for a sport missing from the file
 
 def register(k, a, live):
     r = a['research']; lo, hi = r['ci']; se = EV.se_from_ci(lo, hi)
-    t = TAU.get('sports', {}).get(a['sport'], {}).get('tau', TAU_DEFAULT)
+    ts = TAU.get('sports', {}).get(a['sport'], {}); t = ts.get('tau', TAU_DEFAULT); mu = ts.get('mu', 0.0)
     pr = [x['first']['price'] for x in live if x.get('first', {}).get('price') is not None]
     price = statistics.median(pr) if a['market'] == 'ml' and pr else -110
-    planned = EV.shrink(r['roi'], se, t); s = EV.sd_unit(EV.dec(price), planned or 0)
+    planned = EV.shrink(r['roi'], se, t, mu); s = EV.sd_unit(EV.dec(price), max(planned, 0))
     return dict(registered=NOW.strftime('%Y-%m-%d'), sport=a['sport'], market=a['market'], name=a.get('name') or a['rule'][:60],
-                tier=a.get('tier', 'watchlist'), research_n=r['n'], research_roi=r['roi'], se=round(se, 4), tau=t,
+                tier=a.get('tier', 'watchlist'), research_n=r['n'], research_roi=r['roi'], se=round(se, 4), tau=t, mu=mu,
                 tau_src='selection_tau.json' if a['sport'] in TAU.get('sports', {}) else 'provisional default',
                 planned_roi=round(planned, 4), price=price, s=round(s, 3),
                 n50=EV.n_needed(planned, s, z_b=0), n80=EV.n_needed(planned, s), old_bets_to_confirm=r.get('bets_to_confirm'))

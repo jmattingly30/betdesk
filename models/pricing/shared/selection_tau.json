@@ -1,0 +1,59 @@
+{
+ "made": "2026-12-18 23:48 UTC",
+ "source": "idea_log.csv",
+ "floor": 0.01,
+ "note": "planned ROI = mu + (roi - mu) x tau^2 / (tau^2 + se^2). See selection_tau.py for the method and caveats.",
+ "all": {
+  "k": 523,
+  "mu": -0.02,
+  "tau_raw": 0.0193,
+  "tau": 0.0193,
+  "median_se": 0.0377
+ },
+ "sports": {
+  "CBB": {
+   "k": 134,
+   "mu": -0.0182,
+   "tau_raw": 0.0144,
+   "tau": 0.0144,
+   "median_se": 0.0201
+  },
+  "CFB": {
+   "k": 130,
+   "mu": -0.03,
+   "tau_raw": 0.022,
+   "tau": 0.022,
+   "median_se": 0.0443
+  },
+  "NBA": {
+   "k": 132,
+   "mu": -0.0224,
+   "tau_raw": 0.0326,
+   "tau": 0.0326,
+   "median_se": 0.0303
+  },
+  "NFL": {
+   "k": 127,
+   "mu": -0.0158,
+   "tau_raw": 0.0,
+   "tau": 0.01,
+   "median_se": 0.0584
+  },
+  "NHL": {
+   "k": 523,
+   "mu": -0.02,
+   "tau_raw": 0.0193,
+   "tau": 0.0193,
+   "median_se": 0.0377,
+   "source": "all-sport value (no idea log yet)"
+  },
+  "MLB": {
+   "k": 523,
+   "mu": -0.02,
+   "tau_raw": 0.0193,
+   "tau": 0.0193,
+   "median_se": 0.0377,
+   "source": "all-sport value (no idea log yet)"
+  }
+ }
+}
