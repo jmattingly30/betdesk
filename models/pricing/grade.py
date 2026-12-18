@@ -15,6 +15,8 @@ grades each finished one at its FIRST line and price, the way J would have bet i
            big_dog    sp|market|label for big underdogs
            timing     sp|market|open/close
   stated vs realized: mean EV we showed vs ROI, per bucket
+  evidence units_ev / clv_ev / tclv_ev per bucket: sd per bet, t, t_day (bets on one date pooled) and days (J 2026-12-18).
+           CLV wobbles far less than results, so its t reaches 2 in dozens of bets where results need hundreds
 
 python3 models/pricing/grade.py -> models/pricing/history/grade.json + app/data/price_grades.json (the monitor reads it, step 3)
 Finals: nflverse / sportsdataverse schedules (as models/grading/grade.py), NHL schedule, MLB finals history.
@@ -77,6 +79,22 @@ def true_close(r, T):
     tp = pts(r, f['line'], c['line']) if r['market'] in ('spread', 'total') and c.get('line') is not None and f.get('line') is not None else None
     return tc, tp, c
 
+def tstat(xs, ds):
+    """Evidence size for a list of per-bet values xs (CLV or units) with their game dates ds (J 2026-12-18, stats-guide gaps).
+    sd = spread of one bet; t = mean / (sd / sqrt n), the plain t-stat; t_day = the same with bets on one date pooled
+    (cluster-robust: bets on the same night share shocks, so they are not independent); days = number of dates.
+    Read t_day first. |t_day| 2+ = unlikely to be luck for ONE pre-chosen bucket; after picking among many, ask for 3+."""
+    x = np.array(xs, float); n = len(x)
+    if n < 2: return dict(sd=None, t=None, t_day=None, days=len(set(ds)))
+    m, sd = x.mean(), x.std(ddof=1)
+    t = m / (sd / math.sqrt(n)) if sd > 0 else None
+    g = {}
+    for v, d in zip(x - m, ds): g[d] = g.get(d, 0.0) + v
+    G = len(g); v_cl = sum(s * s for s in g.values()) / n ** 2 * (G / (G - 1)) if G > 1 else 0.0
+    t_day = m / math.sqrt(v_cl) if v_cl > 0 else None
+    r = lambda v: round(float(v), 2) if v is not None else None
+    return dict(sd=round(float(sd), 4), t=r(t), t_day=r(t_day), days=G)
+
 def agg(R):
     w, l, p = (sum(x['res'] == s for x in R) for s in 'WLP'); risk = w + l; u = sum(x['u'] for x in R)
     c = [x['clv'] for x in R if x['clv'] is not None]; cp = [x['clv_pts'] for x in R if x['clv_pts'] is not None]
@@ -86,7 +104,11 @@ def agg(R):
                 clv_pts=round(float(np.mean(cp)), 2) if cp else None,
                 # true close (closes.py): CLV vs the kickoff no-vig price, share that beat it, points vs the main closing line
                 tclv=round(float(np.mean(tc)), 4) if tc else None, ntclv=len(tc), beat_tclose=round(sum(x > 0 for x in tc) / len(tc), 3) if tc else None,
-                tclv_pts=round(float(np.mean(tp)), 2) if tp else None)
+                tclv_pts=round(float(np.mean(tp)), 2) if tp else None,
+                # evidence size (J 2026-12-18): spread, t and date-clustered t for results, CLV and true-close CLV
+                units_ev=tstat([x['u'] for x in R if x['res'] != 'P'], [x['d'] for x in R if x['res'] != 'P']),
+                clv_ev=tstat(c, [x['d'] for x in R if x['clv'] is not None]),
+                tclv_ev=tstat(tc, [x['d'] for x in R if x.get('tclv') is not None]))
 
 def main():
     H = json.load(gzip.open(HF, 'rt')) if os.path.exists(HF) else {}

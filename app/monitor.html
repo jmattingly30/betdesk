@@ -106,7 +106,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}
   <p class="note">One price check for every sport: the books' no-vig price, our chance, the trust number, then Bet / Lean / Pass. Bets are graded at the first price shown. Closing line value (CLV) is that price's payout at the last pregame no-vig chance, minus 1.</p>
   <div class="tiles" id="priceTiles"></div>
   <div class="grid">
-    <div class="card"><h3>Stated EV vs what it returned</h3><div class="controls" style="margin:4px 0"><span class="seg" id="bucketSeg" role="group" aria-label="Bucket"></span></div><div class="legend"><span><i style="background:var(--model)"></i>EV we showed</span><span><i style="background:var(--mkt)"></i>ROI</span><span><i style="background:var(--act)"></i>CLV</span></div><div id="evBars"></div><details><summary>Table</summary><div class="scroll" id="bucketTable"></div></details></div>
+    <div class="card"><h3>Stated EV vs what it returned</h3><div class="controls" style="margin:4px 0"><span class="seg" id="bucketSeg" role="group" aria-label="Bucket"></span></div><div class="legend"><span><i style="background:var(--model)"></i>EV we showed</span><span><i style="background:var(--mkt)"></i>ROI</span><span><i style="background:var(--act)"></i>CLV</span></div><div id="evBars"></div><details><summary>Table</summary><p class="note" id="bucketNote"></p><div class="scroll" id="bucketTable"></div></details></div>
     <div class="card"><h3>Old system for comparison: prop flags, units over time</h3><div id="oldDaily"></div><details><summary>Old tiers and flags, in the new labels</summary><div class="scroll" id="oldTable"></div></details></div>
   </div>
   <div class="card"><h3>Trust table</h3><p class="note">Share of our gap from the market that the price check keeps, in log-odds. Refit every Monday from graded results, pulled toward the research seed.</p><div class="scroll" id="trustTable"></div><div id="demoted"></div></div>
@@ -298,6 +298,7 @@ function renderChal(){
   $('#chalTable').innerHTML = rows.length ? table(['Model', 'Games', 'Team miss', 'Margin miss', 'Total miss', 'Line margin miss', 'Winners'], rows) : '<p class="note">No challengers for this sport.</p>';
 }
 // ---------- 4 price check ----------
+const tday = e => e && e.t_day != null ? `<span class="${Math.abs(e.t_day) >= 2 ? (e.t_day > 0 ? 'good' : 'bad') : ''}" title="plain t ${e.t ?? '–'} · ${e.days} dates · sd ${e.sd ?? '–'}">${e.t_day.toFixed(1)}</span>` : '–';
 const BUCKETS = [['staked', 'Bets'], ['label', 'By label'], ['guard', 'Guarded'], ['big_dog', 'Big dogs'], ['timing', 'Open vs close'], ['conf', 'Confidence 1-5']];
 function renderPrice(){
   const P = D.price, G = P.graded || {}, c = P.counts || {}, gc = P.guarded_counts || {};
@@ -312,7 +313,8 @@ function renderPrice(){
       vals: {ev: x.ev, roi: x.roi, clv: x.clv}, tips: Object.fromEntries(['ev', 'roi', 'clv'].map(m => [m, `<b>${esc(k.replace(/\|/g, ' '))}</b> · ${x.n} bets (${x.w}-${x.l}${x.p ? '-' + x.p : ''})<br>EV shown ${pct(x.ev)}<br>ROI ${pct(x.roi)} · ${x.units >= 0 ? '+' : ''}${x.units}u<br>CLV ${pct(x.clv)} (${x.nclv})`]))})),
     [{key: 'ev', label: 'EV', color: 'var(--model)'}, {key: 'roi', label: 'ROI', color: 'var(--mkt)'}, {key: 'clv', label: 'CLV', color: 'var(--act)'}], {fmt: v => Math.round(v * 100) + '%', aria: 'stated EV vs return'})
     : '<p class="note">Nothing graded in this bucket yet. Grading starts with the first morning run after the price check went live (2026-11-25).</p>';
-  $('#bucketTable').innerHTML = table(['Bucket', 'Bets', 'W-L-P', 'Units', 'ROI', 'EV shown', 'CLV', 'CLV pts'], B.map(([k, x]) => [esc(k.replace(/\|/g, ' ')), x.n, `${x.w}-${x.l}-${x.p}`, x.units, pct(x.roi), pct(x.ev), pct(x.clv), x.clv_pts ?? '–']));
+  $('#bucketTable').innerHTML = table(['Bucket', 'Bets', 'W-L-P', 'Units', 'ROI', 'ROI t', 'EV shown', 'CLV', 'CLV t', 'True-close CLV', 'TC t', 'CLV pts'], B.map(([k, x]) => [esc(k.replace(/\|/g, ' ')), x.n, `${x.w}-${x.l}-${x.p}`, x.units, pct(x.roi), tday(x.units_ev), pct(x.ev), pct(x.clv), tday(x.clv_ev), pct(x.tclv), tday(x.tclv_ev), x.clv_pts ?? '–']));
+  $('#bucketNote') && ($('#bucketNote').textContent = 't = how many standard errors the average is from zero, with bets on the same date pooled (they share shocks). 2+ is unlikely to be luck for one bucket chosen in advance; ask for 3+ when you are scanning many. CLV t gets there in dozens of bets, ROI t needs hundreds.');
   // old system
   const od = P.old_daily || [];
   $('#oldDaily').innerHTML = lines(od.map(d => d.d.slice(5)), [{label: 'Cumulative units', color: 'var(--mkt)', ys: od.map(d => d.cum), tips: od.map(d => `<b>${d.d}</b><br>${d.n} flags · ${d.units >= 0 ? '+' : ''}${d.units}u<br>Running ${d.cum >= 0 ? '+' : ''}${d.cum}u`)}], {zero: true, aria: 'old prop flags cumulative units'});
