@@ -293,7 +293,7 @@ function details(r){
     ${pr.length ? `<div><div class="kick" style="margin-bottom:4px">Every Colorado book</div><div class="bk" style="grid-template-columns:minmax(0,1fr) auto auto">${pr.map(([b, L, p]) =>
       `<span class="${b === 'Pinnacle' ? 'ref' : dec(p) === bestD ? 'best' : ''}">${esc(b)}${b === 'Pinnacle' ? ' (sharp, not in CO)' : ''}</span><span>${L == null ? '' : esc(L > 0 && r.market === 'spread' ? '+' + L : L)}</span><span class="${b === 'Pinnacle' ? 'ref' : dec(p) === bestD ? 'best' : ''}">${amS(p)}</span>`).join('')}</div></div>` : ''}
     ${mv ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="kick">Line since first seen</div><div class="note" style="color:var(--ink)">${esc(mv.txt)}</div></div>${spark(mv.vals, mv.lab + ' ' + mv.txt)}</div>` : ''}
-    ${flagsOfPick(r).length ? `<div><div class="kick">Watchlist angle on this side (unproven, not counted in the label)</div>${flagsOfPick(r).map(f => angleHTML(f, {short: true})).join('')}</div>` : ''}
+    ${flagsOfPick(r).length ? `<div><div class="kick">${flagsOfPick(r).some(f => f.tier === 'confirmed') ? 'Angle on this side (not counted in the label)' : 'Watchlist angle on this side (unproven, not counted in the label)'}</div>${flagsOfPick(r).map(f => angleHTML(f, {short: true})).join('')}</div>` : ''}
     <div class="note"><b>Checks:</b> ${guards.length ? esc(guards.join('; ')) : 'no guards hit'}${r.big_dog ? ' · big underdog' : ''}${r.demoted ? ' · ' + esc(r.demoted) : ''}</div>
     <div class="note"><b>This kind of bet:</b> ${G && G.n ? `${esc(r.sp)} ${MKW[r.market]} ${r.label}s ${G.w}-${G.l}${G.p ? '-' + G.p : ''}, ${G.units >= 0 ? '+' : ''}${G.units}u${G.roi != null ? ', ROI ' + sgn(G.roi) : ''}${G.clv != null ? ', CLV ' + sgn(G.clv) : ''} (${G.n} graded)` : 'not graded yet under the new labels.'}</div>
   </div>`;
@@ -317,6 +317,7 @@ function angPick(f){
 }
 function angRes(id){
   const a = (S.AF.angles || {})[id] || {}, x = a.research || {}, R = (S.AF.record || {})[id];
+  if (x.summary) return `${esc(x.summary)} Live tracking: ${R && R.n ? `${R.w}-${R.l}${R.p ? '-' + R.p : ''}, ${R.units >= 0 ? '+' : ''}${R.units}u at the number shown when flagged` : 'none graded yet'}.`;
   const ci = x.ci ? ` (95% range ${sgn(x.ci[0])} to ${sgn(x.ci[1])})` : '';
   const live = R && R.n ? ` Live so far: ${R.w}-${R.l}${R.p ? '-' + R.p : ''}, ${R.units >= 0 ? '+' : ''}${R.units}u${R.clv_pts != null ? ', CLV ' + (R.clv_pts >= 0 ? '+' : '') + R.clv_pts + ' pts' : ''}.` : ' Live: none graded yet.';
   return `Past: ${x.n} bets, ROI ${sgn(x.roi)}${ci}, left-out seasons ${sgn(x.loso_roi)}, ${esc(x.clv_label || '')}; about ${x.bets_to_confirm ? Math.round(x.bets_to_confirm) : '?'} bets needed to confirm.${live}`;
@@ -324,11 +325,16 @@ function angRes(id){
 function angleHTML(f, opts = {}){
   const news = (f.news || []).slice(0, 3).map(n => `<div class="note">· ${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.h)}</a>` : esc(n.h)} <span style="color:var(--muted)">${esc((n.t || '').slice(0, 10))}</span></div>`).join('');
   return `<div class="ang"><div style="font-size:12px"><b>${esc(f.angle)}</b> · ${esc(angPick(f))}${f.price != null ? ` <span class="sub">${amS(f.price)} ${esc(f.book || '')}</span>` : ''}<span class="st ${esc(f.status)}">${esc(ST_TXT[f.status] || f.status)}</span></div>
+    ${f.opener_only ? `<div class="note" style="color:var(--warn)"><b>Opener only.</b> Bet only at the opening total (${esc(f.opener ? f.opener.total : '')}) or better; this flag disappears once no book offers it. Graded against the opener, not the close. Past bets with no stored price are assumed at -110.</div>` : ''}
     <div class="note" style="color:var(--ink)">${esc(f.why)}</div>${opts.short ? '' : `<div class="note">${esc(f.rule)}</div><div class="note">${angRes(f.angle)}</div><div class="note" style="color:var(--warn)">${esc(f.caveat)}</div>`}${news}</div>`;
 }
 function anglesBlock(g){
-  const F = flagsOf(g); if (!F.length) return '';
-  return `<div class="hrow"><h2>Watchlist angles</h2><span class="sub">unproven · not bets · tracked</span></div><div class="card" style="padding:4px 12px">
+  const all = flagsOf(g), C = all.filter(f => f.tier === 'confirmed'), F = all.filter(f => f.tier !== 'confirmed');
+  const conf = C.length ? `<div class="hrow"><h2>Opener edge</h2><span class="sub">confirmed · opener only · separate from the price check</span></div><div class="card" style="padding:4px 12px">
+    <div class="note" style="margin-top:8px">Passed the significance test in the NBA edge analysis, but only at the opening total. It is a flag: it never changes a label, stake or confidence, and it is not part of the NBA spread rule. <a href="${esc(((S.AF.angles || {})[C[0].angle] || {}).report || '#')}" target="_blank" rel="noopener">Research</a></div>
+    ${C.map(f => angleHTML(f)).join('')}</div>` : '';
+  if (!F.length) return conf;
+  return conf + `<div class="hrow"><h2>Watchlist angles</h2><span class="sub">unproven · not bets · tracked</span></div><div class="card" style="padding:4px 12px">
     <div class="note" style="margin-top:8px">Postseason ideas that made money in past seasons but did not pass the significance test. They never change a label, stake or confidence. Each is paper-tracked at the first price shown. <a href="${esc(S.AF.report || '#')}" target="_blank" rel="noopener">Research</a></div>
     ${clash(F)}${F.map(f => angleHTML(f)).join('')}</div>`;
 }
@@ -354,7 +360,7 @@ function gameRow(g){
   const nb = picks.filter(r => r.label === 'Bet').length, nl = picks.filter(r => r.label === 'Lean').length, st = stTag(g);
   const noScore = g.hs == null || g.as_ == null;
   return `<button class="game${st ? ' started' : ''}" type="button" data-game="${esc(g.sp + '|' + g.id)}"><span class="t">${esc(g.a)} @ ${esc(g.h)}</span><span class="sc"${g.lf ? ` title="Likely final; average ${sc(g.as_)} – ${sc(g.hs)}"` : ''}>${noScore ? '–' : `${scA(g)} – ${scH(g)}`}</span>
-    <span class="m">${esc([g.sp, tm(g.k), g.nl ? '' : mkt(g) + (st ? ' (pregame)' : '')].filter(Boolean).join(' · '))}</span><span class="tags">${st ? `<span class="lab ${g.fs ? 'Final' : 'Live'}">${esc(st)}</span>` : ''}${g.nl ? '<span class="lab NoLine">NO LINE YET</span>' : ''}${!st && !g.nl && earlyOnly(g) ? '<span class="lab Early">EARLY</span>' : ''}${nb ? `<span class="lab Bet">${nb} BET${nb > 1 ? 'S' : ''}</span>` : ''}${nl ? `<span class="lab Lean">${nl} LEAN${nl > 1 ? 'S' : ''}</span>` : ''}${(na => na ? `<span class="lab Angle" title="Watchlist angles (unproven)">${na} ANGLE${na > 1 ? 'S' : ''}</span>` : '')(flagsOf(g).length)}</span></button>`;
+    <span class="m">${esc([g.sp, tm(g.k), g.nl ? '' : mkt(g) + (st ? ' (pregame)' : '')].filter(Boolean).join(' · '))}</span><span class="tags">${st ? `<span class="lab ${g.fs ? 'Final' : 'Live'}">${esc(st)}</span>` : ''}${g.nl ? '<span class="lab NoLine">NO LINE YET</span>' : ''}${!st && !g.nl && earlyOnly(g) ? '<span class="lab Early">EARLY</span>' : ''}${nb ? `<span class="lab Bet">${nb} BET${nb > 1 ? 'S' : ''}</span>` : ''}${nl ? `<span class="lab Lean">${nl} LEAN${nl > 1 ? 'S' : ''}</span>` : ''}${flagsOf(g).some(f => f.tier === 'confirmed') ? '<span class="lab Angle" title="Confirmed opener-only edge: bet only at the opening number">OPENER EDGE</span>' : ''}${(na => na ? `<span class="lab Angle" title="Watchlist angles (unproven)">${na} ANGLE${na > 1 ? 'S' : ''}</span>` : '')(flagsOf(g).filter(f => f.tier !== 'confirmed').length)}</span></button>`;
 }
 function stripHTML(){
   const cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
@@ -370,8 +376,8 @@ function todayAngles(){
   if (!F.length) return '';
   const chk = F.filter(f => f.status === 'check').length;
   return `<div class="card list"><details><summary>Watchlist angles, next 3 days: ${F.length}${chk ? ` (${chk} need a news check)` : ''}</summary>
-    <div class="note" style="margin:6px 0">Unproven postseason angles. Attention only: never a bet by themselves. Tap a game for the research and headlines.</div>
-    ${F.map(f => `<div class="note" style="color:var(--ink)">· <b>${esc(f.angle)}</b> ${esc(angPick(f))}${f.price != null ? ' ' + amS(f.price) : ''} · ${esc(f.matchup)} · ${esc(when(f.k))}${f.status !== 'on' ? ` <span style="color:var(--warn)">(${esc(ST_TXT[f.status])})</span>` : ''}</div>`).join('')}</details></div>`;
+    <div class="note" style="margin:6px 0">Unproven postseason angles, plus the NBA opener edge (confirmed, opener only). Attention only: never a bet by themselves. Tap a game for the research and headlines.</div>
+    ${F.map(f => `<div class="note" style="color:var(--ink)">· <b>${esc(f.angle)}</b>${f.opener_only ? ' <span style="color:var(--warn)">(opener only)</span>' : ''} ${esc(angPick(f))}${f.price != null ? ' ' + amS(f.price) : ''} · ${esc(f.matchup)} · ${esc(when(f.k))}${f.status !== 'on' ? ` <span style="color:var(--warn)">(${esc(ST_TXT[f.status])})</span>` : ''}</div>`).join('')}</details></div>`;
 }
 function renderToday(){
   const B = (S.P.bets || []).filter(r => live(r) && inSport(r));
