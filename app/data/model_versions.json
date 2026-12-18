@@ -939,7 +939,7 @@
     "models/pricing",
     "app/data/priced_bets.json"
    ],
-   "live": "3.4",
+   "live": "3.5",
    "versions": [
     {
      "v": "1.0",
@@ -1027,8 +1027,19 @@
      ],
      "date": "2026-12-18",
      "change": "NBA totals: while a Colorado book offers the opening total or better on the model's side of a confirmed A04e game (model total 3+ off the DraftKings open, opener in the season's top fifth), the row is a Bet, confidence 3, skipping the trust shrink and far check; stake = quarter Kelly at +3.9% ROI. Otherwise unchanged.",
-     "status": "live",
+     "status": "superseded",
      "pr": 82
+    },
+    {
+     "v": "3.5",
+     "subtitle": "Exposure caps",
+     "was": [
+      "per-bet 3u cap only"
+     ],
+     "date": "2026-12-18",
+     "change": "Stakes only (labels unchanged): all Bets on one game capped at 4u, one sport's night at 12u, one night across sports at 25u (of a 100u bankroll), each group scaled down together. Same-game and same-night bets share outcomes, feeds and model errors, so quarter Kelly per bet stacks into one oversized bet. Stats-guide gap 5.",
+     "status": "live",
+     "pr": 83
     }
    ],
    "note": "Not a model (J 2026-11-24): devigs the books and checks our projection against them."
