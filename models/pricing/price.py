@@ -836,6 +836,39 @@ def _stamps():
         return {}, {}, None
 
 
+def cap_exposure(rows):
+    """Exposure caps (J 2026-12-18, stats-guide gap 5): bets that share a game, or a sport's night, are not independent (one
+    missed injury or a stale feed moves them all), so quarter Kelly per bet can stack into one oversized bet. Caps in
+    trust.json labels.stake: game_u (all Bets on one game: sides, totals, props), sport_day_u (one sport, one local date),
+    day_u (all sports, one local date). Over a cap, every Bet in the group is scaled down by the same factor (relative sizes
+    kept), rounded to 0.1u; the row keeps stake_kelly (before caps) and capped_by. Labels never change."""
+    st = LAB['stake']; B = [r for r in rows if r['label'] == 'Bet' and r.get('stake_u')]
+    MT = ZoneInfo('America/Denver')
+    def day(r):      # local (Mountain) game date from kickoff; game rows carry no 'd'
+        try: return dt.datetime.fromisoformat(r['k'].replace('Z', '+00:00')).astimezone(MT).strftime('%Y-%m-%d')
+        except Exception: return r.get('d')
+    for r in B: r['stake_kelly'] = r['stake_u']
+    groups = (('game', st.get('game_u'), lambda r: (r['sp'], str(r.get('gid') or r.get('game')))),
+              ('sport_day', st.get('sport_day_u'), lambda r: (r['sp'], day(r))),
+              ('day', st.get('day_u'), day))
+    for name, cap_u, key in groups:
+        if not cap_u: continue
+        G = {}
+        for r in B: G.setdefault(key(r), []).append(r)
+        for g in G.values():
+            tot = sum(r['stake_u'] for r in g)
+            if tot <= cap_u + 1e-9: continue
+            f = cap_u / tot
+            for r in g:
+                r['stake_u'] = math.floor(r['stake_u'] * f * 10) / 10; r.setdefault('capped_by', []).append(name)
+    W = {'game': 'one game', 'sport_day': f"one {{sp}} night", 'day': 'one night, all sports'}
+    for r in B:
+        if r['stake_u'] == r['stake_kelly']: r.pop('stake_kelly'); continue
+        r['reason'] = r.get('reason', '') + f". Stake cut from {r['stake_kelly']:g}u to {r['stake_u']:g}u: cap on " + ' and '.join(W[c].format(sp=r['sp']) for c in r['capped_by'])
+    return dict(game_u=st.get('game_u'), sport_day_u=st.get('sport_day_u'), day_u=st.get('day_u'),
+                capped=sum(1 for r in B if r.get('capped_by')), staked_u=round(sum(r['stake_u'] for r in B), 1),
+                kelly_u=round(sum(r.get('stake_kelly', r['stake_u']) for r in B), 1))
+
 def main():
     slate = jload(f"{APP}/game_slates.json") or {}
     D = demotions(); rows = []; quiet = {}; quiet_rows = []; errors = {}
@@ -859,6 +892,7 @@ def main():
     for r in rows:
         r['conf'], r['conf_why'] = confidence(r); r.pop('ctx', None)
     rows.sort(key=lambda r: (-RANK[r['label']], -r['ev']))
+    exposure = cap_exposure(rows)
     # guarded = would have been a Bet or Lean but a guard held it to Pass: kept apart and graded per guard
     blocked = lambda r: r['label'] == 'Pass' and r['would_be'] != 'Pass' and r['guards']
     guarded = [r for r in rows if blocked(r)]; rows = [r for r in rows if not blocked(r)]
@@ -872,7 +906,7 @@ def main():
                demoted=[dict(sp=k[0], market=k[1], why=v) for k, v in sorted(D.items())],
                counts={l: sum(1 for r in rows if r['label'] == l) for l in ('Bet', 'Lean', 'Pass')}, quiet_prop_passes=quiet,
                compare=compare(rows), guarded_counts=gsum, errors=errors, games=sorted(GAMES, key=lambda x: (x['k'], x['sp'])), bets=rows, guarded=guarded,
-               started_bets=started_bets, look_ahead_hours=LOOK_H, keep_started_hours=KEEP_STARTED_H)
+               started_bets=started_bets, look_ahead_hours=LOOK_H, keep_started_hours=KEEP_STARTED_H, exposure=exposure)
     # OddsPapi fixture id per game (export_slates.py tags slate games from the live pull) for the true closing-line pull
     OPM = {(sp, str(g['id'])): (g['op'], g.get('op_flip', 0)) for sp, x in slate.items() if isinstance(x, dict) for g in x.get('games') or [] if g.get('op')}
     for r in rows + guarded + quiet_rows:
