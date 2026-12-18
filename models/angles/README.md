@@ -45,3 +45,17 @@ books show, so an off-market half point bought with extra juice doesn't flatter 
 
 To promote an angle it still needs the research bar: profit, left-out seasons profitable, BH 10% pass and 200+ bets.
 Most need several hundred more bets (`bets_to_confirm` in `angles.json`), i.e. years of postseasons.
+
+## A04e: NBA opener total (J 2026-12-18, "Push that to the bet desk")
+The one **Confirmed** idea from the NBA edge analysis (https://claude.ai/artifact/QyuE28dS9JPf7baXEKUM6h). It is still a flag:
+it never changes a label, stake or confidence, and it is separate from the NBA spread rule and the price check.
+- **Rule**: regular season; our model's game total (`app/data/nba_game.json`, home + away score) is 3+ points from the
+  opening total, and the opening total is above the 80th percentile of this season's opening totals so far. Side = the model's side.
+- **Opener** = ESPN's recorded DraftKings open (ESPN core odds, the research's source), one request per upcoming game.
+- **Top fifth** = 80th percentile of this season's regular-season DraftKings opens, cached in `data/nba_openers_<season>.json`
+  (filled from ESPN up to 25 days and 120 games a run; 235 until 50 games are in). The research ranked each game within its whole
+  season, which uses games not yet played; live can only use games already opened.
+- **Opener only**: shown only while a Colorado book offers the opening total or better (Under: same or higher total; Over: same or
+  lower). Tracked at that number. The research made +10.1% at the opener but broke even at the close, so CLV is not used for it.
+- Caveats on the desk: 556 of 979 past bets had no stored price (assumed -110); BH q 0.09 vs a 0.10 cut; the live model knows
+  injury news the tested model did not, and its gaps are smaller (sd 4.1 vs about 5), so it fires less often.
