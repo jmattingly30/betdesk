@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-18",
  "rule": {
   "name": "<Sport> <job> Version <N.N>: <subtitle>; challengers add \"(challenger)\"",
   "major": "Whole number: a new engine or rating method, or a change that moves most projected means.",
@@ -939,7 +939,7 @@
     "models/pricing",
     "app/data/priced_bets.json"
    ],
-   "live": "3.3",
+   "live": "3.4",
    "versions": [
     {
      "v": "1.0",
@@ -1017,7 +1017,18 @@
      ],
      "date": "2026-12-07",
      "change": "NFL prop trust set per stat from 2026 real closing lines: passing yds .7, completions .6, pass TDs .8, receiving yds .1, receptions .2; passing-yard and completion overs can be Bets. Old rule priced alongside and graded (rule_test).",
-     "status": "live"
+     "status": "superseded"
+    },
+    {
+     "v": "3.4",
+     "subtitle": "NBA opener-total edge (A04e) overrides",
+     "was": [
+      "A04e opener override"
+     ],
+     "date": "2026-12-18",
+     "change": "NBA totals: while a Colorado book offers the opening total or better on the model's side of a confirmed A04e game (model total 3+ off the DraftKings open, opener in the season's top fifth), the row is a Bet, confidence 3, skipping the trust shrink and far check; stake = quarter Kelly at +3.9% ROI. Otherwise unchanged.",
+     "status": "live",
+     "pr": 82
     }
    ],
    "note": "Not a model (J 2026-11-24): devigs the books and checks our projection against them."
