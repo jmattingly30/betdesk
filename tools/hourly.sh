@@ -12,4 +12,5 @@ step "referee crews (ESPN, free)" bash -c "if python3 models/cbb_game/crew.py ne
 step "Price check" python3 models/pricing/price.py
 # Watchlist angles on the new prices; uses the last news sweep (morning/noon/night) and grades finished games
 step "Watchlist angle flags" python3 models/angles/flags.py
+step "Rule cards (plan vs live for every angle)" python3 models/angles/cards.py
 publish; commit "hourly ESPN lines" || echo "commit" >> "$FAILS"; finish

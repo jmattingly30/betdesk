@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(f"{HE
 sys.path.insert(0, f"{ROOT}/models/grading"); sys.path.insert(0, f"{ROOT}/models/pricing/shared")
 import grade as G          # models/grading/grade.py: finals(), fetch(), results() (its main is guarded)
 import devig as DV
+from evidence import tstat   # evidence size (J 2026-12-18): shared with the rule cards and the edge harness
 HF, OUT, CF = f"{HERE}/history/priced.json.gz", f"{HERE}/history/grade.json", f"{HERE}/history/closes.json.gz"
 NHL_SCHED = 'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_schedules/nhl_schedule_2027.parquet'
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -78,22 +79,6 @@ def true_close(r, T):
     f = r['first']; tc = round(DV.dec_from_am(f['price']) * c['fair'] - 1, 4) if c.get('fair') else None
     tp = pts(r, f['line'], c['line']) if r['market'] in ('spread', 'total') and c.get('line') is not None and f.get('line') is not None else None
     return tc, tp, c
-
-def tstat(xs, ds):
-    """Evidence size for a list of per-bet values xs (CLV or units) with their game dates ds (J 2026-12-18, stats-guide gaps).
-    sd = spread of one bet; t = mean / (sd / sqrt n), the plain t-stat; t_day = the same with bets on one date pooled
-    (cluster-robust: bets on the same night share shocks, so they are not independent); days = number of dates.
-    Read t_day first. |t_day| 2+ = unlikely to be luck for ONE pre-chosen bucket; after picking among many, ask for 3+."""
-    x = np.array(xs, float); n = len(x)
-    if n < 2: return dict(sd=None, t=None, t_day=None, days=len(set(ds)))
-    m, sd = x.mean(), x.std(ddof=1)
-    t = m / (sd / math.sqrt(n)) if sd > 0 else None
-    g = {}
-    for v, d in zip(x - m, ds): g[d] = g.get(d, 0.0) + v
-    G = len(g); v_cl = sum(s * s for s in g.values()) / n ** 2 * (G / (G - 1)) if G > 1 else 0.0
-    t_day = m / math.sqrt(v_cl) if v_cl > 0 else None
-    r = lambda v: round(float(v), 2) if v is not None else None
-    return dict(sd=round(float(sd), 4), t=r(t), t_day=r(t_day), days=G)
 
 def agg(R):
     w, l, p = (sum(x['res'] == s for x in R) for s in 'WLP'); risk = w + l; u = sum(x['u'] for x in R)

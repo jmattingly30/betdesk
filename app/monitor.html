@@ -109,6 +109,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}
     <div class="card"><h3>Stated EV vs what it returned</h3><div class="controls" style="margin:4px 0"><span class="seg" id="bucketSeg" role="group" aria-label="Bucket"></span></div><div class="legend"><span><i style="background:var(--model)"></i>EV we showed</span><span><i style="background:var(--mkt)"></i>ROI</span><span><i style="background:var(--act)"></i>CLV</span></div><div id="evBars"></div><details><summary>Table</summary><p class="note" id="bucketNote"></p><div class="scroll" id="bucketTable"></div></details></div>
     <div class="card"><h3>Old system for comparison: prop flags, units over time</h3><div id="oldDaily"></div><details><summary>Old tiers and flags, in the new labels</summary><div class="scroll" id="oldTable"></div></details></div>
   </div>
+  <div class="card"><h3>Rule cards: what each rule must show, written down before it runs</h3><p class="note">Planned ROI = the research ROI shrunk for having been picked out of many ideas. Bets for 80% power = how many bets it takes before a real edge of that size shows up as t 2.33 four times out of five. Live = paper tracked at the first price seen; t is pooled by date. "Behind plan" = the live record is hard to square with the plan (2+ standard errors below it).</p><div class="scroll" id="cardTable"></div></div>
   <div class="card"><h3>Trust table</h3><p class="note">Share of our gap from the market that the price check keeps, in log-odds. Refit every Monday from graded results, pulled toward the research seed.</p><div class="scroll" id="trustTable"></div><div id="demoted"></div></div>
 </section>
 
@@ -331,6 +332,13 @@ function renderPrice(){
   const pb = (T.props || {}).by_sport || {};
   ['NFL', 'NBA', 'NHL'].filter(sp => S.sp === 'All' || sp === S.sp).forEach(sp => { const e = pb[sp] || {trust: (T.props || {}).default?.trust}; rows.push([`${sp} props`, e.trust, e.trust, '–', e.fit ? `${e.fit.n} · data ${e.fit.data_only}` : '–', '–']); });
   $('#trustTable').innerHTML = table(['Market', 'Open', 'Close', 'Cap', 'Last fit (open)', 'Last fit (close)'], rows) + `<p class="note">Last refit: ${esc((T.refit || {}).date || 'not yet (first one runs Monday)')}</p>`;
+  const RC = (D.rule_cards && D.rule_cards.rows) || [];
+  $('#cardTable').innerHTML = RC.length ? table(['Rule', 'Research', 'Planned ROI', 'Bets for 80% power', 'Old "to confirm"', 'Live bets', 'Live ROI', 'Live t', 'Verdict', 'Reached at this pace'],
+    RC.filter(r => S.sp === 'All' || r.sport === S.sp).map(r => { const L = r.live || {};
+      return [`<b>${esc(r.angle)}</b> ${esc(r.sport)} ${esc(r.market)}${r.tier === 'confirmed' ? ' <span class="pill">confirmed</span>' : ''}`, `${r.research_n} · ${pct(r.research_roi)}`,
+        `${pct(r.planned_roi)}${r.tau_src !== 'selection_tau.json' ? ' <span class="warn">provisional</span>' : ''}`, r.n80 ?? '–', r.old_bets_to_confirm ?? '–', L.n ?? 0, L.roi == null ? '–' : pct(L.roi), tday(L.roi_ev),
+        `<span class="${L.verdict === 'behind plan' ? 'bad' : L.verdict === 'reached n80' ? 'good' : ''}">${esc(L.verdict || '–')}</span>`, esc(L.n80_eta || '–')]; }))
+    : '<p class="note">No rule cards yet (models/angles/cards.py).</p>';
   $('#demoted').innerHTML = (P.demoted || []).length ? '<h3>Held to Lean</h3>' + (P.demoted || []).map(d => `<p class="note"><b>${esc(d.sp)} ${esc(d.market)}</b>: ${esc(d.why)}</p>`).join('') : '';
 }
 // ---------- 5 feeds ----------
