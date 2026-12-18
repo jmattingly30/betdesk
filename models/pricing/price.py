@@ -31,9 +31,9 @@ NAMES = dict(pinnacle='Pinnacle', betonlineag='BetOnline', draftkings='DraftKing
 RANK = {'Bet': 2, 'Lean': 1, 'Pass': 0}
 dec = DV.dec_from_am
 lg, sg = DV.logit, DV.sigmoid
-NOW = dt.datetime.now(dt.timezone.utc)
+NOW = dt.datetime.now(dt.timezone.utc); REPLAY = False
 for i, a in enumerate(sys.argv):
-    if a == '--now' and i + 1 < len(sys.argv): NOW = dt.datetime.fromisoformat(sys.argv[i + 1].replace('Z', '+00:00'))
+    if a == '--now' and i + 1 < len(sys.argv): NOW = dt.datetime.fromisoformat(sys.argv[i + 1].replace('Z', '+00:00')); REPLAY = True   # no live ESPN openers in a replay
 
 def jload(p, default=None):
     try:
@@ -247,6 +247,34 @@ def _move(sp, gid, keep=16):
     if len(s) > keep: s = [s[round(i * (len(s) - 1) / (keep - 1))] for i in range(keep)]
     return [[x['t'], None if x.get('mu') is None else round(x['mu'], 2), None if x.get('mt') is None else round(x['mt'], 2)] for x in s]
 
+# ---------------------------------------------------------------- A04e: NBA opener total (J 2026-12-18) ----
+# J: "Change it so that it can change flags and confidence while we can get that particular line since it's confirmed on testing."
+# The one Confirmed idea of the NBA edge analysis. While a Colorado book offers the opening total or better on the model's side,
+# that row is a Bet, confidence 3, and skips the trust shrink and the far check (tested 2026-12-18: the price check never makes
+# these a Bet; 95% are Passes, and the Passes made +8.8% (trust) and +17.3% (far) in 2018-25). Once the number is gone the row
+# goes back to the normal price check. Stake = the desk's quarter Kelly on the LOW end of the research range (+3.9% ROI).
+sys.path.insert(0, f"{ROOT}/models/angles")
+try: import nba_opener as NOE
+except Exception as e: NOE = None; print('A04e module missing:', e)
+def opener_edge_row(sp, market, g, ours, rows):
+    if NOE is None or sp != 'NBA' or market != 'total' or not getattr(ours, 'score', None): return None
+    try: e = NOE.edge(g['id'], ours.score[0] + ours.score[1], NOW)
+    except Exception as x: print('  A04e check failed', g['id'], repr(x)); return None
+    if not e: return None
+    side, To = e['side'], e['opener']['To']
+    c = [r for r in rows if r['side'] == side and NOE.live_ok(side, To, r['line'])]
+    if not c: return None
+    r = dict(max(c, key=lambda r: (r['line'] == To, dec(r['price']))))
+    d = dec(r['price']); pw = min((1 + NOE.ROI_LOW) / d, 0.99) * (1 - r['push']); pl = 1 - pw - r['push']
+    r.pop('_pw', None); r.pop('_pl', None); r.pop('_d', None)
+    r.update(label='Bet', would_be='Bet', guards=[], stake_u=stake('Bet', pw, pl, d), opener_edge=dict(
+        angle='A04e', opener=To, book=e['opener']['book'], model_total=e['model_total'], gap=e['gap'], threshold=e['threshold'],
+        price_check=finish(dict(r, _pw=0, _pl=0, _d=d), None, None, None)['label']))
+    r['reason'] = (f"Opener edge (A04e, confirmed NBA rule): our total {e['model_total']:.1f} vs the opening total {To:g}, {abs(e['gap']):.1f} pts. "
+                   f"Bet only at {To:g} or better; it goes back to the normal price check (which says {r['opener_edge']['price_check']}) once the number is gone. "
+                   f"Graded vs the opener, not the close.")
+    return r
+
 def price_game(sp, g, ours, dist_mkt, demote):
     """g: {id, k, h, a, bk}; ours: Dist + p_home; dist_mkt(market, mu) -> Dist centred on the books' number. Returns rows."""
     bk, k = g['bk'], ts(g['k']); tm = g['timing']; out = []
@@ -269,7 +297,7 @@ def price_game(sp, g, ours, dist_mkt, demote):
         med = statistics.median(lines); tol = 1.0 if sp in ('NHL', 'MLB') else 3.0
         trust, cap_lab, cap_src = trust_for(sp, market, tm)
         mu_mkt = None
-        best, best_off = {}, {}
+        best, best_off, allrows = {}, {}, []
         for b in CO_BOOKS:
             r = bk.get(b)
             if not r or r[idx] is None or not r[idx + 1] or not r[idx + 2]: continue
@@ -294,8 +322,12 @@ def price_game(sp, g, ours, dist_mkt, demote):
                            ours=round(oc, 4), fair=round(fc, 4), trusted=round(tr, 4), push=round(push, 4), ev=round(ev_t, 4), ev_ours=round(ev_o, 4),
                            trust=trust, _pw=pw, _pl=pl, _d=d)
                 if fcc != fc: row['crew'] = g['crew']; row['fair_crew'] = round(fcc, 4); row['ev_no_crew'] = round(price_row(oc, fc, push, trust, am)[1], 4)
+                allrows.append(row)
                 B = best_off if off else best
                 if s not in B or row['ev'] > B[s]['ev']: B[s] = row
+        oe = opener_edge_row(sp, market, g, ours, allrows) if REPLAY is False else None
+        if oe:     # A04e (J 2026-12-18): the NBA opener-total edge replaces the price check's row while the opener number is on offer
+            out.append(oe); best = {}
         if best:   # one row per market: the side with the better price-checked EV (the old tiers were one per market too)
             out.append(finish(max(best.values(), key=lambda r: r['ev']), cap_lab, cap_src, demote.get((sp, market))))
         if best_off:   # a book far off the median line: guarded, tracked only if it would have been a Bet or Lean
@@ -377,6 +409,8 @@ def context(v, r, wide):
 
 def confidence(r):
     if r['label'] == 'Pass': return None, []
+    if r.get('opener_edge'):   # A04e: fixed and modest (q 0.09 vs a 0.10 cut; 21 live-season flags so far)
+        return 3, [['=', 'Opener edge (A04e): fixed at 3 while the opening number is on offer; the confirmation is thin (q 0.09, few live bets)']]
     why = []
     if r['label'] == 'Bet': c = 4 if r['ev'] >= 0.08 else 3; why.append(['=', f"Bet, {r['ev']:+.1%} after the price check: starts at {c}"])
     else: c = 2; why.append(['=', f"Lean ({r['ev']:+.1%} after the price check): starts at 2"])

@@ -1,5 +1,5 @@
 {
- "about": "Watchlist angles from the CFB + NFL postseason screen (2026-12-16, thread \"Screen CFB and NFL postseason edges\"). None passed the 10% false-discovery cut; none is Confirmed. Flags are for attention only: they never change a label, stake or confidence. Paper-tracked at the first price seen.",
+ "about": "Watchlist angles from the CFB + NFL postseason screen (2026-12-16, thread \"Screen CFB and NFL postseason edges\"). None passed the 10% false-discovery cut; none is Confirmed. Flags are for attention only: they never change a label, stake or confidence. Paper-tracked at the first price seen. Exception: A04e (NBA opener total, added 2026-12-18) passed the 10% false-discovery cut in the NBA edge analysis and is Confirmed, but only at the opening total; J 2026-12-18: while a Colorado book offers the opening number or better, the price check lists it as a Bet, confidence 3, quarter Kelly on the low end of the research range (about 1u at -110), skipping the trust shrink and far check; after that it is attention-only.",
  "report": "https://claude.ai/artifact/KSsSGxsqBg4kiKqyybEe3J",
  "angles": {
   "C02sp": {
@@ -419,6 +419,51 @@
     "clv_label": "beats CLV",
     "bets_to_confirm": 637.0
    }
+  },
+  "A04e": {
+   "sport": "NBA",
+   "segment": "regular season",
+   "market": "total",
+   "kind": "model",
+   "tier": "confirmed",
+   "opener_only": true,
+   "name": "NBA opener total",
+   "rule": "NBA regular season: our model's game total is 3+ points away from the opening total, and that opening total is in the top fifth of this season's opening totals. Bet the model's side (Over if the model is higher, Under if lower), only at the opening number or better.",
+   "caveat": "Opener only (a Bet, confidence 3, only while the number is on offer): the same picks break even once the line moves (graded at the closing total they make +5.3% only because the opener number was taken; model picks made against the closing total lose 4.4%). Graded against the opener, not the close, so closing line value (CLV) is not the yardstick here. 556 of the 979 past bets (2018-22 openers) had no stored price and are assumed at -110. The false-discovery test passed only just (q 0.09 vs a 0.10 cut). The live model knows injury news the tested model did not, and its gaps are smaller, so it fires less often than in the research.",
+   "leak": false,
+   "research": {
+    "n": 979,
+    "roi": 0.101,
+    "ci": [
+     0.039,
+     0.159
+    ],
+    "seasons_up": "8 of 8",
+    "q": 0.09,
+    "holdout_n": 145,
+    "holdout_roi": 0.093,
+    "unpriced_n": 556,
+    "priced_n": 423,
+    "priced_roi": 0.078,
+    "unders_n": 627,
+    "unders_roi": 0.129,
+    "overs_n": 352,
+    "overs_roi": 0.051,
+    "era_thresholds_roi": 0.095,
+    "placebo": "0 of 200",
+    "roi_close_price": 0.053,
+    "model_vs_close_roi": -0.044,
+    "live_2027": {
+     "n": 21,
+     "w": 14,
+     "l": 7,
+     "roi": 0.282,
+     "note": "2026-27 season to 12-17, live model, DK openers, season-to-date top fifth; too few bets to mean much"
+    },
+    "summary": "Past (2017-18 to 2024-25): 979 bets, ROI +10.1% (95% range +3.9% to +15.9%), up in 8 of 8 seasons; 2025-26 (held out): 145 bets +9.3%. Unders 627 bets +12.9%, overs 352 +5.1%. 556 bets had no stored price (assumed -110); the 423 priced ones made +7.8%.",
+    "override_test": "Price check as is never made these a Bet in 2018-25 (0 of 979): 51 Leans (+1.2%), 740 trust-shrink Passes (+8.8%), 188 far-check Passes (+17.3%); 2025-26: 0 Bets, far-check Passes 42 bets +27%. Random sides on the same games: mean -5.4%, 0 of 500 at or above the real ROI."
+   },
+   "report": "https://claude.ai/artifact/QyuE28dS9JPf7baXEKUM6h"
   }
  }
 }

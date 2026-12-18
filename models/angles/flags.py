@@ -2,6 +2,9 @@
 
 python3 models/angles/flags.py [nflverse games.csv]     (run from the repo root, after models/angles/news.py and price.py)
 
+2026-12-18 (J: "Push that to the bet desk"): also A04e, the NBA opener-total edge, the one Confirmed idea of the NBA edge
+analysis. It is opener-only: shown only while a book still offers the opening total or better, tracked at that number.
+
 The 19 Watchlist ideas from the CFB + NFL postseason screen (models/angles/angles.json, with the research numbers) are
 checked against every upcoming CFB / NFL game the price check sees (app/data/priced_bets.json). A flag is attention only:
 it never changes a label, stake or confidence 1-5, because none of these ideas passed the 10% false-discovery cut.
@@ -250,6 +253,37 @@ def nfl_flags(out):
                 flag(out, 'N19all', g, 'spread', r['side'], f"Desk {r['label']} spread, week {wk}", pick=r)
                 if hit: flag(out, 'N19', g, 'spread', r['side'], f"Desk {r['label']} spread in a resting-QB / eliminated-team game", pick=r)
 
+# ---------------------------------------------------------------- NBA opener total (A04e, J 2026-12-18) ----
+# NBA edge analysis (https://claude.ai/artifact/QyuE28dS9JPf7baXEKUM6h); the rule lives in models/angles/nba_opener.py.
+# Shown only while some Colorado book still offers the opening number or better; tracked at that number. While it is
+# shown, the price check (models/pricing/price.py) makes it a Bet, confidence 3 (J 2026-12-18).
+sys.path.insert(0, HERE); import nba_opener as NO
+def nba_flags(out):
+    G = [g for g in P.get('games') or [] if g.get('sp') == 'NBA' and ts(g.get('k')) and ts(g['k']) > NOW and not g.get('fs')]
+    if not G: return
+    M = jl(f"{ROOT}/app/data/nba_game.json", {}) or {}
+    made = ts(str(M.get('made', '')).replace(' UTC', '+00:00'))
+    if not made or NOW - made > dt.timedelta(hours=30): print('  NBA model older than 30 h: no A04e flags'); return
+    for g in G:
+        m = ((M.get('games') or {}).get(str(g['id'])) or {}).get('A') or {}
+        if m.get('hs') is None or m.get('as') is None: continue
+        e = NO.edge(g['id'], m['hs'] + m['as'], NOW)
+        if not e: continue
+        side, o = e['side'], e['opener']; pi = 4 if side == 'Over' else 5
+        rows = [(b, x[3], x[pi]) for b, x in (g.get('books') or {}).items()
+                if b != 'Pinnacle' and len(x) > pi and x[pi] is not None and NO.live_ok(side, o['To'], x[3])]
+        if not rows: continue                                          # opener gone everywhere: no flag (the edge is opener-only)
+        b, L, pr = max(rows, key=lambda r: (r[1] == o['To'], dec(r[2])))   # the opening number itself first, then the best price
+        moved = '' if o['Tc'] in (None, o['To']) else f"; DraftKings now {o['Tc']}"
+        opp = [r for r in desk_picks('NBA', g['id']) if r['market'] == 'total' and r['side'] != side]
+        why = (f"Model total {e['model_total']:.1f} vs opening total {o['To']:g} ({o['book']}{moved}): {abs(e['gap']):.1f} pts {'over' if e['gap'] > 0 else 'under'}. "
+               f"Opener is in this season's top fifth (above {e['threshold']:.1f}, from {e['n_thr']} games). Still available: {side} {L:g} at {b}."
+               + (f" The desk lists the {opp[0]['side']} ({opp[0]['label']}): read both." if opp else ''))
+        out.append(dict(angle='A04e', sp='NBA', gid=str(g['id']), matchup=f"{g['a']} @ {g['h']}", k=g['k'], market='total', side=side, team=side,
+                        status='on', why=why, rule=A['A04e']['rule'], caveat=A['A04e']['caveat'], leak=False, news=[], tier='confirmed', opener_only=True,
+                        opener=dict(total=o['To'], book=o['book'], over=o['po'], under=o['pu']), model_total=e['model_total'], gap=e['gap'], threshold=e['threshold'],
+                        line=L, price=pr, book=b, pin=pin_line(g, 'total', side)))
+
 # ---------------------------------------------------------------- tracking ----
 def tkey(f): return f"{f['angle']}|{f['sp']}|{f['gid']}|{f['market']}|{f['side']}"
 STATUS_RANK = {'check': 0, 'on': 1, 'confirmed': 2}
@@ -297,7 +331,7 @@ def record():
             r = R.setdefault(key, dict(n=0, w=0, l=0, p=0, units=0.0, clv=[], open=0))
             if 'result' not in t: r['open'] += 1; continue
             r['n'] += 1; r[t['result'].lower()] += 1; r['units'] += t['units']
-            if t.get('clv_pts') is not None: r['clv'].append(t['clv_pts'])
+            if t.get('clv_pts') is not None and t['angle'] != 'A04e': r['clv'].append(t['clv_pts'])   # A04e: opener-only, CLV is not its yardstick
     for r in R.values():
         c = r.pop('clv'); r['units'] = round(r['units'], 2); r['roi'] = round(r['units'] / (r['w'] + r['l']), 3) if r['w'] + r['l'] else None
         r['clv_pts'] = round(sum(c) / len(c), 2) if c else None; r['beat_close'] = round(sum(x > 0 for x in c) / len(c), 3) if c else None
@@ -309,6 +343,8 @@ def main():
     except Exception as e: print('CFB angles failed:', repr(e)); out.append(None)
     try: nfl_flags(out)
     except Exception as e: print('NFL angles failed:', repr(e)); out.append(None)
+    try: nba_flags(out)
+    except Exception as e: print('NBA angles failed:', repr(e)); out.append(None)
     ok = None not in out; out = [f for f in out if f]
     games = P.get('games') or []
     upcoming = [f for f in out if ts(f['k']) and ts(f['k']) > NOW - dt.timedelta(hours=12)]
