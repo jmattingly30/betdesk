@@ -90,10 +90,10 @@
   ],
   "2026_15_JAX_HOU": [
    0,
-   0,
+   1,
    "C.J. Stroud",
-   "Trevor Lawrence",
-   0.0
+   "Quinn Ewers",
+   0.11
   ],
   "2026_15_MIA_GB": [
    0,
@@ -188,10 +188,10 @@
   ],
   "2026_16_JAX_DAL": [
    0,
-   0,
+   1,
    "Dak Prescott",
-   "Trevor Lawrence",
-   0.0
+   "Quinn Ewers",
+   0.11
   ],
   "2026_16_LAC_MIA": [
    2,
@@ -334,11 +334,11 @@
    0.0
   ],
   "2026_17_WAS_JAX": [
+   1,
    0,
-   0,
-   "Trevor Lawrence",
+   "Quinn Ewers",
    "Jayden Daniels",
-   0.0
+   -0.11
   ],
   "2026_17_HOU_GB": [
    0,
@@ -384,10 +384,10 @@
   ],
   "2026_18_JAX_IND": [
    2,
-   0,
+   1,
    "Anthony Richardson Sr.",
-   "Trevor Lawrence",
-   0.008
+   "Quinn Ewers",
+   0.0
   ],
   "2026_18_LAC_DEN": [
    0,
