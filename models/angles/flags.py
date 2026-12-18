@@ -254,87 +254,34 @@ def nfl_flags(out):
                 if hit: flag(out, 'N19', g, 'spread', r['side'], f"Desk {r['label']} spread in a resting-QB / eliminated-team game", pick=r)
 
 # ---------------------------------------------------------------- NBA opener total (A04e, J 2026-12-18) ----
-# NBA edge analysis (https://claude.ai/artifact/QyuE28dS9JPf7baXEKUM6h): our model's total 3+ points from the OPENING total,
-# in games whose opening total is in the top fifth of the season's openers, made +10.1% over 979 bets (8 of 8 seasons up,
-# 2025-26 held out +9.3%). It only works at the opener: graded at the closing number the same picks break even.
-# So the flag shows only while some Colorado book still offers the opening number or better, and is tracked at that number.
-# Openers = ESPN's recorded DraftKings open (the research source); one ESPN core request per upcoming game.
-CORE = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba'
-NBA_SEASON = NOW.year + 1 if NOW.month >= 8 else NOW.year          # season named by the year it ends (2026-27 = 2027)
-GAP, TOP, MIN_N, FALLBACK = 3.0, 0.80, 50, 235.0                     # 235 = the research's fixed 2021-25 cut (+9.5%)
-def am(z):
-    try: return float(str((z or {}).get('american')).replace('EVEN', '100'))
-    except Exception: return None
-def nba_open(gid):
-    """ESPN core odds for one game: DraftKings (else first book) open + current total with prices"""
-    d = get(f"{CORE}/events/{gid}/competitions/{gid}/odds") or {}
-    it = d.get('items') or []
-    it = sorted(it, key=lambda x: (x.get('provider') or {}).get('name') != 'DraftKings')
-    for x in it:
-        o, c = x.get('open') or {}, x.get('current') or {}
-        To = am(o.get('total'))
-        if To is None: continue
-        return dict(book=(x.get('provider') or {}).get('name'), To=To, po=am(o.get('over')), pu=am(o.get('under')),
-                    Tc=x.get('overUnder'), oc=am(c.get('over')), uc=am(c.get('under')))
-    return None
-
-def nba_threshold():
-    """80th percentile of this season's regular-season opening totals seen so far (cache models/angles/data/nba_openers_<season>.json,
-    filled a few days at a time from ESPN; 235 until 50 games are in). The research ranked a game within its whole season,
-    which knows the future; the live flag can only use games already opened, so early in the season the cut is rougher."""
-    f = f"{HERE}/data/nba_openers_{NBA_SEASON}.json"; c = jl(f, {}) or {}
-    c.setdefault('days', []); c.setdefault('open', {})
-    start = dt.date(NBA_SEASON - 1, 10, 15); today = NOW.date(); day = start; calls = 0
-    while day < today and calls < 25:                                  # at most 25 scoreboard days and 120 games a run
-        k = day.strftime('%Y%m%d')
-        if k not in c['days']:
-            sb = get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={k}&limit=100"); calls += 1
-            if sb is None: break
-            for e in sb.get('events') or []:
-                if (e.get('season') or {}).get('type') == 2 and str(e['id']) not in c['open']: c['open'][str(e['id'])] = None
-            c['days'].append(k)
-        day += dt.timedelta(days=1)
-    todo = [g for g, v in c['open'].items() if v is None][:120]
-    for g in todo:
-        o = nba_open(g); c['open'][g] = o['To'] if o else -1
-    if calls or todo: json.dump(c, open(f, 'w'), separators=(',', ':'))
-    T = sorted(v for v in c['open'].values() if v and v > 0)
-    if len(T) < MIN_N: return FALLBACK, len(T)
-    return float(pd.Series(T).quantile(TOP)), len(T)
-
+# NBA edge analysis (https://claude.ai/artifact/QyuE28dS9JPf7baXEKUM6h); the rule lives in models/angles/nba_opener.py.
+# Shown only while some Colorado book still offers the opening number or better; tracked at that number. While it is
+# shown, the price check (models/pricing/price.py) makes it a Bet, confidence 3 (J 2026-12-18).
+sys.path.insert(0, HERE); import nba_opener as NO
 def nba_flags(out):
     G = [g for g in P.get('games') or [] if g.get('sp') == 'NBA' and ts(g.get('k')) and ts(g['k']) > NOW and not g.get('fs')]
     if not G: return
     M = jl(f"{ROOT}/app/data/nba_game.json", {}) or {}
     made = ts(str(M.get('made', '')).replace(' UTC', '+00:00'))
     if not made or NOW - made > dt.timedelta(hours=30): print('  NBA model older than 30 h: no A04e flags'); return
-    thr, nthr = nba_threshold()
     for g in G:
         m = ((M.get('games') or {}).get(str(g['id'])) or {}).get('A') or {}
         if m.get('hs') is None or m.get('as') is None: continue
-        mt = m['hs'] + m['as']
-        o = nba_open(g['id'])
-        if not o or o['To'] <= thr: continue
-        gap = mt - o['To']
-        if abs(gap) < GAP: continue
-        side = 'Over' if gap > 0 else 'Under'
-        # still live = a Colorado book offers the opening number or better for this side (Under: total >= opener, Over: <=)
-        ok = lambda L: L is not None and (L >= o['To'] if side == 'Under' else L <= o['To'])
-        pi = 4 if side == 'Over' else 5; rows = []
-        for b, x in (g.get('books') or {}).items():
-            if b == 'Pinnacle' or len(x) <= pi or x[pi] is None or not ok(x[3]): continue
-            rows.append((b, x[3], x[pi]))
+        e = NO.edge(g['id'], m['hs'] + m['as'], NOW)
+        if not e: continue
+        side, o = e['side'], e['opener']; pi = 4 if side == 'Over' else 5
+        rows = [(b, x[3], x[pi]) for b, x in (g.get('books') or {}).items()
+                if b != 'Pinnacle' and len(x) > pi and x[pi] is not None and NO.live_ok(side, o['To'], x[3])]
         if not rows: continue                                          # opener gone everywhere: no flag (the edge is opener-only)
-        # prefer the opening number itself (the research graded that line), then the better number, then best price
-        b, L, pr = max(rows, key=lambda r: (r[1] == o['To'], dec(r[2])))
+        b, L, pr = max(rows, key=lambda r: (r[1] == o['To'], dec(r[2])))   # the opening number itself first, then the best price
         moved = '' if o['Tc'] in (None, o['To']) else f"; DraftKings now {o['Tc']}"
         opp = [r for r in desk_picks('NBA', g['id']) if r['market'] == 'total' and r['side'] != side]
-        why = (f"Model total {mt:.1f} vs opening total {o['To']:g} ({o['book']}{moved}): {abs(gap):.1f} pts {'over' if gap > 0 else 'under'}. "
-               f"Opener is in this season's top fifth (above {thr:.1f}, from {nthr} games). Still available: {side} {L:g} at {b}."
-               + (f" The desk's price check has the {opp[0]['side']} ({opp[0]['label']}): different rule, read both." if opp else ''))
+        why = (f"Model total {e['model_total']:.1f} vs opening total {o['To']:g} ({o['book']}{moved}): {abs(e['gap']):.1f} pts {'over' if e['gap'] > 0 else 'under'}. "
+               f"Opener is in this season's top fifth (above {e['threshold']:.1f}, from {e['n_thr']} games). Still available: {side} {L:g} at {b}."
+               + (f" The desk lists the {opp[0]['side']} ({opp[0]['label']}): read both." if opp else ''))
         out.append(dict(angle='A04e', sp='NBA', gid=str(g['id']), matchup=f"{g['a']} @ {g['h']}", k=g['k'], market='total', side=side, team=side,
                         status='on', why=why, rule=A['A04e']['rule'], caveat=A['A04e']['caveat'], leak=False, news=[], tier='confirmed', opener_only=True,
-                        opener=dict(total=o['To'], book=o['book'], over=o['po'], under=o['pu']), model_total=round(mt, 1), gap=round(gap, 1), threshold=round(thr, 1),
+                        opener=dict(total=o['To'], book=o['book'], over=o['po'], under=o['pu']), model_total=e['model_total'], gap=e['gap'], threshold=e['threshold'],
                         line=L, price=pr, book=b, pin=pin_line(g, 'total', side)))
 
 # ---------------------------------------------------------------- tracking ----

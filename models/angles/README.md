@@ -47,8 +47,11 @@ To promote an angle it still needs the research bar: profit, left-out seasons pr
 Most need several hundred more bets (`bets_to_confirm` in `angles.json`), i.e. years of postseasons.
 
 ## A04e: NBA opener total (J 2026-12-18, "Push that to the bet desk")
-The one **Confirmed** idea from the NBA edge analysis (https://claude.ai/artifact/QyuE28dS9JPf7baXEKUM6h). It is still a flag:
-it never changes a label, stake or confidence, and it is separate from the NBA spread rule and the price check.
+The one **Confirmed** idea from the NBA edge analysis (https://claude.ai/artifact/QyuE28dS9JPf7baXEKUM6h). Rule code:
+`nba_opener.py`. J 2026-12-18: while a Colorado book offers the opening total or better on the model's side, the price check
+(`models/pricing/price.py`, `opener_edge_row`) lists it as a **Bet, confidence 3**, skipping the trust shrink and the far check;
+stake = the desk's quarter Kelly on the low end of the research range (+3.9% ROI, about 1u at -110). Once the number is gone the
+row goes back to the normal price check and the flag disappears. Separate from the NBA spread rule.
 - **Rule**: regular season; our model's game total (`app/data/nba_game.json`, home + away score) is 3+ points from the
   opening total, and the opening total is above the 80th percentile of this season's opening totals so far. Side = the model's side.
 - **Opener** = ESPN's recorded DraftKings open (ESPN core odds, the research's source), one request per upcoming game.
@@ -59,3 +62,19 @@ it never changes a label, stake or confidence, and it is separate from the NBA s
   lower). Tracked at that number. The research made +10.1% at the opener but broke even at the close, so CLV is not used for it.
 - Caveats on the desk: 556 of 979 past bets had no stored price (assumed -110); BH q 0.09 vs a 0.10 cut; the live model knows
   injury news the tested model did not, and its gaps are smaller (sd 4.1 vs about 5), so it fires less often.
+
+### Override test (2026-12-18, project folder edge-analysis-2026-12/nba/override.py -> out/override_A04e.json)
+Would skipping the trust shrink (.24) and the far check (.15) help on these picks? The price check as it is never makes one a Bet:
+
+| Price check says | 2018-25 bets | ROI | 95% range | seasons up | 2025-26 (held out) |
+|---|---|---|---|---|---|
+| Bet | 0 | | | | 0 |
+| Lean (EV 2-5% after trust) | 51 | +1.2% | -26% to +29% | 4/8 | 10, -4.5% |
+| Pass, trust shrink leaves < 2% | 740 | +8.8% | +1.5% to +15.2% | 8/8 | 93, +2.6% |
+| Pass, far from the books | 188 | +17.3% | +3.6% to +29.7% | 6/8 | 42, +27.3% |
+| Override = all of them | 979 | +10.1% | +3.9% to +15.9% | 8/8 | 145, +9.3% |
+
+So "desk as is" = 0 bets and the override = the A04e edge itself. Placebo: random Over/Under on the same games, 500 draws, mean
+-5.4%, best 5% at -0.7%, none reached +10.1%. Leaving out each season: +9.5% to +11.2%. The far-check Passes did best, which says
+the far check (built to catch news our model misses) is wrong for this segment in the tested years; the tested model had no
+injury news, the live one does.

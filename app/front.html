@@ -325,13 +325,13 @@ function angRes(id){
 function angleHTML(f, opts = {}){
   const news = (f.news || []).slice(0, 3).map(n => `<div class="note">· ${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.h)}</a>` : esc(n.h)} <span style="color:var(--muted)">${esc((n.t || '').slice(0, 10))}</span></div>`).join('');
   return `<div class="ang"><div style="font-size:12px"><b>${esc(f.angle)}</b> · ${esc(angPick(f))}${f.price != null ? ` <span class="sub">${amS(f.price)} ${esc(f.book || '')}</span>` : ''}<span class="st ${esc(f.status)}">${esc(ST_TXT[f.status] || f.status)}</span></div>
-    ${f.opener_only ? `<div class="note" style="color:var(--warn)"><b>Opener only.</b> Bet only at the opening total (${esc(f.opener ? f.opener.total : '')}) or better; this flag disappears once no book offers it. Graded against the opener, not the close. Past bets with no stored price are assumed at -110.</div>` : ''}
+    ${f.opener_only ? `<div class="note" style="color:var(--warn)"><b>Opener only.</b> Bet only at the opening total (${esc(f.opener ? f.opener.total : '')}) or better; the flag and the Bet disappear once no book offers it. Graded against the opener, not the close. Past bets with no stored price are assumed at -110.</div>` : ''}
     <div class="note" style="color:var(--ink)">${esc(f.why)}</div>${opts.short ? '' : `<div class="note">${esc(f.rule)}</div><div class="note">${angRes(f.angle)}</div><div class="note" style="color:var(--warn)">${esc(f.caveat)}</div>`}${news}</div>`;
 }
 function anglesBlock(g){
   const all = flagsOf(g), C = all.filter(f => f.tier === 'confirmed'), F = all.filter(f => f.tier !== 'confirmed');
-  const conf = C.length ? `<div class="hrow"><h2>Opener edge</h2><span class="sub">confirmed · opener only · separate from the price check</span></div><div class="card" style="padding:4px 12px">
-    <div class="note" style="margin-top:8px">Passed the significance test in the NBA edge analysis, but only at the opening total. It is a flag: it never changes a label, stake or confidence, and it is not part of the NBA spread rule. <a href="${esc(((S.AF.angles || {})[C[0].angle] || {}).report || '#')}" target="_blank" rel="noopener">Research</a></div>
+  const conf = C.length ? `<div class="hrow"><h2>Opener edge</h2><span class="sub">confirmed · opener only · Bet while the number lasts</span></div><div class="card" style="padding:4px 12px">
+    <div class="note" style="margin-top:8px">Passed the significance test in the NBA edge analysis, but only at the opening total. While a book offers the opening number or better, the desk lists it as a Bet (confidence 3, small stake) in place of the price check; once the number is gone it goes back to the normal price check. Not part of the NBA spread rule. <a href="${esc(((S.AF.angles || {})[C[0].angle] || {}).report || '#')}" target="_blank" rel="noopener">Research</a></div>
     ${C.map(f => angleHTML(f)).join('')}</div>` : '';
   if (!F.length) return conf;
   return conf + `<div class="hrow"><h2>Watchlist angles</h2><span class="sub">unproven · not bets · tracked</span></div><div class="card" style="padding:4px 12px">
