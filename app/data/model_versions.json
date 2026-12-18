@@ -939,7 +939,7 @@
     "models/pricing",
     "app/data/priced_bets.json"
    ],
-   "live": "3.4",
+   "live": "3.5",
    "versions": [
     {
      "v": "1.0",
@@ -1033,7 +1033,9 @@
     {
      "v": "3.5",
      "subtitle": "Exposure caps",
-     "was": [],
+     "was": [
+      "per-bet 3u cap only"
+     ],
      "date": "2026-12-18",
      "change": "Stakes only (labels unchanged): all Bets on one game capped at 4u, one sport's night at 12u, one night across sports at 25u (of a 100u bankroll), each group scaled down together. Same-game and same-night bets share outcomes, feeds and model errors, so quarter Kelly per bet stacks into one oversized bet. Stats-guide gap 5.",
      "status": "live",
