@@ -4302,3 +4302,7 @@
 {"t": "2026-12-19 05:16 UTC", "lg": "NFL", "team": "LAC", "n": "Rashawn Slater", "from": 0.0, "to": "absent"}
 {"t": "2026-12-19 05:16 UTC", "lg": "NFL", "team": "SF", "n": "Enrique Cruz Jr.", "from": 0.0, "to": "absent"}
 {"t": "2026-12-19 17:50 UTC", "lg": "NFL", "team": "IND", "n": "Micheal Clemons", "from": 0.0, "to": "absent"}
+{"t": "2026-12-19 19:06 UTC", "lg": "NBA", "team": "CHA", "n": "Brandon Miller", "from": null, "to": 0.9}
+{"t": "2026-12-19 19:06 UTC", "lg": "NBA", "team": "ORL", "n": "Wendell Carter Jr.", "from": 0.0, "to": 0.5}
+{"t": "2026-12-19 19:06 UTC", "lg": "NFL", "team": "MIA", "n": "Malik Willis", "from": 0.0, "to": "absent"}
+{"t": "2026-12-19 19:06 UTC", "lg": "NFL", "team": "NE", "n": "Caleb Lomu", "from": 0.25, "to": 0.0}
