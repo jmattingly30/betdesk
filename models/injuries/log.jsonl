@@ -4463,3 +4463,61 @@
 {"t": "2026-12-20 19:06 UTC", "lg": "NBA", "team": "MIL", "n": "Nate Ament", "from": 0.5, "to": 0.0}
 {"t": "2026-12-20 19:06 UTC", "lg": "NFL", "team": "ATL", "n": "Drake London", "from": "absent", "to": 0.0}
 {"t": "2026-12-20 19:06 UTC", "lg": "NFL", "team": "CHI", "n": "Devin Bush", "from": 0.0, "to": "absent"}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "HOU", "n": "Jabari Smith Jr.", "from": "absent", "to": null}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "LAC", "n": "Brandon Ingram", "from": 0.5, "to": 0.9}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "LAC", "n": "Isaiah Jackson", "from": 0.5, "to": 0.9}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "MIA", "n": "Andrew Wiggins", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "ORL", "n": "Goga Bitadze", "from": null, "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "PHI", "n": "Dominick Barlow", "from": null, "to": 0.9}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "PHI", "n": "Jabari Walker", "from": 0.0, "to": "absent"}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "PHI", "n": "Joel Embiid", "from": null, "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "PHI", "n": "Rayan Rupert", "from": "absent", "to": null}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "PHX", "n": "Dillon Brooks", "from": 0.25, "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "PHX", "n": "Luke Kennard", "from": 0.0, "to": "absent"}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "TOR", "n": "Jakob Poeltl", "from": 0.5, "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "TOR", "n": "Jamal Shead", "from": 0.5, "to": "absent"}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "TOR", "n": "Jamison Battle", "from": 0.5, "to": "absent"}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "TOR", "n": "Kevin McCullar Jr.", "from": null, "to": "absent"}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "WSH", "n": "Anthony Davis", "from": 0.5, "to": "absent"}
+{"t": "2026-12-20 22:20 UTC", "lg": "NBA", "team": "WSH", "n": "Tre Johnson", "from": 0.5, "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "ARI", "n": "Hayden Conner", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "ARI", "n": "Jared Harrison-Hunte", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "ARI", "n": "Joey Aguilar", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "ARI", "n": "Josh Johnson", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "ARI", "n": "Riley Wilson", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "ARI", "n": "Teagan Quitoriano", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "ARI", "n": "Wydett Williams Jr.", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "ATL", "n": "Drake London", "from": 0.0, "to": "absent"}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "CHI", "n": "Elijah Hicks", "from": "absent", "to": 0.25}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "CHI", "n": "Kyler Gordon", "from": "absent", "to": 0.25}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "DAL", "n": "Alijah Clark", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "DAL", "n": "Anthony Smith", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "DAL", "n": "Camden Brown", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "DAL", "n": "Elijah Klein", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "DAL", "n": "Jake Ferguson", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "DAL", "n": "Justin Barron", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "DEN", "n": "Lil'Jordan Humphrey", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "DEN", "n": "Dallen Bentley", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "DEN", "n": "Kage Casey", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "DEN", "n": "Sam Ehlinger", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "DEN", "n": "Taylor Rapp", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "LA", "n": "Brennan Presley", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "LA", "n": "Desjuan Johnson", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "LA", "n": "Larrell Murchison", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "LA", "n": "Maximus Pulley", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "LA", "n": "Ty Simpson", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "LV", "n": "Dont'e Thornton Jr.", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "LV", "n": "Carter Runyon", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "LV", "n": "Dalton Johnson", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "LV", "n": "Darrell Luter Jr.", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "LV", "n": "JJ Pegues", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "LV", "n": "Jack Bech", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "MIA", "n": "Chris Johnson", "from": 0.0, "to": "absent"}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "MIA", "n": "Chukwuebuka Godrick", "from": 0.0, "to": "absent"}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "MIN", "n": "Carson Wentz", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "NYJ", "n": "Anez Cooper", "from": 0.0, "to": "absent"}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "NYJ", "n": "Jack Heflin", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "NYJ", "n": "Jaden Keller", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "NYJ", "n": "Jelani Woods", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "NYJ", "n": "Tim Patrick", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 22:20 UTC", "lg": "NFL", "team": "NYJ", "n": "Trevin Wallace", "from": "absent", "to": 0.0}
