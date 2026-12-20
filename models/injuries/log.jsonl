@@ -4454,3 +4454,12 @@
 {"t": "2026-12-20 17:55 UTC", "lg": "NFL", "team": "WAS", "n": "Fabian Moreau", "from": "absent", "to": 0.0}
 {"t": "2026-12-20 17:55 UTC", "lg": "NFL", "team": "WAS", "n": "Robert Henry Jr.", "from": "absent", "to": 0.0}
 {"t": "2026-12-20 17:55 UTC", "lg": "NFL", "team": "WAS", "n": "Tanoa Togiai", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 19:06 UTC", "lg": "NBA", "team": "DET", "n": "Jalen Duren", "from": 0.5, "to": 0.0}
+{"t": "2026-12-20 19:06 UTC", "lg": "NBA", "team": "GS", "n": "Draymond Green", "from": 0.5, "to": 0.0}
+{"t": "2026-12-20 19:06 UTC", "lg": "NBA", "team": "GS", "n": "Gui Santos", "from": 0.5, "to": 0.9}
+{"t": "2026-12-20 19:06 UTC", "lg": "NBA", "team": "MIA", "n": "Andrew Wiggins", "from": 0.5, "to": "absent"}
+{"t": "2026-12-20 19:06 UTC", "lg": "NBA", "team": "MIA", "n": "Davion Mitchell", "from": 0.9, "to": "absent"}
+{"t": "2026-12-20 19:06 UTC", "lg": "NBA", "team": "MIL", "n": "Caris LeVert", "from": 0.5, "to": 0.0}
+{"t": "2026-12-20 19:06 UTC", "lg": "NBA", "team": "MIL", "n": "Nate Ament", "from": 0.5, "to": 0.0}
+{"t": "2026-12-20 19:06 UTC", "lg": "NFL", "team": "ATL", "n": "Drake London", "from": "absent", "to": 0.0}
+{"t": "2026-12-20 19:06 UTC", "lg": "NFL", "team": "CHI", "n": "Devin Bush", "from": 0.0, "to": "absent"}
