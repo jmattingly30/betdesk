@@ -1,13 +1,13 @@
 {
- "made": "2026-12-19 18:01 UTC",
+ "made": "2026-12-20 13:47 UTC",
  "A": {
-  "team_scores": 580,
-  "MAE": 9.15,
+  "team_scores": 588,
+  "MAE": 9.16,
   "base_MAE": 9.22,
-  "line_team_scores": 580,
-  "line_MAE": 9.0,
-  "MAE_same_games": 9.15,
-  "A_closer_share": 0.466
+  "line_team_scores": 588,
+  "line_MAE": 8.99,
+  "MAE_same_games": 9.16,
+  "A_closer_share": 0.463
  },
  "B": {
   "spread_B": {
@@ -18,16 +18,16 @@
    "clv_n": 64
   },
   "total_A": {
-   "n": 38,
-   "win": 0.5,
-   "roi": -0.049,
-   "clv_pts": 0.38,
-   "clv_n": 38
+   "n": 39,
+   "win": 0.487,
+   "roi": -0.073,
+   "clv_pts": 0.41,
+   "clv_n": 39
   },
   "ml_B": {
-   "n": 16,
-   "win": 0.438,
-   "roi": 0.008,
+   "n": 19,
+   "win": 0.421,
+   "roi": -0.028,
    "clv_pts": null,
    "clv_n": 0
   },
@@ -39,39 +39,39 @@
    "clv_n": 32
   },
   "spread_A": {
-   "n": 8,
-   "win": 0.75,
-   "roi": 0.416,
-   "clv_pts": -0.09,
-   "clv_n": 8
+   "n": 11,
+   "win": 0.636,
+   "roi": 0.203,
+   "clv_pts": -0.29,
+   "clv_n": 11
   },
   "ml_U_watch": {
-   "n": 178,
-   "win": 0.337,
-   "roi": 0.058,
+   "n": 182,
+   "win": 0.335,
+   "roi": 0.05,
    "clv_pts": null,
    "clv_n": 0
   },
   "spread_U_watch": {
-   "n": 127,
-   "win": 0.528,
-   "roi": 0.009,
+   "n": 130,
+   "win": 0.523,
+   "roi": 0.0,
    "clv_pts": 0.03,
-   "clv_n": 127
+   "clv_n": 130
   },
   "total_U_watch": {
-   "n": 100,
-   "win": 0.48,
-   "roi": -0.087,
-   "clv_pts": 0.22,
-   "clv_n": 100
+   "n": 101,
+   "win": 0.475,
+   "roi": -0.096,
+   "clv_pts": 0.23,
+   "clv_n": 101
   },
   "total_U_skip": {
-   "n": 177,
-   "win": 0.463,
-   "roi": -0.113,
-   "clv_pts": 0.09,
-   "clv_n": 177
+   "n": 180,
+   "win": 0.467,
+   "roi": -0.106,
+   "clv_pts": 0.07,
+   "clv_n": 180
   },
   "total_U_play": {
    "n": 11,
@@ -81,11 +81,11 @@
    "clv_n": 11
   },
   "spread_U_skip": {
-   "n": 162,
-   "win": 0.5,
-   "roi": -0.046,
+   "n": 163,
+   "win": 0.497,
+   "roi": -0.052,
    "clv_pts": 0.1,
-   "clv_n": 162
+   "clv_n": 163
   },
   "ml_U_skip": {
    "n": 112,
