@@ -4378,3 +4378,5 @@
 {"t": "2026-12-20 05:16 UTC", "lg": "NFL", "team": "SEA", "n": "Nick Mullens", "from": "absent", "to": 0.0}
 {"t": "2026-12-20 05:16 UTC", "lg": "NFL", "team": "TEN", "n": "Jackson Slater", "from": "absent", "to": 0.0}
 {"t": "2026-12-20 05:16 UTC", "lg": "NFL", "team": "TEN", "n": "Peter Skoronski", "from": 0.0, "to": "absent"}
+{"t": "2026-12-20 16:01 UTC", "lg": "NBA", "team": "ORL", "n": "Goga Bitadze", "from": 0.0, "to": null}
+{"t": "2026-12-20 16:01 UTC", "lg": "NFL", "team": "CHI", "n": "Kyler Gordon", "from": 0.0, "to": "absent"}

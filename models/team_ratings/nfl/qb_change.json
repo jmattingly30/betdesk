@@ -110,11 +110,11 @@
    0.222
   ],
   "2026_16_HOU_PHI": [
-   0,
+   2,
    0,
    "Joe Milton III",
    "C.J. Stroud",
-   0.0
+   -0.127
   ],
   "2026_16_BUF_DEN": [
    0,
@@ -300,10 +300,10 @@
   ],
   "2026_17_PHI_SF": [
    0,
-   0,
+   2,
    "Brock Purdy",
    "Joe Milton III",
-   0.0
+   0.127
   ],
   "2026_17_PIT_TEN": [
    0,
@@ -405,10 +405,10 @@
   ],
   "2026_18_PHI_NYG": [
    0,
-   0,
+   2,
    "J.J. McCarthy",
    "Joe Milton III",
-   0.0
+   0.127
   ],
   "2026_18_PIT_BAL": [
    2,
@@ -469,7 +469,7 @@
   "CHI": "Caleb Williams",
   "SEA": "Sam Darnold",
   "SF": "Brock Purdy",
-  "PHI": "Joe Milton III",
+  "PHI": "Jalen Hurts",
   "GB": "Jordan Love",
   "DAL": "Dak Prescott",
   "KC": "Patrick Mahomes",
