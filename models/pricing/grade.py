@@ -15,6 +15,8 @@ grades each finished one at its FIRST line and price, the way J would have bet i
            big_dog    sp|market|label for big underdogs
            timing     sp|market|open/close
   stated vs realized: mean EV we showed vs ROI, per bucket
+  evidence units_ev / clv_ev / tclv_ev per bucket: sd per bet, t, t_day (bets on one date pooled) and days (J 2026-12-18).
+           CLV wobbles far less than results, so its t reaches 2 in dozens of bets where results need hundreds
 
 python3 models/pricing/grade.py -> models/pricing/history/grade.json + app/data/price_grades.json (the monitor reads it, step 3)
 Finals: nflverse / sportsdataverse schedules (as models/grading/grade.py), NHL schedule, MLB finals history.
@@ -25,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(f"{HE
 sys.path.insert(0, f"{ROOT}/models/grading"); sys.path.insert(0, f"{ROOT}/models/pricing/shared")
 import grade as G          # models/grading/grade.py: finals(), fetch(), results() (its main is guarded)
 import devig as DV
+from evidence import tstat   # evidence size (J 2026-12-18): shared with the rule cards and the edge harness
 HF, OUT, CF = f"{HERE}/history/priced.json.gz", f"{HERE}/history/grade.json", f"{HERE}/history/closes.json.gz"
 NHL_SCHED = 'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_schedules/nhl_schedule_2027.parquet'
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -86,7 +89,11 @@ def agg(R):
                 clv_pts=round(float(np.mean(cp)), 2) if cp else None,
                 # true close (closes.py): CLV vs the kickoff no-vig price, share that beat it, points vs the main closing line
                 tclv=round(float(np.mean(tc)), 4) if tc else None, ntclv=len(tc), beat_tclose=round(sum(x > 0 for x in tc) / len(tc), 3) if tc else None,
-                tclv_pts=round(float(np.mean(tp)), 2) if tp else None)
+                tclv_pts=round(float(np.mean(tp)), 2) if tp else None,
+                # evidence size (J 2026-12-18): spread, t and date-clustered t for results, CLV and true-close CLV
+                units_ev=tstat([x['u'] for x in R if x['res'] != 'P'], [x['d'] for x in R if x['res'] != 'P']),
+                clv_ev=tstat(c, [x['d'] for x in R if x['clv'] is not None]),
+                tclv_ev=tstat(tc, [x['d'] for x in R if x.get('tclv') is not None]))
 
 def main():
     H = json.load(gzip.open(HF, 'rt')) if os.path.exists(HF) else {}

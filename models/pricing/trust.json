@@ -14,7 +14,11 @@
   "stake": {
    "bankroll_u": 100,
    "kelly": 0.25,
-   "max_u": 3
+   "max_u": 3,
+   "game_u": 4,
+   "sport_day_u": 12,
+   "day_u": 25,
+   "caps_note": "J 2026-12-18 (stats-guide gap 5): all Bets on one game, one sport's date, and one date across sports are scaled down together to stay under these units (of a 100u bankroll). Same-game bets share one outcome; a sport's night shares one feed and one model. Labels never change."
   }
  },
  "demote": {

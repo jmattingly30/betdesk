@@ -140,7 +140,8 @@ def main():
                           trust=dict(games=T.get('games'), props=T.get('props'), labels=T.get('labels'), timing=T.get('timing'), refit=T.get('refit')),
                           graded={k: PG.get(k) for k in ('made', 'graded', 'pending', 'staked', 'label', 'guard', 'big_dog', 'timing', 'conf', 'rule_test')},
                           rows=(PG.get('rows') or [])[:300], old_flags=SC.get('lineflags', {}).get('by'), old_daily=SC.get('lineflags', {}).get('daily'), old_games=old_games),
-               feeds=dict(files=fd, credits=credits))
+               feeds=dict(files=fd, credits=credits),
+               rule_cards=jl(f"{APP}/rule_cards.json", {}) or {})   # J 2026-12-18: rule cards (models/angles/cards.py)
     json.dump(out, open(f"{APP}/monitor.json", 'w'), separators=(',', ':'))
     print('monitor.json:', len(acc), 'graded games,', len(fd), 'files')
 

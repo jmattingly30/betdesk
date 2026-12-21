@@ -35,5 +35,6 @@ step "Price check (shadow, desk simplification step 1)" python3 models/pricing/p
 # Watchlist angles (J 2026-12-16): ESPN news sweep + flags + paper tracking (free)
 step "news sweep (ESPN headlines + forecasts)" python3 models/angles/news.py
 step "Watchlist angle flags" python3 models/angles/flags.py $NFLDL/games.csv
+step "Rule cards (plan vs live for every angle)" python3 models/angles/cards.py
 if [ "$T" = nfl ] || [ "$T" = nflinj ]; then step "Watch the sim (NFL)" python3 models/sims/build.py NFL; else step "Watch the sim" python3 models/sims/build.py NBA CBB NFL CFB; fi
 publish; commit "$T pull" || echo "commit" >> "$FAILS"; finish
