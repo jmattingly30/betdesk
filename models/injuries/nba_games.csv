@@ -1,31 +1,30 @@
 team,spread,total,out,q
 ATL,,,Aaron Wiggins;Mouhamed Gueye;CJ McCollum;Jalen Johnson;Asa Newell;Henri Veesaar,
-BKN,,,Mikel Brown Jr.;Trey Murphy III;Nolan Traore,Egor Demin:0.9;Day'Ron Sharpe:0.25
+BKN,,,Day'Ron Sharpe;Mikel Brown Jr.;Trey Murphy III;Nolan Traore,
 BOS,,,Neemias Queta,
 CHA,,,Kon Knueppel,
-CHI,,,Jalen Smith;Caleb Wilson,Noa Essengue:0.5;Nic Claxton:0.9
-CLE,,,Nae'Qwan Tomlin,Peyton Watson:0.5
-DAL,,,Kyrie Irving;Dereck Lively II;Sergio de Larrea;Tarik Biberovic;Jett Howard;P.J. Washington,
+CHI,,,Jalen Smith;Caleb Wilson,
+CLE,,,Peyton Watson;Nae'Qwan Tomlin,
+DAL,,,Jett Howard;Sergio de Larrea;Tarik Biberovic;Kyrie Irving;Dereck Lively II;P.J. Washington,Naji Marshall:0.5
 DEN,,,Trevon Brazile,
 DET,,,Jalen Duren;Cade Cunningham;Taurean Prince,
-GS,,,Draymond Green;De'Anthony Melton;Moses Moody;Jimmy Butler III;Kristaps Porzingis,
+GS,,,De'Anthony Melton;Moses Moody;Jimmy Butler III;Kristaps Porzingis,Gary Payton II:0.5;Al Horford:0.5;Draymond Green:0.5
 HOU,,,Steven Adams,
-IND,,,Braden Smith;Tyrese Haliburton;Quenton Jackson;Ben Sheppard,
-LAC,,,Yanic Konan Niederhauser;Aaron Gordon;Bradley Beal;Jordan Miller,
-LAL,,,,Matisse Thybulle:0.5;Adou Thiero:0.5
-MEM,,,Cameron Boozer;Karim Lopez;Quinten Post;Ty Jerome;GG Jackson;Richie Saunders,
-MIA,,,,Andrew Wiggins:0.5
-MIL,,,Caris LeVert;Tyler Herro;Nate Ament;Jaime Jaquez Jr.;Myles Turner,
-MIN,,,Bones Hyland;Terrence Shannon Jr.;Anthony Edwards;Donte DiVincenzo;Joan Beringer,
-NO,,,Bennedict Mathurin;Karlo Matkovic,Trendon Watford:0.5;Michael Porter Jr.:0.5
-NY,,,Miles McBride;Landry Shamet;Jalen Brunson;Mohamed Diawara;Jordan Clarkson,
-OKC,,,Jaylin Williams;Alex Caruso;Ajay Mitchell;Jalen Williams;Thomas Sorber;Cason Wallace;Chet Holmgren,
+IND,,,T.J. McConnell;Braden Smith;Tyrese Haliburton;Quenton Jackson;Ben Sheppard,
+LAC,,,Isaiah Jackson;Darius Garland;Bradley Beal;Jordan Miller,
+LAL,,,Adou Thiero,
+MEM,,,Jaylen Wells;Karim Lopez;Quinten Post;Ty Jerome;GG Jackson;Richie Saunders,
+MIL,,,Caris LeVert;Kyle Kuzma;Jaime Jaquez Jr.;Tyler Herro;Myles Turner,
+MIN,,,Bones Hyland;Anthony Edwards;Donte DiVincenzo;Joan Beringer,
+NO,,,Bennedict Mathurin;Karlo Matkovic,
+NY,,,Jalen Brunson;Miles McBride;Landry Shamet;Mohamed Diawara;Jordan Clarkson,
+OKC,,,Alex Caruso;Ajay Mitchell;Jalen Williams;Thomas Sorber;Cason Wallace;Chet Holmgren,Jaylin Williams:0.5
 ORL,,,Paolo Banchero;Franz Wagner;Goga Bitadze;Noah Penda;Jonathan Isaac;Izaiyah Nelson,
-PHI,,,Rayan Rupert;Joel Embiid;Ariel Hukporti,Dominick Barlow:0.9
-PHX,,,Dillon Brooks;Koa Peat;Collin Gillespie;Mark Williams,
-POR,,,Damian Lillard;Vit Krejci;Shaedon Sharpe,Jrue Holiday:0.5
+PHI,,,Rayan Rupert;Joel Embiid;Ariel Hukporti,
+PHX,,,Collin Gillespie;Koa Peat;Dillon Brooks;Mark Williams,
+POR,,,Robert Williams III;Ja Morant;Damian Lillard;Vit Krejci;Shaedon Sharpe,
 SA,,,Devin Vassell;Victor Wembanyama;Jayden Quaintance;De'Aaron Fox;Keldon Johnson,
 SAC,,,Keegan Murray;Ben Simmons,
-TOR,,,Jakob Poeltl;Scottie Barnes;Kawhi Leonard;Trayce Jackson-Davis,
+TOR,,,Trayce Jackson-Davis;Scottie Barnes;Kawhi Leonard,Jakob Poeltl:0.5
 UTAH,,,Darryn Peterson;Josh Green,
-WSH,,,Tre Johnson;Tristan Vukcevic;Justin Champagnie;Jamir Watkins,
+WSH,,,Tristan Vukcevic;Justin Champagnie;Jamir Watkins,Will Riley:0.5;Tre Johnson:0.5
