@@ -1,12 +1,12 @@
 {
- "made": "2026-12-21 13:44 UTC",
+ "made": "2026-12-22 13:41 UTC",
  "A": {
-  "team_scores": 608,
-  "MAE": 9.12,
+  "team_scores": 628,
+  "MAE": 9.13,
   "base_MAE": 9.17,
-  "line_team_scores": 608,
+  "line_team_scores": 628,
   "line_MAE": 8.95,
-  "MAE_same_games": 9.12,
+  "MAE_same_games": 9.13,
   "A_closer_share": 0.459
  },
  "B": {
@@ -18,60 +18,60 @@
    "clv_n": 67
   },
   "total_A": {
-   "n": 41,
-   "win": 0.488,
-   "roi": -0.072,
+   "n": 43,
+   "win": 0.465,
+   "roi": -0.115,
    "clv_pts": 0.44,
-   "clv_n": 41
+   "clv_n": 43
   },
   "ml_B": {
-   "n": 21,
-   "win": 0.429,
-   "roi": 0.046,
+   "n": 23,
+   "win": 0.435,
+   "roi": 0.041,
    "clv_pts": null,
    "clv_n": 0
   },
   "total_B": {
-   "n": 34,
-   "win": 0.529,
-   "roi": 0.015,
-   "clv_pts": 0.17,
-   "clv_n": 34
+   "n": 35,
+   "win": 0.543,
+   "roi": 0.04,
+   "clv_pts": 0.16,
+   "clv_n": 35
   },
   "spread_A": {
-   "n": 11,
-   "win": 0.636,
-   "roi": 0.203,
-   "clv_pts": -0.29,
-   "clv_n": 11
+   "n": 14,
+   "win": 0.571,
+   "roi": 0.079,
+   "clv_pts": -0.37,
+   "clv_n": 14
   },
   "ml_U_watch": {
-   "n": 189,
-   "win": 0.333,
-   "roi": 0.043,
+   "n": 193,
+   "win": 0.337,
+   "roi": 0.04,
    "clv_pts": null,
    "clv_n": 0
   },
   "spread_U_watch": {
-   "n": 134,
-   "win": 0.53,
-   "roi": 0.014,
-   "clv_pts": 0.01,
-   "clv_n": 134
+   "n": 137,
+   "win": 0.533,
+   "roi": 0.019,
+   "clv_pts": 0.02,
+   "clv_n": 137
   },
   "total_U_watch": {
-   "n": 102,
-   "win": 0.471,
-   "roi": -0.105,
-   "clv_pts": 0.23,
-   "clv_n": 102
+   "n": 106,
+   "win": 0.462,
+   "roi": -0.12,
+   "clv_pts": 0.22,
+   "clv_n": 106
   },
   "total_U_skip": {
-   "n": 189,
-   "win": 0.476,
-   "roi": -0.089,
+   "n": 195,
+   "win": 0.472,
+   "roi": -0.097,
    "clv_pts": 0.08,
-   "clv_n": 189
+   "clv_n": 195
   },
   "total_U_play": {
    "n": 11,
@@ -81,16 +81,16 @@
    "clv_n": 11
   },
   "spread_U_skip": {
-   "n": 169,
-   "win": 0.497,
-   "roi": -0.052,
+   "n": 176,
+   "win": 0.489,
+   "roi": -0.068,
    "clv_pts": 0.11,
-   "clv_n": 169
+   "clv_n": 176
   },
   "ml_U_skip": {
-   "n": 115,
-   "win": 0.504,
-   "roi": -0.121,
+   "n": 121,
+   "win": 0.496,
+   "roi": -0.131,
    "clv_pts": null,
    "clv_n": 0
   }

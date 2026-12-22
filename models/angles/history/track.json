@@ -473,10 +473,10 @@
 "pin":-3.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-2.5,
 "price":-110,
-"book":"BetRivers",
+"book":"FanDuel",
 "pin":-2.5
 }
 },
@@ -499,11 +499,11 @@
 "pin":7.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":10.5,
-"price":-108,
-"book":"DraftKings",
-"pin":11.0
+"price":-106,
+"book":"FanDuel",
+"pin":10.5
 }
 },
 "C01ml_real|CFB|401874411|ml|away":{
@@ -551,7 +551,7 @@
 "pin":6.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":9.5,
 "price":-108,
 "book":"DraftKings",
@@ -577,11 +577,11 @@
 "pin":115
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":null,
 "price":136,
 "book":"DraftKings",
-"pin":133
+"pin":131
 }
 },
 "C11|CFB|401874412|spread|away":{
@@ -603,10 +603,10 @@
 "pin":-2.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-2.5,
 "price":-120,
-"book":"Bally Bet",
+"book":"FanDuel",
 "pin":-3.0
 }
 },
@@ -629,10 +629,10 @@
 "pin":-8.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-9.5,
-"price":-110,
-"book":"BetMGM",
+"price":-116,
+"book":"FanDuel",
 "pin":-10.0
 }
 },
@@ -655,10 +655,10 @@
 "pin":-8.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-9.5,
-"price":-110,
-"book":"BetMGM",
+"price":-116,
+"book":"FanDuel",
 "pin":-10.0
 }
 },
@@ -681,11 +681,11 @@
 "pin":-132
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":null,
-"price":-120,
-"book":"ESPN BET",
-"pin":-125
+"price":-118,
+"book":"FanDuel",
+"pin":-119
 }
 },
 "C11|CFB|401915245|spread|home":{
@@ -707,7 +707,7 @@
 "pin":-2.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-1.5,
 "price":-105,
 "book":"DraftKings",
@@ -759,10 +759,10 @@
 "pin":3.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":3.5,
-"price":-115,
-"book":"DraftKings",
+"price":-110,
+"book":"BetMGM",
 "pin":3.5
 }
 },
@@ -785,10 +785,10 @@
 "pin":3.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":3.5,
-"price":-115,
-"book":"DraftKings",
+"price":-110,
+"book":"BetMGM",
 "pin":3.5
 }
 },
@@ -811,10 +811,10 @@
 "pin":-3.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-3.5,
-"price":100,
-"book":"FanDuel",
+"price":-105,
+"book":"DraftKings",
 "pin":-3.5
 }
 },
@@ -837,10 +837,10 @@
 "pin":-3.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-3.5,
-"price":100,
-"book":"FanDuel",
+"price":-105,
+"book":"DraftKings",
 "pin":-3.5
 }
 },
@@ -863,7 +863,7 @@
 "pin":-2.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-2.5,
 "price":-106,
 "book":"FanDuel",
@@ -889,7 +889,7 @@
 "pin":2.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":2.5,
 "price":-108,
 "book":"DraftKings",
@@ -915,7 +915,7 @@
 "pin":-2.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-2.5,
 "price":-109,
 "book":"Bally Bet",
@@ -941,10 +941,10 @@
 "pin":-120
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":null,
 "price":-134,
-"book":"BetRivers",
+"book":"FanDuel",
 "pin":-141
 }
 },
@@ -967,7 +967,7 @@
 "pin":-1.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-2.5,
 "price":-105,
 "book":"Bally Bet",
@@ -993,10 +993,10 @@
 "pin":-3.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-4.5,
-"price":-112,
-"book":"FanDuel",
+"price":-110,
+"book":"BetMGM",
 "pin":-4.5
 }
 },
@@ -1019,11 +1019,11 @@
 "pin":209
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":null,
 "price":195,
 "book":"DraftKings",
-"pin":207
+"pin":199
 }
 },
 "C11|CFB|401874419|spread|away":{
@@ -1045,10 +1045,10 @@
 "pin":6.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":6.5,
-"price":-108,
-"book":"BetMGM",
+"price":-105,
+"book":"DraftKings",
 "pin":6.5
 }
 },
@@ -1097,7 +1097,7 @@
 "pin":3.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":3.5,
 "price":-105,
 "book":"DraftKings",
@@ -1123,11 +1123,11 @@
 "pin":142
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":null,
 "price":136,
 "book":"DraftKings",
-"pin":142
+"pin":140
 }
 },
 "C11|CFB|401874422|spread|home":{
@@ -1149,11 +1149,11 @@
 "pin":-3.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-2.5,
 "price":-118,
 "book":"Bally Bet",
-"pin":-3.5
+"pin":-3.0
 }
 },
 "C23|CFB|401874422|spread|home":{
@@ -1201,7 +1201,7 @@
 "pin":3.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":2.5,
 "price":-105,
 "book":"Bally Bet",
@@ -1227,9 +1227,9 @@
 "pin":171
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":null,
-"price":180,
+"price":170,
 "book":"DraftKings",
 "pin":171
 }
@@ -1253,10 +1253,10 @@
 "pin":5.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":5.5,
 "price":-110,
-"book":"FanDuel",
+"book":"BetRivers",
 "pin":5.5
 }
 },
@@ -1279,7 +1279,7 @@
 "pin":14.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":14.5,
 "price":-108,
 "book":"DraftKings",
@@ -1305,7 +1305,7 @@
 "pin":2.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":2.5,
 "price":-110,
 "book":"FanDuel",
@@ -1331,7 +1331,7 @@
 "pin":2.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":2.5,
 "price":-110,
 "book":"FanDuel",
@@ -1357,10 +1357,10 @@
 "pin":-174
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":null,
-"price":-155,
-"book":"ESPN BET",
+"price":-156,
+"book":"FanDuel",
 "pin":-165
 }
 },
@@ -1383,10 +1383,10 @@
 "pin":4.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
-"line":3.5,
-"price":-120,
-"book":"FanDuel",
+"t":"2026-12-22 13:43 UTC",
+"line":3.0,
+"price":-102,
+"book":"DraftKings",
 "pin":3.0
 }
 },
@@ -1409,11 +1409,11 @@
 "pin":7.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":7.5,
 "price":-110,
-"book":"ESPN BET",
-"pin":7.0
+"book":"BetMGM",
+"pin":7.5
 }
 },
 "C01ml_real|CFB|401874428|ml|away":{
@@ -1435,10 +1435,10 @@
 "pin":125
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":null,
-"price":125,
-"book":"ESPN BET",
+"price":130,
+"book":"DraftKings",
 "pin":127
 }
 },
@@ -1461,10 +1461,10 @@
 "pin":3.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
-"line":2.5,
-"price":102,
-"book":"Bally Bet",
+"t":"2026-12-22 13:43 UTC",
+"line":3.0,
+"price":-110,
+"book":"BetMGM",
 "pin":3.0
 }
 },
@@ -1487,7 +1487,7 @@
 "pin":2.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":2.5,
 "price":100,
 "book":"FanDuel",
@@ -1513,10 +1513,10 @@
 "pin":4.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":4.5,
-"price":-109,
-"book":"Bally Bet",
+"price":-108,
+"book":"BetMGM",
 "pin":4.5
 }
 },
@@ -1539,10 +1539,10 @@
 "pin":4.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":4.5,
-"price":-109,
-"book":"Bally Bet",
+"price":-108,
+"book":"BetMGM",
 "pin":4.5
 }
 },
@@ -1591,7 +1591,7 @@
 "pin":1.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":1.5,
 "price":-110,
 "book":"FanDuel",
@@ -1617,7 +1617,7 @@
 "pin":3.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":2.5,
 "price":100,
 "book":"FanDuel",
@@ -1643,7 +1643,7 @@
 "pin":3.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":2.5,
 "price":100,
 "book":"FanDuel",
@@ -1695,7 +1695,7 @@
 "pin":4.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":3.5,
 "price":-120,
 "book":"ESPN BET",
@@ -1721,7 +1721,7 @@
 "pin":7.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":7.5,
 "price":-105,
 "book":"BetMGM",
@@ -1747,7 +1747,7 @@
 "pin":-7.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-7.5,
 "price":-104,
 "book":"Bally Bet",
@@ -1773,7 +1773,7 @@
 "pin":-7.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-7.5,
 "price":-104,
 "book":"Bally Bet",
@@ -1799,7 +1799,7 @@
 "pin":-7.0
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-7.5,
 "price":-104,
 "book":"Bally Bet",
@@ -1825,7 +1825,7 @@
 "pin":-10.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-10.5,
 "price":100,
 "book":"FanDuel",
@@ -1851,7 +1851,7 @@
 "pin":10.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":10.5,
 "price":-112,
 "book":"BetMGM",
@@ -1877,10 +1877,10 @@
 "pin":-248
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":null,
-"price":-265,
-"book":"FanDuel",
+"price":-270,
+"book":"ESPN BET",
 "pin":-270
 }
 },
@@ -1903,7 +1903,7 @@
 "pin":6.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":7.5,
 "price":-113,
 "book":"Bally Bet",
@@ -1955,11 +1955,11 @@
 "pin":118
 },
 "last":{
-"t":"2026-12-21 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":null,
-"price":125,
-"book":"ESPN BET",
-"pin":118
+"price":126,
+"book":"FanDuel",
+"pin":120
 }
 },
 "C23|CFB|401915245|spread|away":{
@@ -1981,10 +1981,10 @@
 "pin":2.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":1.5,
-"price":-105,
-"book":"ESPN BET",
+"price":-110,
+"book":"FanDuel",
 "pin":1.0
 }
 },
@@ -2007,7 +2007,7 @@
 "pin":-128
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":null,
 "price":-130,
 "book":"DraftKings",
@@ -2059,7 +2059,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":1.5,
 "price":-110,
 "book":"DraftKings",
@@ -2085,11 +2085,11 @@
 "pin":149
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":null,
-"price":145,
-"book":"ESPN BET",
-"pin":147
+"price":146,
+"book":"FanDuel",
+"pin":145
 }
 },
 "C18|CFB|401874321|spread|home":{
@@ -2111,7 +2111,7 @@
 "pin":3.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":3.0,
 "price":-102,
 "book":"BetMGM",
@@ -2137,9 +2137,9 @@
 "pin":-3.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":-3.0,
-"price":-112,
+"price":-115,
 "book":"DraftKings",
 "pin":-3.5
 }
@@ -2163,7 +2163,7 @@
 "pin":3.5
 },
 "last":{
-"t":"2026-12-22 06:42 UTC",
+"t":"2026-12-22 13:43 UTC",
 "line":3.0,
 "price":-102,
 "book":"BetMGM",
@@ -2220,6 +2220,32 @@
 "price":-112,
 "book":"DraftKings",
 "pin":null
+}
+},
+"C01ml_real|CFB|401874320|ml|away":{
+"angle":"C01ml_real",
+"sp":"CFB",
+"gid":"401874320",
+"matchup":"Iowa @ Notre Dame",
+"k":"2027-01-01T17:00:00Z",
+"market":"ml",
+"side":"away",
+"team":"Iowa",
+"status":"on",
+"why":"Desk Lean moneyline in College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
+"first":{
+"t":"2026-12-22 13:43 UTC",
+"line":null,
+"price":300,
+"book":"DraftKings",
+"pin":311
+},
+"last":{
+"t":"2026-12-22 13:43 UTC",
+"line":null,
+"price":300,
+"book":"DraftKings",
+"pin":311
 }
 }
 }
