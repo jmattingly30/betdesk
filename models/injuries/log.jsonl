@@ -4829,3 +4829,16 @@
 {"t": "2026-12-22 13:31 UTC", "lg": "NFL", "team": "TB", "n": "Justin Skule", "from": 0.0, "to": "absent"}
 {"t": "2026-12-22 13:31 UTC", "lg": "NFL", "team": "TEN", "n": "Truman Jones", "from": 0.0, "to": "absent"}
 {"t": "2026-12-22 13:31 UTC", "lg": "NFL", "team": "WAS", "n": "Charles Omenihu", "from": 0.0, "to": "absent"}
+{"t": "2026-12-22 19:07 UTC", "lg": "NBA", "team": "DET", "n": "John Collins", "from": "absent", "to": 0.5}
+{"t": "2026-12-22 19:07 UTC", "lg": "NBA", "team": "GS", "n": "Stephen Curry", "from": "absent", "to": 0.5}
+{"t": "2026-12-22 19:07 UTC", "lg": "NBA", "team": "HOU", "n": "Jabari Smith Jr.", "from": null, "to": 0.0}
+{"t": "2026-12-22 19:07 UTC", "lg": "NBA", "team": "HOU", "n": "Steven Adams", "from": 0.0, "to": "absent"}
+{"t": "2026-12-22 19:07 UTC", "lg": "NBA", "team": "NY", "n": "Jalen Brunson", "from": 0.0, "to": null}
+{"t": "2026-12-22 19:07 UTC", "lg": "NBA", "team": "POR", "n": "Ja Morant", "from": 0.0, "to": null}
+{"t": "2026-12-22 19:07 UTC", "lg": "NBA", "team": "SA", "n": "Maliq Brown", "from": "absent", "to": null}
+{"t": "2026-12-22 19:07 UTC", "lg": "NFL", "team": "BAL", "n": "Rashod Bateman", "from": "absent", "to": 0.0}
+{"t": "2026-12-22 19:07 UTC", "lg": "NFL", "team": "CHI", "n": "Colston Loveland", "from": 0.25, "to": "absent"}
+{"t": "2026-12-22 19:07 UTC", "lg": "NFL", "team": "CIN", "n": "Swayze Bozeman", "from": "absent", "to": 0.0}
+{"t": "2026-12-22 19:07 UTC", "lg": "NFL", "team": "IND", "n": "CJ Allen", "from": 0.25, "to": 0.0}
+{"t": "2026-12-22 19:07 UTC", "lg": "NFL", "team": "IND", "n": "Grover Stewart", "from": 0.25, "to": 0.0}
+{"t": "2026-12-22 19:07 UTC", "lg": "NFL", "team": "NYG", "n": "Chauncey Golston", "from": 0.0, "to": "absent"}
