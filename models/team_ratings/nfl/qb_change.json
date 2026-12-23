@@ -19,11 +19,11 @@
  },
  "upcoming": {
   "2026_16_HOU_PHI": [
-   1,
+   2,
    0,
    "Tanner McKee",
    "C.J. Stroud",
-   -0.013
+   -0.14
   ],
   "2026_16_BUF_DEN": [
    0,
@@ -209,10 +209,10 @@
   ],
   "2026_17_PHI_SF": [
    0,
-   1,
+   2,
    "Brock Purdy",
    "Tanner McKee",
-   0.013
+   0.14
   ],
   "2026_17_PIT_TEN": [
    0,
@@ -314,10 +314,10 @@
   ],
   "2026_18_PHI_NYG": [
    0,
-   1,
+   2,
    "J.J. McCarthy",
    "Tanner McKee",
-   0.013
+   0.14
   ],
   "2026_18_PIT_BAL": [
    2,
@@ -378,7 +378,7 @@
   "CHI": "Caleb Williams",
   "SEA": "Sam Darnold",
   "SF": "Brock Purdy",
-  "PHI": "Joe Milton III",
+  "PHI": "Jalen Hurts",
   "GB": "Jordan Love",
   "DAL": "Dak Prescott",
   "KC": "Patrick Mahomes",
