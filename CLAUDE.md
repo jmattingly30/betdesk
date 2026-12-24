@@ -16,8 +16,9 @@ Read first, when it applies:
 ## Do not
 - **Do not put generated data in a pull request.** Jobs rewrite `app/data/**`, `public/*.json`, `models/**/history/**` and
   `models/**/data/**` on `main` all day, so it will conflict. `app/data/model_versions.json` is the exception.
-- **Do not edit `public/` by hand.** `public/index.html` is built from `app/bet-desk.html`, `public/today.html` is copied from
-  `app/front.html`, and the JSON is copied from `app/data/`.
+- **Do not edit built files in `public/`:** `index.html` (from `app/bet-desk.html`), `today.html` (from `app/front.html`),
+  `monitor.html` and `sim.js` (from `app/`), and `*.json` (from `app/data/`). The rest is edited there directly: `account.js`,
+  `guest/`, `_headers` and the manifests.
 - **Do not run `tools/sync_from_project.sh`.** It copies older files over this repo and undoes fixes made only here.
 - **Do not rerun** anything in `archive/applied-patches/`.
 - **Do not commit** secrets, J's bets, private odds history or research results. This repo is public.

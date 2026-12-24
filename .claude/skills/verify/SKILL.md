@@ -37,8 +37,13 @@ leaves the old file in place.
 - Always compare with a fresh `before` run. The file already in `app/data` can differ by a point or two with no code change,
   because its inputs have moved since.
 - Look at the largest moves by hand. Can you explain each one?
-- This covers only the last step, `live.py`. If you changed a ratings script further back (`models/rebuild/`,
-  `models/cfb_epa_ratings/`), run that script in both copies first. `tools/morning.sh` shows the order.
+- This covers only the last step, `live.py`. **"0 moved" proves nothing if you changed a ratings script further back**, because
+  `live.py` reads that script's saved output. Rerun the script in both copies first (`tools/morning.sh` shows the order), and
+  confirm its output file changed. Two cases need care:
+  - CBB ratings: run `models/rebuild/basketball/cbb_live/refresh_cbb.sh` in both copies. It takes about 25 minutes and downloads
+    data. `live_cbb.py` alone falls back to preseason ratings, so check that its log says "in-season".
+  - CFB ratings (`models/rebuild/football/cfb_gap/live/`): the scripts have the project folder's path written in them, so from a
+    cloud session they read and write the old copy. Do not run them there. Say the change is untested.
 - NHL and MLB are not covered. `models/nhl_game/live.py <scratch folder>` downloads data and simulates, so expect small random
   differences. For MLB, use its tests and `models/mlb/parity.py`.
 
