@@ -171,7 +171,7 @@ def make_copy(dest, ref, files):
 def run_day(copy, day, now, site, dl, last=None):
     """The steps for one day in one copy, stopping after step `last` -> {step: None if it finished, else the end of its output}."""
     if day in ODD: ODD[day](Data(copy, dl))
-    env = {k: os.environ[k] for k in ('PATH', 'HOME', 'LANG', 'TMPDIR') if k in os.environ}   # no keys
+    env = {k: os.environ[k] for k in ('PATH', 'HOME', 'LANG', 'TMPDIR', 'NODE_PATH') if k in os.environ}   # no keys
     clock = dt.datetime.fromtimestamp(now + LATER.get(day, 0), dt.timezone.utc)
     env.update(PYTHONPATH=site, PYTHONHASHSEED='0', OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', TZ='UTC', LD_PRELOAD=FAKETIME, FAKETIME_DONT_FAKE_MONOTONIC='1',   # faking that clock too makes steps 4x slower
                FAKETIME=f'@{clock:%Y-%m-%d %H:%M:%S}')

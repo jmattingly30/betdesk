@@ -17,6 +17,11 @@ jobs:
       - uses: actions/setup-python@v6
         with: { python-version: "3.13", cache: pip }
       - run: python3 -m pip install -q -r requirements.txt
+      - name: Headless browser for the promos step (as in run.yml)
+        run: |
+          npm install -g playwright@1.49.1
+          npx playwright install chromium
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
       - run: sudo apt-get update -q && sudo apt-get install -y -q faketime
       - name: Saved day and odd days, before and after this change
         run: python3 tools/test_day.py --base "origin/${{ github.base_ref }}" --report "$GITHUB_STEP_SUMMARY"
