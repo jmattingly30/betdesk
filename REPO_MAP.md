@@ -1,6 +1,6 @@
 # Repo map (written 2026-11-13 for the deep audit; update when files move)
 
-Read this instead of re-reading code. Sport-model goals and rules live in project memory, not here.
+Read this instead of re-reading code. J's modeling rules are in `docs/MODELING.md`; short instructions for Claude are in `CLAUDE.md`.
 
 ## What the repo is
 - `public/` — the site (static, Cloudflare). `index.html` is BUILT from `app/bet-desk.html` by `tools/standalone_patch.py`; the JSON beside it is copied from `app/data/` by `publish()` in `tools/ci.sh`. Never hand-edit `public/`.
