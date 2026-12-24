@@ -1,6 +1,7 @@
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import pandas as pd, numpy as np, sys, warnings; warnings.filterwarnings('ignore'); sys.path.insert(0,'.')
 from lift import *
-M='/mnt/project-files/sports-analytics/models'; pd.set_option('display.width',250)
+M=REPO + '/models'; pd.set_option('display.width',250)
 def report(W,cols,trmask,name,minn=300):
     L=legs_from(W,cols); Lt,Lv=L[trmask].reset_index(drop=True),L[~trmask].reset_index(drop=True)
     P=pair_table(Lt,Lv,minn=minn); P['stable']=np.sign(P.tr_lift-1)==np.sign(P.te_lift-1); P['avg']=(P.tr_lift+P.te_lift)/2; P['dev']=(P.avg-1).abs()

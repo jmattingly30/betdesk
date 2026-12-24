@@ -1,3 +1,4 @@
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import pandas as pd, numpy as np, json, sys, warnings; warnings.filterwarnings('ignore'); sys.path.insert(0,'.')
 from copula import joint_gauss
 T=json.load(open('parlay_corr.json'))
@@ -25,7 +26,7 @@ stack(N,['QB_pass_yds','OPP_QB_pass_yds','G_over'],(N.total_line<=N.total_line.q
 stack(N,['QB_pass_yds','QB_cmp','WR1_rec'],(N.exp_margin>=7).to_numpy(),'NFL','fav by 7+ (runs late)')
 stack(N,['RB1_rush_yds','QB_pass_yds'],(N.exp_margin<=-7).to_numpy(),'NFL','dog by 7+')
 # MLB: cold games, and lineup vs high-K opposing starter
-M=pd.read_parquet('mlb_wide.parquet'); s=pd.read_parquet('/mnt/project-files/sports-analytics/models/mlb-player/data/starter_games.parquet')[['gid','home','k_szn','temp']]
+M=pd.read_parquet('mlb_wide.parquet'); s=pd.read_parquet(REPO + '/models/mlb-player/data/starter_games.parquet')[['gid','home','k_szn','temp']]
 M['home_t']=(M.team==M.hometeam).astype(int); opp=s.rename(columns={'home':'sp_home'}); M=M.merge(opp[['gid','sp_home','k_szn']],left_on=['gid'],right_on=['gid'],how='left'); M=M[M.sp_home!=M.home_t]   # opposing starter's K rate
 M=M.merge(s.drop_duplicates('gid')[['gid','temp']],on='gid',how='left')
 stack(M,['B1_tb','B2_tb','B3_tb','B4_tb'],(M.k_szn>=M.k_szn.quantile(.8)).to_numpy(),'MLB','facing top-20% K starter')

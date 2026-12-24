@@ -1,8 +1,9 @@
 """Today's CBB and NBA models in harness format (the bar every rebuild must clear)."""
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))   # this checkout, wherever it is
 import sys, os, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import harness as H
-M = "/mnt/project-files/sports-analytics/models"
+M = REPO + "/models"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data"); os.makedirs(OUT, exist_ok=True)
 
 def cbb():

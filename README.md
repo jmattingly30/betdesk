@@ -20,7 +20,7 @@ folders are named for their job, never a version (J 2026-12-05): `models/nfl_gam
 `cfb_epa_ratings` (was `cfb-v3`), `cfb_ppa_j` (was `cfb-v2`), `nba_lineup` (was `nba-team`), `team_ratings` (was
 `team-strength`). Data files follow (`app/data/nfl_game.json`, `nhl_game.json`, `projections.json` was `model_a.json`);
 the old data file names keep publishing as copies until 2027-01-05. `tools/legacy_names.py` holds the old-to-new map
-(the Claude project folder still uses the old names; `tools/sync_from_project.sh` translates). Any PR that changes a model updates this file in the same PR
+(older notes and the Claude project folder, now an archive, still use the old names). Any PR that changes a model updates this file in the same PR
 and names the new version in its title; run `python3 tools/check_versions.py` before pushing.
 
 The **model versions** check (`.github/workflows/versions.yml` -> `tools/check_version_bump.py`) runs on every pull
@@ -96,5 +96,4 @@ fired 5-8 h late or not at all in Nov 2026. GitHub cron is UTC, so each has two 
 fired more than 4 h late (8 h for the morning chain). Each has a Run workflow button on the Actions tab. Secrets (Settings > Secrets and variables > Actions):
 `ODDSPAPI_API_KEY`, `ODDS_API_KEY`, `CFBD_API_KEY`.
 
-Not covered: the MLB slate (Google Drive; type runs by hand) and model files other Claude threads change in the
-project folder after 2026-11-02 (tennis_model.json, new model code); copy those in by hand.
+Model code is changed only in this repo. The Claude project folder's copy is an archive and is no longer synced (2026-12-24).

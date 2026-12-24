@@ -17,7 +17,7 @@ Read this instead of re-reading code. J's modeling rules are in `docs/MODELING.m
   - Player props: `nba-player/`, `nfl-player/`, `nhl-player/`; `injuries/scan.py` (ESPN injury feed).
   - Watchlist angles (J 2026-12-16): `angles/` (`news.py` ESPN news sweep + forecasts -> `news_sweep.json`; `flags.py` -> `angle_flags.json` + paper tracking in `angles/history/track.json`). Attention only, never changes a label.
   - `grading/grade.py` (scorecard.json), `snap_games.js` / `snap_flags.js` (headless desk snapshots), `sims/build.py`, `parlay/`, `promo/`, `oddspapi/`, `team-strength/`, older `cbb/`, `cfb-v2/`, `cfb_epa_ratings/`.
-- `tools/` — `ci.sh` (step/publish/commit helpers), `morning.sh`, `pull.sh noon|night|nfl`, `cfb_v2.sh`, `check_data.py` (data check before every publish), `sync_from_project.sh` (copies the Claude project folder over the repo; repo-only changes must be re-applied after it).
+- `tools/` — `ci.sh` (step/publish/commit helpers), `morning.sh`, `pull.sh noon|night|nfl`, `cfb_v2.sh`, `check_data.py` (data check before every publish).
 - `.github/workflows/` — `run.yml` is the shared job; `morning.yml`, `noon.yml`, `night.yml`, `nfl-sunday.yml`, `nfl-tuesday.yml`, `cfb-v2.yml` only set schedules. The `run` job in run.yml shares concurrency group `betdesk-data` (its `gate` job decides first, outside the group). `worker/schedule.js` (Cloudflare cron) starts them on time.
 - `docs/audit/`, `docs/research/` — findings from the audit and research rounds.
 
@@ -28,7 +28,7 @@ Read this instead of re-reading code. J's modeling rules are in `docs/MODELING.m
 ## Rules that bite
 - Scheduled runs rewrite `app/data/**`, `public/*.json`, `models/**/history/*`, `models/**/data/**` on main. Never put those files in a pull request (it will conflict).
 - Applied one-shot patches live in `archive/applied-patches/`; never rerun them.
-- The project folder (`/mnt/project-files/sports-analytics`) holds the same code; a change made only in the repo is undone by the next sync unless it is also copied there.
+- This repo is the only home for its code. The project folder (`/mnt/project-files/sports-analytics`) holds an older copy as an archive.
 
 ## Known issues
 See `docs/audit/betdesk.md`.

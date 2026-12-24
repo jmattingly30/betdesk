@@ -1,7 +1,8 @@
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))   # this checkout, wherever it is
 from cfb_lib import *
-G = pd.read_parquet('/mnt/project-files/sports-analytics/models/cfb_epa_ratings/game_predictions.parquet')
+G = pd.read_parquet(REPO + '/models/cfb_epa_ratings/game_predictions.parquet')
 G = G[G.margin.notna() & G.model_margin.notna()].copy()
-dates = pd.read_parquet("/mnt/project-files/sports-analytics/models/rebuild/football/data/teamgames_cfb.parquet")[["game_id", "date"]].drop_duplicates("game_id")
+dates = pd.read_parquet(REPO + "/models/rebuild/football/data/teamgames_cfb.parquet")[["game_id", "date"]].drop_duplicates("game_id")
 G = G.merge(dates, on="game_id", how="left"); G["date"] = pd.to_datetime(G.date).fillna(pd.Timestamp("2000-01-01"))
 r = G.margin - G.model_margin
 TG = pd.concat([pd.DataFrame({"game_id": G.game_id, "team": G.home_id, "season": G.season, "wk": G.wk, "res": r}),

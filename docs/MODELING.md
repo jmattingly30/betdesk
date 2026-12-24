@@ -17,7 +17,7 @@ This repo is public. Research results, betting ideas and odds data do not belong
 ## 2. How we grade
 
 - **Yardstick** (2026-10-31): score projections are graded against closing **team totals**, and player projections against
-  closing **stat lines**. Spreads and win chances are extra information, not the main grade.
+  closing **stat lines**. Other measures are fine when they fit the question better (section 7).
 - **Same games only.** When we compare our miss with the line's miss, both must cover exactly the same games.
 - **Our number, unblended**, is the one that gets graded.
 - **Report accuracy before betting results**, and give the number of games beside every result.
@@ -45,7 +45,8 @@ Set 2026-12-04, updated 2026-12-07. Do these **before** offering the change to J
 3. **Leave one season out.** Fit without one season, test on it, and repeat for each season. Report wins out of the number tried.
 4. **Bootstrap.** Redraw the games at random many times to see how far the gain could move by luck. Redraw whole dates or
    weeks together, because games on the same night are not independent.
-5. **Plain size.** State the gain in points per team score and as a percent of MAE. If it is negligible, say "negligible".
+5. **Plain size.** State the gain in points per team score and as a percent of MAE. Call a tiny gain tiny. It can still go in
+   (section 7).
 
 Also:
 
@@ -59,7 +60,8 @@ Also:
 
 - **MLB run efficiency is not a bug** (2026-10-16). J's chain compares the runs a team really scores with the runs its hitting
   says it should score. A line-up with a great wOBA that keeps scoring little must not be projected to score a lot. Every MLB
-  run model keeps this. The main MLB model is J's original chain, with no fixes stacked on top (2026-10-19). Before calling
+  run model keeps this. The main MLB model is J's original chain (2026-10-19). Add to it only what the data proves (section 7).
+  Before calling
   any of J's formulas wrong, ask what it is meant to measure.
 - **Player props** (2026-10-17): compare a player only with games of similar workload, 75% to 133% of the expected minutes,
   snaps or ice time, from up to three seasons. Under three such games, show no flag.
@@ -74,13 +76,14 @@ Also:
 "Sport job Version N.N" (2026-12-05). A whole number is a new engine or a change that moves most projections. A decimal is
 anything smaller. `README.md` has the details and `app/data/model_versions.json` is the list. "Model A" and "Model B" are retired.
 
-## 7. Where J's rules pull against each other
+## 7. How J settled four conflicts between rules (2026-12-23)
 
-Until J decides, use the default.
-
-| Question | Two rules | Default for now |
-|---|---|---|
-| Is a very small gain worth adding? | Model usage and matchups even if the gain is small (10-10); offer only meaningful gains (12-04) | Do not put it live. List it as a candidate with its size. |
-| Can weather and other inputs be added to MLB totals? | No fixes stacked on J's chain (10-19); put tested improvements live (12-07) | Leave the live model alone and ask J. |
-| Can we aim at margin against the spread? | Grade on team totals, not spreads (10-31); large favorites are a known margin problem | Team totals decide. Margin is a second check. |
-| Start the next research round right away? | Always keep digging (10-27); keep usage low (11-16) | Name the next idea and wait for J's go. |
+- **Tiny gains count** if they move us toward the goal of accurate projections. A gain still has to pass all five tests in
+  section 4, because a tiny gain is also what luck looks like. Small gains can overlap, so test the whole group together
+  before it goes live, not only one at a time.
+- **Stacking inputs on a model is fine when the data proves it.** This includes J's MLB chain. The run-efficiency part of that
+  chain stays (section 5).
+- **Team totals are the main yardstick, not a hard rule for every test.** The point is the most accurate model we can build, so
+  a test may use margin, game total or another measure that fits its question. Say which one before running it.
+- **Name the next idea and keep going if it is good.** Do not wait for J, and do not hold back work to save usage unless J says
+  usage is low. Merging a pull request and changing a live model, staking or trust still need J.

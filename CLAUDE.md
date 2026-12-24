@@ -19,15 +19,18 @@ Read first, when it applies:
 - **Do not edit built files in `public/`:** `index.html` (from `app/bet-desk.html`), `today.html` (from `app/front.html`),
   `monitor.html` and `sim.js` (from `app/`), and `*.json` (from `app/data/`). The rest is edited there directly: `account.js`,
   `guest/`, `_headers` and the manifests.
-- **Do not run `tools/sync_from_project.sh`.** It copies older files over this repo and undoes fixes made only here.
+- **Do not copy code in from the project folder.** This repo is the only home for its code. The project folder's copy
+  (`/mnt/project-files/sports-analytics`) is an archive with old folder names. Read it for history; do not edit it.
 - **Do not rerun** anything in `archive/applied-patches/`.
 - **Do not commit** secrets, J's bets, private odds history or research results. This repo is public.
 - **Do not call paid or limited odds APIs** to test something. Use the odds saved in `app/data/odds`.
 
 ## Traps
-- In a Claude cloud session, `/mnt/project-files/sports-analytics` is an **old copy** of this code with old folder names. On GitHub
-  the same path points to this repo. Scripts with that path written in them (`grep -rn "/mnt/project-files" models`) can read old
-  data or fail when run from a session.
+- Never write a full path such as `/mnt/project-files/...` in a script. In a cloud session it reads the archive, not this repo.
+  Build paths from the script's own location, as the other scripts do.
+- Some backtests need input files that are not in this repo, such as `op/us/lines_nba.csv` and
+  `models/rebuild/basketball/data/ablate_full_cbb.parquet`. They are in the archive. Copy them into a throwaway copy, and do not
+  commit them: some hold odds history.
 - Running a `live.py` changes data files and adds rows to the history. Run it in a throwaway copy, as the `verify` skill shows.
 - `tools/ci.sh` pushes straight to `main` as `betdesk-bot`. A rule that blocks pushes to `main` would stop every data job.
 - Days with no games, undecided teams and season breaks have broken jobs before. Handle an empty slate.

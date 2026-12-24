@@ -2,6 +2,7 @@
 (Elo, surface Elo, games-won) through yesterday, 3) price today's scheduled matches with the live model, 4) blend
 with the current price (2025 opener weights) and flag edges. Writes ../../tex/daily_YYYYMMDD.csv + .json.
 Usage: daily.py [YYYY-MM-DD]   (default: today UTC)"""
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import os, sys, json, glob, datetime as dt, urllib.request, time
 import numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression
@@ -82,7 +83,7 @@ print(pick.head(30).to_string(index=False))
 
 # shared file for the Bet Desk Tennis tab (paper-tracked): model chance per match, matched to the OddsPapi list by
 # date + both surnames/initials; edge = blend vs the best current price at J's books in that list
-OP = '/mnt/project-files/sports-analytics/app/data/odds/tennis.json'
+OP = REPO + '/app/data/odds/tennis.json'
 WB = {'ITF': (0.8, 0.2), 'Challenger': (0.8, 0.2), 'Tour': (0.9, 0.1)}  # 2026 in-sample refit, model weight small
 import re, unicodedata
 def toks(nm):
@@ -213,5 +214,5 @@ J = dict(made=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
          matches=outm)
 json.dump(J, open('../data/tennis_model.json', 'w'))
 if os.environ.get('PUBLISH_SHARED', '0') == '1':
-    json.dump(J, open('/mnt/project-files/sports-analytics/app/data/tennis_model.json', 'w'))
+    json.dump(J, open(REPO + '/app/data/tennis_model.json', 'w'))
 print('tennis_model.json', len(outm), 'matches,', sum(1 for m in outm if m['fid']), 'matched to the OddsPapi list,', sum(m['flag'] for m in outm), 'flags')

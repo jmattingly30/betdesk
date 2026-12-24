@@ -1,6 +1,7 @@
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))   # this checkout, wherever it is
 import pandas as pd, numpy as np, sys
-sys.path.insert(0, "/mnt/project-files/sports-analytics/models/rebuild"); import harness as H
-M = "/mnt/project-files/sports-analytics/models"
+sys.path.insert(0, REPO + "/models/rebuild"); import harness as H
+M = REPO + "/models"
 v = pd.read_parquet(f'{M}/cfb_epa_ratings/game_predictions.parquet'); r = pd.read_parquet(f'{M}/rebuild/football/data/ridge1p_cfb.parquet')
 m = r.merge(v, on='game_id', suffixes=('', '_v')); m['rm'] = m.pred_h - m.pred_a; m['am'] = m.act_h - m.act_a
 m['rt'] = m.pred_h + m.pred_a; m['at'] = m.act_h + m.act_a

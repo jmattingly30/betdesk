@@ -3,8 +3,9 @@
   (2) 2026 DraftKings opener from OddsPapi (op/us/lines_nba.csv, Jan-Oct 2026): fit on all SBR 2018-22, test 2026 (new market, new season)
 real edge = gap x (b0 + sum b_k z_k), ridge 0.1, features from research/model-b-confidence-2026-11/nba.py.
 Needs /tmp/f_nba_open_sbr.parquet: run research/model-b-confidence-2026-11/nba.py first.  -> tiers_test.json ('live' = coefficients for live.py)"""
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import json, numpy as np, pandas as pd
-M = "/mnt/project-files/sports-analytics/"; R = M + "models/rebuild/basketball/data/"
+M = REPO + "/"; R = M + "models/rebuild/basketball/data/"
 F = ["engines_same_side", "lineup_drives", "ls_abs", "we_like_dog", "gp_mid", "b2b_any", "fav_size", "model_split"]
 TEAM = {'Atlanta Hawks': 'ATL', 'Boston Celtics': 'BOS', 'Brooklyn Nets': 'BKN', 'Charlotte Hornets': 'CHA', 'Chicago Bulls': 'CHI', 'Cleveland Cavaliers': 'CLE',
         'Dallas Mavericks': 'DAL', 'Denver Nuggets': 'DEN', 'Detroit Pistons': 'DET', 'Golden State Warriors': 'GS', 'Houston Rockets': 'HOU', 'Indiana Pacers': 'IND',

@@ -1,3 +1,4 @@
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import pandas as pd, numpy as np, warnings; warnings.filterwarnings('ignore')
 def phis(U,O):
     U=U*O; n=O.T@O; a=U.T@O; b=O.T@U; j=U.T@U
@@ -20,7 +21,7 @@ def csweep(sp,W,legs,conds,half):
     R=pd.DataFrame(rows,columns=['sport','condition','a','b','n','phi_cond','phi_else','dphi','z','d1','d2'])
     R['stable']=(np.sign(R.d1)==np.sign(R.d2))&(R.d1.abs()>=.05)&(R.d2.abs()>=.05)&(R.z.abs()>=3)
     return R
-S='/tmp/claude-0/-home-claude/6b9b0bca-7d05-59fa-8d76-b5f28a8f31de/scratchpad'; M='/mnt/project-files/sports-analytics/models'
+S='/tmp/claude-0/-home-claude/6b9b0bca-7d05-59fa-8d76-b5f28a8f31de/scratchpad'; M=REPO + '/models'
 out=[]
 # ---------- NFL
 N=pd.read_parquet('nfl_wide.parquet'); g=pd.read_csv(f'{S}/dl_week/games.csv')

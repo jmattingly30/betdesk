@@ -2,10 +2,11 @@
   base = rebuild stack means (what the desk shows today as Model A)
   fix  = base + component fix (comp_test.py: our 3P% and FT-rate terms overweighted, OREB/3PA underweighted), walk-forward
 Also: measured miss (margin / total / team sd) for the sim, and 80% range coverage of the sim on 2025-26.  -> projection_test.json"""
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import json, numpy as np, pandas as pd, sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from lib import sim_game, C
-M = "/mnt/project-files/sports-analytics/"
+M = REPO + "/"
 s = pd.read_parquet(M + "models/rebuild/basketball/data/stack_nba.parquet")
 G = pd.read_parquet(M + "models/nba_lineup/data/games.parquet", columns=["game_id", "close", "total_close"])
 d = s.merge(G, on="game_id", how="left"); d = d[(d.season >= 2016) & (d.season <= 2026) & d.act_h.notna()].copy()

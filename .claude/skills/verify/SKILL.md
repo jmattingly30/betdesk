@@ -42,8 +42,8 @@ leaves the old file in place.
   confirm its output file changed. Two cases need care:
   - CBB ratings: run `models/rebuild/basketball/cbb_live/refresh_cbb.sh` in both copies. It takes about 25 minutes and downloads
     data. `live_cbb.py` alone falls back to preseason ratings, so check that its log says "in-season".
-  - CFB ratings (`models/rebuild/football/cfb_gap/live/`): the scripts have the project folder's path written in them, so from a
-    cloud session they read and write the old copy. Do not run them there. Say the change is untested.
+  - CFB ratings: `cd models/rebuild/football/cfb_gap/live && python3 cfb_live.py` rebuilds them from saved inputs in a few
+    seconds. `run_live.sh` in that folder downloads new inputs first.
 - NHL and MLB are not covered. `models/nhl_game/live.py <scratch folder>` downloads data and simulates, so expect small random
   differences. For MLB, use its tests and `models/mlb/parity.py`.
 
@@ -59,8 +59,8 @@ Do this in the `after` copy by editing its data files. The script should finish 
 Matching code is not proof of a better model. Run all five tests in section 4 of `docs/MODELING.md`. First check that nothing in
 the test knew the result early (section 3 there): actual starters, season-long ratings and closing lines are the usual leaks.
 
-`projection_test.py` in the CBB and NBA folders has the project folder's path written in it, so in a cloud session it can read
-old data or fail. Check the path before trusting its numbers.
+The CBB and NBA `projection_test.py` need an input file that is only in the archive (see Traps in `CLAUDE.md`). With it in place,
+a rerun on unchanged code reproduces the saved `projection_test.json` exactly. If yours does not, find out why first.
 
 ## 6. Report
 

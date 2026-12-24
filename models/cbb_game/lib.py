@@ -1,8 +1,9 @@
 """Shared pieces for CBB Model A (scores) and Model B (bets) -- J 2026-11-02 rollout (CBB first).
 Model A = CBB v2 mean scores + possession sim around them (variance calibrated, end-game fouling + overtime state).
 Model B = edge finder on Model A: sharp-weighted devig, real-edge share by timing, confidence tiers."""
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import json, math, os, numpy as np, pandas as pd
-M = "/mnt/project-files/sports-analytics/models/"
+M = REPO + "/models/"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # end-game table from research/cbb-sim-2026-10/endgame.json: |margin| with 2:00 left -> extra points vs normal pace (both teams)
 EG_BINS = [(0, 3, 1.66), (3, 6, 3.69), (6, 9, 5.01), (9, 12, 3.84), (12, 20, 0.61), (20, 99, -0.82)]

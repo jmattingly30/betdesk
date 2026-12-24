@@ -2,8 +2,9 @@
 our 3P% (t -3.7) and FT rate (t -2.6) are overweighted). Test: walk-forward (fit seasons < s, test s) correction of each team's
 projected points from its predicted four-factor components, on J's yardstick (implied closing team totals).
 python3 comp_test.py -> comp_test.json"""
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import json, numpy as np, pandas as pd
-M = "/mnt/project-files/sports-analytics/models/"
+M = REPO + "/models/"
 s = pd.read_parquet(M + "rebuild/basketball/data/stack_nba.parquet")
 G = pd.read_parquet(M + "nba_lineup/data/games.parquet", columns=["game_id", "close", "total_close", "sbr_open", "sbr_total_open"])
 d = s.merge(G, on="game_id", how="left"); d = d[(d.season >= 2016) & (d.season <= 2026) & d.act_h.notna()].copy()
