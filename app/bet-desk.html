@@ -3905,6 +3905,60 @@ pfAll = function(sp, everyDay = false){ const o = _pfAllN(sp, everyDay); if (sp 
     if (NBA_PC.includes(x.k)){ x.kind = 'unproven'; x.tier = 'C'; return x; }   // J 2026-11-06: shown as Unproven, not dropped
     const t = x.kind === 'proven' || !NBA_PB.includes(x.k) ? 'A' : 'B'; if (t === 'B') x.kind = 'lean'; x.tier = t; return x; });
   o.nbaB = true; return o; };
+// Best bets from the one price check (J 2026-11-25, desk simplification): priced_bets.json (models/pricing/price.py) replaces the old
+// A/B/C tiers and prop flags on Best bets and Home. Bets, then Leans; Pass hidden. Middles and promos stay. Without the file the old rows show.
+let PB = null;
+fetch('priced_bets.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.bets)){ PB = j; try { renderBest(); renderHome(); } catch(e){} } }).catch(() => {});
+BB_TAG.pbet = '<span class="tag t-proven">Bet</span>'; BB_TAG.plean = '<span class="tag t-check">Lean</span>'; BB_RANK.pbet = 0; BB_RANK.plean = 3;
+const pbOpen = (sp, id) => { const sl = (gsGames(sp) || []).find(y => String(y.id) === String(id));
+  if (sl) homeOpen(sp, {g:sl.id, d:sl.d, k:sl.k, w:sl.w, home:sl.h, away:sl.a, n:sl.n || 0}); else bbGo(sp); };
+const pbTitle = x => x.market === 'prop' ? `${x.player || ''} ${String(x.side || '').toLowerCase()} ${x.line} ${STAT[x.stat] || x.stat || ''}`
+  : x.market === 'total' ? `${x.pick} ${x.line}` : x.market === 'ml' ? `${x.pick} ML` : `${x.pick} ${x.line == null ? '' : (+x.line > 0 ? '+' : '') + x.line}`;
+function pbRows(){ const now = Date.now();
+  return PB.bets.filter(x => (x.label === 'Bet' || x.label === 'Lean') && !(x.k && Date.parse(x.k) <= now) && SPORT_LIST.includes(x.sp)).map(x => ({
+    type:x.market === 'prop' ? 'props' : 'games', sp:x.sp, kind:x.label === 'Bet' ? 'pbet' : 'plean', pb:x, k:x.k, ev:+x.ev || 0, conf:x.conf ?? null,
+    title:pbTitle(x), sub:`${x.matchup || ''} · ${x.book_name || ''} ${amS(x.price)}`, note:x.label === 'Bet' ? `${(+x.stake_u || 0).toFixed(1)}u` : 'not staked',
+    go:() => pbOpen(x.sp, x.gid ?? x.game) })); }
+const _bbRowsP = bbRows;
+bbRows = function(){ const R = _bbRowsP(); if (!PB) return R; return R.filter(r => r.type !== 'props' && r.type !== 'games').concat(pbRows()); };
+const pbWhy = x => { const c = x.conf, w = Array.isArray(x.conf_why) ? x.conf_why : [];
+  return `<div class="bbx small" hidden><p>${esc(x.reason || '')}</p><p class="muted">${x.label === 'Bet' ? `Stake ${(+x.stake_u || 0).toFixed(1)}u (quarter Kelly)` : 'Lean: tracked, not staked'} · our chance ${pct(x.ours, 0)}, books ${pct(x.fair, 0)}</p>`
+    + (c != null ? `<p><b>Confidence ${c} of 5</b></p>${w.length ? `<ul style="margin:4px 0 0 18px;padding:0">${w.map(([s, t]) => `<li><span class="${String(s).startsWith('-') ? 'neg' : 'pos'}">${String(s).startsWith('-') ? '−' : '+'}</span> ${esc(t)}</li>`).join('')}</ul>` : ''}` : '')
+    + `<div class="row"><button class="btn ghost sm" type="button" data-go>Open game</button></div></div>`; };
+const _renderBestP = renderBest;
+renderBest = function(){
+  if (!PB) return _renderBestP();
+  const out = $('#bestOut'); if (!out) return;
+  const all = bbRows(), sps = ['All', ...SPORT_LIST.filter(sp => all.some(r => r.sp === sp))];
+  if (!sps.includes(BB_SP)) BB_SP = 'All';
+  if (!['time', 'ev', 'conf'].includes(BB_SORT)) BB_SORT = 'ev';
+  const L = all.filter(r => (BB_SP === 'All' || r.sp === BB_SP) && (BB_KIND === 'all' || r.type === BB_KIND) && r.kind !== 'check' && r.kind !== 'verify');
+  const cmp = BB_SORT === 'conf' ? (a, b) => (b.conf ?? -1) - (a.conf ?? -1) || b.ev - a.ev
+    : BB_SORT === 'ev' ? (a, b) => b.ev - a.ev : (a, b) => String(a.k || '9').localeCompare(String(b.k || '9')) || b.ev - a.ev;
+  const grp = [['Bets', L.filter(r => r.kind === 'pbet')], ['Leans', L.filter(r => r.kind === 'plean')], ['Middles and promos', L.filter(r => !r.pb)]].map(([h, a]) => [h, a.sort(cmp)]).filter(([, a]) => a.length);
+  let vis = grp.flatMap(([, a]) => a); if (!BB_ALL) vis = vis.slice(0, 80);
+  const nB = L.filter(r => r.kind === 'pbet').length, nL = L.filter(r => r.kind === 'plean').length;
+  const made = Date.parse(String(PB.made || '').replace(' UTC', 'Z').replace(' ', 'T')), stale = isFinite(made) && Date.now() - made > 30*36e5;
+  const chips = (arr, cur, attr) => `<div class="chips" role="group">${arr.map(([v, l]) => `<button type="button" data-${attr}="${v}" aria-pressed="${v === cur}">${esc(l)}</button>`).join('')}</div>`;
+  const row = (r, i) => { const x = r.pb, meta = `${esc(r.sp)} · ${esc(r.sub)}${r.k ? ' · ' + esc(bbWhen(r.k)) : ''}${BB_SORT === 'conf' && r.conf != null ? ` · confidence ${r.conf}/5` : ''}`;
+    return `<div><button type="button" class="grow" data-i="${i}"${x ? ' aria-expanded="false"' : ''}><span><b>${esc(r.title)}</b> ${BB_TAG[r.kind] || ''}${r.avg || ''}<br><span class="sm">${meta}</span></span>
+      <span>${r.type === 'promo' ? `<span class="big pos">${pct(r.ev)}</span>` : `<span class="big pos">${sgn(r.ev)}</span>`}<br><span class="sm">${esc(r.note)}</span></span></button>${x ? pbWhy(x) : ''}</div>`; };
+  let n = 0, shown = 0; const body = grp.map(([h, a]) => { const part = a.filter(() => shown++ < vis.length || BB_ALL); return part.length ? `<h3 style="margin-top:10px">${esc(h)}</h3>` + part.map(r => row(r, n++)).join('') : ''; }).join('');
+  out.innerHTML = chips(sps.map(s => [s, s === 'All' ? 'All sports' : s]), BB_SP, 'bs') + chips(BB_KINDS, BB_KIND, 'bk')
+    + `<div class="row" style="justify-content:space-between"><p class="small ${stale ? 'wrn' : 'muted'}">${nB} bet${nB === 1 ? '' : 's'}, ${nL} lean${nL === 1 ? '' : 's'} at Colorado books${isFinite(made) ? ' · priced ' + esc(new Date(made).toLocaleString([], {weekday:'short', hour:'numeric', minute:'2-digit'})) : ''}${stale ? ' (over a day old)' : ''}</p>${chips([['ev', 'Edge'], ['conf', 'Confidence'], ['time', 'By time']], BB_SORT, 'bo')}</div>`
+    + (vis.length ? `<div class="glist">${body}</div>${L.length > vis.length ? `<div class="row"><button class="btn ghost" type="button" id="bbMore">Show all ${L.length}</button></div>` : ''}`
+      : `<div class="empty">No Bet or Lean at Colorado books${BB_SP !== 'All' ? ' for ' + esc(BB_SP) : ''} right now. Prices refresh each morning, noon and night.</div>`)
+    + `<p class="small muted">Bet: 5%+ EV after the price check and on our own projection, staked at quarter Kelly. Lean: 2%+ after the price check, tracked, not staked. Pass is hidden. Prices move: check the book before betting. Tap a row for why.</p>`;
+  out.querySelectorAll('[data-bs]').forEach(b => b.onclick = () => { BB_SP = b.dataset.bs; lsSet('betdesk.bbsp', BB_SP); renderBest(); });
+  out.querySelectorAll('[data-bk]').forEach(b => b.onclick = () => { BB_KIND = b.dataset.bk; lsSet('betdesk.bbkind', BB_KIND); renderBest(); });
+  out.querySelectorAll('[data-bo]').forEach(b => b.onclick = () => { BB_SORT = b.dataset.bo; lsSet('betdesk.bbsort', BB_SORT); renderBest(); });
+  const more = $('#bbMore'); if (more) more.onclick = () => { BB_ALL = true; renderBest(); };
+  const flat = grp.flatMap(([, a]) => a);
+  out.querySelectorAll('.grow[data-i]').forEach(b => { const r = flat[+b.dataset.i], x = b.nextElementSibling;
+    if (!r.pb || !x) { b.onclick = () => r.go(); return; }
+    b.onclick = () => { x.hidden = !x.hidden; b.setAttribute('aria-expanded', String(!x.hidden)); };
+    x.querySelector('[data-go]').onclick = () => r.go(); });
+};
 const agoTxt = t => { const h = (Date.now() - t)/36e5; return h < 1 ? `${Math.max(1, Math.round(h*60))}m ago` : `${Math.round(h)}h ago`; };
 function homeGames(){
   const today = localDay(), sps = ['NFL', 'NBA', 'CFB', 'CBB'].filter(sp => GCFG[sp] && gReady(sp));
@@ -3946,7 +4000,7 @@ const uPanel = U => !U.length ? '' : `<details class="panel"><summary><b>Passes<
 function renderHome(){
   const out = $('#homeOut'); if (!out) return; cabLoad();   // every two-model sport (CBB, NFL)
   if (!LT && !PO_SP.some(sp => PO[sp])){ out.innerHTML = '<p class="small muted">Loading odds…</p>'; return; }
-  const bb = bbRows().filter(r => r.kind !== 'check' && r.kind !== 'verify' && r.type !== 'promo' && r.type !== 'mid').sort((a, b) => b.ev - a.ev).slice(0, 6);
+  const bb = bbRows().filter(r => r.kind !== 'check' && r.kind !== 'verify' && r.kind !== 'plean' && r.type !== 'promo' && r.type !== 'mid').sort((a, b) => b.ev - a.ev).slice(0, 6);
   const la = lookAhead(), LA = la.slice(0, 8), G = homeGames(), UN = uRows().slice(0, 10);
   const swept = [...PO_SP.filter(sp => PO[sp]).map(sp => PO[sp].made), LT && LT.made].filter(Boolean).map(x => Date.parse(String(x).replace(' UTC', 'Z').replace(' ', 'T'))).filter(isFinite);
   const newest = swept.length ? Math.max(...swept) : null;
