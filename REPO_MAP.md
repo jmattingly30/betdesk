@@ -18,7 +18,7 @@ Read this instead of re-reading code. J's modeling rules are in `docs/MODELING.m
   - Player props: `nba-player/`, `nfl-player/`, `nhl-player/`; `injuries/scan.py` (ESPN injury feed).
   - Watchlist angles (J 2026-12-16): `angles/` (`news.py` ESPN news sweep + forecasts -> `news_sweep.json`; `flags.py` -> `angle_flags.json` + paper tracking in `angles/history/track.json`). Attention only, never changes a label.
   - `grading/grade.py` (scorecard.json), `snap_games.js` / `snap_flags.js` (headless desk snapshots), `sims/build.py`, `parlay/`, `promo/`, `oddspapi/`, `team-strength/`, older `cbb/`, `cfb-v2/`, `cfb_epa_ratings/`.
-- `tools/` — `ci.sh` (step/publish/commit helpers), `morning.sh`, `pull.sh noon|night|nfl`, `cfb_v2.sh`, `check_data.py` (data check before every publish).
+- `tools/` — `ci.sh` (step/publish/commit helpers), `morning.sh`, `pull.sh noon|night|nfl`, `cfb_v2.sh`, `check_data.py` (data check before every publish), `test_day.py` (runs a pull request on a saved Saturday and on days with no games, no teams or no lines; `.github/workflows/test-day.yml`).
 - `.github/workflows/` — `run.yml` is the shared job; `morning.yml`, `noon.yml`, `night.yml`, `nfl-sunday.yml`, `nfl-tuesday.yml`, `cfb-v2.yml` only set schedules. The `run` job in run.yml shares concurrency group `betdesk-data` (its `gate` job decides first, outside the group). `worker/schedule.js` (Cloudflare cron) starts them on time.
 - `docs/audit/`, `docs/research/` — findings from the audit and research rounds.
 
