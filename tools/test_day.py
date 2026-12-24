@@ -51,6 +51,24 @@ def _have(url, path, *a, **k):
     return path, None
 _u.urlretrieve = _have
 '''
+# Loaded by every Node step. Chromium is very slow under faketime and sometimes dies, so the browser starts without it and the
+# page's own clock is moved instead.
+NODE = '''
+const M = require('module'), load = M._load, now = Date.now();
+const shift = t => { const D = Date, d = t - D.now(); window.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(D.now() + d); } static now() { return D.now() + d; } }; };
+M._load = function (name) {
+  const m = load.apply(this, arguments);
+  if (!/playwright$/.test(name) || !m.chromium || m.chromium.testDay) return m;
+  const c = m.chromium, launch = c.launch.bind(c); c.testDay = true;
+  c.launch = async o => {
+    const env = { ...process.env }; delete env.LD_PRELOAD; delete env.FAKETIME; delete env.NODE_OPTIONS;
+    const b = await launch({ ...o, env }), ctx = b.newContext.bind(b);
+    b.newContext = async x => { const k = await ctx(x); await k.addInitScript(shift, now); return k; };
+    return b;
+  };
+  return m;
+};
+'''
 # The clock is set with faketime (sudo apt-get install faketime). Replacing datetime inside Python crashed the simulator step.
 FAKETIME = next(iter(glob.glob('/usr/lib/*/faketime/libfaketime.so.1')), None)
 
@@ -173,7 +191,7 @@ def run_day(copy, day, now, site, dl, last=None):
     if day in ODD: ODD[day](Data(copy, dl))
     env = {k: os.environ[k] for k in ('PATH', 'HOME', 'LANG', 'TMPDIR', 'NODE_PATH') if k in os.environ}   # no keys
     clock = dt.datetime.fromtimestamp(now + LATER.get(day, 0), dt.timezone.utc)
-    env.update(PYTHONPATH=site, PYTHONHASHSEED='0', OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', TZ='UTC', LD_PRELOAD=FAKETIME, FAKETIME_DONT_FAKE_MONOTONIC='1',   # faking that clock too makes steps 4x slower
+    env.update(PYTHONPATH=site, NODE_OPTIONS=f'--require {site}/clock.js', PYTHONHASHSEED='0', OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', TZ='UTC', LD_PRELOAD=FAKETIME, FAKETIME_DONT_FAKE_MONOTONIC='1',   # faking that clock too makes steps 4x slower
                FAKETIME=f'@{clock:%Y-%m-%d %H:%M:%S}')
     out = {}
     names = [x[0] for x in STEPS]
@@ -245,7 +263,7 @@ def main():
     base = git('merge-base', o.base, 'HEAD').strip(); files, now = job_files()
     changed = set(git('diff', '--name-only', base, 'HEAD').split('\n'))
     tmp = tempfile.mkdtemp(prefix='test_day_'); site = os.path.join(tmp, 'site'); os.mkdir(site)
-    open(os.path.join(site, 'sitecustomize.py'), 'w').write(SITE)
+    open(os.path.join(site, 'sitecustomize.py'), 'w').write(SITE); open(os.path.join(site, 'clock.js'), 'w').write(NODE)
     # a job-written file that this branch also edits (such as trust.json) is taken from the branch and from main, not the saved day
     files = [f for f in files if f not in changed]; refs = {'before': (base, files), 'after': ('HEAD', files)}; R = {'before': {}, 'after': {}}; lock = threading.Lock()
     public, note = f'{tmp}/public', ''
