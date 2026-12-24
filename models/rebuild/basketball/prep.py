@@ -1,7 +1,8 @@
 """One team-game table per sport with the box counts the possession engine needs.
 CBB: models/cbb_tempo/data (hoopR team box, D1 games). NBA: summed from models/nba-player player box (2015-2027)."""
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))   # this checkout, wherever it is
 import os, numpy as np, pandas as pd
-M = "/mnt/project-files/sports-analytics/models"
+M = REPO + "/models"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data"); os.makedirs(OUT, exist_ok=True)
 COLS = ["pts", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "orb", "drb", "tov"]
 

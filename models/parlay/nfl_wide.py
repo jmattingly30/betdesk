@@ -1,5 +1,6 @@
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import pandas as pd, numpy as np, itertools
-M='/mnt/project-files/sports-analytics/models'
+M=REPO + '/models'
 f=pd.read_parquet(f'{M}/nfl-player/data/features.parquet')
 f=f[(f.season.between(2016,2025))&(f.games_prior>=3)&(f.snap_l>=0.3) if 'snap_l' in f else True].copy()
 f=f[f.season_type=='REG'] if 'season_type' in f else f

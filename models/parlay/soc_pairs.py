@@ -1,5 +1,6 @@
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import pandas as pd, numpy as np, warnings; warnings.filterwarnings('ignore')
-m=pd.read_parquet('/mnt/project-files/sports-analytics/models/soccer/data/matches.parquet')
+m=pd.read_parquet(REPO + '/models/soccer/data/matches.parquet')
 m=m[(m.OddHome>1)&(m.OddDraw>1)&(m.OddAway>1)].dropna(subset=['FTHome','FTAway']).copy()
 iv=1/m[['OddHome','OddDraw','OddAway']]; s=iv.sum(axis=1); m['pH'],m['pA']=iv.OddHome/s,iv.OddAway/s
 m['fav_home']=m.pH>=m.pA; m['pF']=np.maximum(m.pH,m.pA)

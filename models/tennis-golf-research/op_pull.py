@@ -1,6 +1,7 @@
 """OddsPapi pull for 2026 tennis: fixture lists (billable, 1 call per 9-day window) then free price histories.
 Usage: op_pull.py fixtures | op_pull.py hist MAXN [CATS]
 Writes ../op/fixtures_2026.json and appends compact records to ../op/hist.jsonl (resumable)."""
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import os, sys, json, time, datetime as dt, urllib.request, urllib.error
 
 KEY = os.environ['ODDSPAPI_API_KEY']
@@ -52,7 +53,7 @@ def ts(s):
     return dt.datetime.fromisoformat(s.replace('Z', '+00:00')).timestamp()
 
 
-LOCK = '/mnt/project-files/sports-analytics/app/data/odds/oddspapi.lock'
+LOCK = REPO + '/app/data/odds/oddspapi.lock'
 OWNER = 'tennis-history'
 
 

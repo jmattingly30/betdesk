@@ -1,6 +1,7 @@
 """Write condition shifts into app/data/parlay_corr.json -> 'shifts'. dz = latent (probit) shift to a leg's OVER chance, shrunk for regression seen out of sample."""
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import pandas as pd, numpy as np, json
-P='/mnt/project-files/sports-analytics/app/data/parlay_corr.json'
+P=REPO + '/app/data/parlay_corr.json'
 R=pd.read_csv('shifts_all.csv')
 SHRINK={'NFL':0.5,'NBA':0.5,'MLB':0.65,'NHL':0.7}
 # rules the app can compute from the props files (NFL sp = team spread, negative = favourite; NBA sp = expected margin, POSITIVE = favourite; tot = team implied + opponent implied; xg = team expected goals from summed skater goal projections)

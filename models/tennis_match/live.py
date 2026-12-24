@@ -8,9 +8,10 @@ Model B: blend logit(market no-vig) + logit(Model A win %) with weights from tie
 edge at the best Colorado book's current price. Tier B (lean) = women's ITF / WTA, edge 6-10%, both players 30+ rated matches,
 price 1.2-5.0. No tier A anywhere: no tennis bet type holds out of sample AND in the 2026 walk-forward. Totals and handicaps:
 numbers only (no lines in our feed; Kaggle tests found no edge)."""
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import os, json, re, datetime as dt, numpy as np
 import lib
-D = '/mnt/project-files/sports-analytics/app/data'
+D = REPO + '/app/data'
 P = json.load(open(f'{lib.HERE}/params.json'))
 CO = ['draftkings', 'fanduel', 'betmgm', 'caesars', 'espnbet', 'fanatics', 'betrivers', 'bet365']
 # model weight in the blend (logit market, logit model), 2022-25 OOS fits vs bet365 opener (tiers_test.json ml_weights)

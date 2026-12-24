@@ -1,5 +1,6 @@
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))   # this checkout, wherever it is
 import json, numpy as np, collections
-H='/mnt/project-files/sports-analytics/models/cbb_game/history/'
+H=REPO + '/models/cbb_game/history/'
 runs=[json.loads(l) for l in open(H+'runs.jsonl')]; fin=json.load(open(H+'finals.json'))
 first={}; last={}; allfirst={}
 for r in runs:

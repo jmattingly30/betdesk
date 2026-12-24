@@ -1,5 +1,6 @@
 """This week's CFB projections for the Drive Lab: Bet Desk v3 (unblended) + the tested v4 weeks 4+ terms
 (3-yr program SRS, coach career win%, crowd size) for margins and in-season tempo for totals."""
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', '..'))   # this checkout, wherever it is
 exec(open('cfb_r6b.py').read().split('\nE4 = [')[0])
 import scipy.sparse as sp_
 from scipy.sparse.linalg import lsqr
@@ -16,7 +17,7 @@ def no_games(why):
     # (pd.DataFrame([]) has no "id" column -> KeyError, which failed the 11-15 morning chain at C4b)
     import datetime, sys
     json.dump({"made": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "model": "CFB rebuild v4 (weeks 4+)", "games": [], "note": why},
-              open("/mnt/project-files/sports-analytics/app/data/cfb_live.json", "w"))
+              open(REPO + "/app/data/cfb_live.json", "w"))
     print("wrote app/data/cfb_live.json 0 (" + why + ")"); sys.exit(0)
 if not pr: no_games("no upcoming CFB games on the desk probe")
 U = pd.DataFrame(pr).merge(s26[["game_id", "week", "home_id", "away_id", "venue_id"]], left_on="id", right_on="game_id", how="left")
@@ -25,7 +26,7 @@ if U.empty: no_games("no probe game matched the 2026 schedule")
 U["season"] = 2026; U["wk"] = U.week; U["home_id"] = U.home_id.astype(int); U["away_id"] = U.away_id.astype(int); U["neu"] = U.n.astype(float)
 U["model_margin"] = U.hs - U["as"]; U["model_total"] = U.hs + U["as"]
 # program SRS (same as cfb_gap3)
-M = '/mnt/project-files/sports-analytics/models'; G = pd.read_parquet(f'{M}/cfb_epa_ratings/game_predictions.parquet'); srs = {}
+M = REPO + '/models'; G = pd.read_parquet(f'{M}/cfb_epa_ratings/game_predictions.parquet'); srs = {}
 for s, g in G[G.margin.notna()].groupby("season"):
     teams = pd.unique(pd.concat([g.home_id, g.away_id])); ix = {t: i for i, t in enumerate(teams)}; n = len(g)
     A = sp_.lil_matrix((n + len(teams), len(teams) + 1))
@@ -56,6 +57,6 @@ import datetime
 A = [{"id": r.id, "h": r.h, "a": r.a, "k": r.k, "n": int(r.n), "hs": round(r.hs_new, 2), "as": round(r.as_new, 2), "m_new": round(r.m_new, 2),
       "t_new": round(r.t_new, 2), "v3_hs": r.hs, "v3_as": r["as"], "wk": int(r.wk)} for _, r in U.iterrows()]
 json.dump({"made": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "model": "CFB rebuild v4 (weeks 4+): v3 + program SRS + coach career win% + crowd size; total v3 + tempo",
-           "games": A}, open("/mnt/project-files/sports-analytics/app/data/cfb_live.json", "w"))
+           "games": A}, open(REPO + "/app/data/cfb_live.json", "w"))
 print("wrote app/data/cfb_live.json", len(A))
 print(U[["a", "h", "model_margin", "m_new", "model_total", "t_new", "x_ip"]].round(1).to_string())

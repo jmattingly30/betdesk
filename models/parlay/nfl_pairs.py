@@ -1,6 +1,7 @@
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import pandas as pd, numpy as np
 from scipy.stats import rankdata, norm
-d=pd.read_parquet('/mnt/project-files/sports-analytics/models/nfl-player/data/backtest_predictions.parquet')
+d=pd.read_parquet(REPO + '/models/nfl-player/data/backtest_predictions.parquet')
 d=d[(d.season_type=='REG') if 'season_type' in d else True].copy()
 for s in ['pass_yds','rec_yds','rush_yds','rec','carries','targets','cmp','pass_td']: d['r_'+s]=d[s]-d[s+'_hat']
 d['r_td']=d.td-d.td_hat; d['tdany']=(d.td>0).astype(float)

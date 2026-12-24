@@ -1,6 +1,7 @@
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import pandas as pd, numpy as np, sys, warnings; warnings.filterwarnings('ignore'); sys.path.insert(0,'.')
 from lift import *
-d=pd.read_parquet('/mnt/project-files/sports-analytics/models/nba-player/data/test_predictions.parquet')
+d=pd.read_parquet(REPO + '/models/nba-player/data/test_predictions.parquet')
 d=d[(d.playoff==0)&(d.min_proj>=12)].copy()
 d['played']=d.played.fillna(0)
 d=d[d.played==1]

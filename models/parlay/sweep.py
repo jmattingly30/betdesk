@@ -1,7 +1,8 @@
 """Condition x leg sweep: does any pre-game condition shift a leg's hit rate vs our projection (both directions)?
 Stable = same sign in both halves of the data and |shift| >= 2 pts in each half."""
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import pandas as pd, numpy as np, warnings; warnings.filterwarnings('ignore')
-S='/tmp/claude-0/-home-claude/6b9b0bca-7d05-59fa-8d76-b5f28a8f31de/scratchpad'; M='/mnt/project-files/sports-analytics/models'
+S='/tmp/claude-0/-home-claude/6b9b0bca-7d05-59fa-8d76-b5f28a8f31de/scratchpad'; M=REPO + '/models'
 def sweep(sp,W,legs,conds,half):
     rows=[]
     for cn,cm in conds.items():

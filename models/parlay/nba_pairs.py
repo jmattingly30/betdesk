@@ -1,6 +1,7 @@
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # this checkout, wherever it is
 import pandas as pd, numpy as np
 from scipy.stats import rankdata, norm
-d=pd.read_parquet('/mnt/project-files/sports-analytics/models/nba-player/data/test_predictions.parquet')
+d=pd.read_parquet(REPO + '/models/nba-player/data/test_predictions.parquet')
 d=d[(d.played==1)&(d.min_proj>=15)&(d.playoff==0)].copy()
 for s in ['pts','reb','ast','fg3m','pra','stl','blk','tov']: d['r_'+s]=d[s]-d['mu_'+s]
 d['r_min']=d['min']-d.min_proj

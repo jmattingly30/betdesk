@@ -1,5 +1,6 @@
 """This week's CFB projections for the Drive Lab: Bet Desk v3 (unblended) + the tested v4 weeks 4+ terms
 (3-yr program SRS, coach career win%, crowd size) for margins and in-season tempo for totals."""
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))   # this checkout, wherever it is
 exec(open('cfb_r6b.py').read().split('\nE4 = [')[0])
 import scipy.sparse as sp_
 from scipy.sparse.linalg import lsqr
@@ -16,7 +17,7 @@ print("unmatched", U.home_id.isna().sum()); U = U.dropna(subset=["home_id"]).cop
 U["season"] = 2026; U["wk"] = U.week; U["home_id"] = U.home_id.astype(int); U["away_id"] = U.away_id.astype(int); U["neu"] = U.n.astype(float)
 U["model_margin"] = U.hs - U["as"]; U["model_total"] = U.hs + U["as"]
 # program SRS (same as cfb_gap3)
-M = '/mnt/project-files/sports-analytics/models'; G = pd.read_parquet(f'{M}/cfb_epa_ratings/game_predictions.parquet'); srs = {}
+M = REPO + '/models'; G = pd.read_parquet(f'{M}/cfb_epa_ratings/game_predictions.parquet'); srs = {}
 for s, g in G[G.margin.notna()].groupby("season"):
     teams = pd.unique(pd.concat([g.home_id, g.away_id])); ix = {t: i for i, t in enumerate(teams)}; n = len(g)
     A = sp_.lil_matrix((n + len(teams), len(teams) + 1))

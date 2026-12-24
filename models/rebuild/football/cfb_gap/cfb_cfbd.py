@@ -1,5 +1,5 @@
 from cfb_lib import *
-RD = "cfbros"; C = "/mnt/project-files/sports-analytics/data/cfbd"
+RD = "cfbros"; C = "../../../../data/cfbd"   # run from this folder; other scripts here exec this file
 S = pd.concat([pd.read_csv(f"{RD}/s_{y}.csv") for y in range(2014, 2027)])
 n2i = pd.concat([S[["home_team", "home_id"]].set_axis(["t", "i"], axis=1), S[["away_team", "away_id"]].set_axis(["t", "i"], axis=1)]).dropna().drop_duplicates("t").set_index("t").i
 tal = pd.read_csv(f"{C}/cfbd_talent.csv"); tal["tid"] = tal.team.map(n2i)

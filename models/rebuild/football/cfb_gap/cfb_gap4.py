@@ -1,5 +1,6 @@
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))   # this checkout, wherever it is
 exec(open('cfb_gap3.py').read().split('v3 = te.model_margin.values')[0])
-r_all = pd.read_parquet("/mnt/project-files/sports-analytics/models/rebuild/football/data/teamgames_cfb.parquet")[["game_id", "team", "date", "season"]]
+r_all = pd.read_parquet(REPO + "/models/rebuild/football/data/teamgames_cfb.parquet")[["game_id", "team", "date", "season"]]
 r_all["date"] = pd.to_datetime(r_all.date); r_all = r_all.sort_values(["team", "date"])
 r_all["rest"] = r_all.groupby(["team", "season"]).date.diff().dt.days
 rest = r_all.set_index(["game_id", "team"]).rest

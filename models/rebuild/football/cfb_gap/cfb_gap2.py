@@ -1,5 +1,6 @@
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))   # this checkout, wherever it is
 exec(open("cfb_gap.py").read().split('v3 = te.model_margin.values')[0])
-F = "/mnt/project-files/sports-analytics/models/rebuild/football/data"
+F = REPO + "/models/rebuild/football/data"
 def add(name, file):
     global m, fit, te
     x = pd.read_parquet(f"{F}/{file}")[["game_id", "pred_h", "pred_a"]]; x[name] = x.pred_h - x.pred_a

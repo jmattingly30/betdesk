@@ -1,8 +1,9 @@
+import os; REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))   # this checkout, wherever it is
 import pandas as pd, numpy as np
 HL, K, B0 = 24.0, 250.0, -0.08
 Q = pd.read_parquet("cfb_qb_games.parquet")
 FL = pd.read_parquet("cfb_qb_firstlast.parquet").set_index(["game_id", "pos_team_id"])
-T = pd.read_parquet("/mnt/project-files/sports-analytics/models/rebuild/football/data/teamgames_cfb.parquet")[["game_id", "team", "date", "season"]]
+T = pd.read_parquet(REPO + "/models/rebuild/football/data/teamgames_cfb.parquet")[["game_id", "team", "date", "season"]]
 T["date"] = pd.to_datetime(T.date); T = T.sort_values(["date", "game_id"])
 lg = Q.groupby("season").apply(lambda d: d.epa.sum() / d.db.sum())
 a = 0.5 ** (1 / HL); a_t = 0.5 ** (1 / 4); S = {}; ew = {}; prev = {}
