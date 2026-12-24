@@ -12,6 +12,7 @@ Sections, in the order of the three steps:
   price       the price check: trust table, demoted buckets, label counts (priced_bets.json), graded buckets
               (price_grades.json), and the old tiers' record for comparison (scorecard lineflags, *_ab grade.json)
   feeds       every data file's age; Odds API credits left
+  width       are our margins and totals in line with the market's right now (width.py); an alert also shows on the job page
 python3 models/pricing/monitor.py"""
 import json, os, sys, gzip, glob, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(f"{HERE}/../.."); APP = f"{ROOT}/app/data"
@@ -131,7 +132,12 @@ def main():
     fd, credits = feeds()
     try: acc = accuracy()
     except Exception as e: print('accuracy failed', repr(e)); acc = []
-    out = dict(made=NOW.strftime('%Y-%m-%d %H:%M UTC'),
+    try:
+        import width; wd = width.check()
+    except Exception as e: print('width check failed', repr(e)); wd = []
+    for w in wd:   # ::warning:: puts the line on the GitHub run page without failing the job
+        for a in w['alerts']: print(f"::warning::{w['sport']} game model: {a}")
+    out = dict(width=wd, made=NOW.strftime('%Y-%m-%d %H:%M UTC'),
                accuracy=dict(cols=['sp', 'd', 'pred_home', 'pred_away', 'line_home', 'line_away', 'act_home', 'act_away', 'ver'], rows=acc, bg=BG,
                              mlb=[g for g in SC.get('games') or [] if g.get('sport') == 'MLB'], nhl_game=NS.get('grade')),
                props=dict(stats=SC.get('props') or [], calib=SC.get('calib') or [], note='Projections vs actual results. Prop LINES are not graded yet (props_vs_close.json last built 2026-10-28).'),

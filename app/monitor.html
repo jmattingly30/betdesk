@@ -76,6 +76,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}
   <h2>1 · Our projection: how close to the final score</h2>
   <p class="note">Our projection, never blended, graded as J set it: team scores against the closing line's implied team totals. Only games that had a line are counted, so the model and the line are compared on the same games. Lower is better.</p>
   <p class="note" id="mvLive"></p>
+  <div class="card"><h3>Do our numbers look like the market's?</h3><p class="note">Checks games from the last 7 days, before results. Width is how far our margins spread compared with the market's: at 0.60, a 20-point market favorite is about 12 for us. An alert means look closer, not that the model is wrong. The range in brackets is where the true number likely sits.</p><div id="widthAlerts"></div><div class="scroll" id="widthTable"></div></div>
   <div class="controls"><span class="seg" id="metSeg" role="group" aria-label="Measure"></span></div>
   <div class="tiles" id="accTiles"></div>
   <div class="grid">
@@ -341,6 +342,14 @@ function renderPrice(){
     : '<p class="note">No rule cards yet (models/angles/cards.py).</p>';
   $('#demoted').innerHTML = (P.demoted || []).length ? '<h3>Held to Lean</h3>' + (P.demoted || []).map(d => `<p class="note"><b>${esc(d.sp)} ${esc(d.market)}</b>: ${esc(d.why)}</p>`).join('') : '';
 }
+// ---------- 1b width check (models/pricing/width.py) ----------
+function renderWidth(){
+  const R = (D.width || []).filter(r => S.sp === 'All' || r.sport === S.sp), f = (v, d, plus) => v ? `${plus && v[0] > 0 ? '+' : ''}${v[0].toFixed(d)} <span class="note">(${v[1].toFixed(d)} to ${v[2].toFixed(d)})</span>` : '–';
+  $('#widthAlerts').innerHTML = R.flatMap(r => r.alerts.map(a => `<p class="bad"><b>${esc(r.sport)}:</b> ${esc(a)}</p>`)).join('');   // above the table, so a phone shows it without scrolling sideways
+  $('#widthTable').innerHTML = R.length ? table(['Sport', 'Status', 'Width', 'Total vs market', 'Games'], R.map(r => [esc(r.sport),
+    r.alerts.length ? '<span class="bad">Alert</span>' : r.width ? '<span class="good">No alert</span>' : '<span class="note">Too few games</span>', f(r.width, 2), f(r.total, 1, true), r.games]))
+    : '<p class="note">No check for this sport, or none run yet.</p>';
+}
 // ---------- 5 feeds ----------
 function age(m){
   if (!m) return null; const t = Date.parse(String(m).replace(' UTC', 'Z').replace(' ', 'T')); return isFinite(t) ? (Date.now() - t) / 36e5 : null;
@@ -365,7 +374,7 @@ function render(){
   seg($('#cmpSeg'), CMP, S.cmp, k => { S.cmp = k; lsSet('mon.cmp', k); render(); });
   seg($('#metSeg'), MET, S.met, k => { S.met = k; lsSet('mon.met', k); render(); });
   $('#made').textContent = 'Data ' + D.made;
-  for (const f of [renderMv, renderAcc, renderProps, renderChal, renderPrice, renderFeeds, renderBets]) { try { f(); } catch (e) { console.error(f.name, e); } }
+  for (const f of [renderMv, renderWidth, renderAcc, renderProps, renderChal, renderPrice, renderFeeds, renderBets]) { try { f(); } catch (e) { console.error(f.name, e); } }
 }
 fetch('model_versions.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.models){ MVJ = j; if (D) render(); } }).catch(() => {});
 fetch('monitor.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
