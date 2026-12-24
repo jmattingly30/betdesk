@@ -495,7 +495,7 @@ function pbRows(){ const now = Date.now();
 const _bbRowsP = bbRows;
 bbRows = function(){ const R = _bbRowsP(); if (!PB) return R; return R.filter(r => r.type !== 'props' && r.type !== 'games').concat(pbRows()); };
 const pbWhy = x => { const c = x.conf, w = Array.isArray(x.conf_why) ? x.conf_why : [];
-  return `<div class="bbx small" hidden><p>${esc(x.reason || '')}</p><p class="muted">${x.label === 'Bet' ? `Stake ${(+x.stake_u || 0).toFixed(1)}u (quarter Kelly)` : 'Lean: tracked, not staked'} · our chance ${pct(x.ours, 0)}, books ${pct(x.fair, 0)}</p>`
+  return `<div class="bbx small" hidden><p>${esc(x.reason || '')}</p><p class="muted">${x.label === 'Bet' ? `Stake ${(+x.stake_u || 0).toFixed(1)}u (quarter Kelly, after caps)` : 'Lean: tracked, not staked'} · our chance ${pct(x.ours, 0)}, books ${pct(x.fair, 0)}</p>`
     + (c != null ? `<p><b>Confidence ${c} of 5</b></p>${w.length ? `<ul style="margin:4px 0 0 18px;padding:0">${w.map(([s, t]) => `<li><span class="${String(s).startsWith('-') ? 'neg' : 'pos'}">${String(s).startsWith('-') ? '−' : '+'}</span> ${esc(t)}</li>`).join('')}</ul>` : ''}` : '')
     + `<div class="row"><button class="btn ghost sm" type="button" data-go>Open game</button></div></div>`; };
 const _renderBestP = renderBest;
@@ -521,7 +521,7 @@ renderBest = function(){
     + `<div class="row" style="justify-content:space-between"><p class="small ${stale ? 'wrn' : 'muted'}">${nB} bet${nB === 1 ? '' : 's'}, ${nL} lean${nL === 1 ? '' : 's'} at Colorado books${isFinite(made) ? ' · priced ' + esc(new Date(made).toLocaleString([], {weekday:'short', hour:'numeric', minute:'2-digit'})) : ''}${stale ? ' (over a day old)' : ''}</p>${chips([['ev', 'Edge'], ['conf', 'Confidence'], ['time', 'By time']], BB_SORT, 'bo')}</div>`
     + (vis.length ? `<div class="glist">${body}</div>${L.length > vis.length ? `<div class="row"><button class="btn ghost" type="button" id="bbMore">Show all ${L.length}</button></div>` : ''}`
       : `<div class="empty">No Bet or Lean at Colorado books${BB_SP !== 'All' ? ' for ' + esc(BB_SP) : ''} right now. Prices refresh each morning, noon and night.</div>`)
-    + `<p class="small muted">Bet: 5%+ EV after the price check and on our own projection, staked at quarter Kelly. Lean: 2%+ after the price check, tracked, not staked. Pass is hidden. Prices move: check the book before betting. Tap a row for why.</p>`;
+    + `<p class="small muted">Bet: 5%+ EV after the price check and on our own projection, staked at quarter Kelly with exposure caps. Lean: 2%+ after the price check, tracked, not staked. Pass is hidden. Prices move: check the book before betting. Tap a row for why.</p>`;
   out.querySelectorAll('[data-bs]').forEach(b => b.onclick = () => { BB_SP = b.dataset.bs; lsSet('betdesk.bbsp', BB_SP); renderBest(); });
   out.querySelectorAll('[data-bk]').forEach(b => b.onclick = () => { BB_KIND = b.dataset.bk; lsSet('betdesk.bbkind', BB_KIND); renderBest(); });
   out.querySelectorAll('[data-bo]').forEach(b => b.onclick = () => { BB_SORT = b.dataset.bo; lsSet('betdesk.bbsort', BB_SORT); renderBest(); });
