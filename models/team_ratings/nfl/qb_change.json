@@ -18,13 +18,6 @@
   }
  },
  "upcoming": {
-  "2026_16_HOU_PHI": [
-   1,
-   0,
-   "Tanner McKee",
-   "C.J. Stroud",
-   -0.013
-  ],
   "2026_16_BUF_DEN": [
    0,
    0,
@@ -137,6 +130,20 @@
    "Jacoby Brissett",
    0.162
   ],
+  "2026_17_KC_LAC": [
+   0,
+   0,
+   "Justin Herbert",
+   "Patrick Mahomes",
+   0.0
+  ],
+  "2026_17_WAS_JAX": [
+   0,
+   0,
+   "Trevor Lawrence",
+   "Jayden Daniels",
+   0.0
+  ],
   "2026_17_BUF_MIA": [
    0,
    0,
@@ -164,13 +171,6 @@
    "Shedeur Sanders",
    "Anthony Richardson Sr.",
    -0.057
-  ],
-  "2026_17_KC_LAC": [
-   0,
-   0,
-   "Justin Herbert",
-   "Patrick Mahomes",
-   0.0
   ],
   "2026_17_LA_TB": [
    0,
@@ -226,13 +226,6 @@
    0,
    "Bryce Young",
    "Sam Darnold",
-   0.0
-  ],
-  "2026_17_WAS_JAX": [
-   0,
-   0,
-   "Trevor Lawrence",
-   "Jayden Daniels",
    0.0
   ],
   "2026_17_HOU_GB": [
