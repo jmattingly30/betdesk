@@ -2,29 +2,29 @@ team,spread,total,out,q
 ATL,,,Aaron Wiggins;Mouhamed Gueye;CJ McCollum;Jalen Johnson;Asa Newell;Henri Veesaar,
 BKN,,,Nolan Traore,
 BOS,,,Amari Williams,
-CHA,,,Moussa Diabate;Kon Knueppel,
-CHI,,,Noa Essengue;Patrick Williams;Caleb Wilson;Jalen Smith,
+CHA,,,Coby White;Moussa Diabate;Kon Knueppel,Grayson Allen:0.5
+CHI,,,Caleb Wilson;Jalen Smith,Patrick Williams:0.5;Noa Essengue:0.5
 CLE,,,Jaylon Tyson;Nae'Qwan Tomlin,
-DAL,,,Tobi Lawal;Naji Marshall;Tarik Biberovic;Jett Howard;Kyrie Irving;Dereck Lively II;P.J. Washington,
-DEN,,,Spencer Jones;Trevon Brazile;DeMar DeRozan,
+DAL,,,Tarik Biberovic;Kyrie Irving;Jett Howard;Dereck Lively II;P.J. Washington,Tobi Lawal:0.5;Naji Marshall:0.5
+DEN,,,Rui Hachimura;Spencer Jones;Trevon Brazile;DeMar DeRozan,
 DET,,,Jalen Duren;Cade Cunningham;Taurean Prince,
-GS,,,De'Anthony Melton;Draymond Green;Moses Moody;Jimmy Butler III;Kristaps Porzingis,Stephen Curry:0.5
+GS,,,Draymond Green;De'Anthony Melton;Moses Moody;Jimmy Butler III;Kristaps Porzingis,
 HOU,,,Jabari Smith Jr.,
-IND,,,Tyrese Haliburton;Quenton Jackson;Ben Sheppard,Braden Smith:0.5
-LAC,,,Isaiah Jackson;Bradley Beal;Jordan Miller,
+IND,,,Tyrese Haliburton;Quenton Jackson;Ben Sheppard,
+LAC,,,Darius Garland;Isaiah Jackson;Bradley Beal;Jordan Miller,
 LAL,,,Luka Doncic,
 MEM,,,Quinten Post;Karim Lopez;Ty Jerome;GG Jackson;Richie Saunders,
 MIL,,,Nate Ament;Tyler Herro;Caris LeVert;Jaime Jaquez Jr.;Myles Turner,
-MIN,,,Jonathan Kuminga;Donte DiVincenzo;Terrence Shannon Jr.;Bones Hyland;Joan Beringer;Anthony Edwards,
-NO,,,Zion Williamson;Karlo Matkovic;Bennedict Mathurin,
+MIN,,,Jonathan Kuminga;Terrence Shannon Jr.;Bones Hyland;Joan Beringer;Anthony Edwards,
+NO,,,Karlo Matkovic;Bennedict Mathurin,
 NY,,,Miles McBride;Landry Shamet;Mohamed Diawara,
 OKC,,,Jaylin Williams;Ajay Mitchell;Jalen Williams;Thomas Sorber;Cason Wallace;Chet Holmgren,
-ORL,,,Jase Richardson;Franz Wagner;Paolo Banchero;Goga Bitadze;Noah Penda;Jonathan Isaac;Izaiyah Nelson,
-PHI,,,Joel Embiid;Ariel Hukporti,Adem Bona:0.9;LeBron James:0.9
-PHX,,,Dillon Brooks;Koa Peat;Collin Gillespie;Mark Williams,
-POR,,,Ja Morant;Damian Lillard;Vit Krejci;Shaedon Sharpe,
+ORL,,,Franz Wagner;Paolo Banchero;Goga Bitadze;Noah Penda;Jonathan Isaac;Izaiyah Nelson,Jase Richardson:0.5
+PHI,,,Joel Embiid;Ariel Hukporti,
+PHX,,,Collin Gillespie;Dillon Brooks;Koa Peat;Mark Williams,
+POR,,,Damian Lillard;Vit Krejci;Shaedon Sharpe,
 SA,,,Jayden Quaintance;De'Aaron Fox;Keldon Johnson,
 SAC,,,Keegan Murray;Leaky Black;Ben Simmons,
-TOR,,,Jamison Battle;Jakob Poeltl;Trayce Jackson-Davis;Scottie Barnes;Kawhi Leonard,
-UTAH,,,Josh Green;Darryn Peterson,
-WSH,,,Anthony Davis;Tristan Vukcevic;Justin Champagnie;Jamir Watkins,
+TOR,,,Jakob Poeltl;Trayce Jackson-Davis;Scottie Barnes;Kawhi Leonard,Jamison Battle:0.5
+UTAH,,,Josh Green;Darryn Peterson,Lauri Markkanen:0.5;Jusuf Nurkic:0.5
+WSH,,,Tristan Vukcevic;Justin Champagnie;Jamir Watkins,Anthony Davis:0.5;Kyshawn George:0.5
