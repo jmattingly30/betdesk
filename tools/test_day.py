@@ -10,7 +10,7 @@ history, and the clock is set to that morning. Then it runs the steps that proje
 The steps can't reach the internet and no key is passed on, so it can't spend odds credits. The odd days are in ODD below.
 
 The NBA and NHL prop steps use free public files, downloaded first and cut back to the saved morning.
-Not covered: NFL props, NHL and MLB projections, the slate export and grading, which download more.
+Not covered: NFL props with games on (only their empty days), NHL and MLB projections, the slate export and grading, which download more.
 When a file's layout changes on purpose, move SAVED to a newer morning-chain commit."""
 import argparse, collections, glob, json, os, shutil, subprocess, sys, tempfile, threading, time, urllib.request, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
@@ -23,6 +23,10 @@ STEPS = [  # (name, folder, command), in the order of tools/morning.sh
     ('NHL props', 'models/nhl-player', ['python3', 'project.py', '{dl}', '{dl}/nhl_props.json', '2']),
     ('NBA props data', 'models/nba-player', ['python3', 'build_dataset.py', '{dl}', '.']),
     ('NBA props', '.', ['python3', 'app/export_nba_props.py', '{date}', '{dl}/nba_props.json', '--dl', '{dl}', '--days', '1']),
+    ('NHL props averages', '.', ['python3', 'app/add_recent.py', 'NHL', '{dl}/nhl_props.json']),
+    ('NBA props averages', '.', ['python3', 'app/add_recent.py', 'NBA', '{dl}/nba_props.json']),
+    ('NFL props', '.', ['python3', 'app/export_nfl_props.py', '{dl}', '2026', 'reg', '{dl}/nfl_props.json']),   # only on days with no games
+    ('NFL props averages', '.', ['python3', 'app/add_recent.py', 'NFL', '{dl}/nfl_props.json']),
     ('line tools', '.', ['python3', 'app/line_tools.py']),
     ('CBB projection', '.', ['python3', 'models/cbb_game/live.py']),
     ('NFL projection', '.', ['python3', 'models/nfl_game/live.py']),
@@ -79,19 +83,21 @@ def git(*a, cwd=ROOT): return subprocess.run(['git', *a], cwd=cwd, check=True, c
 # ---- the free public files the prop steps download, cut back to the saved day ----
 SDV = 'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/'
 SOURCES = {'nhl_pb': SDV + 'nhl_player_boxscores/player_box_2027.parquet', 'sched_2027': SDV + 'nhl_schedules/nhl_schedule_2027.parquet',
+           'games': 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv',
            'sched': SDV + 'espn_nba_schedules/nba_schedule_2027.parquet',
            'rosters': 'https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/main/nba/rosters/parquet/rosters_2027.parquet',
            **{f'nba_pb_{y}': f'{SDV}espn_nba_player_boxscores/player_box_{y}.parquet' for y in range(2015, 2028)}}
-PROP_STEPS = ('NHL props', 'NBA props data', 'NBA props')
+PROP_STEPS = ('NHL props', 'NBA props data', 'NBA props', 'NHL props averages', 'NBA props averages', 'NFL props', 'NFL props averages')
 
 
 def fetch(folder, day):
     """Download SOURCES once and drop everything the saved morning could not have known. Raises if a download fails."""
     import pandas as pd
-    os.makedirs(f'{folder}/nhl'); os.makedirs(f'{folder}/nba')
+    for x in ('nhl', 'nba', 'nfl'): os.makedirs(f'{folder}/{x}')
 
     def get(kv):
         name, url = kv; to = f"{folder}/{'nhl/' if name in ('nhl_pb', 'sched_2027') else 'nba/'}{name.replace('nba_', '').replace('nhl_pb', 'pb_2027')}.parquet"
+        if name == 'games': to = f'{folder}/nfl/games.csv'
         for wait in (5, 20, 60, None):
             try: urllib.request.urlretrieve(url, to); return
             except OSError:
@@ -124,6 +130,12 @@ class Data:
         for f, day, teams in (('nhl/sched_2027', 'game_date', ['home_team_abbr', 'away_team_abbr']), ('nba/sched', 'date', ['home_abbreviation', 'away_abbreviation'])):
             p = f'{s.dl}/{f}.parquet'; fn(pd.read_parquet(p), day, teams).to_parquet(p)
 
+    def nfl_done(s):
+        """Every NFL game has a result, as after the last regular-season game."""
+        if not s.dl: return
+        import pandas as pd
+        p = f'{s.dl}/nfl/games.csv'; g = pd.read_csv(p); g['result'] = g.result.fillna(3); g['home_score'] = g.home_score.fillna(23); g['away_score'] = g.away_score.fillna(20); g.to_csv(p, index=False)
+
 
 def played_only(d, day, teams): return d[d[day].astype(str).str[:10] < SAVED_DAY]
 
@@ -134,7 +146,7 @@ def no_games(D):
     D.edit('app/data/cbb_v2.json', lambda d: d.update(games={}))
     D.edit(f'{V4}/probe.json', lambda d: d.update(games=[]))
     D.edit('app/data/cfb_usage.json', lambda d: d.update(games=[]))
-    D.schedules(played_only)
+    D.schedules(played_only); D.nfl_done()
 
 
 def undecided(D):
@@ -162,14 +174,14 @@ def no_lines(D):
 
 def season_over(D):
     """Every game on file has already been played and nothing new is scheduled (the clock is 30 days later)."""
-    D.schedules(played_only)
+    D.schedules(played_only); D.nfl_done()
 
 
 ODD = collections.OrderedDict(no_games=no_games, undecided=undecided, no_lines=no_lines, season_over=season_over)
 LATER = {'season_over': 30 * 86400}
 # slow steps are left out of the days that give them nothing new to trip on
 SKIP = {'watch the sim': ('no_lines', 'season_over'), 'parlays': ('undecided', 'no_lines', 'season_over'), 'promos': ('undecided', 'no_lines', 'season_over'),
-        **{s: ('no_lines',) for s in PROP_STEPS}}
+        **{s: ('normal', 'undecided', 'no_lines') if s.startswith('NFL') else ('no_lines',) for s in PROP_STEPS}}
 
 
 # ---- copies ----
@@ -199,13 +211,14 @@ def run_day(copy, day, now, site, dl, last=None):
         if day in SKIP.get(name, ()): continue
         if name in PROP_STEPS:
             if not dl: continue
-            cmd = [c.format(dl=f"{dl}/{'nhl' if name.startswith('NHL') else 'nba'}", date=f'{clock:%Y-%m-%d}') for c in cmd]
+            cmd = [c.format(dl=f"{dl}/{name[:3].lower()}", date=f'{clock:%Y-%m-%d}') for c in cmd]
         if not os.path.exists(os.path.join(copy, folder, cmd[1])): continue   # the step is new or was removed
         t0 = time.monotonic()
         try:
             r = subprocess.run(cmd, cwd=os.path.join(copy, folder), env=env, capture_output=True, text=True, timeout=600)
             out[name] = None if r.returncode == 0 else '\n'.join((r.stdout + r.stderr).strip().split('\n')[-6:])
         except subprocess.TimeoutExpired: out[name] = 'still running after 10 minutes'
+        if name.endswith('averages') and not out[name]: shutil.copy(cmd[-1], os.path.join(copy, 'app/data'))   # the later steps read it
         print(f'{time.monotonic() - t0:4.0f} s  {os.path.basename(copy)}: {name}', file=sys.stderr, flush=True)
     return out
 
