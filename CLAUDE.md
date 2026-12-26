@@ -40,7 +40,7 @@ Read first, when it applies:
 pip install -r requirements.txt
 python3 tools/check_versions.py                                   # model names and versions
 python3 tools/check_data.py                                       # games, teams and players line up; warnings are fine
-python3 tools/test_day.py                                         # saved Saturday + odd days, before and after; commit first, 5-8 min, needs faketime
+python3 tools/test_day.py                                         # saved Saturday + odd days, before and after; commit first, about 8 min, needs faketime
 cd models/mlb/app && node test/tests.js && node test/run_gas_test.js   # MLB; the only model with unit tests
 ```
 
