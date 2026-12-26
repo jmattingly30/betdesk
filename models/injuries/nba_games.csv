@@ -3,9 +3,9 @@ ATL,,,Aaron Wiggins;Mouhamed Gueye;CJ McCollum;Jalen Johnson;Asa Newell;Henri Ve
 BKN,,,Nolan Traore,
 BOS,,,Amari Williams,
 CHA,,,Coby White;Moussa Diabate;Kon Knueppel,Grayson Allen:0.5
-CHI,,,Caleb Wilson;Jalen Smith,Patrick Williams:0.5;Noa Essengue:0.5
+CHI,,,Patrick Williams;Caleb Wilson;Jalen Smith,Noa Essengue:0.9
 CLE,,,Jaylon Tyson;Nae'Qwan Tomlin,
-DAL,,,Tarik Biberovic;Kyrie Irving;Jett Howard;Dereck Lively II;P.J. Washington,Tobi Lawal:0.5;Naji Marshall:0.5
+DAL,,,Tarik Biberovic;Kyrie Irving;Jett Howard;Dereck Lively II;P.J. Washington,Tobi Lawal:0.25;Naji Marshall:0.9
 DEN,,,Rui Hachimura;Spencer Jones;Trevon Brazile;DeMar DeRozan,
 DET,,,Jalen Duren;Cade Cunningham;Taurean Prince,
 GS,,,De'Anthony Melton;Moses Moody;Jimmy Butler III;Kristaps Porzingis,
@@ -16,15 +16,14 @@ LAL,,,Luka Doncic,
 MEM,,,Quinten Post;Karim Lopez;Ty Jerome;GG Jackson;Richie Saunders,
 MIL,,,Nate Ament;Tyler Herro;Caris LeVert;Jaime Jaquez Jr.;Myles Turner,
 MIN,,,Jonathan Kuminga;Terrence Shannon Jr.;Bones Hyland;Joan Beringer;Anthony Edwards,
-NO,,,Karlo Matkovic;Bennedict Mathurin,
 NY,,,Miles McBride;Landry Shamet;Mohamed Diawara,
 OKC,,,Jaylin Williams;Ajay Mitchell;Jalen Williams;Thomas Sorber;Cason Wallace;Chet Holmgren,
-ORL,,,Franz Wagner;Paolo Banchero;Goga Bitadze;Noah Penda;Jonathan Isaac;Izaiyah Nelson,Jase Richardson:0.5
+ORL,,,Jase Richardson;Franz Wagner;Paolo Banchero;Goga Bitadze;Noah Penda;Jonathan Isaac;Izaiyah Nelson,
 PHI,,,Joel Embiid;Ariel Hukporti,
 PHX,,,Collin Gillespie;Dillon Brooks;Koa Peat;Mark Williams,
 POR,,,Damian Lillard;Vit Krejci;Shaedon Sharpe,
 SA,,,Jayden Quaintance;De'Aaron Fox;Keldon Johnson,
-SAC,,,Keegan Murray;Leaky Black;Ben Simmons,
+SAC,,,Leaky Black;Keegan Murray;Ben Simmons,
 TOR,,,Jakob Poeltl;Trayce Jackson-Davis;Scottie Barnes;Kawhi Leonard,Jamison Battle:0.5
 UTAH,,,Josh Green;Darryn Peterson,Lauri Markkanen:0.5;Jusuf Nurkic:0.5
-WSH,,,Tristan Vukcevic;Justin Champagnie;Jamir Watkins,Anthony Davis:0.5;Kyshawn George:0.5
+WSH,,,Kyshawn George;Anthony Davis;Tristan Vukcevic;Justin Champagnie;Jamir Watkins,
