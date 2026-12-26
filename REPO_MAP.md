@@ -15,6 +15,7 @@ Read this instead of re-reading code. J's modeling rules are in `docs/MODELING.m
   - NHL team model: `nhl_game/` (shot-state sim with rest; `live.py <scratch>` -> `app/data/nhl_game.json` + `history/log.jsonl`, `grade.py`, `hist.py` yearly, `backtest.py`). Not on the desk yet.
   - Shared price-check code (was Model B): `pricing/shared/` (`devig.py`, `ml_anchor.py`, `unproven.py`, `pregame.py` = keep started games frozen).
   - `pricing/width.py`: daily check that our margins and totals look like the market's. Shown on the Monitor page.
+  - `pricing/live_gap.py`: weekly check of our live accuracy against past seasons' back-tests (`usual_gap.json`). Rebuild once a season.
   - Player props: `nba-player/`, `nfl-player/`, `nhl-player/`; `injuries/scan.py` (ESPN injury feed).
   - Watchlist angles (J 2026-12-16): `angles/` (`news.py` ESPN news sweep + forecasts -> `news_sweep.json`; `flags.py` -> `angle_flags.json` + paper tracking in `angles/history/track.json`). Attention only, never changes a label.
   - `grading/grade.py` (scorecard.json), `snap_games.js` / `snap_flags.js` (headless desk snapshots), `sims/build.py`, `parlay/`, `promo/`, `oddspapi/`, `team-strength/`, older `cbb/`, `cfb-v2/`, `cfb_epa_ratings/`.

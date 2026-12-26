@@ -137,7 +137,12 @@ def main():
     except Exception as e: print('width check failed', repr(e)); wd = []
     for w in wd:   # ::warning:: puts the line on the GitHub run page without failing the job
         for a in w['alerts']: print(f"::warning::{w['sport']} game model: {a}")
-    out = dict(width=wd, made=NOW.strftime('%Y-%m-%d %H:%M UTC'),
+    try:
+        import live_gap; lg = live_gap.weekly(acc)
+    except Exception as e: print('live gap check failed', repr(e)); lg = []
+    for r in lg:   # only this week's check, so an old warning isn't repeated every day
+        if r['status'] != 'ok' and r['week'] > (NOW.date() - dt.timedelta(days=7)).isoformat(): print(f"::warning::{r['sport']} game model, {r['status']}: {live_gap.message(r)}")
+    out = dict(live_gap=[dict(r, why=live_gap.message(r)) for r in lg], width=wd, made=NOW.strftime('%Y-%m-%d %H:%M UTC'),
                accuracy=dict(cols=['sp', 'd', 'pred_home', 'pred_away', 'line_home', 'line_away', 'act_home', 'act_away', 'ver'], rows=acc, bg=BG,
                              mlb=[g for g in SC.get('games') or [] if g.get('sport') == 'MLB'], nhl_game=NS.get('grade')),
                props=dict(stats=SC.get('props') or [], calib=SC.get('calib') or [], note='Projections vs actual results. Prop LINES are not graded yet (props_vs_close.json last built 2026-10-28).'),
