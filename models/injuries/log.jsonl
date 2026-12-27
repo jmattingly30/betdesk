@@ -5208,3 +5208,7 @@
 {"t": "2026-12-27 05:16 UTC", "lg": "NFL", "team": "WAS", "n": "Esa Pole", "from": "absent", "to": 0.0}
 {"t": "2026-12-27 05:16 UTC", "lg": "NFL", "team": "WAS", "n": "Robert Henry Jr.", "from": "absent", "to": 0.0}
 {"t": "2026-12-27 05:16 UTC", "lg": "NFL", "team": "WAS", "n": "Tanoa Togiai", "from": "absent", "to": 0.0}
+{"t": "2026-12-27 13:31 UTC", "lg": "NBA", "team": "DET", "n": "John Collins", "from": 0.0, "to": null}
+{"t": "2026-12-27 13:31 UTC", "lg": "NBA", "team": "ORL", "n": "Kevin Porter Jr.", "from": 0.0, "to": null}
+{"t": "2026-12-27 13:31 UTC", "lg": "NFL", "team": "BAL", "n": "Lamar Jackson", "from": "absent", "to": 0.0}
+{"t": "2026-12-27 13:31 UTC", "lg": "NFL", "team": "WAS", "n": "Deatrich Wise Jr.", "from": 0.0, "to": "absent"}
