@@ -1,9 +1,9 @@
 {
- "made": "2026-12-27 13:45 UTC",
+ "made": "2026-12-27 14:28 UTC",
  "note": "Correlated same-game stacks from our projections. Lines are our guess at the book line (recent and season average, nearest .5): type the real line and the book SGP price before betting. fair_odds = our true price; bet only at bet_if_at_least or longer (+5% EV). ev_est = edge if the book hangs each leg at -110 and prices only the obvious links (same player, QB with his receivers). hidden_mult = how much the links books ignore add. line_type fair = our projection rounded to .5; flag = the leg passes the Bet Desk flag rule and the line is set at the player average.",
  "sports": {
   "NBA": {
-   "made_from": "2026-12-27 13:33 UTC",
+   "made_from": "2026-12-27 14:07 UTC",
    "week": "2026-12-27 to 2026-12-29",
    "correlation": [],
    "flag": [
@@ -240,7 +240,7 @@
    ]
   },
   "NFL": {
-   "made_from": "2026-12-27 13:33 UTC",
+   "made_from": "2026-12-27 14:08 UTC",
    "week": 16,
    "correlation": [],
    "flag": [
@@ -254,7 +254,7 @@
        "role": "QB_cmp",
        "dir": "over",
        "line": 16.5,
-       "p": 0.769,
+       "p": 0.759,
        "dz": 0.0,
        "proj": 23.0,
        "line_type": "flag",
@@ -270,7 +270,7 @@
        "role": "QB_pass_yds",
        "dir": "over",
        "line": 204.5,
-       "p": 0.72,
+       "p": 0.716,
        "dz": 0,
        "proj": 288.4,
        "line_type": "flag",
@@ -286,7 +286,7 @@
        "role": "REC3_rec_yds",
        "dir": "over",
        "line": 27.5,
-       "p": 0.662,
+       "p": 0.674,
        "dz": 0,
        "proj": 45.6,
        "line_type": "flag",
@@ -296,12 +296,12 @@
        ]
       }
      ],
-     "fair_joint": 0.4094,
-     "corr_mult": 1.117,
-     "hidden_mult": 1.004,
-     "ev_est": 1.152,
+     "fair_joint": 0.4109,
+     "corr_mult": 1.122,
+     "hidden_mult": 1.003,
+     "ev_est": 1.16,
      "book_proxy_odds": "+426",
-     "fair_odds": "+144",
+     "fair_odds": "+143",
      "bet_if_at_least": "+156",
      "kind": "flag",
      "why": "Fernando Mendoza completions over and Fernando Mendoza pass yds over move together (latent r 0.53)",
@@ -334,9 +334,9 @@
        "role": "REC3_rec_yds",
        "dir": "under",
        "line": 45.5,
-       "p": 0.807,
+       "p": 0.817,
        "dz": 0,
-       "proj": 24.6,
+       "proj": 24.5,
        "line_type": "flag",
        "avgs": [
         48.0,
@@ -350,7 +350,7 @@
        "role": "QB_pass_td",
        "dir": "under",
        "line": 2.5,
-       "p": 0.763,
+       "p": 0.748,
        "dz": 0,
        "proj": 1.7,
        "line_type": "flag",
@@ -366,9 +366,9 @@
        "role": "QB_rush_yds",
        "dir": "under",
        "line": 13.5,
-       "p": 0.581,
+       "p": 0.577,
        "dz": 0,
-       "proj": 13.1,
+       "proj": 13.3,
        "line_type": "fair",
        "avgs": [
         14.2,
@@ -376,13 +376,13 @@
        ]
       }
      ],
-     "fair_joint": 0.3767,
-     "corr_mult": 1.053,
-     "hidden_mult": 1.028,
-     "ev_est": 1.053,
-     "book_proxy_odds": "+445",
-     "fair_odds": "+165",
-     "bet_if_at_least": "+179",
+     "fair_joint": 0.3717,
+     "corr_mult": 1.054,
+     "hidden_mult": 1.029,
+     "ev_est": 1.041,
+     "book_proxy_odds": "+449",
+     "fair_odds": "+169",
+     "bet_if_at_least": "+182",
      "kind": "flag",
      "why": "Jordan Watkins rec yds under and Brock Purdy pass TDs under move together (latent r 0.17)",
      "all_under": true,
@@ -412,7 +412,7 @@
        "role": "RB1_rush_yds",
        "dir": "under",
        "line": 112.5,
-       "p": 0.763,
+       "p": 0.768,
        "dz": 0,
        "proj": 79.0,
        "line_type": "flag",
@@ -428,7 +428,7 @@
        "role": "WR1_rec_yds",
        "dir": "under",
        "line": 88.5,
-       "p": 0.709,
+       "p": 0.711,
        "dz": 0,
        "proj": 68.8,
        "line_type": "flag",
@@ -444,7 +444,7 @@
        "role": "QB_pass_td",
        "dir": "under",
        "line": 1.5,
-       "p": 0.549,
+       "p": 0.558,
        "dz": 0,
        "proj": 1.5,
        "line_type": "flag",
@@ -454,13 +454,13 @@
        ]
       }
      ],
-     "fair_joint": 0.334,
-     "corr_mult": 1.124,
+     "fair_joint": 0.3416,
+     "corr_mult": 1.121,
      "hidden_mult": 1.002,
-     "ev_est": 0.916,
+     "ev_est": 0.96,
      "book_proxy_odds": "+474",
-     "fair_odds": "+199",
-     "bet_if_at_least": "+214",
+     "fair_odds": "+193",
+     "bet_if_at_least": "+207",
      "kind": "flag",
      "why": "Tetairoa McMillan rec yds under and Bryce Young pass TDs under move together (latent r 0.25)",
      "all_under": true,
@@ -490,7 +490,7 @@
        "role": "WR1_rec_yds",
        "dir": "under",
        "line": 83.5,
-       "p": 0.703,
+       "p": 0.684,
        "dz": 0,
        "proj": 67.6,
        "line_type": "flag",
@@ -506,7 +506,7 @@
        "role": "QB_cmp",
        "dir": "over",
        "line": 16.5,
-       "p": 0.647,
+       "p": 0.636,
        "dz": 0,
        "proj": 19.8,
        "line_type": "flag",
@@ -522,7 +522,7 @@
        "role": "REC3_rec",
        "dir": "over",
        "line": 2.5,
-       "p": 0.572,
+       "p": 0.573,
        "dz": 0,
        "proj": 3.2,
        "line_type": "flag",
@@ -532,13 +532,13 @@
        ]
       }
      ],
-     "fair_joint": 0.2997,
-     "corr_mult": 1.152,
+     "fair_joint": 0.2882,
+     "corr_mult": 1.156,
      "hidden_mult": 1.006,
-     "ev_est": 0.722,
+     "ev_est": 0.656,
      "book_proxy_odds": "+475",
-     "fair_odds": "+234",
-     "bet_if_at_least": "+250",
+     "fair_odds": "+247",
+     "bet_if_at_least": "+264",
      "kind": "flag",
      "why": "J.J. McCarthy completions over and Malachi Fields receptions over move together (latent r 0.36)",
      "all_under": false,
@@ -561,86 +561,8 @@
      "date": null
     },
     {
-     "k": 2,
-     "legs": [
-      {
-       "player": "Jacoby Brissett",
-       "team": "BAL",
-       "stat": "completions",
-       "role": "QB_cmp",
-       "dir": "under",
-       "line": 22.5,
-       "p": 0.731,
-       "dz": 0.0,
-       "proj": 17.8,
-       "line_type": "flag",
-       "avgs": [
-        22.4,
-        23.46
-       ]
-      },
-      {
-       "player": "Jacoby Brissett",
-       "team": "BAL",
-       "stat": "pass yds",
-       "role": "QB_pass_yds",
-       "dir": "under",
-       "line": 252.5,
-       "p": 0.709,
-       "dz": 0,
-       "proj": 195.9,
-       "line_type": "flag",
-       "avgs": [
-        270.2,
-        236.15
-       ]
-      }
-     ],
-     "fair_joint": 0.5861,
-     "corr_mult": 1.131,
-     "hidden_mult": 1.0,
-     "ev_est": 0.614,
-     "book_proxy_odds": "+175",
-     "fair_odds": "-142",
-     "bet_if_at_least": "-126",
-     "kind": "flag",
-     "why": "Jacoby Brissett completions under and Jacoby Brissett pass yds under move together (latent r 0.53)",
-     "all_under": true,
-     "conditions": {
-      "BAL": [
-       "home",
-       "weeks 15+"
-      ],
-      "CLE": [
-       "weeks 15+"
-      ]
-     },
-     "game": "2026_16_CLE_BAL",
-     "teams": [
-      "BAL",
-      "CLE"
-     ],
-     "date": null
-    },
-    {
      "k": 3,
      "legs": [
-      {
-       "player": "Chris Bell",
-       "team": "MIA",
-       "stat": "rec yds",
-       "role": "WR2_rec_yds",
-       "dir": "over",
-       "line": 22.5,
-       "p": 0.622,
-       "dz": 0,
-       "proj": 37.9,
-       "line_type": "flag",
-       "avgs": [
-        22.0,
-        22.0
-       ]
-      },
       {
        "player": "Malik Willis",
        "team": "MIA",
@@ -648,13 +570,29 @@
        "role": "QB_cmp",
        "dir": "over",
        "line": 14.5,
-       "p": 0.619,
+       "p": 0.625,
        "dz": 0.0,
        "proj": 17.1,
        "line_type": "flag",
        "avgs": [
         14.4,
         14.44
+       ]
+      },
+      {
+       "player": "Chris Bell",
+       "team": "MIA",
+       "stat": "rec yds",
+       "role": "WR2_rec_yds",
+       "dir": "over",
+       "line": 22.5,
+       "p": 0.618,
+       "dz": 0,
+       "proj": 37.9,
+       "line_type": "flag",
+       "avgs": [
+        22.0,
+        22.0
        ]
       },
       {
@@ -674,13 +612,13 @@
        ]
       }
      ],
-     "fair_joint": 0.3469,
-     "corr_mult": 1.462,
+     "fair_joint": 0.3475,
+     "corr_mult": 1.461,
      "hidden_mult": 0.998,
-     "ev_est": 0.397,
+     "ev_est": 0.4,
      "book_proxy_odds": "+303",
      "fair_odds": "+188",
-     "bet_if_at_least": "+203",
+     "bet_if_at_least": "+202",
      "kind": "flag",
      "why": "Malik Willis completions over and Malik Willis pass yds over move together (latent r 0.53)",
      "all_under": false,
@@ -701,7 +639,7 @@
      "date": null
     },
     {
-     "k": 3,
+     "k": 4,
      "legs": [
       {
        "player": "Adonai Mitchell",
@@ -710,7 +648,7 @@
        "role": "WR2_rec_yds",
        "dir": "under",
        "line": 56.5,
-       "p": 0.757,
+       "p": 0.76,
        "dz": 0,
        "proj": 35.7,
        "line_type": "flag",
@@ -726,7 +664,7 @@
        "role": "RB1_rec_yds",
        "dir": "under",
        "line": 13.5,
-       "p": 0.594,
+       "p": 0.605,
        "dz": 0,
        "proj": 13.7,
        "line_type": "fair",
@@ -736,29 +674,45 @@
        ]
       },
       {
-       "player": "Rhamondre Stevenson",
+       "player": "Tommy DeVito",
        "team": "NE",
        "stat": "rush yds",
-       "role": "RB1_rush_yds",
+       "role": "QB_rush_yds",
        "dir": "under",
-       "line": 61.5,
-       "p": 0.562,
+       "line": 13.5,
+       "p": 0.577,
        "dz": 0,
-       "proj": 61.2,
+       "proj": 13.2,
        "line_type": "fair",
        "avgs": [
-        64.0,
-        54.5
+        13.4,
+        13.4
+       ]
+      },
+      {
+       "player": "Mason Taylor",
+       "team": "NYJ",
+       "stat": "rec yds",
+       "role": "REC3_rec_yds",
+       "dir": "under",
+       "line": 30.5,
+       "p": 0.572,
+       "dz": 0,
+       "proj": 30.8,
+       "line_type": "fair",
+       "avgs": [
+        39.2,
+        28.58
        ]
       }
      ],
-     "fair_joint": 0.2656,
-     "corr_mult": 1.051,
-     "hidden_mult": 1.051,
-     "ev_est": 0.385,
-     "book_proxy_odds": "+421",
-     "fair_odds": "+276",
-     "bet_if_at_least": "+295",
+     "fair_joint": 0.1667,
+     "corr_mult": 1.099,
+     "hidden_mult": 1.099,
+     "ev_est": 0.386,
+     "book_proxy_odds": "+731",
+     "fair_odds": "+500",
+     "bet_if_at_least": "+530",
      "kind": "flag",
      "why": "Adonai Mitchell rec yds under and Braelon Allen rec yds under move together (latent r 0.05)",
      "all_under": true,
@@ -777,11 +731,89 @@
       "NYJ"
      ],
      "date": null
+    },
+    {
+     "k": 3,
+     "legs": [
+      {
+       "player": "Jacoby Brissett",
+       "team": "BAL",
+       "stat": "completions",
+       "role": "QB_cmp",
+       "dir": "under",
+       "line": 22.5,
+       "p": 0.704,
+       "dz": 0.0,
+       "proj": 18.4,
+       "line_type": "flag",
+       "avgs": [
+        22.4,
+        23.46
+       ]
+      },
+      {
+       "player": "Denzel Boston",
+       "team": "CLE",
+       "stat": "rec yds",
+       "role": "REC3_rec_yds",
+       "dir": "under",
+       "line": 43.5,
+       "p": 0.584,
+       "dz": 0,
+       "proj": 43.2,
+       "line_type": "fair",
+       "avgs": [
+        37.2,
+        46.5
+       ]
+      },
+      {
+       "player": "Denzel Boston",
+       "team": "CLE",
+       "stat": "receptions",
+       "role": "REC3_rec",
+       "dir": "under",
+       "line": 3.5,
+       "p": 0.576,
+       "dz": 0,
+       "proj": 3.3,
+       "line_type": "fair",
+       "avgs": [
+        3.0,
+        2.92
+       ]
+      }
+     ],
+     "fair_joint": 0.3124,
+     "corr_mult": 1.319,
+     "hidden_mult": 1.002,
+     "ev_est": 0.261,
+     "book_proxy_odds": "+304",
+     "fair_odds": "+220",
+     "bet_if_at_least": "+236",
+     "kind": "flag",
+     "why": "Denzel Boston rec yds under and Denzel Boston receptions under move together (latent r 0.64)",
+     "all_under": true,
+     "conditions": {
+      "BAL": [
+       "home",
+       "weeks 15+"
+      ],
+      "CLE": [
+       "weeks 15+"
+      ]
+     },
+     "game": "2026_16_CLE_BAL",
+     "teams": [
+      "BAL",
+      "CLE"
+     ],
+     "date": null
     }
    ]
   },
   "NHL": {
-   "made_from": "2026-12-27 13:31 UTC",
+   "made_from": "2026-12-27 14:04 UTC",
    "week": "2026-12-27 to 2026-12-29",
    "correlation": [
     {
