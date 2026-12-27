@@ -5212,3 +5212,5 @@
 {"t": "2026-12-27 13:31 UTC", "lg": "NBA", "team": "ORL", "n": "Kevin Porter Jr.", "from": 0.0, "to": null}
 {"t": "2026-12-27 13:31 UTC", "lg": "NFL", "team": "BAL", "n": "Lamar Jackson", "from": "absent", "to": 0.0}
 {"t": "2026-12-27 13:31 UTC", "lg": "NFL", "team": "WAS", "n": "Deatrich Wise Jr.", "from": 0.0, "to": "absent"}
+{"t": "2026-12-27 16:01 UTC", "lg": "NBA", "team": "CHA", "n": "Coby White", "from": null, "to": 0.0}
+{"t": "2026-12-27 16:01 UTC", "lg": "NFL", "team": "CHI", "n": "Kyle Monangai", "from": "absent", "to": 0.25}
