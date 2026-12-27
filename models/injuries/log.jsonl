@@ -5277,3 +5277,7 @@
 {"t": "2026-12-27 18:35 UTC", "lg": "NFL", "team": "TB", "n": "Easton Stick", "from": "absent", "to": 0.0}
 {"t": "2026-12-27 18:35 UTC", "lg": "NFL", "team": "TB", "n": "Jack Pyburn", "from": "absent", "to": 0.0}
 {"t": "2026-12-27 18:35 UTC", "lg": "NFL", "team": "TB", "n": "Trevor Keegan", "from": "absent", "to": 0.0}
+{"t": "2026-12-27 19:06 UTC", "lg": "NBA", "team": "ATL", "n": "Corey Kispert", "from": "absent", "to": 0.0}
+{"t": "2026-12-27 19:06 UTC", "lg": "NBA", "team": "DET", "n": "John Collins", "from": null, "to": 0.0}
+{"t": "2026-12-27 19:06 UTC", "lg": "NBA", "team": "DET", "n": "Tolu Smith", "from": "absent", "to": 0.5}
+{"t": "2026-12-27 19:06 UTC", "lg": "NBA", "team": "HOU", "n": "Jabari Smith Jr.", "from": 0.9, "to": "absent"}
