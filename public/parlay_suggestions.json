@@ -1,335 +1,338 @@
 {
- "made": "2026-12-27 18:47 UTC",
+ "made": "2026-12-28 13:44 UTC",
  "note": "Correlated same-game stacks from our projections. Lines are our guess at the book line (recent and season average, nearest .5): type the real line and the book SGP price before betting. fair_odds = our true price; bet only at bet_if_at_least or longer (+5% EV). ev_est = edge if the book hangs each leg at -110 and prices only the obvious links (same player, QB with his receivers). hidden_mult = how much the links books ignore add. line_type fair = our projection rounded to .5; flag = the leg passes the Bet Desk flag rule and the line is set at the player average.",
  "sports": {
   "NBA": {
-   "made_from": "2026-12-27 18:37 UTC",
-   "week": "2026-12-27 to 2026-12-29",
+   "made_from": "2026-12-28 13:33 UTC",
+   "week": "2026-12-28 to 2026-12-30",
    "correlation": [],
    "flag": [
-    {
-     "k": 4,
-     "legs": [
-      {
-       "player": "Will Riley",
-       "team": "WSH",
-       "stat": "blocks",
-       "role": "P5_blk",
-       "dir": "under",
-       "line": 0.5,
-       "p": 0.761,
-       "dz": 0,
-       "proj": 0.3,
-       "line_type": "flag",
-       "avgs": [
-        0.7,
-        0.8
-       ]
-      },
-      {
-       "player": "Peyton Watson",
-       "team": "CLE",
-       "stat": "steals",
-       "role": "P5_stl",
-       "dir": "under",
-       "line": 1.5,
-       "p": 0.712,
-       "dz": 0,
-       "proj": 1.1,
-       "line_type": "fair",
-       "avgs": [
-        1.2,
-        0.92
-       ]
-      },
-      {
-       "player": "Will Riley",
-       "team": "WSH",
-       "stat": "steals",
-       "role": "P5_stl",
-       "dir": "under",
-       "line": 1.5,
-       "p": 0.683,
-       "dz": 0,
-       "proj": 1.1,
-       "line_type": "flag",
-       "avgs": [
-        1.5,
-        1.8
-       ]
-      },
-      {
-       "player": "Anthony Davis",
-       "team": "WSH",
-       "stat": "turnovers",
-       "role": "P1_tov",
-       "dir": "under",
-       "line": 2.5,
-       "p": 0.671,
-       "dz": 0,
-       "proj": 2.0,
-       "line_type": "fair",
-       "avgs": [
-        1.4,
-        1.81
-       ]
-      }
-     ],
-     "fair_joint": 0.2615,
-     "corr_mult": 1.053,
-     "hidden_mult": 1.042,
-     "ev_est": 0.765,
-     "book_proxy_odds": "+575",
-     "fair_odds": "+282",
-     "bet_if_at_least": "+301",
-     "kind": "flag",
-     "why": "Peyton Watson steals under and Anthony Davis turnovers under move together (latent r 0.11)",
-     "all_under": true,
-     "conditions": {
-      "CLE": [
-       "fav 10+",
-       "total top 20%",
-       "home"
-      ],
-      "WSH": [
-       "dog 10+",
-       "total top 20%"
-      ]
-     },
-     "game": 2,
-     "teams": [
-      "CLE",
-      "WSH"
-     ],
-     "date": "2026-12-27"
-    },
-    {
-     "k": 4,
-     "legs": [
-      {
-       "player": "Zyon Pullin",
-       "team": "MIN",
-       "stat": "points",
-       "role": "P5_pts",
-       "dir": "under",
-       "line": 17.5,
-       "p": 0.763,
-       "dz": 0,
-       "proj": 12.5,
-       "line_type": "flag",
-       "avgs": [
-        17.67,
-        19.0
-       ]
-      },
-      {
-       "player": "Gui Santos",
-       "team": "GS",
-       "stat": "threes",
-       "role": "P5_3pm",
-       "dir": "under",
-       "line": 1.5,
-       "p": 0.722,
-       "dz": 0,
-       "proj": 1.2,
-       "line_type": "fair",
-       "avgs": [
-        1.3,
-        1.09
-       ]
-      },
-      {
-       "player": "Jonathan Kuminga",
-       "team": "MIN",
-       "stat": "steals",
-       "role": "P4_stl",
-       "dir": "under",
-       "line": 1.5,
-       "p": 0.705,
-       "dz": 0,
-       "proj": 1.1,
-       "line_type": "fair",
-       "avgs": [
-        0.9,
-        0.93
-       ]
-      },
-      {
-       "player": "Brandin Podziemski",
-       "team": "GS",
-       "stat": "turnovers",
-       "role": "P2_tov",
-       "dir": "under",
-       "line": 2.5,
-       "p": 0.677,
-       "dz": 0,
-       "proj": 2.0,
-       "line_type": "fair",
-       "avgs": [
-        2.0,
-        1.79
-       ]
-      }
-     ],
-     "fair_joint": 0.2795,
-     "corr_mult": 1.063,
-     "hidden_mult": 1.063,
-     "ev_est": 0.347,
-     "book_proxy_odds": "+382",
-     "fair_odds": "+258",
-     "bet_if_at_least": "+276",
-     "kind": "flag",
-     "why": "Jonathan Kuminga steals under and Brandin Podziemski turnovers under move together (latent r 0.12)",
-     "all_under": true,
-     "conditions": {
-      "GS": [
-       "home"
-      ],
-      "MIN": []
-     },
-     "game": 10,
-     "teams": [
-      "GS",
-      "MIN"
-     ],
-     "date": "2026-12-27"
-    },
     {
      "k": 2,
      "legs": [
       {
-       "player": "Baba Miller",
-       "team": "LAC",
+       "player": "Kenrich Williams",
+       "team": "OKC",
        "stat": "rebounds",
-       "role": "P5_reb",
-       "dir": "under",
-       "line": 6.5,
-       "p": 0.685,
+       "role": "P4_reb",
+       "dir": "over",
+       "line": 4.5,
+       "p": 0.718,
        "dz": 0,
-       "proj": 5.5,
+       "proj": 6.7,
        "line_type": "flag",
        "avgs": [
-        6.67,
-        6.67
+        4.1,
+        4.4
        ]
       },
       {
-       "player": "Baba Miller",
-       "team": "LAC",
-       "stat": "assists",
-       "role": "P5_ast",
-       "dir": "under",
-       "line": 2.5,
-       "p": 0.627,
+       "player": "Kenrich Williams",
+       "team": "OKC",
+       "stat": "points",
+       "role": "P4_pts",
+       "dir": "over",
+       "line": 10.5,
+       "p": 0.662,
        "dz": 0,
-       "proj": 2.2,
-       "line_type": "fair",
+       "proj": 14.7,
+       "line_type": "flag",
        "avgs": [
-        2.83,
-        2.83
+        9.3,
+        10.25
        ]
       }
      ],
-     "fair_joint": 0.4579,
-     "corr_mult": 1.066,
+     "fair_joint": 0.514,
+     "corr_mult": 1.081,
      "hidden_mult": 1.0,
-     "ev_est": 0.223,
-     "book_proxy_odds": "+167",
-     "fair_odds": "+118",
-     "bet_if_at_least": "+129",
+     "ev_est": 0.593,
+     "book_proxy_odds": "+210",
+     "fair_odds": "-106",
+     "bet_if_at_least": "+104",
      "kind": "flag",
-     "why": "Baba Miller rebounds under and Baba Miller assists under move together (latent r 0.21)",
-     "all_under": true,
+     "why": "Kenrich Williams rebounds over and Kenrich Williams points over move together (latent r 0.30)",
+     "all_under": false,
      "conditions": {
-      "LAC": [
+      "MIL": [],
+      "OKC": [
        "home"
-      ],
-      "PHI": []
+      ]
      },
-     "game": 11,
+     "game": 10,
      "teams": [
-      "LAC",
-      "PHI"
+      "MIL",
+      "OKC"
      ],
-     "date": "2026-12-27"
+     "date": "2026-12-29"
     },
     {
      "k": 3,
      "legs": [
       {
-       "player": "Onyeka Okongwu",
+       "player": "Caleb Wilson",
+       "team": "CHI",
+       "stat": "points",
+       "role": "P3_pts",
+       "dir": "under",
+       "line": 17.5,
+       "p": 0.673,
+       "dz": 0,
+       "proj": 14.8,
+       "line_type": "flag",
+       "avgs": [
+        18.1,
+        17.91
+       ]
+      },
+      {
+       "player": "Nickeil Alexander-Walker",
        "team": "ATL",
-       "stat": "threes",
-       "role": "P2_3pm",
+       "stat": "turnovers",
+       "role": "P1_tov",
        "dir": "under",
        "line": 2.5,
-       "p": 0.708,
+       "p": 0.67,
        "dz": 0,
        "proj": 2.0,
        "line_type": "fair",
        "avgs": [
-        2.8,
-        2.07
+        1.9,
+        1.77
        ]
       },
       {
-       "player": "Luguentz Dort",
-       "team": "ATL",
-       "stat": "assists",
-       "role": "P3_ast",
-       "dir": "under",
-       "line": 2.5,
-       "p": 0.659,
-       "dz": 0,
-       "proj": 2.1,
-       "line_type": "fair",
-       "avgs": [
-        1.5,
-        1.48
-       ]
-      },
-      {
-       "player": "Luguentz Dort",
-       "team": "ATL",
+       "player": "Norman Powell",
+       "team": "CHI",
        "stat": "steals",
-       "role": "P3_stl",
+       "role": "P1_stl",
        "dir": "under",
        "line": 1.5,
-       "p": 0.653,
+       "p": 0.67,
        "dz": 0,
        "proj": 1.2,
-       "line_type": "flag",
+       "line_type": "fair",
        "avgs": [
-        1.5,
-        1.57
+        0.8,
+        1.14
        ]
       }
      ],
-     "fair_joint": 0.3218,
-     "corr_mult": 1.056,
-     "hidden_mult": 1.024,
-     "ev_est": 0.155,
-     "book_proxy_odds": "+259",
-     "fair_odds": "+211",
-     "bet_if_at_least": "+226",
+     "fair_joint": 0.3275,
+     "corr_mult": 1.084,
+     "hidden_mult": 1.084,
+     "ev_est": 0.269,
+     "book_proxy_odds": "+287",
+     "fair_odds": "+205",
+     "bet_if_at_least": "+221",
      "kind": "flag",
-     "why": "Luguentz Dort assists under and Luguentz Dort steals under move together (latent r 0.10)",
+     "why": "Nickeil Alexander-Walker turnovers under and Norman Powell steals under move together (latent r 0.18)",
      "all_under": true,
      "conditions": {
       "ATL": [
-       "dog 6-9.5"
-      ],
-      "SA": [
        "fav 6-9.5",
+       "total top 20%",
+       "home"
+      ],
+      "CHI": [
+       "dog 6-9.5",
+       "total top 20%"
+      ]
+     },
+     "game": 5,
+     "teams": [
+      "ATL",
+      "CHI"
+     ],
+     "date": "2026-12-29"
+    },
+    {
+     "k": 4,
+     "legs": [
+      {
+       "player": "Jalen Brunson",
+       "team": "NY",
+       "stat": "blocks",
+       "role": "P1_blk",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.81,
+       "dz": 0,
+       "proj": 0.2,
+       "line_type": "fair",
+       "avgs": [
+        0.2,
+        0.26
+       ]
+      },
+      {
+       "player": "Lauri Markkanen",
+       "team": "UTAH",
+       "stat": "threes",
+       "role": "P1_3pm",
+       "dir": "under",
+       "line": 3.5,
+       "p": 0.646,
+       "dz": 0.0,
+       "proj": 3.16,
+       "line_type": "flag",
+       "avgs": [
+        4.0,
+        3.81
+       ]
+      },
+      {
+       "player": "Lauri Markkanen",
+       "team": "UTAH",
+       "stat": "blocks",
+       "role": "P1_blk",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.64,
+       "dz": 0.0,
+       "proj": 0.44,
+       "line_type": "fair",
+       "avgs": [
+        0.6,
+        0.69
+       ]
+      },
+      {
+       "player": "Jalen Brunson",
+       "team": "NY",
+       "stat": "rebounds",
+       "role": "P1_reb",
+       "dir": "under",
+       "line": 3.5,
+       "p": 0.638,
+       "dz": 0,
+       "proj": 3.1,
+       "line_type": "fair",
+       "avgs": [
+        2.7,
+        2.97
+       ]
+      }
+     ],
+     "fair_joint": 0.225,
+     "corr_mult": 1.053,
+     "hidden_mult": 1.025,
+     "ev_est": 0.152,
+     "book_proxy_odds": "+412",
+     "fair_odds": "+344",
+     "bet_if_at_least": "+367",
+     "kind": "flag",
+     "why": "Jalen Brunson blocks under and Jalen Brunson rebounds under move together (latent r 0.11)",
+     "all_under": true,
+     "conditions": {
+      "NY": [
+       "fav 10+"
+      ],
+      "UTAH": [
+       "dog 10+",
        "home"
       ]
      },
-     "game": 8,
+     "game": 16,
      "teams": [
-      "ATL",
-      "SA"
+      "NY",
+      "UTAH"
      ],
-     "date": "2026-12-27"
+     "date": "2026-12-30"
+    },
+    {
+     "k": 4,
+     "legs": [
+      {
+       "player": "Paul George",
+       "team": "BOS",
+       "stat": "blocks",
+       "role": "P2_blk",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.746,
+       "dz": 0,
+       "proj": 0.3,
+       "line_type": "fair",
+       "avgs": [
+        0.0,
+        0.23
+       ]
+      },
+      {
+       "player": "James Harden",
+       "team": "CLE",
+       "stat": "rebounds",
+       "role": "P2_reb",
+       "dir": "under",
+       "line": 4.5,
+       "p": 0.65,
+       "dz": 0,
+       "proj": 4.0,
+       "line_type": "fair",
+       "avgs": [
+        4.2,
+        4.5
+       ]
+      },
+      {
+       "player": "Jarrett Allen",
+       "team": "CLE",
+       "stat": "turnovers",
+       "role": "P4_tov",
+       "dir": "under",
+       "line": 1.5,
+       "p": 0.64,
+       "dz": 0,
+       "proj": 1.2,
+       "line_type": "fair",
+       "avgs": [
+        0.8,
+        1.21
+       ]
+      },
+      {
+       "player": "Donovan Mitchell",
+       "team": "CLE",
+       "stat": "steals",
+       "role": "P1_stl",
+       "dir": "under",
+       "line": 1.5,
+       "p": 0.632,
+       "dz": 0,
+       "proj": 1.3,
+       "line_type": "flag",
+       "avgs": [
+        1.6,
+        1.61
+       ]
+      }
+     ],
+     "fair_joint": 0.207,
+     "corr_mult": 1.055,
+     "hidden_mult": 1.055,
+     "ev_est": 0.108,
+     "book_proxy_odds": "+435",
+     "fair_odds": "+383",
+     "bet_if_at_least": "+407",
+     "kind": "flag",
+     "why": "James Harden rebounds under and Donovan Mitchell steals under move together (latent r 0.06)",
+     "all_under": true,
+     "conditions": {
+      "BOS": [
+       "fav 6-9.5",
+       "home"
+      ],
+      "CLE": [
+       "dog 6-9.5"
+      ]
+     },
+     "game": 2,
+     "teams": [
+      "BOS",
+      "CLE"
+     ],
+     "date": "2026-12-28"
     }
    ]
   },
@@ -923,9 +926,201 @@
    ]
   },
   "NHL": {
-   "made_from": "2026-12-27 18:35 UTC",
-   "week": "2026-12-27 to 2026-12-29",
+   "made_from": "2026-12-28 13:31 UTC",
+   "week": "2026-12-28 to 2026-12-30",
    "correlation": [
+    {
+     "k": 4,
+     "legs": [
+      {
+       "player": "J. Neighbours",
+       "team": "STL",
+       "stat": "assists",
+       "role": "S5_ast",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.749,
+       "dz": 0.0,
+       "proj": 0.28,
+       "line_type": "fair",
+       "avgs": [
+        0.3,
+        0.0
+       ]
+      },
+      {
+       "player": "D. Holloway",
+       "team": "STL",
+       "stat": "assists",
+       "role": "S3_ast",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.74,
+       "dz": 0.0,
+       "proj": 0.29,
+       "line_type": "fair",
+       "avgs": [
+        0.5,
+        0.0
+       ]
+      },
+      {
+       "player": "P. Buchnevich",
+       "team": "STL",
+       "stat": "assists",
+       "role": "S6_ast",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.712,
+       "dz": 0,
+       "proj": 0.33,
+       "line_type": "fair",
+       "avgs": [
+        0.2,
+        0.25
+       ]
+      },
+      {
+       "player": "J. Snuggerud",
+       "team": "STL",
+       "stat": "goals",
+       "role": "S2_goals",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.709,
+       "dz": 0.0,
+       "proj": 0.34,
+       "line_type": "fair",
+       "avgs": [
+        0.5,
+        0.25
+       ]
+      }
+     ],
+     "fair_joint": 0.3418,
+     "corr_mult": 1.222,
+     "hidden_mult": 1.222,
+     "ev_est": 0.159,
+     "book_proxy_odds": "+239",
+     "fair_odds": "+193",
+     "bet_if_at_least": "+207",
+     "kind": "correlation",
+     "why": "D. Holloway assists under and J. Snuggerud goals under move together (latent r 0.27)",
+     "all_under": true,
+     "conditions": {
+      "COL": [
+       "home",
+       "big favourite (gf-ga exp top 15%)",
+       "high expected goals (top 20%)"
+      ],
+      "STL": [
+       "big underdog",
+       "high expected goals (top 20%)"
+      ]
+     },
+     "game": "2026020633",
+     "teams": [
+      "COL",
+      "STL"
+     ],
+     "date": "2026-12-29"
+    },
+    {
+     "k": 4,
+     "legs": [
+      {
+       "player": "R. Thomas",
+       "team": "STL",
+       "stat": "goals",
+       "role": "S1_goals",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.809,
+       "dz": 0.0,
+       "proj": 0.2,
+       "line_type": "fair",
+       "avgs": [
+        0.4,
+        0.0
+       ]
+      },
+      {
+       "player": "J. Neighbours",
+       "team": "STL",
+       "stat": "assists",
+       "role": "S5_ast",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.749,
+       "dz": 0.0,
+       "proj": 0.28,
+       "line_type": "fair",
+       "avgs": [
+        0.3,
+        0.0
+       ]
+      },
+      {
+       "player": "D. Holloway",
+       "team": "STL",
+       "stat": "assists",
+       "role": "S3_ast",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.74,
+       "dz": 0.0,
+       "proj": 0.29,
+       "line_type": "fair",
+       "avgs": [
+        0.5,
+        0.0
+       ]
+      },
+      {
+       "player": "P. Buchnevich",
+       "team": "STL",
+       "stat": "assists",
+       "role": "S6_ast",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.712,
+       "dz": 0,
+       "proj": 0.33,
+       "line_type": "fair",
+       "avgs": [
+        0.2,
+        0.25
+       ]
+      }
+     ],
+     "fair_joint": 0.3799,
+     "corr_mult": 1.19,
+     "hidden_mult": 1.19,
+     "ev_est": 0.11,
+     "book_proxy_odds": "+192",
+     "fair_odds": "+163",
+     "bet_if_at_least": "+176",
+     "kind": "correlation",
+     "why": "R. Thomas goals under and D. Holloway assists under move together (latent r 0.28)",
+     "all_under": true,
+     "conditions": {
+      "COL": [
+       "home",
+       "big favourite (gf-ga exp top 15%)",
+       "high expected goals (top 20%)"
+      ],
+      "STL": [
+       "big underdog",
+       "high expected goals (top 20%)"
+      ]
+     },
+     "game": "2026020633",
+     "teams": [
+      "COL",
+      "STL"
+     ],
+     "date": "2026-12-29"
+    },
     {
      "k": 4,
      "legs": [
@@ -968,7 +1163,7 @@
        "role": "S1_goals",
        "dir": "under",
        "line": 0.5,
-       "p": 0.743,
+       "p": 0.744,
        "dz": 0.0,
        "proj": 0.28,
        "line_type": "fair",
@@ -994,11 +1189,11 @@
        ]
       }
      ],
-     "fair_joint": 0.3919,
+     "fair_joint": 0.3923,
      "corr_mult": 1.2,
      "hidden_mult": 1.2,
      "ev_est": 0.1,
-     "book_proxy_odds": "+181",
+     "book_proxy_odds": "+180",
      "fair_odds": "+155",
      "bet_if_at_least": "+168",
      "kind": "correlation",
@@ -1046,7 +1241,7 @@
        "role": "S1_goals",
        "dir": "under",
        "line": 0.5,
-       "p": 0.743,
+       "p": 0.744,
        "dz": 0.0,
        "proj": 0.28,
        "line_type": "fair",
@@ -1088,12 +1283,12 @@
        ]
       }
      ],
-     "fair_joint": 0.3735,
+     "fair_joint": 0.3739,
      "corr_mult": 1.182,
-     "hidden_mult": 1.174,
+     "hidden_mult": 1.173,
      "ev_est": 0.077,
      "book_proxy_odds": "+188",
-     "fair_odds": "+168",
+     "fair_odds": "+167",
      "bet_if_at_least": "+181",
      "kind": "correlation",
      "why": "B. Boeser goals under and L. Ohgren assists under move together (latent r 0.28)",
@@ -1120,125 +1315,109 @@
      "k": 4,
      "legs": [
       {
-       "player": "E. Heineman",
-       "team": "NYI",
-       "stat": "goals",
-       "role": "S5_goals",
-       "dir": "under",
-       "line": 0.5,
-       "p": 0.821,
-       "dz": 0,
-       "proj": 0.18,
-       "line_type": "flag",
-       "avgs": [
-        0.3,
-        0.5
-       ]
-      },
-      {
-       "player": "S. Pinto",
-       "team": "OTT",
-       "stat": "hits",
-       "role": "S4_hits",
+       "player": "C. McDavid",
+       "team": "EDM",
+       "stat": "points",
+       "role": "S2_pts",
        "dir": "under",
        "line": 2.5,
-       "p": 0.814,
-       "dz": 0,
-       "proj": 1.42,
+       "p": 0.846,
+       "dz": 0.0,
+       "proj": 1.32,
        "line_type": "flag",
        "avgs": [
-        2.2,
-        3.25
+        2.4,
+        3.0
        ]
       },
       {
-       "player": "M. Maccelli",
-       "team": "NYI",
-       "stat": "assists",
-       "role": "S6_ast",
+       "player": "V. Podkolzin",
+       "team": "EDM",
+       "stat": "shots",
+       "role": "S4_sog",
        "dir": "under",
-       "line": 0.5,
-       "p": 0.772,
+       "line": 3.5,
+       "p": 0.843,
        "dz": 0,
-       "proj": 0.25,
+       "proj": 1.99,
        "line_type": "flag",
        "avgs": [
-        0.4,
-        0.5
+        3.0,
+        4.0
        ]
       },
       {
-       "player": "B. Schenn",
-       "team": "NYI",
-       "stat": "assists",
-       "role": "S4_ast",
+       "player": "E. Bouchard",
+       "team": "EDM",
+       "stat": "points",
+       "role": "S3_pts",
        "dir": "under",
-       "line": 0.5,
-       "p": 0.738,
+       "line": 1.5,
+       "p": 0.771,
        "dz": 0,
-       "proj": 0.29,
-       "line_type": "fair",
+       "proj": 0.87,
+       "line_type": "flag",
        "avgs": [
-        0.3,
-        0.75
+        1.9,
+        2.75
+       ]
+      },
+      {
+       "player": "C. McDavid",
+       "team": "EDM",
+       "stat": "assists",
+       "role": "S2_ast",
+       "dir": "under",
+       "line": 1.5,
+       "p": 0.757,
+       "dz": 0,
+       "proj": 0.92,
+       "line_type": "flag",
+       "avgs": [
+        1.6,
+        2.25
        ]
       }
      ],
-     "fair_joint": 0.4208,
-     "corr_mult": 1.105,
-     "hidden_mult": 1.105,
-     "ev_est": 2.786,
-     "book_proxy_odds": "+800",
-     "fair_odds": "+138",
-     "bet_if_at_least": "+150",
+     "fair_joint": 0.5151,
+     "corr_mult": 1.237,
+     "hidden_mult": 1.093,
+     "ev_est": 3.416,
+     "book_proxy_odds": "+757",
+     "fair_odds": "-106",
+     "bet_if_at_least": "+104",
      "kind": "flag",
-     "why": "E. Heineman goals under and B. Schenn assists under move together (latent r 0.19)",
+     "why": "C. McDavid points under and C. McDavid assists under move together (latent r 0.81)",
      "all_under": true,
      "conditions": {
-      "NYI": [
-       "home",
+      "EDM": [
        "low expected goals (bottom 20%)"
       ],
-      "OTT": [
+      "WSH": [
+       "home",
        "low expected goals (bottom 20%)"
       ]
      },
-     "game": "2026020617",
+     "game": "2026020622",
      "teams": [
-      "NYI",
-      "OTT"
+      "EDM",
+      "WSH"
      ],
-     "date": "2026-12-27"
+     "date": "2026-12-28"
     },
     {
      "k": 4,
      "legs": [
       {
-       "player": "Z. Bolduc",
-       "team": "MTL",
+       "player": "M. Amadio",
+       "team": "OTT",
        "stat": "goals",
-       "role": "S6_goals",
+       "role": "S5_goals",
        "dir": "under",
        "line": 0.5,
-       "p": 0.846,
+       "p": 0.835,
        "dz": 0,
-       "proj": 0.15,
-       "line_type": "flag",
-       "avgs": [
-        0.4,
-        0.75
-       ]
-      },
-      {
-       "player": "C. Caufield",
-       "team": "MTL",
-       "stat": "goals",
-       "role": "S4_goals",
-       "dir": "under",
-       "line": 0.5,
-       "p": 0.756,
-       "dz": 0,
-       "proj": 0.27,
+       "proj": 0.17,
        "line_type": "flag",
        "avgs": [
         0.4,
@@ -1246,63 +1425,79 @@
        ]
       },
       {
-       "player": "N. Suzuki",
-       "team": "MTL",
-       "stat": "points",
-       "role": "S1_pts",
+       "player": "D. Cozens",
+       "team": "OTT",
+       "stat": "goals",
+       "role": "S4_goals",
        "dir": "under",
-       "line": 1.5,
-       "p": 0.734,
-       "dz": 0.0,
-       "proj": 0.96,
-       "line_type": "flag",
+       "line": 0.5,
+       "p": 0.754,
+       "dz": 0,
+       "proj": 0.27,
+       "line_type": "fair",
        "avgs": [
-        1.3,
-        1.75
+        0.2,
+        0.0
        ]
       },
       {
-       "player": "J. Slafkovsk\u00fd",
-       "team": "MTL",
+       "player": "S. Pinto",
+       "team": "OTT",
        "stat": "assists",
-       "role": "S5_ast",
+       "role": "S3_ast",
        "dir": "under",
        "line": 0.5,
-       "p": 0.73,
+       "p": 0.72,
        "dz": 0,
-       "proj": 0.3,
-       "line_type": "fair",
+       "proj": 0.32,
+       "line_type": "flag",
+       "avgs": [
+        0.6,
+        0.75
+       ]
+      },
+      {
+       "player": "J. Sanderson",
+       "team": "OTT",
+       "stat": "assists",
+       "role": "S6_ast",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.72,
+       "dz": 0,
+       "proj": 0.32,
+       "line_type": "flag",
        "avgs": [
         0.5,
-        0.0
+        0.6
        ]
       }
      ],
-     "fair_joint": 0.4026,
-     "corr_mult": 1.175,
-     "hidden_mult": 1.175,
-     "ev_est": 2.66,
-     "book_proxy_odds": "+809",
-     "fair_odds": "+148",
-     "bet_if_at_least": "+161",
+     "fair_joint": 0.3861,
+     "corr_mult": 1.183,
+     "hidden_mult": 1.183,
+     "ev_est": 2.402,
+     "book_proxy_odds": "+781",
+     "fair_odds": "+159",
+     "bet_if_at_least": "+172",
      "kind": "flag",
-     "why": "C. Caufield goals under and J. Slafkovsk\u00fd assists under move together (latent r 0.19)",
+     "why": "D. Cozens goals under and S. Pinto assists under move together (latent r 0.23)",
      "all_under": true,
      "conditions": {
       "DAL": [
        "low expected goals (bottom 20%)"
       ],
-      "MTL": [
+      "OTT": [
        "home",
        "low expected goals (bottom 20%)"
       ]
      },
-     "game": "2026020615",
+     "game": "2026020627",
      "teams": [
       "DAL",
-      "MTL"
+      "OTT"
      ],
-     "date": "2026-12-27"
+     "date": "2026-12-29"
     },
     {
      "k": 4,
@@ -1330,7 +1525,7 @@
        "role": "S4_goals",
        "dir": "under",
        "line": 0.5,
-       "p": 0.804,
+       "p": 0.805,
        "dz": 0,
        "proj": 0.2,
        "line_type": "flag",
@@ -1362,9 +1557,9 @@
        "role": "S2_goals",
        "dir": "under",
        "line": 0.5,
-       "p": 0.724,
+       "p": 0.726,
        "dz": 0.0,
-       "proj": 0.32,
+       "proj": 0.31,
        "line_type": "fair",
        "avgs": [
         0.3,
@@ -1372,13 +1567,13 @@
        ]
       }
      ],
-     "fair_joint": 0.3924,
-     "corr_mult": 1.114,
-     "hidden_mult": 1.114,
-     "ev_est": 1.522,
-     "book_proxy_odds": "+543",
-     "fair_odds": "+155",
-     "bet_if_at_least": "+168",
+     "fair_joint": 0.3938,
+     "corr_mult": 1.113,
+     "hidden_mult": 1.113,
+     "ev_est": 1.523,
+     "book_proxy_odds": "+541",
+     "fair_odds": "+154",
+     "bet_if_at_least": "+167",
      "kind": "flag",
      "why": "I. Mikheyev assists under and J. Guentzel goals under move together (latent r 0.19)",
      "all_under": true,
@@ -1397,6 +1592,102 @@
       "TBL"
      ],
      "date": "2026-12-28"
+    },
+    {
+     "k": 4,
+     "legs": [
+      {
+       "player": "W. Nylander",
+       "team": "TOR",
+       "stat": "goals",
+       "role": "S2_goals",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.772,
+       "dz": 0.0,
+       "proj": 0.24,
+       "line_type": "flag",
+       "avgs": [
+        0.7,
+        0.6
+       ]
+      },
+      {
+       "player": "J. Tavares",
+       "team": "TOR",
+       "stat": "assists",
+       "role": "S5_ast",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.75,
+       "dz": 0.0,
+       "proj": 0.28,
+       "line_type": "fair",
+       "avgs": [
+        0.4,
+        0.4
+       ]
+      },
+      {
+       "player": "E. Cowan",
+       "team": "TOR",
+       "stat": "assists",
+       "role": "S6_ast",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.749,
+       "dz": 0,
+       "proj": 0.28,
+       "line_type": "fair",
+       "avgs": [
+        0.4,
+        0.4
+       ]
+      },
+      {
+       "player": "K. Marchenko",
+       "team": "TOR",
+       "stat": "assists",
+       "role": "S3_ast",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.732,
+       "dz": -0.094,
+       "proj": 0.34,
+       "line_type": "flag",
+       "avgs": [
+        0.5,
+        0.6
+       ]
+      }
+     ],
+     "fair_joint": 0.3775,
+     "corr_mult": 1.189,
+     "hidden_mult": 1.189,
+     "ev_est": 1.323,
+     "book_proxy_odds": "+515",
+     "fair_odds": "+165",
+     "bet_if_at_least": "+178",
+     "kind": "flag",
+     "why": "W. Nylander goals under and K. Marchenko assists under move together (latent r 0.27)",
+     "all_under": true,
+     "conditions": {
+      "ANA": [
+       "home",
+       "big favourite (gf-ga exp top 15%)",
+       "high expected goals (top 20%)"
+      ],
+      "TOR": [
+       "big underdog",
+       "high expected goals (top 20%)"
+      ]
+     },
+     "game": "2026020636",
+     "teams": [
+      "ANA",
+      "TOR"
+     ],
+     "date": "2026-12-29"
     },
     {
      "k": 4,
@@ -1478,8 +1769,7 @@
      "all_under": true,
      "conditions": {
       "MIN": [
-       "home",
-       "big favourite (gf-ga exp top 15%)"
+       "home"
       ],
       "VGK": [
        "big underdog"
@@ -1491,180 +1781,6 @@
       "VGK"
      ],
      "date": "2026-12-28"
-    },
-    {
-     "k": 4,
-     "legs": [
-      {
-       "player": "C. McDavid",
-       "team": "EDM",
-       "stat": "points",
-       "role": "S2_pts",
-       "dir": "under",
-       "line": 2.5,
-       "p": 0.806,
-       "dz": 0.0,
-       "proj": 1.46,
-       "line_type": "flag",
-       "avgs": [
-        2.4,
-        3.0
-       ]
-      },
-      {
-       "player": "M. Tomkins (G)",
-       "team": "EDM",
-       "stat": "saves",
-       "role": "GOALIE_saves",
-       "dir": "under",
-       "line": 27.5,
-       "p": 0.794,
-       "dz": 0,
-       "proj": 22.4,
-       "line_type": "flag",
-       "avgs": [
-        27.5,
-        27.5
-       ]
-      },
-      {
-       "player": "K. Kapanen",
-       "team": "EDM",
-       "stat": "goals",
-       "role": "S5_goals",
-       "dir": "under",
-       "line": 0.5,
-       "p": 0.793,
-       "dz": 0,
-       "proj": 0.22,
-       "line_type": "fair",
-       "avgs": [
-        0.2,
-        0.5
-       ]
-      },
-      {
-       "player": "K. Johnson",
-       "team": "CBJ",
-       "stat": "hits",
-       "role": "S2_hits",
-       "dir": "under",
-       "line": 0.5,
-       "p": 0.771,
-       "dz": 0,
-       "proj": 0.26,
-       "line_type": "fair",
-       "avgs": [
-        0.4,
-        0.19
-       ]
-      }
-     ],
-     "fair_joint": 0.4175,
-     "corr_mult": 1.067,
-     "hidden_mult": 1.067,
-     "ev_est": 1.267,
-     "book_proxy_odds": "+443",
-     "fair_odds": "+139",
-     "bet_if_at_least": "+151",
-     "kind": "flag",
-     "why": "C. McDavid points under and K. Kapanen goals under move together (latent r 0.15)",
-     "all_under": true,
-     "conditions": {
-      "CBJ": [
-       "home",
-       "big underdog",
-       "low expected goals (bottom 20%)"
-      ],
-      "EDM": [
-       "big favourite (gf-ga exp top 15%)",
-       "low expected goals (bottom 20%)"
-      ]
-     },
-     "game": "2026020613",
-     "teams": [
-      "CBJ",
-      "EDM"
-     ],
-     "date": "2026-12-27"
-    },
-    {
-     "k": 3,
-     "legs": [
-      {
-       "player": "T. Meier",
-       "team": "NJD",
-       "stat": "shots",
-       "role": "S5_sog",
-       "dir": "under",
-       "line": 4.5,
-       "p": 0.849,
-       "dz": 0,
-       "proj": 2.65,
-       "line_type": "flag",
-       "avgs": [
-        3.9,
-        6.0
-       ]
-      },
-      {
-       "player": "D. Pastrnak",
-       "team": "BOS",
-       "stat": "goals",
-       "role": "S1_goals",
-       "dir": "under",
-       "line": 0.5,
-       "p": 0.731,
-       "dz": 0.0,
-       "proj": 0.31,
-       "line_type": "fair",
-       "avgs": [
-        0.2,
-        0.4
-       ]
-      },
-      {
-       "player": "D. Pastrnak",
-       "team": "BOS",
-       "stat": "shots",
-       "role": "S1_sog",
-       "dir": "under",
-       "line": 3.5,
-       "p": 0.725,
-       "dz": 0,
-       "proj": 2.6,
-       "line_type": "flag",
-       "avgs": [
-        3.2,
-        3.8
-       ]
-      }
-     ],
-     "fair_joint": 0.4917,
-     "corr_mult": 1.093,
-     "hidden_mult": 1.007,
-     "ev_est": 1.159,
-     "book_proxy_odds": "+339",
-     "fair_odds": "+103",
-     "bet_if_at_least": "+114",
-     "kind": "flag",
-     "why": "D. Pastrnak goals under and D. Pastrnak shots under move together (latent r 0.38)",
-     "all_under": true,
-     "conditions": {
-      "BOS": [
-       "big underdog"
-      ],
-      "NJD": [
-       "home",
-       "big favourite (gf-ga exp top 15%)"
-      ]
-     },
-     "game": "2026020616",
-     "teams": [
-      "BOS",
-      "NJD"
-     ],
-     "date": "2026-12-27"
     },
     {
      "k": 4,
@@ -1758,6 +1874,70 @@
      "date": "2026-12-28"
     },
     {
+     "k": 2,
+     "legs": [
+      {
+       "player": "J. Binnington (G)",
+       "team": "STL",
+       "stat": "saves",
+       "role": "GOALIE_saves",
+       "dir": "over",
+       "line": 23.5,
+       "p": 0.751,
+       "dz": 0,
+       "proj": 28.78,
+       "line_type": "flag",
+       "avgs": [
+        22.6,
+        22.68
+       ]
+      },
+      {
+       "player": "A. Lehkonen",
+       "team": "COL",
+       "stat": "shots",
+       "role": "S3_sog",
+       "dir": "over",
+       "line": 1.5,
+       "p": 0.716,
+       "dz": 0,
+       "proj": 2.67,
+       "line_type": "flag",
+       "avgs": [
+        1.5,
+        1.5
+       ]
+      }
+     ],
+     "fair_joint": 0.5676,
+     "corr_mult": 1.056,
+     "hidden_mult": 1.056,
+     "ev_est": 1.069,
+     "book_proxy_odds": "+264",
+     "fair_odds": "-131",
+     "bet_if_at_least": "-118",
+     "kind": "flag",
+     "why": "J. Binnington (G) saves over and A. Lehkonen shots over move together (latent r 0.26)",
+     "all_under": false,
+     "conditions": {
+      "COL": [
+       "home",
+       "big favourite (gf-ga exp top 15%)",
+       "high expected goals (top 20%)"
+      ],
+      "STL": [
+       "big underdog",
+       "high expected goals (top 20%)"
+      ]
+     },
+     "game": "2026020633",
+     "teams": [
+      "COL",
+      "STL"
+     ],
+     "date": "2026-12-29"
+    },
+    {
      "k": 4,
      "legs": [
       {
@@ -1793,19 +1973,19 @@
        ]
       },
       {
-       "player": "E. Finnie",
+       "player": "J. Compher",
        "team": "DET",
        "stat": "assists",
        "role": "S5_ast",
        "dir": "under",
        "line": 0.5,
-       "p": 0.732,
+       "p": 0.735,
        "dz": 0,
        "proj": 0.3,
        "line_type": "fair",
        "avgs": [
-        0.2,
-        0.0
+        0.3,
+        0.21
        ]
       },
       {
@@ -1815,9 +1995,9 @@
        "role": "S1_goals",
        "dir": "under",
        "line": 0.5,
-       "p": 0.698,
+       "p": 0.699,
        "dz": 0,
-       "proj": 0.35,
+       "proj": 0.34,
        "line_type": "fair",
        "avgs": [
         0.0,
@@ -1825,15 +2005,15 @@
        ]
       }
      ],
-     "fair_joint": 0.3729,
-     "corr_mult": 1.121,
-     "hidden_mult": 1.121,
-     "ev_est": 0.505,
-     "book_proxy_odds": "+304",
-     "fair_odds": "+168",
-     "bet_if_at_least": "+182",
+     "fair_joint": 0.3746,
+     "corr_mult": 1.12,
+     "hidden_mult": 1.12,
+     "ev_est": 0.504,
+     "book_proxy_odds": "+302",
+     "fair_odds": "+167",
+     "bet_if_at_least": "+180",
      "kind": "flag",
-     "why": "A. Copp goals under and E. Finnie assists under move together (latent r 0.20)",
+     "why": "A. Copp goals under and J. Compher assists under move together (latent r 0.20)",
      "all_under": true,
      "conditions": {
       "BUF": [
@@ -1971,7 +2151,7 @@
        "role": "S3_goals",
        "dir": "under",
        "line": 0.5,
-       "p": 0.74,
+       "p": 0.741,
        "dz": 0,
        "proj": 0.29,
        "line_type": "fair",
@@ -1997,11 +2177,11 @@
        ]
       }
      ],
-     "fair_joint": 0.3622,
+     "fair_joint": 0.3627,
      "corr_mult": 1.087,
      "hidden_mult": 1.087,
-     "ev_est": 0.449,
-     "book_proxy_odds": "+300",
+     "ev_est": 0.448,
+     "book_proxy_odds": "+299",
      "fair_odds": "+176",
      "bet_if_at_least": "+190",
      "kind": "flag",
@@ -2024,18 +2204,109 @@
      "date": "2026-12-28"
     },
     {
-     "k": 4,
+     "k": 3,
      "legs": [
       {
-       "player": "A. Fox",
-       "team": "NYR",
+       "player": "M. Michkov",
+       "team": "PHI",
        "stat": "goals",
-       "role": "S3_goals",
+       "role": "S4_goals",
        "dir": "under",
        "line": 0.5,
-       "p": 0.842,
+       "p": 0.753,
        "dz": 0,
-       "proj": 0.16,
+       "proj": 0.27,
+       "line_type": "flag",
+       "avgs": [
+        0.5,
+        0.4
+       ]
+      },
+      {
+       "player": "T. Foerster",
+       "team": "PHI",
+       "stat": "goals",
+       "role": "S5_goals",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.749,
+       "dz": 0,
+       "proj": 0.27,
+       "line_type": "fair",
+       "avgs": [
+        0.3,
+        0.2
+       ]
+      },
+      {
+       "player": "T. Zegras",
+       "team": "PHI",
+       "stat": "assists",
+       "role": "S6_ast",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.71,
+       "dz": 0,
+       "proj": 0.33,
+       "line_type": "fair",
+       "avgs": [
+        0.5,
+        0.4
+       ]
+      }
+     ],
+     "fair_joint": 0.4332,
+     "corr_mult": 1.082,
+     "hidden_mult": 1.082,
+     "ev_est": 0.418,
+     "book_proxy_odds": "+227",
+     "fair_odds": "+131",
+     "bet_if_at_least": "+142",
+     "kind": "flag",
+     "why": "T. Foerster goals under and T. Zegras assists under move together (latent r 0.17)",
+     "all_under": true,
+     "conditions": {
+      "PHI": [],
+      "SEA": [
+       "home"
+      ]
+     },
+     "game": "2026020635",
+     "teams": [
+      "PHI",
+      "SEA"
+     ],
+     "date": "2026-12-29"
+    },
+    {
+     "k": 3,
+     "legs": [
+      {
+       "player": "L. Evangelista",
+       "team": "NJD",
+       "stat": "goals",
+       "role": "S4_goals",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.756,
+       "dz": 0,
+       "proj": 0.27,
+       "line_type": "flag",
+       "avgs": [
+        0.4,
+        0.67
+       ]
+      },
+      {
+       "player": "A. Gritsyuk",
+       "team": "NJD",
+       "stat": "goals",
+       "role": "S5_goals",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.739,
+       "dz": 0,
+       "proj": 0.29,
        "line_type": "fair",
        "avgs": [
         0.2,
@@ -2043,248 +2314,122 @@
        ]
       },
       {
-       "player": "G. Perreault",
-       "team": "NYR",
-       "stat": "goals",
-       "role": "S6_goals",
+       "player": "J. Hughes",
+       "team": "NJD",
+       "stat": "points",
+       "role": "S1_pts",
        "dir": "under",
-       "line": 0.5,
-       "p": 0.749,
+       "line": 1.5,
+       "p": 0.704,
        "dz": 0,
-       "proj": 0.27,
-       "line_type": "flag",
-       "avgs": [
-        0.4,
-        0.4
-       ]
-      },
-      {
-       "player": "W. Cuylle",
-       "team": "NYR",
-       "stat": "assists",
-       "role": "S5_ast",
-       "dir": "under",
-       "line": 0.5,
-       "p": 0.742,
-       "dz": 0,
-       "proj": 0.29,
+       "proj": 1.06,
        "line_type": "fair",
        "avgs": [
-        0.4,
-        0.6
-       ]
-      },
-      {
-       "player": "G. Perreault",
-       "team": "NYR",
-       "stat": "assists",
-       "role": "S6_ast",
-       "dir": "under",
-       "line": 0.5,
-       "p": 0.717,
-       "dz": 0,
-       "proj": 0.32,
-       "line_type": "fair",
-       "avgs": [
-        0.2,
-        0.4
-       ]
-      }
-     ],
-     "fair_joint": 0.3839,
-     "corr_mult": 1.144,
-     "hidden_mult": 1.139,
-     "ev_est": 0.414,
-     "book_proxy_odds": "+268",
-     "fair_odds": "+160",
-     "bet_if_at_least": "+174",
-     "kind": "flag",
-     "why": "A. Fox goals under and G. Perreault assists under move together (latent r 0.21)",
-     "all_under": true,
-     "conditions": {
-      "NYR": [
-       "high expected goals (top 20%)"
-      ],
-      "STL": [
-       "home",
-       "high expected goals (top 20%)"
-      ]
-     },
-     "game": "2026020614",
-     "teams": [
-      "NYR",
-      "STL"
-     ],
-     "date": "2026-12-27"
-    },
-    {
-     "k": 4,
-     "legs": [
-      {
-       "player": "A. Frondell",
-       "team": "CHI",
-       "stat": "goals",
-       "role": "S5_goals",
-       "dir": "under",
-       "line": 0.5,
-       "p": 0.759,
-       "dz": 0,
-       "proj": 0.26,
-       "line_type": "fair",
-       "avgs": [
-        0.3,
-        0.2
-       ]
-      },
-      {
-       "player": "T. Teravainen",
-       "team": "CHI",
-       "stat": "assists",
-       "role": "S6_ast",
-       "dir": "under",
-       "line": 0.5,
-       "p": 0.729,
-       "dz": 0,
-       "proj": 0.3,
-       "line_type": "fair",
-       "avgs": [
-        0.4,
+        1.1,
         0.67
        ]
-      },
-      {
-       "player": "A. Frondell",
-       "team": "CHI",
-       "stat": "assists",
-       "role": "S5_ast",
-       "dir": "under",
-       "line": 0.5,
-       "p": 0.729,
-       "dz": 0,
-       "proj": 0.3,
-       "line_type": "flag",
-       "avgs": [
-        0.5,
-        0.6
-       ]
-      },
-      {
-       "player": "T. Bertuzzi",
-       "team": "CHI",
-       "stat": "assists",
-       "role": "S4_ast",
-       "dir": "under",
-       "line": 0.5,
-       "p": 0.724,
-       "dz": 0,
-       "proj": 0.31,
-       "line_type": "fair",
-       "avgs": [
-        0.3,
-        0.2
-       ]
       }
      ],
-     "fair_joint": 0.3403,
-     "corr_mult": 1.165,
-     "hidden_mult": 1.157,
-     "ev_est": 0.397,
-     "book_proxy_odds": "+311",
-     "fair_odds": "+194",
-     "bet_if_at_least": "+209",
+     "fair_joint": 0.4223,
+     "corr_mult": 1.074,
+     "hidden_mult": 1.074,
+     "ev_est": 0.414,
+     "book_proxy_odds": "+235",
+     "fair_odds": "+137",
+     "bet_if_at_least": "+149",
      "kind": "flag",
-     "why": "A. Frondell goals under and T. Bertuzzi assists under move together (latent r 0.19)",
+     "why": "L. Evangelista goals under and J. Hughes points under move together (latent r 0.18)",
      "all_under": true,
      "conditions": {
-      "CHI": [
-       "home",
-       "low expected goals (bottom 20%)"
-      ],
-      "PHI": [
-       "low expected goals (bottom 20%)"
+      "NJD": [],
+      "UTA": [
+       "home"
       ]
      },
-     "game": "2026020612",
+     "game": "2026020634",
      "teams": [
-      "CHI",
-      "PHI"
+      "NJD",
+      "UTA"
      ],
-     "date": "2026-12-27"
+     "date": "2026-12-29"
     },
     {
      "k": 3,
      "legs": [
       {
-       "player": "B. Nelson",
-       "team": "COL",
-       "stat": "goals",
-       "role": "S5_goals",
+       "player": "K. Johnson",
+       "team": "CBJ",
+       "stat": "hits",
+       "role": "S3_hits",
        "dir": "under",
        "line": 0.5,
-       "p": 0.732,
+       "p": 0.788,
        "dz": 0,
-       "proj": 0.3,
-       "line_type": "fair",
-       "avgs": [
-        0.1,
-        0.25
-       ]
-      },
-      {
-       "player": "C. Makar",
-       "team": "COL",
-       "stat": "points",
-       "role": "S2_pts",
-       "dir": "under",
-       "line": 1.5,
-       "p": 0.72,
-       "dz": 0,
-       "proj": 1.01,
-       "line_type": "flag",
-       "avgs": [
-        1.5,
-        1.5
-       ]
-      },
-      {
-       "player": "M. Necas",
-       "team": "COL",
-       "stat": "goals",
-       "role": "S3_goals",
-       "dir": "under",
-       "line": 0.5,
-       "p": 0.711,
-       "dz": 0,
-       "proj": 0.33,
+       "proj": 0.24,
        "line_type": "fair",
        "avgs": [
         0.4,
-        0.5
+        0.2
+       ]
+      },
+      {
+       "player": "O. Kapanen",
+       "team": "MTL",
+       "stat": "assists",
+       "role": "S5_ast",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.758,
+       "dz": 0,
+       "proj": 0.26,
+       "line_type": "fair",
+       "avgs": [
+        0.0,
+        0.19
+       ]
+      },
+      {
+       "player": "Z. Bolduc",
+       "team": "MTL",
+       "stat": "goals",
+       "role": "S4_goals",
+       "dir": "under",
+       "line": 0.5,
+       "p": 0.756,
+       "dz": 0,
+       "proj": 0.26,
+       "line_type": "flag",
+       "avgs": [
+        0.4,
+        0.75
        ]
       }
      ],
-     "fair_joint": 0.406,
-     "corr_mult": 1.083,
-     "hidden_mult": 1.083,
-     "ev_est": 0.357,
-     "book_proxy_odds": "+234",
-     "fair_odds": "+146",
-     "bet_if_at_least": "+159",
+     "fair_joint": 0.4758,
+     "corr_mult": 1.054,
+     "hidden_mult": 1.054,
+     "ev_est": 0.385,
+     "book_proxy_odds": "+191",
+     "fair_odds": "+110",
+     "bet_if_at_least": "+121",
      "kind": "flag",
-     "why": "C. Makar points under and M. Necas goals under move together (latent r 0.18)",
+     "why": "O. Kapanen assists under and Z. Bolduc goals under move together (latent r 0.19)",
      "all_under": true,
      "conditions": {
-      "ANA": [
-       "home"
+      "CBJ": [
+       "low expected goals (bottom 20%)"
       ],
-      "COL": []
+      "MTL": [
+       "home",
+       "low expected goals (bottom 20%)"
+      ]
      },
-     "game": "2026020618",
+     "game": "2026020626",
      "teams": [
-      "ANA",
-      "COL"
+      "CBJ",
+      "MTL"
      ],
-     "date": "2026-12-27"
+     "date": "2026-12-29"
     }
    ]
   }
