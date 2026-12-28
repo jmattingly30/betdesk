@@ -50,6 +50,10 @@ for t, g in nxt.items():
         r['game_id'] = g.game_id; r['game_date'] = g.game_date; r['home_away'] = 'home' if g.home_team_abbr == t else 'away'
         r['toi'] = None; r['future'] = True; r['season'] = 20262027
         rows.append(r)
+if not rows:   # league breaks (Christmas, All-Star, off-season): write an empty slate. This crashed the 2026-12-23 morning chain
+    json.dump(dict(sport='NHL', season='2026-27', week=f'{today} to {last}', made=dt.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC'),
+                   note=f'No NHL games from {today} to {last}.', stat_names={}, games=[], players=[]), open(out_json, 'w'), separators=(',', ':'))
+    print(f'no NHL games from {today} to {last}: wrote an empty slate'); sys.exit(0)
 fut = pd.DataFrame(rows)
 raw['future'] = False
 d = build(pd.concat([raw, fut], ignore_index=True))

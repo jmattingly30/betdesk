@@ -3,6 +3,7 @@
 python3 export_nfl_props.py <dl_dir> SEASON WEEK [out.json] [--overrides overrides.csv]
 WEEK can be 'auto': the next week with games left, moving on once 3/4 of a week's games are final (J 2026-10-20: be
 as early as possible on lines, so next week's props build Monday and are not held back by Monday night's game).
+WEEK 'reg' (the morning chain): the first regular-season week with an unplayed game; after the regular season, an empty slate.
 
 Runs models/nfl-player/project.py unchanged (same injury report, overrides and calibration), then writes, for every
 projected player and stat, the calibrated P(over) at half-point lines across the player's range. The app reads that
@@ -24,11 +25,23 @@ def auto_week(dl, season):
     left = g[g.home_score.isna()].week.unique()
     for w in sorted(left):
         if g[(g.week == w)].home_score.notna().mean() < 0.75: return int(w)
-    return int(max(left))
+    return int(max(left)) if len(left) else 0
 
-week = auto_week(dl, season) if args[2] == 'auto' else int(args[2])
+def reg_week(dl, season):
+    """First regular-season week with an unplayed game, or 0 once there is none."""
+    import pandas as pd
+    g = pd.read_csv(f'{dl}/games.csv'); g = g[(g.season == season) & (g.game_type == 'REG') & g.result.isna()]
+    return int(g.week.min()) if len(g) else 0
+
+week = {'auto': auto_week, 'reg': reg_week}[args[2]](dl, season) if args[2] in ('auto', 'reg') else int(args[2])
 print('NFL props week', week)
 out = args[3] if len(args) > 3 else f'{here}/data/nfl_props.json'
+if not week:   # the regular season is over: write an empty slate instead of failing the morning chain. The page needs a week number
+    import pandas as pd
+    g = pd.read_csv(f'{dl}/games.csv'); last = int(g[(g.season == season) & (g.game_type == 'REG')].week.max())
+    json.dump(dict(sport='NFL', season=season, week=last, made=datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC'),
+                   note='No regular-season games left.', games=[], players=[]), open(out, 'w'), separators=(',', ':'))
+    print('no NFL games left: wrote an empty slate'); sys.exit(0)
 tmp = f'/tmp/nfl_proj_{season}_{week}.csv'
 if ov and os.path.exists(ov):
     # J 2026-11-05: an override row with an 'until' date (YYYY-MM-DD, the player's game day) expires after that day (Denver)

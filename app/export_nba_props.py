@@ -55,7 +55,10 @@ for i, r in fut.iterrows():
     need = [t for t in (r.home_abbreviation, r.away_abbreviation) if t not in covered]
     if need: keep.append(i); export_for[r.id] = set(need); covered |= set(need)
 day = fut.loc[keep]
-if day.empty: sys.exit(f'no NBA games from {date} to {end}')
+if day.empty:   # All-Star break or off-season: write an empty slate instead of failing the morning chain
+    json.dump(dict(sport='NBA', season=2027, week=f'{date} to {end}', made=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
+                   note=f'No NBA games from {date} to {end}.', games=[], players=[]), open(out, 'w'), separators=(',', ':'))
+    print(f'no NBA games from {date} to {end}: wrote an empty slate'); sys.exit(0)
 print(f'{len(day)} games, {len(covered)} teams, {day.day.min()} to {day.day.max()}')
 ros = pd.read_parquet(f'{dl}/rosters.parquet'); ros['pid'] = ros.athlete_id.astype('int64')
 pg = pd.read_parquet(f'{M}/data/player_games.parquet', columns=['pid', 'name', 'team', 'season', 'date', 'played', 'playoff'])
