@@ -2555,9 +2555,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-28 18:41 UTC",
-"line":4.5,
-"price":-115,
+"t":"2026-12-28 19:09 UTC",
+"line":3.5,
+"price":-103,
 "book":"DraftKings",
 "pin":3.5
 }
@@ -2581,9 +2581,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-28 18:41 UTC",
+"t":"2026-12-28 19:09 UTC",
 "line":4.5,
-"price":-116,
+"price":-112,
 "book":"DraftKings",
 "pin":null
 }
@@ -2607,11 +2607,11 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-28 18:41 UTC",
+"t":"2026-12-28 19:09 UTC",
 "line":-17.5,
-"price":-110,
+"price":-103,
 "book":"DraftKings",
-"pin":-17.5
+"pin":-17.0
 }
 },
 "N19all|NFL|2026_17_BAL_CIN|spread|away":{
@@ -2633,9 +2633,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-28 18:41 UTC",
-"line":8.5,
-"price":-112,
+"t":"2026-12-28 19:09 UTC",
+"line":7.5,
+"price":-104,
 "book":"DraftKings",
 "pin":8.0
 }
@@ -2744,7 +2744,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-28 18:41 UTC",
+"t":"2026-12-28 19:09 UTC",
 "line":-2.5,
 "price":-110,
 "book":"DraftKings",
@@ -2770,7 +2770,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-28 18:41 UTC",
+"t":"2026-12-28 19:09 UTC",
 "line":4.5,
 "price":-112,
 "book":"DraftKings",
