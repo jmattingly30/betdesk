@@ -1,9 +1,9 @@
 {
- "made": "2026-12-29 13:43 UTC",
+ "made": "2026-12-29 21:13 UTC",
  "note": "Correlated same-game stacks from our projections. Lines are our guess at the book line (recent and season average, nearest .5): type the real line and the book SGP price before betting. fair_odds = our true price; bet only at bet_if_at_least or longer (+5% EV). ev_est = edge if the book hangs each leg at -110 and prices only the obvious links (same player, QB with his receivers). hidden_mult = how much the links books ignore add. line_type fair = our projection rounded to .5; flag = the leg passes the Bet Desk flag rule and the line is set at the player average.",
  "sports": {
   "NBA": {
-   "made_from": "2026-12-29 13:33 UTC",
+   "made_from": "2026-12-29 20:59 UTC",
    "week": "2026-12-29 to 2026-12-31",
    "correlation": [],
    "flag": [
@@ -17,7 +17,7 @@
        "role": "P3_pts",
        "dir": "under",
        "line": 17.5,
-       "p": 0.68,
+       "p": 0.679,
        "dz": 0,
        "proj": 14.7,
        "line_type": "flag",
@@ -59,10 +59,10 @@
        ]
       }
      ],
-     "fair_joint": 0.3347,
+     "fair_joint": 0.3342,
      "corr_mult": 1.082,
      "hidden_mult": 1.082,
-     "ev_est": 0.28,
+     "ev_est": 0.278,
      "book_proxy_odds": "+282",
      "fair_odds": "+199",
      "bet_if_at_least": "+214",
@@ -180,105 +180,11 @@
       "UTAH"
      ],
      "date": "2026-12-30"
-    },
-    {
-     "k": 4,
-     "legs": [
-      {
-       "player": "Desmond Bane",
-       "team": "ORL",
-       "stat": "blocks",
-       "role": "P1_blk",
-       "dir": "under",
-       "line": 0.5,
-       "p": 0.701,
-       "dz": 0,
-       "proj": 0.4,
-       "line_type": "fair",
-       "avgs": [
-        0.5,
-        0.47
-       ]
-      },
-      {
-       "player": "Dennis Schroder",
-       "team": "CHA",
-       "stat": "threes",
-       "role": "P4_3pm",
-       "dir": "under",
-       "line": 1.5,
-       "p": 0.678,
-       "dz": 0,
-       "proj": 1.3,
-       "line_type": "fair",
-       "avgs": [
-        1.2,
-        1.21
-       ]
-      },
-      {
-       "player": "Kevin Porter Jr.",
-       "team": "ORL",
-       "stat": "assists",
-       "role": "P5_ast",
-       "dir": "over",
-       "line": 2.5,
-       "p": 0.651,
-       "dz": 0,
-       "proj": 4.0,
-       "line_type": "flag",
-       "avgs": [
-        2.4,
-        2.4
-       ]
-      },
-      {
-       "player": "Dennis Schroder",
-       "team": "CHA",
-       "stat": "rebounds",
-       "role": "P4_reb",
-       "dir": "under",
-       "line": 3.5,
-       "p": 0.639,
-       "dz": 0,
-       "proj": 3.1,
-       "line_type": "fair",
-       "avgs": [
-        2.2,
-        2.71
-       ]
-      }
-     ],
-     "fair_joint": 0.2081,
-     "corr_mult": 1.053,
-     "hidden_mult": 1.013,
-     "ev_est": 0.102,
-     "book_proxy_odds": "+429",
-     "fair_odds": "+380",
-     "bet_if_at_least": "+404",
-     "kind": "flag",
-     "why": "Dennis Schroder threes under and Dennis Schroder rebounds under move together (latent r 0.12)",
-     "all_under": false,
-     "conditions": {
-      "CHA": [
-       "fav 6-9.5",
-       "home"
-      ],
-      "ORL": [
-       "dog 6-9.5"
-      ]
-     },
-     "game": 2,
-     "teams": [
-      "CHA",
-      "ORL"
-     ],
-     "date": "2026-12-29"
     }
    ]
   },
   "NFL": {
-   "made_from": "2026-12-29 13:34 UTC",
+   "made_from": "2026-12-29 21:00 UTC",
    "week": 17,
    "correlation": [],
    "flag": [
@@ -308,7 +214,7 @@
        "role": "WR2_rec_yds",
        "dir": "under",
        "line": 47.5,
-       "p": 0.766,
+       "p": 0.773,
        "dz": 0,
        "proj": 30.1,
        "line_type": "flag",
@@ -324,7 +230,7 @@
        "role": "QB_pass_yds",
        "dir": "under",
        "line": 260.5,
-       "p": 0.758,
+       "p": 0.768,
        "dz": 0,
        "proj": 191.5,
        "line_type": "flag",
@@ -340,7 +246,7 @@
        "role": "REC3_rec_yds",
        "dir": "under",
        "line": 52.5,
-       "p": 0.724,
+       "p": 0.72,
        "dz": 0,
        "proj": 39.0,
        "line_type": "flag",
@@ -350,13 +256,13 @@
        ]
       }
      ],
-     "fair_joint": 0.4085,
-     "corr_mult": 1.176,
+     "fair_joint": 0.414,
+     "corr_mult": 1.173,
      "hidden_mult": 1.006,
-     "ev_est": 2.315,
+     "ev_est": 2.36,
      "book_proxy_odds": "+712",
-     "fair_odds": "+145",
-     "bet_if_at_least": "+157",
+     "fair_odds": "+142",
+     "bet_if_at_least": "+154",
      "kind": "flag",
      "why": "Kirk Cousins completions under and Kirk Cousins pass yds under move together (latent r 0.53)",
      "all_under": true,
@@ -388,7 +294,7 @@
        "role": "RB1_rush_yds",
        "dir": "under",
        "line": 113.5,
-       "p": 0.783,
+       "p": 0.784,
        "dz": 0,
        "proj": 76.9,
        "line_type": "flag",
@@ -404,7 +310,7 @@
        "role": "WR1_rec_yds",
        "dir": "under",
        "line": 94.5,
-       "p": 0.759,
+       "p": 0.74,
        "dz": 0,
        "proj": 67.7,
        "line_type": "flag",
@@ -420,7 +326,7 @@
        "role": "WR1_rec",
        "dir": "under",
        "line": 5.5,
-       "p": 0.631,
+       "p": 0.622,
        "dz": 0.0,
        "proj": 4.87,
        "line_type": "flag",
@@ -436,7 +342,7 @@
        "role": "QB_pass_td",
        "dir": "under",
        "line": 1.5,
-       "p": 0.575,
+       "p": 0.573,
        "dz": 0,
        "proj": 1.4,
        "line_type": "flag",
@@ -446,13 +352,13 @@
        ]
       }
      ],
-     "fair_joint": 0.2572,
-     "corr_mult": 1.193,
+     "fair_joint": 0.2498,
+     "corr_mult": 1.208,
      "hidden_mult": 1.023,
-     "ev_est": 1.482,
+     "ev_est": 1.41,
      "book_proxy_odds": "+865",
-     "fair_odds": "+289",
-     "bet_if_at_least": "+308",
+     "fair_odds": "+300",
+     "bet_if_at_least": "+320",
      "kind": "flag",
      "why": "Tetairoa McMillan rec yds under and Tetairoa McMillan receptions under move together (latent r 0.61)",
      "all_under": true,
@@ -482,7 +388,7 @@
        "role": "QB_cmp",
        "dir": "under",
        "line": 22.5,
-       "p": 0.738,
+       "p": 0.746,
        "dz": 0.0,
        "proj": 17.9,
        "line_type": "flag",
@@ -498,7 +404,7 @@
        "role": "RB1_rush_yds",
        "dir": "under",
        "line": 88.5,
-       "p": 0.696,
+       "p": 0.687,
        "dz": 0.0,
        "proj": 71.1,
        "line_type": "flag",
@@ -514,7 +420,7 @@
        "role": "REC3_rec",
        "dir": "under",
        "line": 4.5,
-       "p": 0.607,
+       "p": 0.592,
        "dz": 0,
        "proj": 4.1,
        "line_type": "flag",
@@ -524,13 +430,13 @@
        ]
       }
      ],
-     "fair_joint": 0.3473,
-     "corr_mult": 1.114,
-     "hidden_mult": 1.008,
-     "ev_est": 0.992,
+     "fair_joint": 0.3382,
+     "corr_mult": 1.115,
+     "hidden_mult": 1.009,
+     "ev_est": 0.94,
      "book_proxy_odds": "+474",
-     "fair_odds": "+188",
-     "bet_if_at_least": "+202",
+     "fair_odds": "+196",
+     "bet_if_at_least": "+210",
      "kind": "flag",
      "why": "Cam Ward completions under and Xavier Restrepo receptions under move together (latent r 0.36)",
      "all_under": true,
@@ -562,9 +468,9 @@
        "role": "REC3_rec_yds",
        "dir": "under",
        "line": 40.5,
-       "p": 0.765,
+       "p": 0.742,
        "dz": 0,
-       "proj": 27.1,
+       "proj": 27.3,
        "line_type": "flag",
        "avgs": [
         37.6,
@@ -580,7 +486,7 @@
        "line": 59.5,
        "p": 0.721,
        "dz": 0,
-       "proj": 44.3,
+       "proj": 43.5,
        "line_type": "flag",
        "avgs": [
         59.0,
@@ -594,7 +500,7 @@
        "role": "RB1_rec_yds",
        "dir": "under",
        "line": 21.5,
-       "p": 0.606,
+       "p": 0.599,
        "dz": 0,
        "proj": 21.5,
        "line_type": "fair",
@@ -610,9 +516,9 @@
        "role": "WR2_rec_yds",
        "dir": "under",
        "line": 47.5,
-       "p": 0.571,
+       "p": 0.566,
        "dz": 0,
-       "proj": 47.4,
+       "proj": 47.6,
        "line_type": "fair",
        "avgs": [
         41.0,
@@ -620,13 +526,13 @@
        ]
       }
      ],
-     "fair_joint": 0.2014,
-     "corr_mult": 1.055,
-     "hidden_mult": 1.055,
-     "ev_est": 0.935,
-     "book_proxy_odds": "+861",
-     "fair_odds": "+396",
-     "bet_if_at_least": "+421",
+     "fair_joint": 0.192,
+     "corr_mult": 1.059,
+     "hidden_mult": 1.059,
+     "ev_est": 0.879,
+     "book_proxy_odds": "+879",
+     "fair_odds": "+421",
+     "bet_if_at_least": "+447",
      "kind": "flag",
      "why": "Kenneth Walker III rec yds under and Rashee Rice rec yds under move together (latent r 0.05)",
      "all_under": true,
@@ -674,7 +580,7 @@
        "role": "WR1_rec",
        "dir": "under",
        "line": 5.5,
-       "p": 0.781,
+       "p": 0.784,
        "dz": 0.0,
        "proj": 3.6,
        "line_type": "flag",
@@ -684,13 +590,13 @@
        ]
       }
      ],
-     "fair_joint": 0.6854,
-     "corr_mult": 1.101,
+     "fair_joint": 0.6874,
+     "corr_mult": 1.1,
      "hidden_mult": 1.0,
-     "ev_est": 0.815,
+     "ev_est": 0.82,
      "book_proxy_odds": "+165",
-     "fair_odds": "-218",
-     "bet_if_at_least": "-188",
+     "fair_odds": "-220",
+     "bet_if_at_least": "-190",
      "kind": "flag",
      "why": "Pat Bryant rec yds under and Pat Bryant receptions under move together (latent r 0.61)",
      "all_under": true,
@@ -713,24 +619,8 @@
      "date": null
     },
     {
-     "k": 2,
+     "k": 3,
      "legs": [
-      {
-       "player": "DeVonta Smith",
-       "team": "PHI",
-       "stat": "rec yds",
-       "role": "WR1_rec_yds",
-       "dir": "under",
-       "line": 77.5,
-       "p": 0.742,
-       "dz": 0,
-       "proj": 55.9,
-       "line_type": "flag",
-       "avgs": [
-        80.6,
-        75.4
-       ]
-      },
       {
        "player": "Tanner McKee",
        "team": "PHI",
@@ -738,25 +628,57 @@
        "role": "QB_pass_yds",
        "dir": "under",
        "line": 193.5,
-       "p": 0.678,
+       "p": 0.679,
        "dz": 0.0,
-       "proj": 159.3,
+       "proj": 159.0,
        "line_type": "flag",
        "avgs": [
         199.6,
         189.25
        ]
+      },
+      {
+       "player": "Mike Evans",
+       "team": "SF",
+       "stat": "rec yds",
+       "role": "WR1_rec_yds",
+       "dir": "under",
+       "line": 67.5,
+       "p": 0.669,
+       "dz": 0,
+       "proj": 55.0,
+       "line_type": "flag",
+       "avgs": [
+        65.2,
+        71.2
+       ]
+      },
+      {
+       "player": "Brock Purdy",
+       "team": "SF",
+       "stat": "pass TDs",
+       "role": "QB_pass_td",
+       "dir": "under",
+       "line": 2.5,
+       "p": 0.669,
+       "dz": 0,
+       "proj": 2.0,
+       "line_type": "fair",
+       "avgs": [
+        2.4,
+        2.29
+       ]
       }
      ],
-     "fair_joint": 0.5717,
-     "corr_mult": 1.136,
-     "hidden_mult": 1.0,
-     "ev_est": 0.575,
-     "book_proxy_odds": "+175",
-     "fair_odds": "-133",
-     "bet_if_at_least": "-120",
+     "fair_joint": 0.3329,
+     "corr_mult": 1.096,
+     "hidden_mult": 1.019,
+     "ev_est": 0.582,
+     "book_proxy_odds": "+375",
+     "fair_odds": "+200",
+     "bet_if_at_least": "+215",
      "kind": "flag",
-     "why": "DeVonta Smith rec yds under and Tanner McKee pass yds under move together (latent r 0.53)",
+     "why": "Mike Evans rec yds under and Brock Purdy pass TDs under move together (latent r 0.25)",
      "all_under": true,
      "conditions": {
       "PHI": [
@@ -786,9 +708,9 @@
        "role": "REC3_rec_yds",
        "dir": "under",
        "line": 45.5,
-       "p": 0.708,
+       "p": 0.726,
        "dz": 0,
-       "proj": 34.1,
+       "proj": 33.4,
        "line_type": "flag",
        "avgs": [
         42.8,
@@ -802,7 +724,7 @@
        "role": "REC3_rec",
        "dir": "under",
        "line": 3.5,
-       "p": 0.663,
+       "p": 0.679,
        "dz": 0,
        "proj": 2.7,
        "line_type": "flag",
@@ -812,13 +734,13 @@
        ]
       }
      ],
-     "fair_joint": 0.5605,
-     "corr_mult": 1.194,
+     "fair_joint": 0.5806,
+     "corr_mult": 1.178,
      "hidden_mult": 1.0,
-     "ev_est": 0.46,
+     "ev_est": 0.513,
      "book_proxy_odds": "+161",
-     "fair_odds": "-128",
-     "bet_if_at_least": "-115",
+     "fair_odds": "-138",
+     "bet_if_at_least": "-124",
      "kind": "flag",
      "why": "Tank Dell rec yds under and Tank Dell receptions under move together (latent r 0.64)",
      "all_under": true,
@@ -848,7 +770,7 @@
        "role": "QB_rush_yds",
        "dir": "under",
        "line": 61.5,
-       "p": 0.8,
+       "p": 0.795,
        "dz": 0,
        "proj": 36.2,
        "line_type": "flag",
@@ -864,7 +786,7 @@
        "role": "RB1_rec_yds",
        "dir": "under",
        "line": 11.5,
-       "p": 0.612,
+       "p": 0.619,
        "dz": 0,
        "proj": 11.6,
        "line_type": "fair",
@@ -880,7 +802,7 @@
        "role": "REC3_rec",
        "dir": "under",
        "line": 3.5,
-       "p": 0.603,
+       "p": 0.605,
        "dz": 0,
        "proj": 3.2,
        "line_type": "fair",
@@ -896,7 +818,7 @@
        "role": "WR2_rec_yds",
        "dir": "under",
        "line": 52.5,
-       "p": 0.573,
+       "p": 0.576,
        "dz": 0,
        "proj": 52.9,
        "line_type": "fair",
@@ -906,13 +828,13 @@
        ]
       }
      ],
-     "fair_joint": 0.1859,
-     "corr_mult": 1.099,
-     "hidden_mult": 1.099,
-     "ev_est": 0.458,
-     "book_proxy_odds": "+684",
-     "fair_odds": "+438",
-     "bet_if_at_least": "+465",
+     "fair_joint": 0.1882,
+     "corr_mult": 1.098,
+     "hidden_mult": 1.098,
+     "ev_est": 0.449,
+     "book_proxy_odds": "+670",
+     "fair_odds": "+431",
+     "bet_if_at_least": "+458",
      "kind": "flag",
      "why": "Denzel Boston receptions under and KC Concepcion rec yds under move together (latent r 0.06)",
      "all_under": true,
@@ -942,7 +864,7 @@
        "role": "WR1_rec_yds",
        "dir": "under",
        "line": 92.5,
-       "p": 0.691,
+       "p": 0.701,
        "dz": 0,
        "proj": 74.1,
        "line_type": "flag",
@@ -958,7 +880,7 @@
        "role": "WR1_rec",
        "dir": "under",
        "line": 6.5,
-       "p": 0.618,
+       "p": 0.624,
        "dz": 0,
        "proj": 5.7,
        "line_type": "flag",
@@ -968,13 +890,13 @@
        ]
       }
      ],
-     "fair_joint": 0.5172,
-     "corr_mult": 1.211,
+     "fair_joint": 0.5261,
+     "corr_mult": 1.203,
      "hidden_mult": 1.0,
-     "ev_est": 0.369,
+     "ev_est": 0.393,
      "book_proxy_odds": "+165",
-     "fair_odds": "-107",
-     "bet_if_at_least": "+103",
+     "fair_odds": "-111",
+     "bet_if_at_least": "-100",
      "kind": "flag",
      "why": "Brock Bowers rec yds under and Brock Bowers receptions under move together (latent r 0.61)",
      "all_under": true,
@@ -1004,7 +926,7 @@
        "role": "WR1_rec_yds",
        "dir": "under",
        "line": 92.5,
-       "p": 0.741,
+       "p": 0.747,
        "dz": 0,
        "proj": 68.7,
        "line_type": "flag",
@@ -1020,7 +942,7 @@
        "role": "WR2_rec",
        "dir": "under",
        "line": 4.5,
-       "p": 0.591,
+       "p": 0.589,
        "dz": 0,
        "proj": 4.1,
        "line_type": "fair",
@@ -1046,13 +968,13 @@
        ]
       }
      ],
-     "fair_joint": 0.3325,
-     "corr_mult": 1.318,
+     "fair_joint": 0.3343,
+     "corr_mult": 1.319,
      "hidden_mult": 1.011,
-     "ev_est": 0.339,
-     "book_proxy_odds": "+303",
-     "fair_odds": "+201",
-     "bet_if_at_least": "+216",
+     "ev_est": 0.35,
+     "book_proxy_odds": "+304",
+     "fair_odds": "+199",
+     "bet_if_at_least": "+214",
      "kind": "flag",
      "why": "Jordyn Tyson receptions under and Jordyn Tyson rec yds under move together (latent r 0.62)",
      "all_under": true,
@@ -1082,7 +1004,7 @@
        "role": "RB1_rush_yds",
        "dir": "under",
        "line": 111.5,
-       "p": 0.726,
+       "p": 0.71,
        "dz": 0,
        "proj": 85.3,
        "line_type": "flag",
@@ -1097,10 +1019,10 @@
        "stat": "rec yds",
        "role": "RB1_rec_yds",
        "dir": "under",
-       "line": 22.5,
-       "p": 0.591,
+       "line": 21.5,
+       "p": 0.598,
        "dz": 0,
-       "proj": 22.7,
+       "proj": 21.7,
        "line_type": "fair",
        "avgs": [
         32.4,
@@ -1113,10 +1035,10 @@
        "stat": "rec yds",
        "role": "WR2_rec_yds",
        "dir": "under",
-       "line": 56.5,
-       "p": 0.58,
+       "line": 55.5,
+       "p": 0.585,
        "dz": 0,
-       "proj": 56.3,
+       "proj": 55.7,
        "line_type": "fair",
        "avgs": [
         79.4,
@@ -1124,24 +1046,22 @@
        ]
       }
      ],
-     "fair_joint": 0.2622,
+     "fair_joint": 0.2619,
      "corr_mult": 1.054,
      "hidden_mult": 1.054,
-     "ev_est": 0.331,
-     "book_proxy_odds": "+408",
-     "fair_odds": "+281",
-     "bet_if_at_least": "+300",
+     "ev_est": 0.302,
+     "book_proxy_odds": "+397",
+     "fair_odds": "+282",
+     "bet_if_at_least": "+301",
      "kind": "flag",
      "why": "D'Andre Swift rec yds under and Rome Odunze rec yds under move together (latent r 0.05)",
      "all_under": true,
      "conditions": {
       "CHI": [
-       "total 50+",
        "home",
        "weeks 15+"
       ],
       "DET": [
-       "total 50+",
        "weeks 15+"
       ]
      },
@@ -1156,95 +1076,15 @@
      "k": 3,
      "legs": [
       {
-       "player": "Cam Skattebo",
-       "team": "NYG",
-       "stat": "rush yds",
-       "role": "RB1_rush_yds",
-       "dir": "under",
-       "line": 67.5,
-       "p": 0.719,
-       "dz": 0,
-       "proj": 49.5,
-       "line_type": "flag",
-       "avgs": [
-        71.0,
-        64.14
-       ]
-      },
-      {
-       "player": "Javonte Williams",
-       "team": "DAL",
-       "stat": "rec yds",
-       "role": "RB1_rec_yds",
-       "dir": "under",
-       "line": 17.5,
-       "p": 0.598,
-       "dz": 0,
-       "proj": 17.3,
-       "line_type": "fair",
-       "avgs": [
-        16.0,
-        14.07
-       ]
-      },
-      {
-       "player": "George Pickens",
-       "team": "DAL",
-       "stat": "rec yds",
-       "role": "WR2_rec_yds",
-       "dir": "under",
-       "line": 76.5,
-       "p": 0.569,
-       "dz": 0,
-       "proj": 76.3,
-       "line_type": "fair",
-       "avgs": [
-        75.0,
-        75.21
-       ]
-      }
-     ],
-     "fair_joint": 0.2581,
-     "corr_mult": 1.055,
-     "hidden_mult": 1.055,
-     "ev_est": 0.318,
-     "book_proxy_odds": "+411",
-     "fair_odds": "+288",
-     "bet_if_at_least": "+307",
-     "kind": "flag",
-     "why": "Javonte Williams rec yds under and George Pickens rec yds under move together (latent r 0.05)",
-     "all_under": true,
-     "conditions": {
-      "DAL": [
-       "total 50+",
-       "home",
-       "weeks 15+"
-      ],
-      "NYG": [
-       "total 50+",
-       "weeks 15+"
-      ]
-     },
-     "game": "2026_17_NYG_DAL",
-     "teams": [
-      "DAL",
-      "NYG"
-     ],
-     "date": null
-    },
-    {
-     "k": 3,
-     "legs": [
-      {
        "player": "DJ Moore",
        "team": "BUF",
        "stat": "rec yds",
        "role": "WR2_rec_yds",
        "dir": "under",
        "line": 65.5,
-       "p": 0.685,
+       "p": 0.697,
        "dz": 0,
-       "proj": 51.3,
+       "proj": 51.0,
        "line_type": "flag",
        "avgs": [
         66.2,
@@ -1258,9 +1098,9 @@
        "role": "RB1_rec_yds",
        "dir": "under",
        "line": 13.5,
-       "p": 0.599,
+       "p": 0.606,
        "dz": 0,
-       "proj": 13.7,
+       "proj": 13.6,
        "line_type": "fair",
        "avgs": [
         15.8,
@@ -1274,7 +1114,7 @@
        "role": "REC3_rec",
        "dir": "under",
        "line": 3.5,
-       "p": 0.577,
+       "p": 0.572,
        "dz": 0,
        "proj": 3.3,
        "line_type": "fair",
@@ -1284,13 +1124,13 @@
        ]
       }
      ],
-     "fair_joint": 0.2514,
-     "corr_mult": 1.062,
-     "hidden_mult": 1.062,
-     "ev_est": 0.267,
-     "book_proxy_odds": "+404",
-     "fair_odds": "+298",
-     "bet_if_at_least": "+318",
+     "fair_joint": 0.2562,
+     "corr_mult": 1.06,
+     "hidden_mult": 1.06,
+     "ev_est": 0.286,
+     "book_proxy_odds": "+402",
+     "fair_odds": "+290",
+     "bet_if_at_least": "+310",
      "kind": "flag",
      "why": "DJ Moore rec yds under and Dalton Kincaid receptions under move together (latent r 0.06)",
      "all_under": true,
@@ -1311,11 +1151,91 @@
       "MIA"
      ],
      "date": null
+    },
+    {
+     "k": 3,
+     "legs": [
+      {
+       "player": "Cam Skattebo",
+       "team": "NYG",
+       "stat": "rush yds",
+       "role": "RB1_rush_yds",
+       "dir": "under",
+       "line": 67.5,
+       "p": 0.699,
+       "dz": 0,
+       "proj": 51.4,
+       "line_type": "flag",
+       "avgs": [
+        71.0,
+        65.44
+       ]
+      },
+      {
+       "player": "Malik Nabers",
+       "team": "NYG",
+       "stat": "rec yds",
+       "role": "WR1_rec_yds",
+       "dir": "under",
+       "line": 70.5,
+       "p": 0.571,
+       "dz": 0,
+       "proj": 70.4,
+       "line_type": "fair",
+       "avgs": [
+        59.6,
+        69.67
+       ]
+      },
+      {
+       "player": "Malik Nabers",
+       "team": "NYG",
+       "stat": "receptions",
+       "role": "WR1_rec",
+       "dir": "under",
+       "line": 5.5,
+       "p": 0.567,
+       "dz": 0,
+       "proj": 5.3,
+       "line_type": "fair",
+       "avgs": [
+        4.4,
+        5.8
+       ]
+      }
+     ],
+     "fair_joint": 0.2989,
+     "corr_mult": 1.321,
+     "hidden_mult": 1.006,
+     "ev_est": 0.258,
+     "book_proxy_odds": "+321",
+     "fair_odds": "+235",
+     "bet_if_at_least": "+251",
+     "kind": "flag",
+     "why": "Malik Nabers rec yds under and Malik Nabers receptions under move together (latent r 0.61)",
+     "all_under": true,
+     "conditions": {
+      "DAL": [
+       "total 50+",
+       "home",
+       "weeks 15+"
+      ],
+      "NYG": [
+       "total 50+",
+       "weeks 15+"
+      ]
+     },
+     "game": "2026_17_NYG_DAL",
+     "teams": [
+      "DAL",
+      "NYG"
+     ],
+     "date": null
     }
    ]
   },
   "NHL": {
-   "made_from": "2026-12-29 13:32 UTC",
+   "made_from": "2026-12-29 20:57 UTC",
    "week": "2026-12-29 to 2026-12-31",
    "correlation": [
     {
@@ -1859,7 +1779,7 @@
        ]
       }
      ],
-     "fair_joint": 0.3896,
+     "fair_joint": 0.3897,
      "corr_mult": 1.221,
      "hidden_mult": 1.131,
      "ev_est": 2.002,
@@ -1950,7 +1870,7 @@
        ]
       }
      ],
-     "fair_joint": 0.3775,
+     "fair_joint": 0.3776,
      "corr_mult": 1.189,
      "hidden_mult": 1.189,
      "ev_est": 1.323,
