@@ -1402,7 +1402,14 @@
 "price":-115,
 "book":"FanDuel",
 "pin":-2.0
-}
+},
+"final":[
+18,
+34
+],
+"result":"W",
+"units":0.909,
+"clv_pts":6.0
 },
 "C01ml_real|CFB|401915453|ml|away":{
 "angle":"C01ml_real",
@@ -1428,7 +1435,14 @@
 "price":200,
 "book":"ESPN BET",
 "pin":201
-}
+},
+"final":[
+24,
+14
+],
+"result":"L",
+"units":-1.0,
+"clv_prob":-0.037
 },
 "C11|CFB|401915453|spread|away":{
 "angle":"C11",
@@ -1454,7 +1468,14 @@
 "price":-105,
 "book":"FanDuel",
 "pin":7.5
-}
+},
+"final":[
+24,
+14
+],
+"result":"L",
+"units":-1.0,
+"clv_pts":-3.0
 },
 "C11|CFB|401874424|spread|away":{
 "angle":"C11",
@@ -2215,7 +2236,14 @@
 "price":120,
 "book":"DraftKings",
 "pin":-107
-}
+},
+"final":[
+18,
+34
+],
+"result":"L",
+"units":-1.0,
+"clv_prob":-0.1107
 },
 "C01ml_real|CFB|401874409|ml|home":{
 "angle":"C01ml_real",
@@ -2581,9 +2609,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-29 04:41 UTC",
+"t":"2026-12-29 05:19 UTC",
 "line":4.5,
-"price":-112,
+"price":-107,
 "book":"DraftKings",
 "pin":null
 }
@@ -2607,7 +2635,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-29 04:41 UTC",
+"t":"2026-12-29 05:19 UTC",
 "line":-17.5,
 "price":-103,
 "book":"DraftKings",
@@ -2770,11 +2798,11 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-29 04:41 UTC",
+"t":"2026-12-29 05:19 UTC",
 "line":4.5,
-"price":-112,
+"price":-108,
 "book":"DraftKings",
-"pin":4.0
+"pin":4.5
 }
 },
 "C23|CFB|401915453|spread|home":{
@@ -2801,7 +2829,14 @@
 "price":-108,
 "book":"BetMGM",
 "pin":-7.5
-}
+},
+"final":[
+24,
+14
+],
+"result":"W",
+"units":0.926,
+"clv_pts":0.0
 },
 "N19all|NFL|2026_17_LV_ARI|spread|home":{
 "angle":"N19all",
@@ -2822,11 +2857,11 @@
 "pin":6.0
 },
 "last":{
-"t":"2026-12-28 06:42 UTC",
+"t":"2026-12-29 05:19 UTC",
 "line":5.5,
-"price":-106,
+"price":-107,
 "book":"DraftKings",
-"pin":6.0
+"pin":5.5
 }
 }
 }
