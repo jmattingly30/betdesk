@@ -1,28 +1,30 @@
 team,spread,total,out,q
-ATL,,,CJ McCollum;Mouhamed Gueye;Aaron Wiggins;Jalen Johnson;Asa Newell;Henri Veesaar,Corey Kispert:0.5
+ATL,,,Mouhamed Gueye;Aaron Wiggins;Jalen Johnson;Asa Newell;Henri Veesaar,
 BKN,,,Nolan Traore,
+BOS,,,,Devin Carter:0.5
 CHA,,,Kon Knueppel;Coby White;Moussa Diabate,Naz Reid:0.9
-CHI,,,Jalen Smith,Zach Collins:0.5;Nic Claxton:0.9
+CHI,,,Jalen Smith,
 CLE,,,Jaylon Tyson;Nae'Qwan Tomlin,
 DAL,,,Tobi Lawal;P.J. Washington;Kyrie Irving;Dereck Lively II;Jett Howard,
 DEN,,,Rui Hachimura;Trevon Brazile;Spencer Jones,
-DET,,,John Collins;Tolu Smith;Taurean Prince;Jalen Duren;Cade Cunningham,
+DET,,,Jalen Duren;John Collins;Taurean Prince;Cade Cunningham,Tolu Smith:0.5
 GS,,,Al Horford;De'Anthony Melton;Jimmy Butler III,
 HOU,,,,Tari Eason:0.5
-IND,,,Tyrese Haliburton;Quenton Jackson;Ben Sheppard,Jarace Walker:0.5;Pascal Siakam:0.5
+IND,,,Tyrese Haliburton;Quenton Jackson;Ben Sheppard,
 LAC,,,Isaiah Jackson;Bradley Beal;Jordan Miller,Baba Miller:0.9;Darius Garland:0.25
 LAL,,,Cameron Carr,Luka Doncic:0.5
 MEM,,,Quinten Post;Karim Lopez;Ty Jerome;GG Jackson;Richie Saunders,Kris Murray:0.5
 MIL,,,Ryan Rollins;Jaime Jaquez Jr.;Kyle Kuzma;Myles Turner,
 MIN,,,Jaylen Clark;Jonathan Kuminga;Joan Beringer;Terrence Shannon Jr.;Bones Hyland;Anthony Edwards,
+NO,,,,Saddiq Bey:0.5
 NY,,,Mohamed Diawara;Miles McBride,
 OKC,,,Jaylin Williams;Ajay Mitchell;Jalen Williams;Thomas Sorber;Cason Wallace;Chet Holmgren,
 ORL,,,Jonathan Isaac;Paolo Banchero;Franz Wagner;Goga Bitadze;Noah Penda;Izaiyah Nelson,
-PHI,,,Ariel Hukporti,Jaylen Brown:0.5;Joel Embiid:0.5;LeBron James:0.5
+PHI,,,Jaylen Brown;Ariel Hukporti,Joel Embiid:0.5;LeBron James:0.5
 PHX,,,Dillon Brooks;Koa Peat;Mark Williams,
-POR,,,Damian Lillard;Vit Krejci;Shaedon Sharpe,Donovan Clingan:0.5
+POR,,,Vit Krejci;Shaedon Sharpe,Donovan Clingan:0.5
 SA,,,Jayden Quaintance;De'Aaron Fox;Keldon Johnson,Jordan McLaughlin:0.5;Victor Wembanyama:0.5
 SAC,,,Leaky Black;Keegan Murray;Ben Simmons,
-TOR,,,Scottie Barnes;Trayce Jackson-Davis;Kawhi Leonard,
+TOR,,,Scottie Barnes;Trayce Jackson-Davis;Kawhi Leonard,Nate Bittle:0.5;Immanuel Quickley:0.5
 UTAH,,,Jusuf Nurkic;Josh Green;Darryn Peterson,
-WSH,,,Kristaps Porzingis;Moses Moody;Kyshawn George;Tristan Vukcevic;Justin Champagnie;Jamir Watkins,
+WSH,,,Kristaps Porzingis;Moses Moody;Tristan Vukcevic;Justin Champagnie;Jamir Watkins,Kyshawn George:0.5;Will Riley:0.5
