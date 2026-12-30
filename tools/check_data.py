@@ -5,7 +5,7 @@ python3 tools/check_data.py [data_dir]      (default app/data; exit 1 if any ERR
 Catches the ways bets or game data could get crossed between games, teams, players or sports:
 - game_slates.json: duplicate game ids, a team listed against itself, a game's day not its US Eastern date
 - {cbb,nfl,nba,cfb}_ab.json and projections.json: every game id is on that sport's slate with the same home/away teams and day,
-  and Model B's market margin agrees with the slate's home spread (a flipped home/away shows as a sign error)
+  and Model B's market margin agrees with the slate's home spread (opposite signs = flipped home/away = error; a same-sign gap = line moved = warning)
 - {nfl,nba,nhl}_props.json: no player listed twice for one game; NFL players' team/opponent/home flag match the slate
 WARN lines are worth a look but do not fail the job (e.g. a non-D1 'team' name ESPN reuses for several schools).
 """
@@ -51,8 +51,14 @@ for sp, f in (('CBB', 'cbb_game.json'), ('NFL', 'nfl_game.json'), ('NBA', 'nba_g
             errors.append(f"{f}: game {i} is {a.get('a')} @ {a.get('h')} but the slate has {g['a']} @ {g['h']}"); continue
         if a.get('d') and a['d'] != g['d']: errors.append(f"{f}: game {i} day {a['d']} vs slate {g['d']}")
         L = (g.get('ln') or {}).get('L'); m = (((a.get('B') or {}).get('spread')) or {}).get('market')
+        # A flipped home/away shows as opposite signs (home favored in one, away in the other). A same-sign gap is the line
+        # moving after the model's last odds pull (2026-12-26: OKC @ HOU went HOU -7.5 to -16 on the hourly ESPN lines while
+        # nba_game.json still had the noon market +7.7; six hourly runs failed on that until the night pull) -> warning only.
         if L is not None and m is not None and abs(m + L) > 3:
-            errors.append(f"{f}: game {i} {g['a']} @ {g['h']} Model B market margin {m:+.1f} vs slate home spread {L:+.1f} (home/away flipped?)")
+            if m * -L < 0 and min(abs(m), abs(L)) >= 1.5:
+                errors.append(f"{f}: game {i} {g['a']} @ {g['h']} Model B market margin {m:+.1f} vs slate home spread {L:+.1f} (home/away flipped?)")
+            else:
+                warns.append(f"{f}: game {i} {g['a']} @ {g['h']} line moved since the model's odds pull: market margin {m:+.1f} vs slate home spread {L:+.1f}")
 
 MA = load('projections.json') or {}
 for sp, x in (MA.get('sports') or {}).items():
