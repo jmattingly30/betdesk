@@ -579,7 +579,7 @@
     "app/data/nba_game.json",
     "models/rebuild/shadow"
    ],
-   "live": "2.3",
+   "live": "2.4",
    "versions": [
     {
      "v": "1.0",
@@ -632,6 +632,16 @@
      ],
      "date": "2026-12-07",
      "change": "Offense/defense RAPM (box-score prior, refit monthly) corrects each score for tonight's available players vs recent line-ups; history team MAE -0.39%, 2026-27 desk -0.77%.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.4",
+     "subtitle": "Past closing totals and rest",
+     "was": [
+      "market memory"
+     ],
+     "date": "2026-12-30",
+     "change": "Closing totals of past games (never tonight's) and rest correct the projected total; margins unchanged. History total miss -0.18 points a game (-1.2%), 7 of 7 seasons.",
      "status": "live"
     },
     {

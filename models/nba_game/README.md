@@ -1,6 +1,9 @@
 # NBA projection + price check (J 2026-11-05 rollout; third sport on the projection + tiers system after CBB and NFL)
 
-> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** NBA game Version 2.3 (live): rebuild stack with injury scan + RAPM line-up layer (2.2 = without the layer). 2.0 = rebuild stack, 2.1 = component fix and sim ranges (was "NBA Model A"); 3.0 = possession sim (challenger). The A/B/C tiers below are Price check 2.0/2.1 (retired: the desk prices through `models/pricing`, Price check 3.2). Folder renamed 2026-12-05 from `models/nba_ab`.
+> **Name (J 2026-12-05 naming rule, `app/data/model_versions.json`):** NBA game Version 2.4 (live): 2.3 + past closing totals and rest on the total. 2.3 = rebuild stack with injury scan + RAPM line-up layer (2.2 = without the layer). 2.0 = rebuild stack, 2.1 = component fix and sim ranges (was "NBA Model A"); 3.0 = possession sim (challenger). The A/B/C tiers below are Price check 2.0/2.1 (retired: the desk prices through `models/pricing`, Price check 3.2). Folder renamed 2026-12-05 from `models/nba_ab`.
+**Version 2.4 (2026-12-30): past closing totals and rest** (`market_memory.py`, weights in `market_memory.json`). Moves the total only,
+half to each team. Uses closing totals of past games, never tonight's. 2.3 keeps being graded in the background on the Monitor page.
+
 **Version 2.3 (2026-12-07, J "Build the rapm layer"): RAPM line-up layer** (`rapm_layer.py`, data in `rapm/`). After the
 component fix, each team's score moves by `k1 (dO_own) + k2 (LO_own) + k3 (dD_opp) + k4 (LD_opp)` (centred, clipped to +-4):
 LO/LD = tonight's expected players' offense/defense RAPM (points per 100 possessions, ridge pulled toward a box-score prior,

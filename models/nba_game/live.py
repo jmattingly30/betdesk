@@ -135,14 +135,18 @@ def main():
     season = int(tg.season.max()); cur = tg[tg.season == season]
     gp = cur.groupby("team").size().to_dict(); last = tg.groupby("team").date.max().to_dict()
     out = {"made": NOW.strftime("%Y-%m-%d %H:%M UTC"), "ver": _ver("nba_game"), "sport": "NBA", "data_through": str(tg.date.max())[:10], "lineup_feed": bool(full), "rapm_layer": bool(RL),
-           "how": {"A": f"Rebuild stack (ratings + projected lineup + schedule) + component fix (3P% and FT rate down-weighted) + offense/defense RAPM line-up layer + possession sim (margin sd {SDM}, total sd {SDT})",
+           "how": {"A": f"Rebuild stack (ratings + projected lineup + schedule) + component fix (3P% and FT rate down-weighted) + offense/defense RAPM line-up layer + past closing totals and rest (total only) + possession sim (margin sd {SDM}, total sd {SDT})",
                    "B": f"Sharp-weighted devigged market number; share of our gap trusted from the opener confidence fit; fresh = posted <= {FRESH_H} h and tip {TIP_H}+ h away. "
                         "Tier A = bet, B = lean (tracked, not a bet), C = pass."},
            "tested": {"A_close_2019_26": TA["yardstick_close_2019_2026"]["fix"], "A_base_close_2019_26": TA["yardstick_close_2019_2026"]["base"],
                       "A_dk_open_2026": TA["yardstick_dk_open_2026"]["fix"], "B_spread_sbr_21_22": TB["sbr_fit18_20_test21_22"]["rules"]["R4_R1_no_early"],
                       "B_spread_dk_2026": TB["sbr_all_to_dk2026"]["rules"]["R4_R1_no_early"], "B_total_dk_2026": TB["totals_dk_open_2026"]["raw"], "B_total_sbr_21_22": TB["totals_sbr_open_2021_22"]["raw"]},
            "props": PROPS, "games": {}}
-    tot_gaps = []; recs = {}
+    tot_gaps = []; recs = {}; before = {}
+    rest = lambda tm, day: (pd.Timestamp(day) - last[tm]).days if tm in last else 3
+    def days_off(tm, day):   # also counts slate games before `day` that aren't in the results yet, so a game four days out isn't taken for a long rest
+        played = [str(last[tm])[:10]] if tm in last else []; played += [g["d"] for g in slate if tm in (g["h"], g["a"]) and g["d"] < day]
+        return (pd.Timestamp(day) - pd.Timestamp(max(played))).days if played else 3
     for gm in sorted(upc, key=lambda g: g["k"]):
         h, a, gid = gm["h"], gm["a"], str(gm["id"])
         if h not in R.idx or a not in R.idx: continue
@@ -155,18 +159,24 @@ def main():
         else: bh, ba, ch, ca, src, miss = rt_h, rt_a, list(rh), list(ra), "ratings", []
         cxh = comp_fix(FIX, dict(zip(COMP, ch)), poss); cxa = comp_fix(FIX, dict(zip(COMP, ca)), poss)
         rl = RL.get(gm["id"]) or RL.get(gid); rlh, rla = (rl[0], rl[1]) if rl else (0.0, 0.0)
-        hs, as_ = bh + cxh + rlh, ba + cxa + rla
+        before[gm["id"]] = (gm, h, a, bh, ba, cxh, cxa, rlh, rla, rl, rt_h, rt_a, poss, src, miss, f)
+    # NBA game 2.4 (J 2026-12-30): past closing totals and rest correct the total, half to each team (market_memory.py)
+    try: MEM = load("nba_market_memory", f"{HERE}/market_memory.py").shifts([(i, v[0]["d"], v[1], v[2], v[3] + v[5] + v[7] + v[4] + v[6] + v[8], days_off(v[1], v[0]["d"]), days_off(v[2], v[0]["d"])) for i, v in before.items()])
+    except Exception as e: print("market memory failed, running without it:", e); MEM = {}
+    out["market_memory"] = bool(MEM)
+    for gm, h, a, bh, ba, cxh, cxa, rlh, rla, rl, rt_h, rt_a, poss, src, miss, f in before.values():
+        gid = str(gm["id"]); hs0, as0 = bh + cxh + rlh, ba + cxa + rla; mem = MEM.get(gm["id"], 0.0)   # hs0, as0 = version 2.3's score
+        hs, as_ = hs0 + mem / 2, as0 + mem / 2
         H, A, p_ot = sim_game(hs, as_, poss, SDM, SDT, n=4000, seed=int(gid) % 100000)
         m, t = H - A, H + A; pq = lambda x, q: round(float(np.percentile(x, q)), 1)
         GA = dict(hs=round(hs, 2), p_home=round(float((m > 0).mean()), 4), p_ot=round(p_ot, 3), m10=pq(m, 10), m90=pq(m, 90), t10=pq(t, 10), t90=pq(t, 90),
                   h10=pq(H, 10), h90=pq(H, 90), a10=pq(A, 10), a90=pq(A, 90), src=src, base=[round(bh, 2), round(ba, 2)], fix=[round(cxh, 2), round(cxa, 2)],
                   ratings=[round(rt_h, 2), round(rt_a, 2)], poss=round(float(poss), 1),
-                  rapm=[round(rlh, 2), round(rla, 2)] if rl else None)
+                  rapm=[round(rlh, 2), round(rla, 2)] if rl else None, mem=round(mem, 2) if MEM else None)
         GA["as"] = round(as_, 2)
         tip_h = -hours_since(gm["k"]); dm = desk_margin(desk, h, a, bool(gm.get("n")))
-        rest = lambda tm: (pd.Timestamp(gm["d"]) - last[tm]).days if tm in last else 3
         rec = {"h": h, "a": a, "d": gm["d"], "k": gm["k"], "A": GA, "desk_m": None if dm is None else round(dm, 2), "miss": [x.split(";") for x in (f[2], f[3])] if f and len(f) >= 4 else None,
-               "gp": [gp.get(h, 0), gp.get(a, 0)], "rest": [rest(h), rest(a)], "B": None}
+               "gp": [gp.get(h, 0), gp.get(a, 0)], "rest": [rest(h, gm["d"]), rest(a, gm["d"])], "B": None}
         ln = gm.get("ln")
         if ln and ln.get("bk"):
             mu_t, _ = market(ln["bk"], "t")
@@ -237,7 +247,7 @@ def main():
     os.makedirs(f"{HERE}/history", exist_ok=True)
     with open(f"{HERE}/history/runs.jsonl", "a") as fh:
         for gid, g in out["games"].items():
-            fh.write(json.dumps({"t": out["made"], "ver": out.get("ver"), "id": gid, "h": g["h"], "a": g["a"], "d": g["d"], "A": [g["A"]["hs"], g["A"]["as"]], "base": g["A"]["base"], "rapm": g["A"].get("rapm"), "desk_m": g["desk_m"],
+            fh.write(json.dumps({"t": out["made"], "ver": out.get("ver"), "id": gid, "h": g["h"], "a": g["a"], "d": g["d"], "A": [g["A"]["hs"], g["A"]["as"]], "base": g["A"]["base"], "rapm": g["A"].get("rapm"), "mem": g["A"].get("mem"), "desk_m": g["desk_m"],
                                  "B": {k: {kk: z.get(kk) for kk in ("market", "gap", "real", "fresh", "tier", "side", "bet")} for k, z in (g["B"] or {}).items() if isinstance(z, dict)}}) + "\n")
     tiers = {}
     for g in out["games"].values():
@@ -247,7 +257,7 @@ def main():
     print(len(out["games"]), "games ->", f"{APP}/nba_game.json | lineup feed", bool(full), "| data through", out["data_through"], "| tiers", tiers, "| slate total gap median", out["slate_median_total_gap"], "guard", TSHIFT)
     for gid, g in out["games"].items():
         z = g["B"] and g["B"].get("spread"); t_ = g["B"] and g["B"].get("total")
-        print(f"  {g['d']} {g['a']}@{g['h']} A {g['A']['as']:.1f}-{g['A']['hs']:.1f} ({g['A']['src']}, fix {g['A']['fix']}, rapm {g['A'].get('rapm')}) desk {g['desk_m']}" +
+        print(f"  {g['d']} {g['a']}@{g['h']} A {g['A']['as']:.1f}-{g['A']['hs']:.1f} ({g['A']['src']}, fix {g['A']['fix']}, rapm {g['A'].get('rapm')}, mem {g['A'].get('mem')}) desk {g['desk_m']}" +
               (f" | mkt {z['market']:+.1f} gap {z['gap']:+.1f} real {z['real']:+.1f} {z['tier']} {z['side']} fresh={z['fresh']}" if z else "") +
               (f" | tot mkt {t_['market']:.1f} gap {t_['gap']:+.1f} {t_['tier']} {t_['side']}" if t_ else ""))
 
