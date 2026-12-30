@@ -77,6 +77,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}
   <p class="note">Our projection, never blended, graded as J set it: team scores against the closing line's implied team totals. Only games that had a line are counted, so the model and the line are compared on the same games. Lower is better.</p>
   <p class="note" id="mvLive"></p>
   <div class="card"><h3>Do our numbers look like the market's?</h3><p class="note">Checks games from the last 7 days, before results. Width is how far our margins spread compared with the market's: at 0.60, a 20-point market favorite is about 12 for us. An alert means look closer, not that the model is wrong. The range in brackets is where the true number likely sits.</p><div id="widthAlerts"></div><div class="scroll" id="widthTable"></div></div>
+  <div class="card"><h3>Are we as accurate live as our back-tests?</h3><p class="note">Checked every Monday on the last 3 weeks of games. "Ours" is how many more points a game we missed by than the closing line did. "Usual" is the same number from past seasons at this time of year. "Look closer" and "Alert" mean we are worse than usual by more than luck normally explains. In past seasons "Look closer" went off about once a season per sport with nothing known to be wrong.</p><div id="gapAlerts"></div><div class="scroll" id="gapTable"></div></div>
   <div class="controls"><span class="seg" id="metSeg" role="group" aria-label="Measure"></span></div>
   <div class="tiles" id="accTiles"></div>
   <div class="grid">
@@ -350,6 +351,16 @@ function renderWidth(){
     r.alerts.length ? '<span class="bad">Alert</span>' : r.width ? '<span class="good">No alert</span>' : '<span class="note">Too few games</span>', f(r.width, 2), f(r.total, 1, true), r.games]))
     : '<p class="note">No check for this sport, or none run yet.</p>';
 }
+// ---------- 1c live against back-test (models/pricing/live_gap.py) ----------
+function renderGap(){
+  const all = D.live_gap || [], sps = [...new Set(all.map(r => r.sport))].filter(sp => S.sp === 'All' || sp === S.sp), pm = v => (v > 0 ? '+' : '') + v.toFixed(2);
+  const last = sps.map(sp => all.filter(r => r.sport === sp).pop());
+  const R = S.sp === 'All' ? last : all.filter(r => r.sport === S.sp).reverse(), cell = x => `${pm(x.gap)} <span class="note">(usual ${pm(x.usual)})</span>`;
+  $('#gapAlerts').innerHTML = last.filter(r => r.status !== 'ok').map(r => `<p class="${r.status === 'alert' ? 'bad' : 'warn'}"><b>${esc(r.sport)}:</b> ${esc(r.why)}</p>`).join('');
+  $('#gapTable').innerHTML = R.length ? table(['Sport', 'Status', 'Margins, ours', 'Totals, ours', 'Week of', 'Games'], R.map(r => [esc(r.sport),
+    r.status === 'alert' ? '<span class="bad">Alert</span>' : r.status === 'look' ? '<span class="warn">Look closer</span>' : '<span class="good">As expected</span>', cell(r.margin), cell(r.total), esc(r.week), r.games]))
+    : '<p class="note">No check for this sport yet. It covers CBB, NBA and NFL.</p>';
+}
 // ---------- 5 feeds ----------
 function age(m){
   if (!m) return null; const t = Date.parse(String(m).replace(' UTC', 'Z').replace(' ', 'T')); return isFinite(t) ? (Date.now() - t) / 36e5 : null;
@@ -374,7 +385,7 @@ function render(){
   seg($('#cmpSeg'), CMP, S.cmp, k => { S.cmp = k; lsSet('mon.cmp', k); render(); });
   seg($('#metSeg'), MET, S.met, k => { S.met = k; lsSet('mon.met', k); render(); });
   $('#made').textContent = 'Data ' + D.made;
-  for (const f of [renderMv, renderWidth, renderAcc, renderProps, renderChal, renderPrice, renderFeeds, renderBets]) { try { f(); } catch (e) { console.error(f.name, e); } }
+  for (const f of [renderMv, renderWidth, renderGap, renderAcc, renderProps, renderChal, renderPrice, renderFeeds, renderBets]) { try { f(); } catch (e) { console.error(f.name, e); } }
 }
 fetch('model_versions.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.models){ MVJ = j; if (D) render(); } }).catch(() => {});
 fetch('monitor.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
