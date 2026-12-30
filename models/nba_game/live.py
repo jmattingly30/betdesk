@@ -144,6 +144,9 @@ def main():
            "props": PROPS, "games": {}}
     tot_gaps = []; recs = {}; before = {}
     rest = lambda tm, day: (pd.Timestamp(day) - last[tm]).days if tm in last else 3
+    def days_off(tm, day):   # also counts slate games before `day` that aren't in the results yet, so a game four days out isn't taken for a long rest
+        played = [str(last[tm])[:10]] if tm in last else []; played += [g["d"] for g in slate if tm in (g["h"], g["a"]) and g["d"] < day]
+        return (pd.Timestamp(day) - pd.Timestamp(max(played))).days if played else 3
     for gm in sorted(upc, key=lambda g: g["k"]):
         h, a, gid = gm["h"], gm["a"], str(gm["id"])
         if h not in R.idx or a not in R.idx: continue
@@ -158,7 +161,7 @@ def main():
         rl = RL.get(gm["id"]) or RL.get(gid); rlh, rla = (rl[0], rl[1]) if rl else (0.0, 0.0)
         before[gm["id"]] = (gm, h, a, bh, ba, cxh, cxa, rlh, rla, rl, rt_h, rt_a, poss, src, miss, f)
     # NBA game 2.4 (J 2026-12-30): past closing totals and rest correct the total, half to each team (market_memory.py)
-    try: MEM = load("nba_market_memory", f"{HERE}/market_memory.py").shifts([(i, v[0]["d"], v[1], v[2], v[3] + v[5] + v[7] + v[4] + v[6] + v[8], rest(v[1], v[0]["d"]), rest(v[2], v[0]["d"])) for i, v in before.items()])
+    try: MEM = load("nba_market_memory", f"{HERE}/market_memory.py").shifts([(i, v[0]["d"], v[1], v[2], v[3] + v[5] + v[7] + v[4] + v[6] + v[8], days_off(v[1], v[0]["d"]), days_off(v[2], v[0]["d"])) for i, v in before.items()])
     except Exception as e: print("market memory failed, running without it:", e); MEM = {}
     out["market_memory"] = bool(MEM)
     for gm, h, a, bh, ba, cxh, cxa, rlh, rla, rl, rt_h, rt_a, poss, src, miss, f in before.values():

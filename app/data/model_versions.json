@@ -637,6 +637,9 @@
     {
      "v": "2.4",
      "subtitle": "Past closing totals and rest",
+     "was": [
+      "market memory"
+     ],
      "date": "2026-12-30",
      "change": "Closing totals of past games (never tonight's) and rest correct the projected total; margins unchanged. History total miss -0.18 points a game (-1.2%), 7 of 7 seasons.",
      "status": "live"
