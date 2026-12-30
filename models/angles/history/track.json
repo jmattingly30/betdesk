@@ -1666,7 +1666,14 @@
 "price":-110,
 "book":"FanDuel",
 "pin":7.5
-}
+},
+"final":[
+61,
+17
+],
+"result":"L",
+"units":-1.0,
+"clv_pts":0.0
 },
 "C01ml_real|CFB|401874428|ml|away":{
 "angle":"C01ml_real",
@@ -2644,7 +2651,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-30 19:41 UTC",
+"t":"2026-12-30 20:38 UTC",
 "line":5.5,
 "price":-113,
 "book":"DraftKings",
@@ -2696,7 +2703,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-30 19:41 UTC",
+"t":"2026-12-30 20:38 UTC",
 "line":10.5,
 "price":-109,
 "book":"DraftKings",
@@ -2892,7 +2899,7 @@
 "pin":6.0
 },
 "last":{
-"t":"2026-12-30 19:41 UTC",
+"t":"2026-12-30 20:38 UTC",
 "line":6.0,
 "price":-112,
 "book":"DraftKings",
@@ -2918,7 +2925,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-30 19:41 UTC",
+"t":"2026-12-30 20:38 UTC",
 "line":10.5,
 "price":-109,
 "book":"DraftKings",
@@ -2944,7 +2951,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-30 19:41 UTC",
+"t":"2026-12-30 20:38 UTC",
 "line":10.5,
 "price":-109,
 "book":"DraftKings",
@@ -2970,7 +2977,7 @@
 "pin":7.5
 },
 "last":{
-"t":"2026-12-30 19:41 UTC",
+"t":"2026-12-30 20:38 UTC",
 "line":7.5,
 "price":-117,
 "book":"DraftKings",
@@ -2996,7 +3003,7 @@
 "pin":-3.5
 },
 "last":{
-"t":"2026-12-30 19:41 UTC",
+"t":"2026-12-30 20:38 UTC",
 "line":-3.5,
 "price":-107,
 "book":"DraftKings",
@@ -3022,7 +3029,7 @@
 "pin":-3.5
 },
 "last":{
-"t":"2026-12-30 19:41 UTC",
+"t":"2026-12-30 20:38 UTC",
 "line":-3.5,
 "price":-107,
 "book":"DraftKings",
@@ -3048,7 +3055,7 @@
 "pin":17.0
 },
 "last":{
-"t":"2026-12-30 19:41 UTC",
+"t":"2026-12-30 20:38 UTC",
 "line":17.5,
 "price":-118,
 "book":"DraftKings",
@@ -3074,7 +3081,7 @@
 "pin":2.0
 },
 "last":{
-"t":"2026-12-30 19:41 UTC",
+"t":"2026-12-30 20:38 UTC",
 "line":2.5,
 "price":-109,
 "book":"DraftKings",
@@ -3100,7 +3107,7 @@
 "pin":16.5
 },
 "last":{
-"t":"2026-12-30 19:41 UTC",
+"t":"2026-12-30 20:38 UTC",
 "line":16.5,
 "price":-101,
 "book":"DraftKings",
@@ -3126,7 +3133,7 @@
 "pin":-17.0
 },
 "last":{
-"t":"2026-12-30 18:42 UTC",
+"t":"2026-12-30 20:38 UTC",
 "line":-17.5,
 "price":-102,
 "book":"DraftKings",
