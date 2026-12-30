@@ -1501,7 +1501,14 @@
 "price":-110,
 "book":"BetMGM",
 "pin":14.5
-}
+},
+"final":[
+35,
+27
+],
+"result":"W",
+"units":0.909,
+"clv_pts":0.0
 },
 "C11|CFB|401874425|spread|away":{
 "angle":"C11",
@@ -1527,7 +1534,14 @@
 "price":-105,
 "book":"FanDuel",
 "pin":2.0
-}
+},
+"final":[
+21,
+44
+],
+"result":"W",
+"units":0.962,
+"clv_pts":0.0
 },
 "C23|CFB|401874425|spread|away":{
 "angle":"C23",
@@ -1553,7 +1567,14 @@
 "price":-105,
 "book":"FanDuel",
 "pin":2.0
-}
+},
+"final":[
+21,
+44
+],
+"result":"W",
+"units":0.962,
+"clv_pts":0.0
 },
 "C01ml_real|CFB|401874426|ml|home":{
 "angle":"C01ml_real",
@@ -2609,11 +2630,11 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-30 04:41 UTC",
-"line":4.5,
-"price":-112,
+"t":"2026-12-30 05:19 UTC",
+"line":5.5,
+"price":-113,
 "book":"DraftKings",
-"pin":null
+"pin":5.5
 }
 },
 "N16|NFL|2026_17_PHI_SF|spread|home":{
@@ -2635,11 +2656,11 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-29 06:41 UTC",
-"line":-17.5,
-"price":-103,
+"t":"2026-12-30 05:19 UTC",
+"line":-16.5,
+"price":-118,
 "book":"DraftKings",
-"pin":-17.0
+"pin":-16.5
 }
 },
 "N19all|NFL|2026_17_BAL_CIN|spread|away":{
@@ -2661,7 +2682,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-30 04:41 UTC",
+"t":"2026-12-30 05:19 UTC",
 "line":10.5,
 "price":-109,
 "book":"DraftKings",
@@ -2857,11 +2878,219 @@
 "pin":6.0
 },
 "last":{
-"t":"2026-12-29 06:41 UTC",
-"line":5.5,
-"price":-107,
+"t":"2026-12-30 05:19 UTC",
+"line":6.0,
+"price":-112,
 "book":"DraftKings",
 "pin":5.5
+}
+},
+"N17|NFL|2026_17_BAL_CIN|spread|away":{
+"angle":"N17",
+"sp":"NFL",
+"gid":"2026_17_BAL_CIN",
+"matchup":"BAL @ CIN",
+"k":"2027-01-01T01:15:00Z",
+"market":"spread",
+"side":"away",
+"team":"BAL",
+"status":"on",
+"why":"BAL 5-9-1 vs CIN 10-5",
+"first":{
+"t":"2026-12-30 05:19 UTC",
+"line":10.5,
+"price":-109,
+"book":"DraftKings",
+"pin":null
+},
+"last":{
+"t":"2026-12-30 05:19 UTC",
+"line":10.5,
+"price":-109,
+"book":"DraftKings",
+"pin":null
+}
+},
+"N19|NFL|2026_17_BAL_CIN|spread|away":{
+"angle":"N19",
+"sp":"NFL",
+"gid":"2026_17_BAL_CIN",
+"matchup":"BAL @ CIN",
+"k":"2027-01-01T01:15:00Z",
+"market":"spread",
+"side":"away",
+"team":"BAL",
+"status":"on",
+"why":"Desk Lean spread in a resting-QB / eliminated-team game",
+"first":{
+"t":"2026-12-30 05:19 UTC",
+"line":10.5,
+"price":-109,
+"book":"DraftKings",
+"pin":null
+},
+"last":{
+"t":"2026-12-30 05:19 UTC",
+"line":10.5,
+"price":-109,
+"book":"DraftKings",
+"pin":null
+}
+},
+"N17|NFL|2026_17_KC_LAC|spread|home":{
+"angle":"N17",
+"sp":"NFL",
+"gid":"2026_17_KC_LAC",
+"matchup":"KC @ LAC",
+"k":"2027-01-03T01:00:00Z",
+"market":"spread",
+"side":"home",
+"team":"LAC",
+"status":"on",
+"why":"LAC 3-12 vs KC 10-5",
+"first":{
+"t":"2026-12-30 05:19 UTC",
+"line":7.5,
+"price":-117,
+"book":"DraftKings",
+"pin":7.5
+},
+"last":{
+"t":"2026-12-30 05:19 UTC",
+"line":7.5,
+"price":-117,
+"book":"DraftKings",
+"pin":7.5
+}
+},
+"N16|NFL|2026_17_NYG_DAL|spread|home":{
+"angle":"N16",
+"sp":"NFL",
+"gid":"2026_17_NYG_DAL",
+"matchup":"NYG @ DAL",
+"k":"2027-01-03T18:00:00Z",
+"market":"spread",
+"side":"home",
+"team":"DAL",
+"status":"on",
+"why":"NYG projected to start Jameis Winston after the usual starter played last week",
+"first":{
+"t":"2026-12-30 05:19 UTC",
+"line":-3.5,
+"price":-107,
+"book":"DraftKings",
+"pin":-3.5
+},
+"last":{
+"t":"2026-12-30 05:19 UTC",
+"line":-3.5,
+"price":-107,
+"book":"DraftKings",
+"pin":-3.5
+}
+},
+"N17|NFL|2026_17_NYG_DAL|spread|home":{
+"angle":"N17",
+"sp":"NFL",
+"gid":"2026_17_NYG_DAL",
+"matchup":"NYG @ DAL",
+"k":"2027-01-03T18:00:00Z",
+"market":"spread",
+"side":"home",
+"team":"DAL",
+"status":"on",
+"why":"DAL 5-10 vs NYG 8-6-1",
+"first":{
+"t":"2026-12-30 05:19 UTC",
+"line":-3.5,
+"price":-107,
+"book":"DraftKings",
+"pin":-3.5
+},
+"last":{
+"t":"2026-12-30 05:19 UTC",
+"line":-3.5,
+"price":-107,
+"book":"DraftKings",
+"pin":-3.5
+}
+},
+"N17|NFL|2026_17_BUF_MIA|spread|home":{
+"angle":"N17",
+"sp":"NFL",
+"gid":"2026_17_BUF_MIA",
+"matchup":"BUF @ MIA",
+"k":"2027-01-03T18:00:00Z",
+"market":"spread",
+"side":"home",
+"team":"MIA",
+"status":"on",
+"why":"MIA 1-14 vs BUF 13-2",
+"first":{
+"t":"2026-12-30 05:19 UTC",
+"line":17.5,
+"price":-118,
+"book":"DraftKings",
+"pin":17.0
+},
+"last":{
+"t":"2026-12-30 05:19 UTC",
+"line":17.5,
+"price":-118,
+"book":"DraftKings",
+"pin":17.0
+}
+},
+"N17|NFL|2026_17_PIT_TEN|spread|home":{
+"angle":"N17",
+"sp":"NFL",
+"gid":"2026_17_PIT_TEN",
+"matchup":"PIT @ TEN",
+"k":"2027-01-03T18:00:00Z",
+"market":"spread",
+"side":"home",
+"team":"TEN",
+"status":"on",
+"why":"TEN 3-12 vs PIT 8-6-1",
+"first":{
+"t":"2026-12-30 05:19 UTC",
+"line":2.5,
+"price":-109,
+"book":"DraftKings",
+"pin":2.0
+},
+"last":{
+"t":"2026-12-30 05:19 UTC",
+"line":2.5,
+"price":-109,
+"book":"DraftKings",
+"pin":2.0
+}
+},
+"N17|NFL|2026_17_PHI_SF|spread|away":{
+"angle":"N17",
+"sp":"NFL",
+"gid":"2026_17_PHI_SF",
+"matchup":"PHI @ SF",
+"k":"2027-01-03T21:25:00Z",
+"market":"spread",
+"side":"away",
+"team":"PHI",
+"status":"on",
+"why":"PHI 4-11 vs SF 13-2",
+"first":{
+"t":"2026-12-30 05:19 UTC",
+"line":16.5,
+"price":-101,
+"book":"DraftKings",
+"pin":16.5
+},
+"last":{
+"t":"2026-12-30 05:19 UTC",
+"line":16.5,
+"price":-101,
+"book":"DraftKings",
+"pin":16.5
 }
 }
 }
