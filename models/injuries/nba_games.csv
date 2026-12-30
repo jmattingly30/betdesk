@@ -1,11 +1,11 @@
 team,spread,total,out,q
 ATL,,,Mouhamed Gueye;Aaron Wiggins;Jalen Johnson;Asa Newell;Henri Veesaar,
 BKN,,,Nolan Traore,
-BOS,,,,Devin Carter:0.5
+BOS,,,Devin Carter,
 CHA,,,Kon Knueppel;Coby White,
-CHI,,,Jalen Smith,
+CHI,,,Jalen Smith,Zach Collins:0.9;Nic Claxton:0.9
 CLE,,,Jaylon Tyson;Nae'Qwan Tomlin,
-DAL,,,Tobi Lawal;P.J. Washington;Kyrie Irving;Dereck Lively II;Jett Howard,
+DAL,,,Dereck Lively II;Tobi Lawal;P.J. Washington;Kyrie Irving;Jett Howard,
 DEN,,,Rui Hachimura;Trevon Brazile;Spencer Jones,
 DET,,,Jalen Duren;John Collins;Taurean Prince;Cade Cunningham,Tolu Smith:0.5
 GS,,,De'Anthony Melton;Stephen Curry;Anthony Davis;Jimmy Butler III,Will Richard:0.5
@@ -16,15 +16,15 @@ LAL,,,Cameron Carr,
 MEM,,,Kris Murray;Quinten Post;Karim Lopez;Ty Jerome;GG Jackson;Richie Saunders,
 MIL,,,Ryan Rollins;Kyle Kuzma;Jaime Jaquez Jr.;Myles Turner,
 MIN,,,Jaylen Clark;Jonathan Kuminga;Joan Beringer;Terrence Shannon Jr.;Bones Hyland;Anthony Edwards,
-NO,,,,Saddiq Bey:0.5
-NY,,,Miles McBride;Mohamed Diawara,Landry Shamet:0.9
+NO,,,Saddiq Bey,Michael Porter Jr.:0.5
+NY,,,Miles McBride;Mohamed Diawara,
 OKC,,,Jaylin Williams;Ajay Mitchell;Jalen Williams;Thomas Sorber;Cason Wallace;Chet Holmgren,
-ORL,,,Jonathan Isaac;Paolo Banchero;Franz Wagner;Goga Bitadze;Noah Penda;Izaiyah Nelson,
+ORL,,,Noah Penda;Jonathan Isaac;Paolo Banchero;Franz Wagner;Goga Bitadze;Izaiyah Nelson,
 PHI,,,Jaylen Brown;Ariel Hukporti,
 PHX,,,Dillon Brooks;Koa Peat;Mark Williams,
 POR,,,Vit Krejci;Shaedon Sharpe,
 SA,,,Jayden Quaintance;De'Aaron Fox;Keldon Johnson,
 SAC,,,Leaky Black;Keegan Murray;Ben Simmons,
 TOR,,,Scottie Barnes;Trayce Jackson-Davis;Kawhi Leonard,Nate Bittle:0.5;Immanuel Quickley:0.5
-UTAH,,,Jusuf Nurkic;Josh Green;Darryn Peterson,
-WSH,,,Kristaps Porzingis;Moses Moody;Tristan Vukcevic;Justin Champagnie;Jamir Watkins,Kyshawn George:0.5;Will Riley:0.5
+UTAH,,,Jusuf Nurkic;Josh Green;Darryn Peterson,Jaxson Hayes:0.5
+WSH,,,Will Riley;Kyshawn George;Kristaps Porzingis;Moses Moody;Tristan Vukcevic;Justin Champagnie;Jamir Watkins,
