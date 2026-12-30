@@ -1600,7 +1600,14 @@
 "price":-154,
 "book":"FanDuel",
 "pin":-166
-}
+},
+"final":[
+38,
+16
+],
+"result":"W",
+"units":0.617,
+"clv_prob":-0.012
 },
 "C11|CFB|401874426|spread|away":{
 "angle":"C11",
@@ -1626,7 +1633,14 @@
 "price":-108,
 "book":"DraftKings",
 "pin":3.0
-}
+},
+"final":[
+38,
+16
+],
+"result":"L",
+"units":-1.0,
+"clv_pts":0.0
 },
 "C11|CFB|401874427|spread|away":{
 "angle":"C11",
@@ -2630,7 +2644,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-30 06:41 UTC",
+"t":"2026-12-30 13:42 UTC",
 "line":5.5,
 "price":-113,
 "book":"DraftKings",
@@ -2682,7 +2696,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-30 06:41 UTC",
+"t":"2026-12-30 13:42 UTC",
 "line":10.5,
 "price":-109,
 "book":"DraftKings",
@@ -2878,7 +2892,7 @@
 "pin":6.0
 },
 "last":{
-"t":"2026-12-30 06:41 UTC",
+"t":"2026-12-30 13:42 UTC",
 "line":6.0,
 "price":-112,
 "book":"DraftKings",
@@ -2904,7 +2918,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-30 06:41 UTC",
+"t":"2026-12-30 13:42 UTC",
 "line":10.5,
 "price":-109,
 "book":"DraftKings",
@@ -2930,7 +2944,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-30 06:41 UTC",
+"t":"2026-12-30 13:42 UTC",
 "line":10.5,
 "price":-109,
 "book":"DraftKings",
@@ -2956,7 +2970,7 @@
 "pin":7.5
 },
 "last":{
-"t":"2026-12-30 06:41 UTC",
+"t":"2026-12-30 13:42 UTC",
 "line":7.5,
 "price":-117,
 "book":"DraftKings",
@@ -2982,7 +2996,7 @@
 "pin":-3.5
 },
 "last":{
-"t":"2026-12-30 06:41 UTC",
+"t":"2026-12-30 13:42 UTC",
 "line":-3.5,
 "price":-107,
 "book":"DraftKings",
@@ -3008,7 +3022,7 @@
 "pin":-3.5
 },
 "last":{
-"t":"2026-12-30 06:41 UTC",
+"t":"2026-12-30 13:42 UTC",
 "line":-3.5,
 "price":-107,
 "book":"DraftKings",
@@ -3034,7 +3048,7 @@
 "pin":17.0
 },
 "last":{
-"t":"2026-12-30 06:41 UTC",
+"t":"2026-12-30 13:42 UTC",
 "line":17.5,
 "price":-118,
 "book":"DraftKings",
@@ -3060,7 +3074,7 @@
 "pin":2.0
 },
 "last":{
-"t":"2026-12-30 06:41 UTC",
+"t":"2026-12-30 13:42 UTC",
 "line":2.5,
 "price":-109,
 "book":"DraftKings",
@@ -3086,11 +3100,37 @@
 "pin":16.5
 },
 "last":{
-"t":"2026-12-30 06:41 UTC",
+"t":"2026-12-30 13:42 UTC",
 "line":16.5,
 "price":-101,
 "book":"DraftKings",
 "pin":16.5
+}
+},
+"N16|NFL|2026_17_BUF_MIA|spread|away":{
+"angle":"N16",
+"sp":"NFL",
+"gid":"2026_17_BUF_MIA",
+"matchup":"BUF @ MIA",
+"k":"2027-01-03T18:00:00Z",
+"market":"spread",
+"side":"away",
+"team":"BUF",
+"status":"on",
+"why":"MIA projected to start Kyle McCord after the usual starter played last week",
+"first":{
+"t":"2026-12-30 13:42 UTC",
+"line":-17.5,
+"price":-102,
+"book":"DraftKings",
+"pin":-17.0
+},
+"last":{
+"t":"2026-12-30 13:42 UTC",
+"line":-17.5,
+"price":-102,
+"book":"DraftKings",
+"pin":-17.0
 }
 }
 }
