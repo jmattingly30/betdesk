@@ -80,6 +80,7 @@ def accuracy():
             m = M.get(gid); lh = la = None
             if m:
                 Mm, Tt = m['B']['spread']['market'], m['B']['total']['market']; lh, la = round((Tt + Mm) / 2, 2), round((Tt - Mm) / 2, 2)
+            if r.get('mem') is not None: BG.append([sp, r.get('d') or '', round(r['A'][0] - r['mem'] / 2, 2), round(r['A'][1] - r['mem'] / 2, 2), lh, la, y[0], y[1], 'nba_game@2.3'])   # NBA 2.3 in the background
             out.append([sp, r.get('d') or '', round(r['A'][0], 2), round(r['A'][1], 2), lh, la, y[0], y[1], VER_AT(sp, r, r.get('d'))])
     # NHL: sim log (lh/la = goals implied by the moneyline and total in that row); finals via the pricing grader
     try:

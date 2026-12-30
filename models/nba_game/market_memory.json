@@ -1,0 +1,17 @@
+{
+ "made": "2026-12-30",
+ "fit": "regular season 2018-2026, clean pre-game back-test of the full 2.3 model",
+ "k": 0.35,
+ "km": 0.04,
+ "carry": 0.6,
+ "w": {
+  "b2b": -0.6758,
+  "long": 1.0626,
+  "mem": 0.6159
+ },
+ "mean": {
+  "b2b": 0.3488,
+  "long": 0.4065,
+  "mem": -0.3308
+ }
+}
