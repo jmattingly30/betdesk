@@ -5911,3 +5911,4 @@
 {"t": "2026-12-31 23:06 UTC", "lg": "NBA", "team": "PHI", "n": "LeBron James", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2026-12-31 23:06 UTC", "lg": "NBA", "team": "PHI", "n": "VJ Edgecombe", "from": null, "to": 0.76, "posted": "2026-12-31T23:00", "st": "Questionable", "src": "NBA report"}
 {"t": "2026-12-31 23:06 UTC", "lg": "NFL", "team": "HOU", "n": "Dominique Robinson", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 23:26 UTC", "lg": "NBA", "team": "LAL", "n": "Walker Kessler", "from": 0.76, "to": 0.0, "posted": "2026-12-31T23:15", "st": "Out", "src": "NBA report"}
