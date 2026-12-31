@@ -29,6 +29,9 @@ Safety
   injury input is used (the old behaviour) and the step says so. The scan itself never fails the chain.
 - Every status change versus the previous scan is appended to models/injuries/log.jsonl and listed under 'changes' in
   app/data/injuries.json (the page can show it later).
+- Point-in-time archive (J 2026-12-30): each log row carries 't' (the scan that first saw the change), 'posted' (ESPN's time
+  on the entry, UTC) and the status; each entry in injuries.json carries 'seen' (first scan that saw it). Together they say
+  what was public before a game, which a later backtest needs. tools/news.sh rescans every 20 min before games.
 """
 import os, re, json, sys, datetime, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(f'{HERE}/../..')
@@ -158,6 +161,10 @@ def main():
                 rows = []; doc['feeds'][lg] = {'ok': False, 'fetched': ft, 'fallback': 'none (no injury input this run)', 'error': str(e)[:200]}
             print(f'::warning::{lg} injury feed failed ({e}); fallback:', doc['feeds'][lg]['fallback'])
         rows = manual(lg, [r for r in rows if r.get('src') != 'manual'])
+        # point-in-time archive (J 2026-12-30): 'seen' = when a scan first saw this exact entry (status + ESPN's post time 'd').
+        # With 'd' (when ESPN posted it) this says what was knowable before any game, so news can be backtested honestly.
+        seen_before = {(r['team'], r['n'], r.get('st'), r.get('d')): r.get('seen') for v in (prev.get(lg) or {}).values() for r in v}
+        for r in rows: r['seen'] = seen_before.get((r['team'], r['n'], r.get('st'), r.get('d'))) or doc['made']
         # keep only entries that change something, plus day-to-day ones we could not read (for the log)
         keep = [r for r in rows if r['p'] is not None or r['st'] == 'Day-To-Day']
         doc[lg] = {}
@@ -165,9 +172,13 @@ def main():
         # change log versus the previous scan
         was = {(t, r['n']): r.get('p') for t, v in (prev.get(lg) or {}).items() for r in v}
         now = {(r['team'], r['n']): r.get('p') for r in keep}
+        cur = {(r['team'], r['n']): r for r in keep}
         for k in sorted(set(was) | set(now), key=str):
             a, b = was.get(k, 'absent'), now.get(k, 'absent')
-            if a != b: doc['changes'].append({'lg': lg, 'team': k[0], 'n': k[1], 'from': a, 'to': b})
+            if a != b:
+                r = cur.get(k, {})   # posted = ESPN's time on the entry (UTC); st/src = the status behind the new value
+                doc['changes'].append({'lg': lg, 'team': k[0], 'n': k[1], 'from': a, 'to': b,
+                                       'posted': r.get('d'), 'st': r.get('st'), 'src': r.get('src')})
         (write_nba if lg == 'NBA' else write_nfl)(keep)
     with open(LOG, 'a') as f:
         for c in doc['changes']: f.write(json.dumps({'t': doc['made'], **c}) + '\n')

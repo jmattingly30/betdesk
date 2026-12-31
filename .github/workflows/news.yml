@@ -1,0 +1,13 @@
+name: News near start
+# J 2026-12-30: rescan injury news every 20 minutes before games and re-project the NBA or NFL only when a player on a team
+# that plays soon changed status (tools/news.sh). The Cloudflare Worker (worker/schedule.js) starts it at :05, :25 and :45,
+# 8:05 am to 8:25 pm Denver, skipping 12:05 and 20:45 when the noon and Sunday NFL pulls start (clear of the hourly run at :40 and the crew runs at :00/:10/:20/:30/:50). Most runs find nothing
+# and end in about a minute. Named outside "Bet Desk ..." like crew.yml; busy_skip makes it step aside for any Bet Desk run.
+on:
+  workflow_dispatch: {}
+jobs:
+  run:
+    uses: ./.github/workflows/run.yml
+    permissions: { contents: write, actions: read }
+    secrets: inherit
+    with: { script: "tools/news.sh", cron_mdt: "-", cron_mst: "-", timeout: 25, playwright: false, odds: false, busy_skip: true }

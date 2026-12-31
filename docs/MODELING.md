@@ -33,7 +33,9 @@ A projection may use only what was public **before the game started**, or before
 - Ratings must stop at the day before the game. A season-long rating includes the game being tested.
 - Closing lines are for grading. They are not an input to a test that claims to bet at the opening line.
 - Grade only projections logged before the start time.
-- Do not guess at uncertain news (2026-11-24). Confirmed outs count. "Might not play" does not.
+- Do not guess at uncertain news (2026-11-24): no projection from rumours or unconfirmed reports. This is not an
+  "Out only" rule (J 2026-12-30: "I never had a confirmed out rule"). Official statuses keep a chance of playing
+  (models/injuries/scan.py, hand-set for now: Doubtful 25%, Questionable 50%, Probable 90%).
 - Check player and team names and injury facts before stating them (2026-10-18).
 
 ## 4. What a model change must pass
