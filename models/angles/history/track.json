@@ -2568,9 +2568,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 06:42 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":6.0,
-"price":-111,
+"price":-109,
 "book":"DraftKings",
 "pin":null
 }
@@ -2646,7 +2646,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 06:42 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":3.5,
 "price":-103,
 "book":"DraftKings",
@@ -2861,7 +2861,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 13:45 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":4.5,
 "price":-120,
 "book":"DraftKings",
@@ -2920,7 +2920,7 @@
 "pin":6.0
 },
 "last":{
-"t":"2026-12-31 13:45 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":6.0,
 "price":-112,
 "book":"DraftKings",
@@ -2946,7 +2946,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 13:45 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":11.5,
 "price":-112,
 "book":"DraftKings",
@@ -2998,7 +2998,7 @@
 "pin":7.5
 },
 "last":{
-"t":"2026-12-31 13:45 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":7.5,
 "price":-113,
 "book":"DraftKings",
@@ -3024,9 +3024,9 @@
 "pin":-3.5
 },
 "last":{
-"t":"2026-12-31 13:45 UTC",
-"line":-3.0,
-"price":-101,
+"t":"2026-12-31 14:41 UTC",
+"line":-2.5,
+"price":-120,
 "book":"DraftKings",
 "pin":-2.5
 }
@@ -3050,9 +3050,9 @@
 "pin":-3.5
 },
 "last":{
-"t":"2026-12-31 13:45 UTC",
-"line":-3.0,
-"price":-101,
+"t":"2026-12-31 14:41 UTC",
+"line":-2.5,
+"price":-120,
 "book":"DraftKings",
 "pin":-2.5
 }
@@ -3076,7 +3076,7 @@
 "pin":17.0
 },
 "last":{
-"t":"2026-12-31 13:45 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":15.5,
 "price":-106,
 "book":"DraftKings",
@@ -3102,7 +3102,7 @@
 "pin":2.0
 },
 "last":{
-"t":"2026-12-31 13:45 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":2.5,
 "price":-109,
 "book":"DraftKings",
@@ -3128,7 +3128,7 @@
 "pin":16.5
 },
 "last":{
-"t":"2026-12-31 13:45 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":16.5,
 "price":-106,
 "book":"DraftKings",
@@ -3154,7 +3154,7 @@
 "pin":-17.0
 },
 "last":{
-"t":"2026-12-31 13:45 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":-15.5,
 "price":-113,
 "book":"DraftKings",
@@ -3206,9 +3206,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 06:42 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":3.5,
-"price":-117,
+"price":-110,
 "book":"DraftKings",
 "pin":null
 }
@@ -3232,9 +3232,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 06:42 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":6.0,
-"price":-111,
+"price":-109,
 "book":"DraftKings",
 "pin":null
 }
@@ -3258,9 +3258,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 06:42 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":6.0,
-"price":-111,
+"price":-109,
 "book":"DraftKings",
 "pin":null
 }
@@ -3284,7 +3284,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 13:45 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":4.5,
 "price":-120,
 "book":"DraftKings",
@@ -3310,7 +3310,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 13:45 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":4.5,
 "price":-120,
 "book":"DraftKings",
@@ -3336,9 +3336,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 13:45 UTC",
-"line":4.5,
-"price":-126,
+"t":"2026-12-31 14:41 UTC",
+"line":3.5,
+"price":-103,
 "book":"DraftKings",
 "pin":null
 }
@@ -3362,7 +3362,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 06:42 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":3.5,
 "price":-103,
 "book":"DraftKings",
@@ -3388,7 +3388,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 06:42 UTC",
+"t":"2026-12-31 14:41 UTC",
 "line":3.5,
 "price":-112,
 "book":"DraftKings",
