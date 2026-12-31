@@ -756,13 +756,16 @@ def props(sp, demote):
 #    books, our projection) and flagged st=1, with the final score (fs = [home, away]) once the schedule has it. Their
 #    pregame Bets/Leans move to started_bets (display only: nothing grades or counts that list).
 LOOK_H, KEEP_STARTED_H = 72, 12
+# NFL (2026-12-30, J: "only has NFL games through Saturday"): list the whole week, Thursday to Monday night, even before a
+# line. 72 hours from a Wednesday night stops before Sunday's games.
+LOOK_H_BY = dict(NFL=168)
 AB_FILES = dict(NFL='nfl_game.json', NBA='nba_game.json', CBB='cbb_game.json', CFB='cfb_game.json')
 
 def unlined_games(slate):
     have = {(g['sp'], str(g['id'])) for g in GAMES}; out = []
     def add(sp, gid, k, h, a, hs=None, as_=None, ph=None, lf=None):
         kk = ts(k)
-        if not kk or kk <= NOW or hours(kk, NOW) > LOOK_H or (sp, str(gid)) in have: return
+        if not kk or kk <= NOW or hours(kk, NOW) > LOOK_H_BY.get(sp, LOOK_H) or (sp, str(gid)) in have: return
         have.add((sp, str(gid)))
         out.append(dict(sp=sp, id=str(gid), k=k, h=h, a=a, hs=None if hs is None else round(hs, 1), as_=None if as_ is None else round(as_, 1),
                         p_home=None if ph is None else round(ph, 3), spread=None, total=None, ml=[None, None], timing=None, books={}, move=[],
@@ -906,7 +909,7 @@ def main():
                demoted=[dict(sp=k[0], market=k[1], why=v) for k, v in sorted(D.items())],
                counts={l: sum(1 for r in rows if r['label'] == l) for l in ('Bet', 'Lean', 'Pass')}, quiet_prop_passes=quiet,
                compare=compare(rows), guarded_counts=gsum, errors=errors, games=sorted(GAMES, key=lambda x: (x['k'], x['sp'])), bets=rows, guarded=guarded,
-               started_bets=started_bets, look_ahead_hours=LOOK_H, keep_started_hours=KEEP_STARTED_H, exposure=exposure)
+               started_bets=started_bets, look_ahead_hours=LOOK_H, look_ahead_hours_by=LOOK_H_BY, keep_started_hours=KEEP_STARTED_H, exposure=exposure)
     # OddsPapi fixture id per game (export_slates.py tags slate games from the live pull) for the true closing-line pull
     OPM = {(sp, str(g['id'])): (g['op'], g.get('op_flip', 0)) for sp, x in slate.items() if isinstance(x, dict) for g in x.get('games') or [] if g.get('op')}
     for r in rows + guarded + quiet_rows:

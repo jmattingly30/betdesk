@@ -19,6 +19,10 @@ ET = ZoneInfo('America/New_York')
 PATHS = dict(CBB=('basketball/mens-college-basketball', '&groups=50&limit=1000'), NBA=('basketball/nba', ''), NHL=('hockey/nhl', ''),
              NFL=('football/nfl', ''), CFB=('football/college-football', '&limit=400'), MLB=('baseball/mlb', ''))
 DAYS = 3   # today and the next two days (US Eastern dates, as ESPN files them)
+# NFL (2026-12-30, J: the desk lost Sunday's games): an NFL week runs Thursday to Monday and DraftKings posts every game of it on
+# ESPN by Tuesday, so look 8 days ahead. When the Odds API credits or the OddsPapi requests run out, this is the only NFL line
+# feed, and three days stopped at Saturday. Eight free requests an hour, no quota.
+DAYS_BY = dict(NFL=8)
 
 def get(url):
     for i in range(4):
@@ -78,7 +82,7 @@ def event(e):
 def pull(sp):
     path, extra = PATHS[sp]; out, seen = [], set()
     d0 = NOW.astimezone(ET).date()
-    for i in range(DAYS):
+    for i in range(DAYS_BY.get(sp, DAYS)):
         day = (d0 + dt.timedelta(days=i)).strftime('%Y%m%d')
         js = get(f'https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={day}{extra}')
         for e in js.get('events') or []:
