@@ -31,7 +31,7 @@ nxt = {}
 for _, g in sched.iterrows():
     if first[g.home_team_abbr] == g.game_id and first[g.away_team_abbr] == g.game_id:
         nxt[g.home_team_abbr] = g; nxt[g.away_team_abbr] = g
-rows = []
+rows = []; LG = {}   # LG: each player's last game date, so models/news/nhl_out.py can tell a new injury note from a stale one
 raw = raw.sort_values('game_date')
 for t, g in nxt.items():
     tr = raw[raw.team_abbrev == t]
@@ -42,7 +42,7 @@ for t, g in nxt.items():
     recent = tr.game_id.drop_duplicates().iloc[-10:]
     gk = tr[tr.game_id.isin(recent) & (tr.saves.notna() | tr.position.isna())].drop_duplicates('player_id', keep='last')
     for _, p in pd.concat([sk, gk]).iterrows():
-        r = p.copy()
+        r = p.copy(); LG[p.player_id] = str(p.game_date)[:10]
         for c in ['goals', 'assists', 'points', 'shots_on_goal', 'blocked_shots', 'hits', 'power_play_goals', 'pim', 'shots_against', 'goals_against']:
             r[c] = np.nan
         is_g = pd.notna(p.saves) or pd.isna(p.position)
@@ -87,10 +87,10 @@ def stat_block(mu, s):
 players = []
 names = raw.drop_duplicates('player_id', keep='last').set_index('player_id').player_name
 for _, r in sk.iterrows():
-    players.append(dict(n=names.get(r.player_id, str(r.player_id)), t=r.team, o=r.opp, p=r.position, g=str(r.game_id), h=int(r.home), d=str(r.game_date)[:10],
+    players.append(dict(n=names.get(r.player_id, str(r.player_id)), t=r.team, o=r.opp, p=r.position, g=str(r.game_id), h=int(r.home), d=str(r.game_date)[:10], lg=LG[r.player_id],
                         toi=round(float(r.pred_toi), 1), s={s: stat_block(r[f'pred_{s}'], s) for s in SK_STATS}))
 for _, r in gl.iterrows():
-    players.append(dict(n=names.get(r.player_id, str(r.player_id)) + ' (G)', t=r.team, o=r.opp, p='G', g=str(r.game_id), h=int(r.home), d=str(r.game_date)[:10],
+    players.append(dict(n=names.get(r.player_id, str(r.player_id)) + ' (G)', t=r.team, o=r.opp, p='G', g=str(r.game_id), h=int(r.home), d=str(r.game_date)[:10], lg=LG[r.player_id],
                         s={'saves': stat_block(r.pred_saves, 'saves')}))
 games = sorted({f"{g.game_date} {g.away_team_abbr} @ {g.home_team_abbr}" for g in nxt.values()})
 assert not any(p['o'] != p['o'] for p in players), 'missing opponent'

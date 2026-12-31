@@ -373,6 +373,14 @@ const T2 = {
     check('efficiency schedule: last season used before game 30, 1.00 with no data', r29.source === 'last season' && Math.abs(r29.efficiency - r29.lastSeason) < 1e-12 && r29.lastSeason > 1.02 &&
       none.efficiency === 1, JSON.stringify([r29, none]));
   }
+  {
+    const TR = require('../src/projection_eff').temperatureRuns, T = cfg.eff.temperature, at = f => {
+      const x = JSON.parse(JSON.stringify(full)); x.weather = f == null ? null : { tempF: f, condition: '', wind: '' }; return G.runGame(x, sources, small, M.seeded(1)).result.eff; };
+    const none = at(null), hot = at(93.5), cold = at(43.5), bad = at(400), mid = at(73.5);
+    check('temperature: +20F adds 0.338 runs to each team, -30F takes off 0.507', Math.abs(TR(93.5, T) - 0.338) < 1e-9 && Math.abs(hot.runsHome - none.runsHome - 0.338) < 1e-9 && Math.abs(hot.runsAway - none.runsAway - 0.338) < 1e-9 && Math.abs(cold.runsAway - none.runsAway + 0.507) < 1e-9);
+    check('temperature: missing, impossible or average temperature changes nothing', [none, bad, mid].every(z => Math.abs(z.total - none.total) < 1e-9 && z.homeWinProb === none.homeWinProb));
+    check('temperature: the 3.1 numbers are kept beside 3.2', hot.noTemp.runsHome === none.runsHome && Math.abs(hot.noTemp.homeWinProb - none.homeWinProb) < 1e-12);
+  }
   const wx = JSON.parse(JSON.stringify(sched)); wx.dates[0].games[0].weather = { condition: 'Clear', temp: '88', wind: '10 mph, Out To CF' };
   check('schedule weather -> temperature for v3', G.parseGames(wx, cfg)[0].weather.tempF === 88 && G.parseGames(sched, cfg)[0].weather === null);
   check('log row carries v3 win prob, runs and total', (() => { const row = L.newRow(out.result, null, { primaryModel: 'v3mkt', v3: cfg.v3 }); return Number.isFinite(row.v3_away) && Number.isFinite(row.v3_total) && L.CSV_COLUMNS.includes('v3_total'); })());

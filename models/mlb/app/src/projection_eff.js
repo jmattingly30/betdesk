@@ -8,6 +8,8 @@
 //   efficiency  = the team's actual runs / the runs its wOBA should have scored at league conversion (Baseball-Reference)
 //                 last season's number for games 1-29 (J's rule), then 1 + (games / 162) x (this season's - 1), so a team
 //                 converting 5% better all season sits at 1.05 by game 162
+//   temperature = runs + 0.169 for each 10F the posted game temperature is above 73.5F, minus the same below (version 3.2).
+//                 Both teams get the same shift; no posted temperature means no shift. runsNoTemp keeps the 3.1 number.
 //   win chance  = Pythagorean 1.83 on those runs, calibrated; totals = negative binomial, calibrated vs openers
 // Backtest (Retrosheet 2015-25, wOBA only): models/mlb-app/backtest_efficiency_schedule.py, settings fit_efficiency_app.py.
 const { sideRates, totalsProb } = require('./projection_v2');
@@ -41,24 +43,34 @@ function leagueRunsPerPa(teams) {
   return null;
 }
 
-// away/home: buildSideV2 output; ctx: { lg, teams, parkFactors, homeTeamId }; e: cfg.eff; v: cfg.v3 (player regression settings)
+// runs added to each team for the posted temperature; 0 when it is missing or not believable
+function temperatureRuns(tempF, t) {
+  if (!t || !Number.isFinite(tempF) || tempF < t.minF || tempF > t.maxF) return 0;
+  return t.runsPer10F * (tempF - t.centerF) / 10;
+}
+
+// away/home: buildSideV2 output; ctx: { lg, teams, parkFactors, homeTeamId, tempF }; e: cfg.eff; v: cfg.v3 (player regression settings)
 function projectEff(away, home, ctx, e, v) {
   const lg = ctx.lg, pf = ctx.parkFactors[ctx.homeTeamId] || 1, lgRpa = leagueRunsPerPa(ctx.teams);
   if (!(lgRpa > 0)) return null;
+  const tr = temperatureRuns(ctx.tempF, e.temperature);
   const A = sideRates(away, ctx, v), H = sideRates(home, ctx, v), sh = v.starterShare;
   const side = (bat, pit, sideIn) => {
     const q = bat.lineup + (sh * pit.starter + (1 - sh) * pit.bullpen - lg.woba);
     const paG = teamPaPerGame(sideIn.teamId, ctx.teams) || e.defaultPaPerGame;
     const base = paG * (lgRpa + e.slope * (q - lg.woba));
     const ef = efficiencyFor(sideIn.teamId, ctx.teams, e);
-    return { runs: Math.max(ef.efficiency * base * pf, 0.5), matchupQpa: q, paPerGame: paG, runsAtLeagueConversion: base * pf, ...ef };
+    const runsNoTemp = Math.max(ef.efficiency * base * pf, 0.5);
+    return { runs: Math.max(runsNoTemp + tr, 0.5), runsNoTemp, matchupQpa: q, paPerGame: paG, runsAtLeagueConversion: base * pf, ...ef };
   };
   const a = side(A, H, away), h = side(H, A, home), x = e.pythExponent;
-  const raw = Math.pow(h.runs, x) / (Math.pow(h.runs, x) + Math.pow(a.runs, x));
-  const lo = Math.log(raw / (1 - raw)), pHome = 1 / (1 + Math.exp(-(e.calibration.intercept + e.calibration.slope * lo)));
+  const pyth = (hr, ar) => Math.pow(hr, x) / (Math.pow(hr, x) + Math.pow(ar, x));
+  const calibrated = p => 1 / (1 + Math.exp(-(e.calibration.intercept + e.calibration.slope * Math.log(p / (1 - p)))));
+  const raw = pyth(h.runs, a.runs), pHome = calibrated(raw);
   const tp = totalsProb(h.runs, a.runs, e.nbAlpha, v.totalLines, e.totalsCalSlope);
   return { runsAway: a.runs, runsHome: h.runs, pythHomeWinProb: raw, homeWinProb: pHome, awayWinProb: 1 - pHome,
-    total: tp.mean, medianTotal: tp.median, totals: tp.lines, sides: { away: a, home: h }, leagueRunsPerPa: lgRpa };
+    total: tp.mean, medianTotal: tp.median, totals: tp.lines, sides: { away: a, home: h }, leagueRunsPerPa: lgRpa,
+    temperatureRuns: tr, noTemp: { runsAway: a.runsNoTemp, runsHome: h.runsNoTemp, homeWinProb: calibrated(pyth(h.runsNoTemp, a.runsNoTemp)) } };
 }
 
-module.exports = { projectEff, efficiencyFor };
+module.exports = { projectEff, efficiencyFor, temperatureRuns };

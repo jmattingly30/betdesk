@@ -417,6 +417,7 @@ function slateGame_(game, cfg) {
   var R = r.result, pick = function (m) { return m ? { runsAway: m.runsAway, runsHome: m.runsHome, homeWinProb: m.homeWinProb } : null; };
   out.status = 'ok';
   out.models = { eff: R.eff ? Object.assign(pick(R.eff), { total: R.eff.total, totals: R.eff.totals, pythHomeWinProb: R.eff.pythHomeWinProb }) : null, v3: R.v3 ? Object.assign(pick(R.v3), { total: R.v3.total, totals: R.v3.totals }) : null, v3d: pick(R.v3d), v3f: pick(R.v3f),
+    eff31: R.eff && R.eff.noTemp ? pick(R.eff.noTemp) : null,   // MLB game 3.1 (no temperature), kept beside 3.2 for grading
     sheetPyth: R.pythagorean ? { homeWinProb: R.pythagorean.homeWinProb } : null, sheetMC: R.hierarchical ? { homeWinProb: R.hierarchical.homeWinProb } : null };
   var dv = function (side) {
     var s3 = R.eff ? R.eff.sides[side] : R.v3 && R.v3.sides[side], d = R.v3d && R.v3d.defense[side], f = R.v3f && R.v3f.extra[side];
@@ -487,7 +488,7 @@ function savePregame_(rows) {
     var st = Date.parse(r.startUtc || '');
     if (r.status !== 'ok' || !r.models || !isFinite(st) || now >= st) return;
     var m = r.models, rec = { madeAt: new Date(now).toISOString(), startUtc: r.startUtc, lineupsPosted: r.lineupsPosted, awaySP: r.awaySP, homeSP: r.homeSP,
-      models: { eff: m.eff ? Object.assign(p(m.eff), { total: m.eff.total }) : null, v3: m.v3 ? Object.assign(p(m.v3), { total: m.v3.total }) : null, v3d: p(m.v3d), v3f: p(m.v3f) } };
+      models: { eff: m.eff ? Object.assign(p(m.eff), { total: m.eff.total }) : null, v3: m.v3 ? Object.assign(p(m.v3), { total: m.v3.total }) : null, v3d: p(m.v3d), v3f: p(m.v3f), eff31: p(m.eff31) } };
     var key = PRE_KEY_ + r.gamePk, old = P.getProperty(key), same = false;
     if (old) { try { var o = JSON.parse(old); o.madeAt = rec.madeAt; same = JSON.stringify(o) === JSON.stringify(rec); } catch (e) { /* rewrite */ } }
     if (!same) P.setProperty(key, JSON.stringify(rec));
