@@ -2582,9 +2582,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 19:41 UTC",
+"t":"2026-12-31 22:41 UTC",
 "line":6.5,
-"price":-113,
+"price":-110,
 "book":"DraftKings",
 "pin":null
 }
@@ -2660,7 +2660,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 19:41 UTC",
+"t":"2026-12-31 22:41 UTC",
 "line":3.5,
 "price":-103,
 "book":"DraftKings",
@@ -2686,11 +2686,11 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 04:41 UTC",
-"line":5.5,
-"price":-108,
+"t":"2026-12-31 22:41 UTC",
+"line":6.0,
+"price":-112,
 "book":"DraftKings",
-"pin":null
+"pin":5.5
 }
 },
 "N16|NFL|2026_17_PHI_SF|spread|home":{
@@ -2738,7 +2738,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 19:41 UTC",
+"t":"2026-12-31 22:41 UTC",
 "line":10.5,
 "price":-106,
 "book":"DraftKings",
@@ -2875,9 +2875,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 21:42 UTC",
-"line":4.5,
-"price":-120,
+"t":"2026-12-31 22:41 UTC",
+"line":3.5,
+"price":-104,
 "book":"DraftKings",
 "pin":4.0
 }
@@ -2960,9 +2960,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 21:42 UTC",
-"line":11.5,
-"price":-112,
+"t":"2026-12-31 22:41 UTC",
+"line":10.5,
+"price":-106,
 "book":"DraftKings",
 "pin":11.5
 }
@@ -2986,7 +2986,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 19:41 UTC",
+"t":"2026-12-31 22:41 UTC",
 "line":10.5,
 "price":-106,
 "book":"DraftKings",
@@ -3012,9 +3012,9 @@
 "pin":7.5
 },
 "last":{
-"t":"2026-12-31 21:42 UTC",
+"t":"2026-12-31 22:41 UTC",
 "line":7.5,
-"price":-113,
+"price":-117,
 "book":"DraftKings",
 "pin":7.5
 }
@@ -3038,9 +3038,9 @@
 "pin":-3.5
 },
 "last":{
-"t":"2026-12-31 21:42 UTC",
+"t":"2026-12-31 22:41 UTC",
 "line":-3.0,
-"price":-101,
+"price":-106,
 "book":"DraftKings",
 "pin":-2.5
 }
@@ -3064,9 +3064,9 @@
 "pin":-3.5
 },
 "last":{
-"t":"2026-12-31 21:42 UTC",
+"t":"2026-12-31 22:41 UTC",
 "line":-3.0,
-"price":-101,
+"price":-106,
 "book":"DraftKings",
 "pin":-2.5
 }
@@ -3090,9 +3090,9 @@
 "pin":17.0
 },
 "last":{
-"t":"2026-12-31 21:42 UTC",
-"line":15.5,
-"price":-106,
+"t":"2026-12-31 22:41 UTC",
+"line":16.5,
+"price":-114,
 "book":"DraftKings",
 "pin":16.5
 }
@@ -3116,9 +3116,9 @@
 "pin":2.0
 },
 "last":{
-"t":"2026-12-31 21:42 UTC",
-"line":2.5,
-"price":-109,
+"t":"2026-12-31 22:41 UTC",
+"line":3.0,
+"price":-118,
 "book":"DraftKings",
 "pin":2.5
 }
@@ -3142,7 +3142,7 @@
 "pin":16.5
 },
 "last":{
-"t":"2026-12-31 21:42 UTC",
+"t":"2026-12-31 22:41 UTC",
 "line":16.5,
 "price":-106,
 "book":"DraftKings",
@@ -3168,9 +3168,9 @@
 "pin":-17.0
 },
 "last":{
-"t":"2026-12-31 21:42 UTC",
-"line":-15.5,
-"price":-113,
+"t":"2026-12-31 22:41 UTC",
+"line":-16.5,
+"price":-105,
 "book":"DraftKings",
 "pin":-16.5
 }
@@ -3220,7 +3220,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 19:41 UTC",
+"t":"2026-12-31 22:41 UTC",
 "line":3.5,
 "price":-108,
 "book":"DraftKings",
@@ -3246,9 +3246,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 19:41 UTC",
+"t":"2026-12-31 22:41 UTC",
 "line":6.5,
-"price":-113,
+"price":-110,
 "book":"DraftKings",
 "pin":null
 }
@@ -3272,9 +3272,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 19:41 UTC",
+"t":"2026-12-31 22:41 UTC",
 "line":6.5,
-"price":-113,
+"price":-110,
 "book":"DraftKings",
 "pin":null
 }
@@ -3298,9 +3298,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 21:42 UTC",
-"line":4.5,
-"price":-120,
+"t":"2026-12-31 22:41 UTC",
+"line":3.5,
+"price":-104,
 "book":"DraftKings",
 "pin":4.0
 }
@@ -3324,9 +3324,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 21:42 UTC",
-"line":4.5,
-"price":-120,
+"t":"2026-12-31 22:41 UTC",
+"line":3.5,
+"price":-104,
 "book":"DraftKings",
 "pin":4.0
 }
@@ -3350,9 +3350,9 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 21:42 UTC",
-"line":4.5,
-"price":-126,
+"t":"2026-12-31 22:41 UTC",
+"line":3.5,
+"price":-103,
 "book":"DraftKings",
 "pin":null
 }
@@ -3376,7 +3376,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 19:41 UTC",
+"t":"2026-12-31 22:41 UTC",
 "line":3.5,
 "price":-103,
 "book":"DraftKings",
@@ -3402,7 +3402,7 @@
 "pin":null
 },
 "last":{
-"t":"2026-12-31 19:41 UTC",
+"t":"2026-12-31 22:41 UTC",
 "line":3.5,
 "price":-112,
 "book":"DraftKings",
