@@ -5742,3 +5742,51 @@
 {"t": "2026-12-30 20:25 UTC", "lg": "NFL", "team": "CIN", "n": "Dax Hill", "from": "absent", "to": 0.0}
 {"t": "2026-12-30 20:25 UTC", "lg": "NFL", "team": "CIN", "n": "Shemar Stewart", "from": 0.25, "to": 0.0}
 {"t": "2026-12-30 20:25 UTC", "lg": "NFL", "team": "CIN", "n": "Swayze Bozeman", "from": "absent", "to": 0.0}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "CHI", "n": "Nic Claxton", "from": 0.9, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "CHI", "n": "Zach Collins", "from": 0.9, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "DET", "n": "Jalen Duren", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "DET", "n": "Tolu Smith", "from": 0.5, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "GS", "n": "Gary Payton II", "from": "absent", "to": 0.0, "posted": "2026-12-30T23:49", "st": "Out", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "GS", "n": "Will Richard", "from": 0.5, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "HOU", "n": "Fred VanVleet", "from": "absent", "to": 0.0, "posted": "2026-12-30T21:23", "st": "Out", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "HOU", "n": "Kevin Durant", "from": "absent", "to": 0.0, "posted": "2026-12-30T21:19", "st": "Out", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "LAC", "n": "Baba Miller", "from": "absent", "to": 0.5, "posted": "2026-12-30T22:10", "st": "Day-To-Day", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "LAC", "n": "Keaton Wagler", "from": "absent", "to": 0.5, "posted": "2026-12-30T22:07", "st": "Day-To-Day", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "LAL", "n": "Cameron Carr", "from": 0.0, "to": 0.9, "posted": "2026-12-30T23:03", "st": "Day-To-Day", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "NO", "n": "Michael Porter Jr.", "from": 0.5, "to": 0.0, "posted": "2026-12-30T22:08", "st": "Out", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "OKC", "n": "Jaylin Williams", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "SAC", "n": "De'Andre Hunter", "from": "absent", "to": 0.5, "posted": "2026-12-31T01:04", "st": "Day-To-Day", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "SAC", "n": "Gabe Vincent", "from": null, "to": 0.0, "posted": "2026-12-31T01:04", "st": "Out", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "TOR", "n": "Immanuel Quickley", "from": 0.5, "to": 0.0, "posted": "2026-12-30T23:04", "st": "Out", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "TOR", "n": "Nate Bittle", "from": 0.5, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NBA", "team": "UTAH", "n": "Jaxson Hayes", "from": 0.5, "to": 0.0, "posted": "2026-12-31T01:09", "st": "Out", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "ARI", "n": "Jayden Williams", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "BUF", "n": "Dee Alford", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "CHI", "n": "Elijah Hicks", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "DAL", "n": "DaRon Bland", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "DAL", "n": "Jake Ferguson", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "DEN", "n": "Sai'vion Jones", "from": "absent", "to": 0.0, "posted": "2026-12-31T01:24", "st": "Injured Reserve", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "DEN", "n": "Frank Crum", "from": "absent", "to": 0.0, "posted": "2026-12-31T01:00", "st": "Injured Reserve", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "DEN", "n": "Jonah Elliss", "from": "absent", "to": 0.0, "posted": "2026-12-30T20:13", "st": "Injured Reserve", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "DEN", "n": "Nick Gargiulo", "from": "absent", "to": 0.0, "posted": "2026-12-31T01:07", "st": "Out", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "DET", "n": "Giovanni Manu", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "DET", "n": "Malcolm Rodriguez", "from": "absent", "to": 0.0, "posted": "2026-12-31T00:00", "st": "Injured Reserve", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "DET", "n": "Penei Sewell", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "DET", "n": "Thomas Harper", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "GB", "n": "Aaron Banks", "from": "absent", "to": 0.0, "posted": "2026-12-31T01:20", "st": "Injured Reserve", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "GB", "n": "Collin Oliver", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "JAX", "n": "Zach Durfee", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "LA", "n": "Stetson Bennett IV", "from": "absent", "to": 0.0, "posted": "2026-12-30T21:01", "st": "Suspension", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "LA", "n": "Warren McClendon Jr.", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "MIN", "n": "Bo Richter", "from": "absent", "to": 0.0, "posted": "2026-12-30T21:29", "st": "Injured Reserve", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "NE", "n": "Reggie Gilliam", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "NO", "n": "Barion Brown", "from": 0.25, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "NYG", "n": "Greg Newsome II", "from": "absent", "to": 0.0, "posted": "2026-12-31T01:31", "st": "Injured Reserve", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "SEA", "n": "Chris Stoll", "from": "absent", "to": 0.0, "posted": "2026-12-30T21:56", "st": "Injured Reserve", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "SEA", "n": "Julian Neal", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "SF", "n": "Isaac Guerendo", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "SF", "n": "Sam Okuayinonu", "from": "absent", "to": 0.0, "posted": "2026-12-30T20:51", "st": "Injured Reserve", "src": "ESPN"}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "TB", "n": "Kameron Johnson", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "TEN", "n": "Wan'Dale Robinson", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "TEN", "n": "Jackson Slater", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 03:06 UTC", "lg": "NFL", "team": "TEN", "n": "Tommy Townsend", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
