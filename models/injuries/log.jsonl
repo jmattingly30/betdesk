@@ -5822,3 +5822,5 @@
 {"t": "2026-12-31 05:16 UTC", "lg": "NFL", "team": "PIT", "n": "Keeanu Benton", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2026-12-31 05:16 UTC", "lg": "NFL", "team": "PIT", "n": "Mason McCormick", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2026-12-31 05:16 UTC", "lg": "NFL", "team": "TB", "n": "Tristan Wirfs", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 13:31 UTC", "lg": "NBA", "team": "GS", "n": "Brandin Podziemski", "from": "absent", "to": null, "posted": "2026-12-31T05:41", "st": "Day-To-Day", "src": "ESPN"}
+{"t": "2026-12-31 13:31 UTC", "lg": "NBA", "team": "GS", "n": "Stephen Curry", "from": 0.0, "to": null, "posted": "2026-12-31T05:43", "st": "Day-To-Day", "src": "ESPN"}
