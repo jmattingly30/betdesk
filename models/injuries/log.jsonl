@@ -5903,3 +5903,11 @@
 {"t": "2026-12-31 22:46 UTC", "lg": "NBA", "team": "HOU", "n": "Julian Phillips", "from": null, "to": 0.0, "posted": "2026-12-31T22:45", "st": "Out", "src": "NBA report"}
 {"t": "2026-12-31 22:46 UTC", "lg": "NBA", "team": "HOU", "n": "Kevin Durant", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2026-12-31 22:46 UTC", "lg": "NBA", "team": "HOU", "n": "Tari Eason", "from": 0.0, "to": 0.76, "posted": "2026-12-31T22:45", "st": "Questionable", "src": "NBA report"}
+{"t": "2026-12-31 23:06 UTC", "lg": "NBA", "team": "BKN", "n": "Ben Saraf", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 23:06 UTC", "lg": "NBA", "team": "BKN", "n": "Chaney Johnson", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 23:06 UTC", "lg": "NBA", "team": "BKN", "n": "Drake Powell", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 23:06 UTC", "lg": "NBA", "team": "PHI", "n": "Joel Embiid", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 23:06 UTC", "lg": "NBA", "team": "PHI", "n": "Kentavious Caldwell-Pope", "from": "absent", "to": 0.76, "posted": "2026-12-31T23:00", "st": "Questionable", "src": "NBA report"}
+{"t": "2026-12-31 23:06 UTC", "lg": "NBA", "team": "PHI", "n": "LeBron James", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 23:06 UTC", "lg": "NBA", "team": "PHI", "n": "VJ Edgecombe", "from": null, "to": 0.76, "posted": "2026-12-31T23:00", "st": "Questionable", "src": "NBA report"}
+{"t": "2026-12-31 23:06 UTC", "lg": "NFL", "team": "HOU", "n": "Dominique Robinson", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
