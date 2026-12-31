@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-31",
  "rule": {
   "name": "<Sport> <job> Version <N.N>: <subtitle>; challengers add \"(challenger)\"",
   "major": "Whole number: a new engine or rating method, or a change that moves most projected means.",
@@ -24,7 +24,7 @@
     "models/mlb",
     "app/data/mlb_slate.json"
    ],
-   "live": "3.1",
+   "live": "3.2",
    "versions": [
     {
      "v": "1.0",
@@ -110,8 +110,18 @@
      ],
      "date": "2026-11-25",
      "change": "Same chain in the GitHub jobs; bullpens from MLB Stats API; spreadsheet-upload path.",
-     "status": "live",
+     "status": "superseded",
      "pr": 39
+    },
+    {
+     "v": "3.2",
+     "subtitle": "Game temperature",
+     "was": [
+      "MLB temperature step"
+     ],
+     "date": "2026-12-31",
+     "change": "Adds 0.169 runs per team for each 10F the posted game temperature is above 73.5F (takes off below). No posted temperature, no change. History total miss -0.012 runs a game (-0.34%), 9 of 10 seasons. 3.1 still graded in the background.",
+     "status": "live"
     },
     {
      "v": "4.0",

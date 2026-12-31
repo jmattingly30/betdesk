@@ -24,6 +24,8 @@ step "B0a injury scan" python3 models/injuries/scan.py
 NBA_INJ=""; [ -s "$SA"/models/injuries/nba_games.csv ] && NBA_INJ="--games models/injuries/nba_games.csv"
 NFL_OV=models/nfl-player/overrides.csv; [ -s "$SA"/models/injuries/nfl_overrides.csv ] && NFL_OV=models/injuries/nfl_overrides.csv
 sh_step "B1 NHL props" "cd models/nhl-player && python3 fetch_data.py $DL/nhldl 2027 2027 && curl -sSfL -o $DL/nhldl/sched_2027.parquet https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_schedules/nhl_schedule_2027.parquet && python3 project.py $DL/nhldl $DL/nhl_props.json 2 && cd $SA && python3 app/add_recent.py NHL $DL/nhl_props.json && cp $DL/nhl_props.json app/data/nhl_props.json"
+# B1a (2026-12-31): players ESPN lists as Out, IR or Suspended since their last game come off the NHL list. Free.
+step "B1a NHL players who can't play" python3 models/news/nhl_out.py
 sh_step "B2 NBA props" "for y in \$(seq 2015 2027); do curl -sSfL -o $DL/nbadl/pb_\$y.parquet https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_\$y.parquet || exit 1; done; (cd models/nba-player && python3 build_dataset.py $DL/nbadl .) && python3 app/export_nba_props.py $TODAY $DL/nba_props.json $NBA_INJ && (python3 app/add_recent.py NBA $DL/nba_props.json || python3 app/add_recent.py NBA $DL/nba_props.json) && cp $DL/nba_props.json app/data/nba_props.json"
 curl -sSfL -o $DL/nfldl/games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv || echo "nflverse games.csv" >> "$FAILS"
 if [ "$DOW" != 1 ]; then

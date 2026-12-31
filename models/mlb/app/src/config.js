@@ -245,6 +245,9 @@ module.exports.eff = {
   "calibration": { "intercept": 0.1419, "slope": 1.0974 },
   "nbAlpha": 0.2429,
   "totalsCalSlope": 0.1776,
+  // MLB game 3.2: runs added to each team per 10F above centerF (73.5F, the average game). Warm air carries the ball.
+  // Fit on 2015-26 pregame-only inputs. No posted temperature, or one outside minF-maxF, means no change.
+  "temperature": { "runsPer10F": 0.169, "centerF": 73.5, "minF": 20, "maxF": 120 },
   // efficiency model + market, fit vs 2021-22 openers: the market dominates (model weight 0.03), so picks come from the
   // efficiency model itself (primaryModel 'eff') and this blend is logged beside it
   "marketBlend": { "const": 0.0375, "mkt": 0.9805, "model": 0.0275 }

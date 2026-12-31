@@ -135,7 +135,8 @@ function runGame(game, sources, cfg, rng) {
   let eff = null;
   if (sources.v2 && cfg.eff) {
     const a = buildSideV2(game.away, sources, warnings, cfg), h = buildSideV2(game.home, sources, warnings, cfg);
-    const p = projectEff(a, h, { lg: sources.v2.lg, teams: sources.v2.teams, parkFactors: cfg.parkFactors, homeTeamId: game.home.teamId }, cfg.eff, cfg.v3);
+    const tempF = game.weather && Number.isFinite(game.weather.tempF) ? game.weather.tempF : null;
+    const p = projectEff(a, h, { lg: sources.v2.lg, teams: sources.v2.teams, parkFactors: cfg.parkFactors, homeTeamId: game.home.teamId, tempF }, cfg.eff, cfg.v3);
     if (p) {
       eff = { ...p, awayFairMl: fairMoneyline(p.awayWinProb), homeFairMl: fairMoneyline(p.homeWinProb),
         bullpen: a.bullpen && h.bullpen ? 'FanGraphs bullpens' : 'league-average bullpens' };

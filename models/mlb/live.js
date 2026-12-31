@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// MLB on the desk (2026-11-25, J: "move MLB fully onto the desk"). Runs J's live Apps Script code UNCHANGED
-// (models/mlb/app/apps_script/Bundle.gs + Server.gs, byte-identical to J's deployed "MLB Win Probability" project)
+// MLB on the desk (2026-11-25, J: "move MLB fully onto the desk"). Runs J's Apps Script code
+// (models/mlb/app/apps_script/Bundle.gs + Server.gs; the same as J's deployed "MLB Win Probability" project up to MLB game
+// 3.1, plus the temperature step of 3.2, which the deployed copy does not have)
 // under Node, with Google's services replaced by plain equivalents:
 //   UrlFetchApp        -> curl (same User-Agent the script sends)
 //   CacheService       -> memory for this run
