@@ -5885,3 +5885,14 @@
 {"t": "2026-12-31 21:06 UTC", "lg": "NFL", "team": "KC", "n": "Felix Anudike-Uzomah", "from": "absent", "to": 0.0, "posted": "2026-12-31T20:30", "st": "Out", "src": "ESPN"}
 {"t": "2026-12-31 21:06 UTC", "lg": "NFL", "team": "KC", "n": "Jadon Canady", "from": "absent", "to": 0.0, "posted": "2026-12-31T20:30", "st": "Out", "src": "ESPN"}
 {"t": "2026-12-31 21:26 UTC", "lg": "NBA", "team": "TOR", "n": "Jakob Poeltl", "from": "absent", "to": 0.76, "posted": "2026-12-31T21:15", "st": "Questionable", "src": "NBA report"}
+{"t": "2026-12-31 21:46 UTC", "lg": "NBA", "team": "DET", "n": "Elijah Harkless", "from": "absent", "to": 0.76, "posted": "2026-12-31T21:45", "st": "Questionable", "src": "NBA report"}
+{"t": "2026-12-31 21:46 UTC", "lg": "NBA", "team": "DET", "n": "Ugonna Onyenso", "from": null, "to": 0.0, "posted": "2026-12-31T21:45", "st": "Out", "src": "NBA report"}
+{"t": "2026-12-31 21:46 UTC", "lg": "NBA", "team": "GS", "n": "Brandin Podziemski", "from": null, "to": 0.0, "posted": "2026-12-31T21:31", "st": "Out", "src": "ESPN"}
+{"t": "2026-12-31 21:46 UTC", "lg": "NBA", "team": "WSH", "n": "Alex Sarr", "from": "absent", "to": 0.76, "posted": "2026-12-31T21:45", "st": "Questionable", "src": "NBA report"}
+{"t": "2026-12-31 21:46 UTC", "lg": "NBA", "team": "WSH", "n": "Anthony Davis", "from": "absent", "to": 0.0, "posted": "2026-12-31T21:45", "st": "Out", "src": "NBA report"}
+{"t": "2026-12-31 21:46 UTC", "lg": "NBA", "team": "WSH", "n": "Draymond Green", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 21:46 UTC", "lg": "NBA", "team": "WSH", "n": "Kristaps Porzingis", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 21:46 UTC", "lg": "NBA", "team": "WSH", "n": "Moses Moody", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 21:46 UTC", "lg": "NBA", "team": "WSH", "n": "Will Riley", "from": 0.0, "to": 0.76, "posted": "2026-12-31T21:45", "st": "Questionable", "src": "NBA report"}
+{"t": "2026-12-31 21:46 UTC", "lg": "NFL", "team": "JAX", "n": "Brian Thomas Jr.", "from": "absent", "to": 0.0, "posted": "2026-12-31T21:37", "st": "Out", "src": "ESPN"}
+{"t": "2026-12-31 21:46 UTC", "lg": "NFL", "team": "JAX", "n": "Wyatt Milum", "from": "absent", "to": 0.0, "posted": "2026-12-31T21:40", "st": "Out", "src": "ESPN"}
