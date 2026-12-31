@@ -17,8 +17,10 @@ What it changes
   rows in models/nfl-player/overrides.csv (QB picks etc.) are kept as they are.
 
 Reading a status (NBA)
-- Out: out. Doubtful: plays 25%. Day-To-Day: read from ESPN's note when it is at most 3 days old: "ruled out / will not
-  play / is out" -> out, "doubtful" 25%, "questionable / game-time" 50%, "probable" 90%; otherwise not used.
+- The league's own injury report wins (models/injuries/nba_report.py, J 2026-12-31) for every team whose next-game report
+  is in: Out -> out, Doubtful plays 10%, Questionable 76%, Probable 97%, Available plays (fitted on 2022-25 reports).
+- ESPN otherwise: Out: out. Doubtful 10%. Day-To-Day: read from ESPN's note when it is at most 3 days old: "ruled out /
+  will not play / is out" -> out, "doubtful" 10%, "questionable / game-time" 76%, "probable" 97%; otherwise not used.
 - STALE CHECK: an entry is ignored if the player has played a game after the entry's date (news overtaken by events).
 Manual entries (models/injuries/manual.json) win over the feed and expire after 'until' (YYYY-MM-DD, Denver):
   {"NBA": [{"name": "Anthony Edwards", "team": "MIN", "status": "out" | "q" | "in", "p": 0.5, "until": "2026-11-10",
@@ -48,20 +50,53 @@ def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'betdesk-injury-scan/1.0'})
     with urllib.request.urlopen(req, timeout=30) as r: return json.load(r)
 
-def read_note(st, note):
+# chances of playing by status: NBA fitted on the league's own reports 2022-25 (models/injuries/nba_report.py, J 2026-12-31);
+# the NFL keeps its old values (its Doubtful 0.25 means "out" below, and Questionable is left to the official report)
+CHANCE = {'NBA': {'doubtful': 0.10, 'questionable': 0.76, 'probable': 0.97}, 'NFL': {'doubtful': 0.25, 'questionable': 0.5, 'probable': 0.9}}
+
+def read_note(st, note, lg='NBA'):
     """(p_play, reason) for one entry, or (None, why_unused)."""
-    s = (st or '').lower(); c = (note or '').lower()
+    s = (st or '').lower(); c = (note or '').lower(); P = CHANCE[lg]
     if s == 'out': return 0.0, 'Out'
-    if s == 'doubtful': return 0.25, 'Doubtful'
-    if s == 'questionable': return 0.5, 'Questionable'
+    if s == 'doubtful': return P['doubtful'], 'Doubtful'
+    if s == 'questionable': return P['questionable'], 'Questionable'
     if s in ('injured reserve', 'suspension', 'physically unable to perform'): return 0.0, st
     if s == 'day-to-day':
         if re.search(r'ruled out|will not play|won\'t play|is out|will miss|out for', c): return 0.0, 'Day-to-day, note says out'
-        if 'doubtful' in c: return 0.25, 'Day-to-day, note says doubtful'
-        if re.search(r'questionable|game-time|uncertain', c): return 0.5, 'Day-to-day, note says questionable'
-        if 'probable' in c: return 0.9, 'Day-to-day, note says probable'
+        if 'doubtful' in c: return P['doubtful'], 'Day-to-day, note says doubtful'
+        if re.search(r'questionable|game-time|uncertain', c): return P['questionable'], 'Day-to-day, note says questionable'
+        if 'probable' in c: return P['probable'], 'Day-to-day, note says probable'
         return None, 'Day-to-day, note unclear'
     return None, f'status {st}'
+
+def official_nba(rows, doc):
+    """Put the league's own injury report over ESPN for every team whose next-game report is in (nba_report.py).
+    ESPN's rows stay for teams not yet submitted or not on the report. Any failure keeps ESPN's rows as they are."""
+    try:
+        sys.path.insert(0, HERE); import nba_report as NR
+        pdf, url = NR.latest(NOW)
+        if not pdf: doc['feeds']['NBA report'] = {'ok': False, 'error': 'no report in the last 12 h'}; return rows
+        when, off, teams, nys = NR.parse(pdf)
+    except Exception as e:
+        doc['feeds']['NBA report'] = {'ok': False, 'error': str(e)[:200]}; print('::warning::NBA official report failed:', e); return rows
+    # ESPN ids by name key, then the box scores, so the models can match players by id
+    ids = {(r['team'], NR.key(r['n'])): (r.get('pid'), r['n'], r.get('pos')) for r in rows if r.get('src') == 'ESPN'}
+    try:
+        import pandas as pd
+        pg = pd.read_parquet(f'{ROOT}/models/nba-player/data/player_games.parquet', columns=['pid', 'name', 'team', 'pos', 'date'])
+        for t in pg.sort_values('date').drop_duplicates('pid', keep='last').itertuples():
+            ids.setdefault((t.team, NR.key(t.name)), (int(t.pid), t.name, t.pos))
+    except Exception as e: print('box-score names unavailable:', e)
+    new = []
+    for o in off:
+        pid, name, pos = ids.get((o['team'], NR.key(o['n'])), (None, o['n'], None))
+        p = NR.FIT[o['st']]
+        new.append(dict(team=o['team'], n=name, pid=pid, pos=pos, st=o['st'], d=when, ret=None, c=o['reason'], p=p,
+                        why=f"NBA report {o['st']}" + ('' if p is None else f' (plays {p:.0%})'), src='NBA report', tip=o['tip']))
+    keep = [r for r in rows if r['team'] not in teams and r.get('src') == 'ESPN']   # older report rows give way to this one
+    doc['feeds']['NBA report'] = {'ok': True, 'url': url, 'report_time_utc': when, 'teams_in': len(teams), 'not_submitted': sorted(nys), 'listed': len(new)}
+    print(f'NBA official report {when} UTC: {len(new)} players on {len(teams)} teams (ESPN kept for {len({r["team"] for r in keep})} teams)')
+    return keep + new
 
 def scan_league(lg):
     teams = get(API.format(LEAGUES[lg], 'teams'))
@@ -94,7 +129,7 @@ def last_played(lg):
 def judge(lg, rows):
     lp = last_played(lg); used = []
     for r in rows:
-        p, why = read_note(r['st'], r['c'])
+        p, why = read_note(r['st'], r['c'], lg)
         age_d = (NOW - datetime.datetime.fromisoformat(r['d'] + ':00+00:00')).days if r['d'] else 99
         if p is not None and r['st'] == 'Day-To-Day' and age_d > DTD_DAYS: p, why = None, 'Day-to-day note too old'
         if p is not None and r['pid'] and lp.get(r['pid'], '') > r['d'][:10]: p, why = None, f"played since ({lp[r['pid']]})"
@@ -148,7 +183,7 @@ def write_nfl(rows):
 def main():
     try: prev = json.load(open(OUT_JSON))
     except Exception: prev = {}
-    doc = {'made': NOW.strftime('%Y-%m-%d %H:%M UTC'), 'src': 'ESPN injuries feed + models/injuries/manual.json', 'feeds': {}, 'changes': []}
+    doc = {'made': NOW.strftime('%Y-%m-%d %H:%M UTC'), 'src': 'NBA official report, ESPN injuries feed, models/injuries/manual.json', 'feeds': {}, 'changes': []}
     for lg in LEAGUES:
         try:
             rows = judge(lg, scan_league(lg)); doc['feeds'][lg] = {'ok': True, 'fetched': doc['made'], 'entries': len(rows)}
@@ -160,9 +195,14 @@ def main():
             else:
                 rows = []; doc['feeds'][lg] = {'ok': False, 'fetched': ft, 'fallback': 'none (no injury input this run)', 'error': str(e)[:200]}
             print(f'::warning::{lg} injury feed failed ({e}); fallback:', doc['feeds'][lg]['fallback'])
+        if lg == 'NBA': rows = official_nba([r for r in rows if r.get('src') != 'manual'], doc)
         rows = manual(lg, [r for r in rows if r.get('src') != 'manual'])
         # point-in-time archive (J 2026-12-30): 'seen' = when a scan first saw this exact entry (status + ESPN's post time 'd').
         # With 'd' (when ESPN posted it) this says what was knowable before any game, so news can be backtested honestly.
+        # A league report is reissued every 15 minutes, so for its rows 'd' is the first report we read with this status for this game.
+        first = {(r['team'], r['n'], r['st'], r.get('tip')): r.get('d') for v in (prev.get(lg) or {}).values() for r in v if r.get('src') == 'NBA report'}
+        for r in rows:
+            if r.get('src') == 'NBA report': r['d'] = first.get((r['team'], r['n'], r['st'], r.get('tip'))) or r['d']
         seen_before = {(r['team'], r['n'], r.get('st'), r.get('d')): r.get('seen') for v in (prev.get(lg) or {}).values() for r in v}
         for r in rows: r['seen'] = seen_before.get((r['team'], r['n'], r.get('st'), r.get('d'))) or doc['made']
         # keep only entries that change something, plus day-to-day ones we could not read (for the log)

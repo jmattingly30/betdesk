@@ -35,7 +35,8 @@ A projection may use only what was public **before the game started**, or before
 - Grade only projections logged before the start time.
 - Do not guess at uncertain news (2026-11-24): no projection from rumours or unconfirmed reports. This is not an
   "Out only" rule (J 2026-12-30: "I never had a confirmed out rule"). Official statuses keep a chance of playing
-  (models/injuries/scan.py, hand-set for now: Doubtful 25%, Questionable 50%, Probable 90%).
+  (models/injuries/scan.py). NBA chances are fitted on 2022-25 league reports: Doubtful 10%, Questionable 76%,
+  Probable 97%. NFL chances are still hand-set.
 - Check player and team names and injury facts before stating them (2026-10-18).
 
 ## 4. What a model change must pass
