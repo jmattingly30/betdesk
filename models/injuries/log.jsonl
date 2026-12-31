@@ -5896,3 +5896,10 @@
 {"t": "2026-12-31 21:46 UTC", "lg": "NBA", "team": "WSH", "n": "Will Riley", "from": 0.0, "to": 0.76, "posted": "2026-12-31T21:45", "st": "Questionable", "src": "NBA report"}
 {"t": "2026-12-31 21:46 UTC", "lg": "NFL", "team": "JAX", "n": "Brian Thomas Jr.", "from": "absent", "to": 0.0, "posted": "2026-12-31T21:37", "st": "Out", "src": "ESPN"}
 {"t": "2026-12-31 21:46 UTC", "lg": "NFL", "team": "JAX", "n": "Wyatt Milum", "from": "absent", "to": 0.0, "posted": "2026-12-31T21:40", "st": "Out", "src": "ESPN"}
+{"t": "2026-12-31 22:46 UTC", "lg": "NBA", "team": "DAL", "n": "Caleb Martin", "from": "absent", "to": 0.1, "posted": "2026-12-31T22:45", "st": "Doubtful", "src": "NBA report"}
+{"t": "2026-12-31 22:46 UTC", "lg": "NBA", "team": "DAL", "n": "Cooper Flagg", "from": null, "to": 0.1, "posted": "2026-12-31T22:45", "st": "Doubtful", "src": "NBA report"}
+{"t": "2026-12-31 22:46 UTC", "lg": "NBA", "team": "DAL", "n": "Daniel Gafford", "from": "absent", "to": 0.1, "posted": "2026-12-31T22:45", "st": "Doubtful", "src": "NBA report"}
+{"t": "2026-12-31 22:46 UTC", "lg": "NBA", "team": "HOU", "n": "Fred VanVleet", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 22:46 UTC", "lg": "NBA", "team": "HOU", "n": "Julian Phillips", "from": null, "to": 0.0, "posted": "2026-12-31T22:45", "st": "Out", "src": "NBA report"}
+{"t": "2026-12-31 22:46 UTC", "lg": "NBA", "team": "HOU", "n": "Kevin Durant", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 22:46 UTC", "lg": "NBA", "team": "HOU", "n": "Tari Eason", "from": 0.0, "to": 0.76, "posted": "2026-12-31T22:45", "st": "Questionable", "src": "NBA report"}
