@@ -5845,3 +5845,9 @@
 {"t": "2026-12-31 18:06 UTC", "lg": "NFL", "team": "WAS", "n": "Percy Butler", "from": "absent", "to": 0.0, "posted": "2026-12-31T17:47", "st": "Out", "src": "ESPN"}
 {"t": "2026-12-31 18:06 UTC", "lg": "NFL", "team": "WAS", "n": "Quan Martin", "from": "absent", "to": 0.0, "posted": "2026-12-31T17:49", "st": "Out", "src": "ESPN"}
 {"t": "2026-12-31 18:06 UTC", "lg": "NFL", "team": "WAS", "n": "Treylon Burks", "from": "absent", "to": 0.0, "posted": "2026-12-31T17:50", "st": "Out", "src": "ESPN"}
+{"t": "2026-12-31 18:26 UTC", "lg": "NBA", "team": "MIA", "n": "Tim Hardaway Jr.", "from": "absent", "to": 0.76, "posted": "2026-12-31T18:15", "st": "Questionable", "src": "NBA report"}
+{"t": "2026-12-31 18:26 UTC", "lg": "NBA", "team": "SAC", "n": "De'Andre Hunter", "from": 0.76, "to": 0.0, "posted": "2026-12-31T18:15", "st": "Out", "src": "NBA report"}
+{"t": "2026-12-31 18:26 UTC", "lg": "NBA", "team": "SAC", "n": "Jonathan Mogbo", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 18:26 UTC", "lg": "NBA", "team": "SAC", "n": "Keegan Murray", "from": 0.76, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 18:26 UTC", "lg": "NBA", "team": "SAC", "n": "Sean Pedulla", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 18:26 UTC", "lg": "NBA", "team": "TOR", "n": "Immanuel Quickley", "from": 0.0, "to": 0.76, "posted": "2026-12-31T17:52", "st": "Day-To-Day", "src": "ESPN"}
