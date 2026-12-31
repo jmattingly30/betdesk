@@ -579,7 +579,7 @@
     "app/data/nba_game.json",
     "models/rebuild/shadow"
    ],
-   "live": "2.4",
+   "live": "2.5",
    "versions": [
     {
      "v": "1.0",
@@ -642,6 +642,16 @@
      ],
      "date": "2026-12-30",
      "change": "Closing totals of past games (never tonight's) and rest correct the projected total; margins unchanged. History total miss -0.18 points a game (-1.2%), 7 of 7 seasons.",
+     "status": "superseded"
+    },
+    {
+     "v": "2.5",
+     "subtitle": "Official injury report",
+     "was": [
+      "official injury report"
+     ],
+     "date": "2026-12-31",
+     "change": "Reads the league's own injury report, with ESPN as the fallback, so more confirmed outs leave the line-up. ESPN Doubtful is now 10% to play, still out.",
      "status": "live"
     },
     {
@@ -668,7 +678,7 @@
     "app/data/nba_props.json",
     "models/injuries"
    ],
-   "live": "1.4",
+   "live": "1.5",
    "versions": [
     {
      "v": "1.0",
@@ -720,8 +730,18 @@
      ],
      "date": "2026-11-16",
      "change": "Learned chance to play, 241-minute team budget.",
-     "status": "live",
+     "status": "superseded",
      "pr": 33
+    },
+    {
+     "v": "1.5",
+     "subtitle": "Official injury report",
+     "was": [
+      "official injury report"
+     ],
+     "date": "2026-12-31",
+     "change": "Reads the league's own injury report, with ESPN as the fallback. Chance to play fitted on 2022-25 reports: Doubtful 10%, Questionable 76%, Probable 97% (were hand-set 25/50/90).",
+     "status": "live"
     }
    ]
   },

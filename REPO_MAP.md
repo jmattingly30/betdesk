@@ -16,7 +16,7 @@ Read this instead of re-reading code. J's modeling rules are in `docs/MODELING.m
   - Shared price-check code (was Model B): `pricing/shared/` (`devig.py`, `ml_anchor.py`, `unproven.py`, `pregame.py` = keep started games frozen).
   - `pricing/width.py`: daily check that our margins and totals look like the market's. Shown on the Monitor page.
   - `pricing/live_gap.py`: weekly check of our live accuracy against past seasons' back-tests (`usual_gap.json`). Rebuild once a season.
-  - Player props: `nba-player/`, `nfl-player/`, `nhl-player/`; `injuries/scan.py` (ESPN injury feed + point-in-time log), `injuries/near.py` (which league to re-project after a rescan; `tools/news.sh`, every 20 min before games).
+  - Player props: `nba-player/`, `nfl-player/`, `nhl-player/`; `injuries/scan.py` (injury feeds + point-in-time log), `injuries/nba_report.py` (reads the NBA's official injury report PDF; ESPN is the fallback), `injuries/near.py` (which league to re-project after a rescan; `tools/news.sh`, every 20 min before games).
   - Watchlist angles (J 2026-12-16): `angles/` (`news.py` ESPN news sweep + forecasts -> `news_sweep.json`; `flags.py` -> `angle_flags.json` + paper tracking in `angles/history/track.json`). Attention only, never changes a label.
   - `grading/grade.py` (scorecard.json), `snap_games.js` / `snap_flags.js` (headless desk snapshots), `sims/build.py`, `parlay/`, `promo/`, `oddspapi/`, `team-strength/`, older `cbb/`, `cfb-v2/`, `cfb_epa_ratings/`.
 - `tools/` — `ci.sh` (step/publish/commit helpers), `morning.sh`, `pull.sh noon|night|nfl`, `cfb_v2.sh`, `check_data.py` (data check before every publish), `test_day.py` (runs a pull request on a saved Saturday and on days with no games, no teams or no lines; `.github/workflows/test-day.yml`).
