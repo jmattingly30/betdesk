@@ -25,6 +25,10 @@ export const RUNS = [
   // J 2026-12-07: CBB referee crews (ESPN posts them ~15-30 min before tip) every 10 min 9:30 am-10 pm, :40 left to hourly.yml
   ...Array.from({ length: 13 }, (_, i) => 9 + i).flatMap(h => ['00', '10', '20', '30', '50'].map(m => `${String(h).padStart(2, '0')}:${m}`))
     .filter(t => t >= '09:30' && t <= '22:00').map(at => ({ wf: 'crew.yml', at })),
+  // J 2026-12-30: injury news rescans before games (tools/news.sh): re-projects NBA (tip within 4 h) or NFL (kickoff within 2 h,
+  // the inactives list) only when a status changed. Every 20 min at :05/:25/:45, 8:05 am to 8:25 pm; free (ESPN), no odds budget
+  ...Array.from({ length: 13 }, (_, i) => 8 + i).flatMap(h => ['05', '25', '45'].map(m => `${String(h).padStart(2, '0')}:${m}`))
+    .filter(t => t !== '12:05' && t !== '20:45').map(at => ({ wf: 'news.yml', at })),   // noon pull and Sunday NFL pull start then
 ];
 const REPO = 'jmattingly30/betdesk';
 

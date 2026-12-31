@@ -85,6 +85,7 @@ GitHub emails you, after whatever did refresh is published.
 | Bet Desk NFL Sunday pull | Sun 20:45 |
 | Bet Desk NFL Tuesday pull | Tue 15:30 |
 | CFB game 1.0 (J's CFB v2) weekly refresh | Mon + Thu 9:00 |
+| News near start (injury rescan; re-projects NBA within 4 h of tip or NFL within 2 h of kickoff only when a status changed) | daily every 20 min at :05/:25/:45, 8:05-20:25 (not 12:05) |
 
 Each workflow file only sets its schedule and script; the shared job is `.github/workflows/run.yml`. Before every publish
 `tools/drop_crossed_games.py` takes off model rows whose game id ESPN has since given to another matchup, then
