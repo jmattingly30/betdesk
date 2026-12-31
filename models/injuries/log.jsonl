@@ -5851,3 +5851,18 @@
 {"t": "2026-12-31 18:26 UTC", "lg": "NBA", "team": "SAC", "n": "Keegan Murray", "from": 0.76, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2026-12-31 18:26 UTC", "lg": "NBA", "team": "SAC", "n": "Sean Pedulla", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2026-12-31 18:26 UTC", "lg": "NBA", "team": "TOR", "n": "Immanuel Quickley", "from": 0.0, "to": 0.76, "posted": "2026-12-31T17:52", "st": "Day-To-Day", "src": "ESPN"}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "ATL", "n": "Jalen Wilson", "from": 0.76, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "ATL", "n": "Jock Landale", "from": "absent", "to": 0.0, "posted": "2026-12-31T19:00", "st": "Out", "src": "NBA report"}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "ATL", "n": "Rafael Castro", "from": 0.76, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "ATL", "n": "RayJ Dennis", "from": 0.76, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "IND", "n": "T.J. McConnell", "from": 0.76, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "LAC", "n": "Baba Miller", "from": 0.76, "to": 0.0, "posted": "2026-12-31T19:00", "st": "Out", "src": "NBA report"}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "LAC", "n": "Keaton Wagler", "from": 0.76, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "NO", "n": "AJ Johnson", "from": "absent", "to": 0.0, "posted": "2026-12-31T19:00", "st": "Out", "src": "NBA report"}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "NO", "n": "Herbert Jones", "from": "absent", "to": 0.76, "posted": "2026-12-31T19:00", "st": "Questionable", "src": "NBA report"}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "NO", "n": "Jaron Pierre Jr.", "from": "absent", "to": 0.97, "posted": "2026-12-31T19:00", "st": "Probable", "src": "NBA report"}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "NO", "n": "Julian Reese", "from": "absent", "to": 0.0, "posted": "2026-12-31T19:00", "st": "Out", "src": "NBA report"}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "NO", "n": "Malik Dia", "from": "absent", "to": 0.0, "posted": "2026-12-31T19:00", "st": "Out", "src": "NBA report"}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "NO", "n": "Michael Porter Jr.", "from": 0.0, "to": 0.76, "posted": "2026-12-31T19:00", "st": "Questionable", "src": "NBA report"}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "NO", "n": "Saddiq Bey", "from": 0.0, "to": 0.76, "posted": "2026-12-31T19:00", "st": "Questionable", "src": "NBA report"}
+{"t": "2026-12-31 19:06 UTC", "lg": "NBA", "team": "NO", "n": "Zion Williamson", "from": "absent", "to": 0.0, "posted": "2026-12-31T19:00", "st": "Out", "src": "NBA report"}
