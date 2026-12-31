@@ -5880,3 +5880,5 @@
 {"t": "2026-12-31 20:06 UTC", "lg": "NBA", "team": "NY", "n": "Tyler Nickel", "from": null, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2026-12-31 20:06 UTC", "lg": "NFL", "team": "PHI", "n": "Marcus Epps", "from": "absent", "to": 0.0, "posted": "2026-12-31T19:55", "st": "Injured Reserve", "src": "ESPN"}
 {"t": "2026-12-31 20:26 UTC", "lg": "NFL", "team": "LAC", "n": "Daiyan Henley", "from": "absent", "to": 0.0, "posted": "2026-12-31T20:12", "st": "Out", "src": "ESPN"}
+{"t": "2026-12-31 20:41 UTC", "lg": "NFL", "team": "KC", "n": "Omarr Norman-Lott", "from": "absent", "to": 0.0, "posted": "2026-12-31T20:29", "st": "Out", "src": "ESPN"}
+{"t": "2026-12-31 20:41 UTC", "lg": "NFL", "team": "KC", "n": "Xavier Worthy", "from": "absent", "to": 0.0, "posted": "2026-12-31T20:20", "st": "Out", "src": "ESPN"}
