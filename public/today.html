@@ -452,13 +452,22 @@ function renderGame(g){
     ${allProps.length ? `<div class="hrow"><h2>Player props</h2><span class="sub">our projection vs the line</span></div><div class="card list">${props.map(r => pickRow(r, {noGame: true})).join('')}
       ${propPass.length ? `<details><summary>All ${allProps.length} props in this game</summary>${propPass.map(r => pickRow(r, {noGame: true})).join('')}</details>` : ''}</div>` : ''}`;
 }
+// Team news (2026-12-31): team_news.json from models/news/collect.py. Information only: nothing here moves a projection or a Bet.
+const NK = {suspension: 'Suspension', coach: 'Coaches', leaving: 'Leaving', trade: 'Trade', return: 'Back', out: 'Out', starter: 'Line-up', signing: 'Roster move'};
+function newsTxt(g){
+  const N = (S.TN && S.TN.teams && S.TN.teams[g.sp]) || {}, both = (N[g.a] || []).filter(x => (N[g.h] || []).some(y => y.h === x.h)), isB = x => both.some(y => y.h === x.h);
+  const rows = L => L.slice(0, 4).map(x => `<div class="note" style="color:var(--ink);overflow-wrap:anywhere"><b>${esc(NK[x.kind] || 'News')}</b> ${x.url && /^https:\/\//.test(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.h)}</a>` : esc(x.h)} <span style="color:var(--muted)">${esc((x.t || '').slice(5, 10))}${x.maybe ? ' · not settled' : ''}</span></div>`).join('');
+  const T = [[g.a, (N[g.a] || []).filter(x => !isB(x))], [g.h, (N[g.h] || []).filter(x => !isB(x))], ['Both teams', both]].map(([t, X]) => { const L = rows(X); return L ? `<div class="note" style="margin-top:4px"><b>${esc(t)}</b></div>${L}` : ''; }).join('');
+  return T ? `<div class="kick" style="margin-top:10px">Team news, last 5 days</div>${T}<div class="note">From ESPN, checked hourly. Information only: it does not change our projection or any bet.</div>` : '';
+}
 function gameDetails(g){
   const B = Object.entries(g.books || {}), co = B.filter(([b]) => b !== 'Pinnacle');
   const best = i => Math.max(...co.map(([, x]) => x[i] == null ? 0 : dec(x[i])));
   const bh = best(1), bt = best(4), bm = best(6);
   const cell = (v, d, i) => v == null ? '–' : `<span class="${d && dec(d) === [0, bh, 0, 0, bt, 0, bm][i] ? 'best' : ''}">${esc(v)}</span>`;
   const mv = g.move && g.move.length > 1 ? g.move : null;
-  const inj = side => ((S.INJ && S.INJ[g.sp] && S.INJ[g.sp][side]) || []).filter(x => !/active/i.test(x.st || '')).slice(0, 6);
+  const INJ = (S.INJ && S.INJ[g.sp]) || (g.sp === 'NHL' && S.TN && S.TN.nhl_injuries) || {};   // NHL's list comes with the team news
+  const inj = side => (INJ[side] || []).filter(x => !/active/i.test(x.st || '')).slice(0, 6);
   const injTxt = [g.a, g.h].map(t => { const L = inj(t); return L.length ? `<div class="note" style="color:var(--ink)"><b>${esc(t)}:</b> ${L.map(x => `${esc(x.n)} (${esc(x.st)})`).join(', ')}</div>` : ''; }).join('');
   const sp = mv ? mv.map(m => m[1] == null ? null : -m[1]) : [], tt = mv ? mv.map(m => m[2]) : [];
   const ends = v => { const a = v.find(x => x != null), b = [...v].reverse().find(x => x != null); return a == null ? '' : `${a.toFixed(1)} → ${b.toFixed(1)}`; };
@@ -472,6 +481,7 @@ function gameDetails(g){
     <div class="note" style="margin-top:8px">Timing: ${esc(g.timing || '–')} · starts ${esc(when(g.k))}</div>
     ${wxTxt(wxOf(g)) ? `<div class="note">Weather: ${esc(wxTxt(wxOf(g)))}</div>` : ''}
     ${injTxt ? `<div class="kick" style="margin-top:10px">Injuries</div>${injTxt}` : ''}
+    ${newsTxt(g)}
     <a class="linkbtn" href="desk">Watch the sim on the full desk</a>
   </details>`;
 }
@@ -619,7 +629,7 @@ async function start(){
   catch (e){ $('#v-today').innerHTML = `<div class="empty">Could not load today's prices (${esc(e.message)}). Try again in a minute.</div>`; }
   await loadBets();
   const opt = async f => { try { const r = await fetch(f, {cache: 'no-cache'}); return r.ok ? await r.json() : null; } catch (e) { return null; } };
-  [S.G, S.INJ, MVJ, S.ST, S.AF] = await Promise.all([opt('price_grades.json'), opt('injuries.json'), opt('model_versions.json'), opt('settled.json'), opt('angle_flags.json')]);
+  [S.G, S.INJ, MVJ, S.ST, S.AF, S.TN] = await Promise.all([opt('price_grades.json'), opt('injuries.json'), opt('model_versions.json'), opt('settled.json'), opt('angle_flags.json'), opt('team_news.json')]);
   if (S.P) snapClose();
   await autoSettle();
   $('#menuMade').textContent = S.P ? 'Prices from ' + S.P.made : '';
