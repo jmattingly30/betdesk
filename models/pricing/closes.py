@@ -18,7 +18,7 @@ counts most, devig.consensus), pin = Pinnacle's alone, books = which books had i
 side (Pinnacle, else DraftKings, else FanDuel; spreads and totals only). Props: two-sided Over/Under (or Yes/No) at the
 same line, matched by player name (op/players.json, names from the live pulls) and stat.
 Runs nightly after the games finish (worker: 04:30 Denver, tools/closes.sh); a run stops starting new games after
-CLOSES_MIN minutes (default 40) and the rest wait for the next night."""
+CLOSES_MIN minutes (default 30: one rate-limited game can take 18 more, and the job is stopped at 50) and the rest wait for the next night."""
 import json, os, sys, gzip, time, re, unicodedata, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(f"{HERE}/../.."); APP = f"{ROOT}/app"
 sys.path.insert(0, APP); sys.path.insert(0, f"{ROOT}/models/pricing/shared")
@@ -31,7 +31,7 @@ BOOKS = ['pinnacle', 'draftkings', 'fanduel']
 OUR = {'pinnacle': 'pinnacle', 'draftkings': 'draftkings', 'fanduel': 'fanduel'}
 MIN_AGO_H, MAX_AGO_D, KEEP_D = 4, 10, 120
 VER = 2   # 2: NHL prop names ('M. Schaefer') matched by initial; fixtures fetched by v1 are fetched once more for rows still open
-DEADLINE = float(os.environ.get('CLOSES_MIN') or 40) * 60; T0 = time.time()
+DEADLINE = float(os.environ.get('CLOSES_MIN') or 30) * 60; T0 = time.time()
 PO_MAP = {'NFL': {'Pass Yards': 'pass_yds', 'Pass Attempts': 'pass_att', 'Pass Completions': 'cmp', 'TD Passes': 'pass_td', 'Rush Yards': 'rush_yds',
                   'Rush Attempts': 'carries', 'Receiving Yards': 'rec_yds', 'Receptions': 'rec', 'To Score TD': 'td'},
           'NBA': {'Points': 'pts', 'Rebounds': 'reb', 'Assists': 'ast', '3 Point FG': 'fg3m', 'Points + Assists + Rebounds': 'pra', 'Steals': 'stl',
@@ -150,7 +150,7 @@ def main():
         if not r.get('op') or key in C['rows'] or not r.get('k'): continue
         if r['op'] in C['fixtures'] and C['fixtures'][r['op']].get('v', 1) >= VER: continue   # fetched by this version already
         if lo <= ts(r['k']) <= hi: todo.setdefault(r['op'], []).append((key, r))
-    print('closing lines: games to fetch', len(todo), '| rows', sum(len(v) for v in todo.values()))
+    print('closing lines: games to fetch', len(todo), '| rows', sum(len(v) for v in todo.values()), flush=True)
     n = got = 0
     for fid, R in sorted(todo.items(), key=lambda kv: min(r['k'] for _, r in kv[1])):
         if time.time() - T0 > DEADLINE: print('deadline reached;', len(todo) - n, 'games wait for the next run'); break
@@ -163,6 +163,8 @@ def main():
         except Exception as ex:
             print('skipping', fid, type(ex).__name__, ex)
             if 'RESTRICTED' in str(ex): break
+            if 'REQUEST_LIMIT_EXCEEDED' in str(ex):   # nothing is marked fetched, so the next runs pick these games up (10 days)
+                print('::warning::closing lines: OddsPapi monthly requests used up;', len(todo) - n, 'games wait for the next run'); break
             continue
         C['rows'].update(rows); C['fixtures'][fid] = dict(made=NOW.isoformat(timespec='minutes'), n=len(rows), v=VER); n += 1; got += len(rows)
     old = (NOW - dt.timedelta(days=KEEP_D)).isoformat()
