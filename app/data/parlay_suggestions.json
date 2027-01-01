@@ -1,5 +1,5 @@
 {
- "made": "2027-01-01 18:41 UTC",
+ "made": "2027-01-01 19:42 UTC",
  "note": "Correlated same-game stacks from our projections. Lines are our guess at the book line (recent and season average, nearest .5): type the real line and the book SGP price before betting. fair_odds = our true price; bet only at bet_if_at_least or longer (+5% EV). ev_est = edge if the book hangs each leg at -110 and prices only the obvious links (same player, QB with his receivers). hidden_mult = how much the links books ignore add. line_type fair = our projection rounded to .5; flag = the leg passes the Bet Desk flag rule and the line is set at the player average.",
  "sports": {
   "NBA": {
@@ -1844,7 +1844,7 @@
        ]
       }
      ],
-     "fair_joint": 0.4297,
+     "fair_joint": 0.4298,
      "corr_mult": 1.222,
      "hidden_mult": 1.222,
      "ev_est": 1.611,
@@ -2279,8 +2279,8 @@
       }
      ],
      "fair_joint": 0.3509,
-     "corr_mult": 1.214,
-     "hidden_mult": 1.214,
+     "corr_mult": 1.213,
+     "hidden_mult": 1.213,
      "ev_est": 0.525,
      "book_proxy_odds": "+335",
      "fair_odds": "+185",
