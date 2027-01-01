@@ -5961,3 +5961,5 @@
 {"t": "2027-01-01 16:06 UTC", "lg": "NBA", "team": "CLE", "n": "Ernest Udeh Jr.", "from": "absent", "to": null, "posted": "2027-01-01T15:43", "st": "Day-To-Day", "src": "ESPN"}
 {"t": "2027-01-01 16:06 UTC", "lg": "NFL", "team": "MIA", "n": "Jarrett Kingston", "from": "absent", "to": 0.0, "posted": "2027-01-01T15:39", "st": "Out", "src": "ESPN"}
 {"t": "2027-01-01 16:06 UTC", "lg": "NFL", "team": "MIA", "n": "Michael Taaffe", "from": "absent", "to": 0.25, "posted": "2027-01-01T15:38", "st": "Doubtful", "src": "ESPN"}
+{"t": "2027-01-01 17:06 UTC", "lg": "NBA", "team": "GS", "n": "Anthony Davis", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 17:06 UTC", "lg": "NFL", "team": "DAL", "n": "CeeDee Lamb", "from": "absent", "to": 0.25, "posted": "2026-12-31T21:25", "st": "Doubtful", "src": "ESPN"}
