@@ -5989,3 +5989,4 @@
 {"t": "2027-01-01 19:26 UTC", "lg": "NBA", "team": "BOS", "n": "Devin Carter", "from": 0.1, "to": 0.0, "posted": "2027-01-01T19:15", "st": "Out", "src": "NBA report"}
 {"t": "2027-01-01 19:26 UTC", "lg": "NBA", "team": "BOS", "n": "Jayson Tatum", "from": 0.76, "to": 0.0, "posted": "2027-01-01T19:15", "st": "Out", "src": "NBA report"}
 {"t": "2027-01-01 19:26 UTC", "lg": "NBA", "team": "BOS", "n": "Mitchell Robinson", "from": 0.76, "to": 0.0, "posted": "2027-01-01T19:15", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 19:46 UTC", "lg": "NFL", "team": "ATL", "n": "Zach Harrison", "from": "absent", "to": 0.0, "posted": "2027-01-01T19:21", "st": "Out", "src": "ESPN"}
