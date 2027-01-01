@@ -6014,3 +6014,16 @@
 {"t": "2027-01-01 21:46 UTC", "lg": "NBA", "team": "CLE", "n": "Jaylon Tyson", "from": 0.0, "to": 0.76, "posted": "2027-01-01T21:45", "st": "Questionable", "src": "NBA report"}
 {"t": "2027-01-01 21:46 UTC", "lg": "NBA", "team": "CLE", "n": "Norchad Omier", "from": "absent", "to": 0.0, "posted": "2027-01-01T21:45", "st": "Out", "src": "NBA report"}
 {"t": "2027-01-01 21:46 UTC", "lg": "NBA", "team": "CLE", "n": "Zack Austin", "from": "absent", "to": 0.0, "posted": "2027-01-01T21:45", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 22:06 UTC", "lg": "NBA", "team": "ATL", "n": "Jalen Wilson", "from": "absent", "to": 0.76, "posted": "2027-01-01T22:00", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 22:06 UTC", "lg": "NBA", "team": "ATL", "n": "Rafael Castro", "from": "absent", "to": 0.76, "posted": "2027-01-01T22:00", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 22:06 UTC", "lg": "NBA", "team": "ATL", "n": "RayJ Dennis", "from": "absent", "to": 0.76, "posted": "2027-01-01T22:00", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 22:06 UTC", "lg": "NBA", "team": "CHA", "n": "Grant Williams", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 22:06 UTC", "lg": "NBA", "team": "CHA", "n": "Michael Ajayi", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:00", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 22:06 UTC", "lg": "NBA", "team": "CHA", "n": "PJ Hall", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:00", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 22:06 UTC", "lg": "NBA", "team": "MIN", "n": "Terrence Shannon Jr.", "from": 0.0, "to": 0.76, "posted": "2027-01-01T22:00", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 22:06 UTC", "lg": "NBA", "team": "SA", "n": "Maliq Brown", "from": "absent", "to": null, "posted": "2026-12-22T16:11", "st": "Day-To-Day", "src": "ESPN"}
+{"t": "2027-01-01 22:06 UTC", "lg": "NBA", "team": "WSH", "n": "Anthony Gill", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 22:06 UTC", "lg": "NFL", "team": "DET", "n": "Brian Branch", "from": "absent", "to": 0.0, "posted": "2027-01-01T21:45", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 22:06 UTC", "lg": "NFL", "team": "DET", "n": "Kelvin Beachum", "from": "absent", "to": 0.0, "posted": "2027-01-01T21:45", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 22:06 UTC", "lg": "NFL", "team": "DET", "n": "Kerby Joseph", "from": "absent", "to": 0.0, "posted": "2027-01-01T21:45", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 22:06 UTC", "lg": "NFL", "team": "SF", "n": "Christian McCaffrey", "from": 0.25, "to": 0.0, "posted": "2027-01-01T20:52", "st": "Out", "src": "ESPN"}
