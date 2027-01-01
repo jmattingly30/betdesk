@@ -5933,3 +5933,10 @@
 {"t": "2027-01-01 00:26 UTC", "lg": "NBA", "team": "PHX", "n": "Dejounte Murray", "from": "absent", "to": 0.76, "posted": "2027-01-01T00:15", "st": "Questionable", "src": "NBA report"}
 {"t": "2027-01-01 00:46 UTC", "lg": "NBA", "team": "NO", "n": "Jaron Pierre Jr.", "from": 0.97, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2027-01-01 00:46 UTC", "lg": "NBA", "team": "NO", "n": "Saddiq Bey", "from": 0.76, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 01:06 UTC", "lg": "NBA", "team": "LAL", "n": "Chris Manon", "from": "absent", "to": null, "posted": "2026-12-31T17:08", "st": "Day-To-Day", "src": "ESPN"}
+{"t": "2027-01-01 01:06 UTC", "lg": "NBA", "team": "MIA", "n": "Tre Donaldson", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 01:06 UTC", "lg": "NBA", "team": "MIA", "n": "Vladislav Goldin", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 01:06 UTC", "lg": "NBA", "team": "NO", "n": "AJ Johnson", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 01:06 UTC", "lg": "NBA", "team": "NO", "n": "Julian Reese", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 01:06 UTC", "lg": "NBA", "team": "NO", "n": "Malik Dia", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 01:06 UTC", "lg": "NBA", "team": "SAC", "n": "Domantas Sabonis", "from": "absent", "to": null, "posted": "2027-01-01T00:53", "st": "Day-To-Day", "src": "ESPN"}
