@@ -5958,3 +5958,6 @@
 {"t": "2027-01-01 15:06 UTC", "lg": "NBA", "team": "WSH", "n": "Kristaps Porzingis", "from": "absent", "to": 0.0, "posted": "2027-01-01T15:00", "st": "Out", "src": "NBA report"}
 {"t": "2027-01-01 15:06 UTC", "lg": "NBA", "team": "WSH", "n": "Moses Moody", "from": "absent", "to": 0.0, "posted": "2027-01-01T15:00", "st": "Out", "src": "NBA report"}
 {"t": "2027-01-01 15:06 UTC", "lg": "NFL", "team": "CIN", "n": "Bryan Cook", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 16:06 UTC", "lg": "NBA", "team": "CLE", "n": "Ernest Udeh Jr.", "from": "absent", "to": null, "posted": "2027-01-01T15:43", "st": "Day-To-Day", "src": "ESPN"}
+{"t": "2027-01-01 16:06 UTC", "lg": "NFL", "team": "MIA", "n": "Jarrett Kingston", "from": "absent", "to": 0.0, "posted": "2027-01-01T15:39", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 16:06 UTC", "lg": "NFL", "team": "MIA", "n": "Michael Taaffe", "from": "absent", "to": 0.25, "posted": "2027-01-01T15:38", "st": "Doubtful", "src": "ESPN"}
