@@ -1,12 +1,106 @@
 {
- "made": "2026-12-31 20:53 UTC",
+ "made": "2027-01-01 01:41 UTC",
  "note": "Correlated same-game stacks from our projections. Lines are our guess at the book line (recent and season average, nearest .5): type the real line and the book SGP price before betting. fair_odds = our true price; bet only at bet_if_at_least or longer (+5% EV). ev_est = edge if the book hangs each leg at -110 and prices only the obvious links (same player, QB with his receivers). hidden_mult = how much the links books ignore add. line_type fair = our projection rounded to .5; flag = the leg passes the Bet Desk flag rule and the line is set at the player average.",
  "sports": {
   "NBA": {
-   "made_from": "2026-12-31 20:43 UTC",
+   "made_from": "2027-01-01 01:30 UTC",
    "week": "2026-12-31 to 2027-01-03",
    "correlation": [],
    "flag": [
+    {
+     "k": 4,
+     "legs": [
+      {
+       "player": "Cooper Flagg",
+       "team": "DAL",
+       "stat": "assists",
+       "role": "P1_ast",
+       "dir": "under",
+       "line": 9.5,
+       "p": 0.788,
+       "dz": 0,
+       "proj": 6.9,
+       "line_type": "flag",
+       "avgs": [
+        11.0,
+        8.31
+       ]
+      },
+      {
+       "player": "Amen Thompson",
+       "team": "HOU",
+       "stat": "steals",
+       "role": "P3_stl",
+       "dir": "under",
+       "line": 1.5,
+       "p": 0.711,
+       "dz": 0,
+       "proj": 1.1,
+       "line_type": "fair",
+       "avgs": [
+        0.6,
+        0.84
+       ]
+      },
+      {
+       "player": "Zaccharie Risacher",
+       "team": "DAL",
+       "stat": "turnovers",
+       "role": "P4_tov",
+       "dir": "under",
+       "line": 1.5,
+       "p": 0.658,
+       "dz": 0,
+       "proj": 1.2,
+       "line_type": "fair",
+       "avgs": [
+        0.9,
+        0.93
+       ]
+      },
+      {
+       "player": "Daniel Gafford",
+       "team": "DAL",
+       "stat": "turnovers",
+       "role": "P2_tov",
+       "dir": "under",
+       "line": 2.5,
+       "p": 0.653,
+       "dz": 0,
+       "proj": 2.1,
+       "line_type": "fair",
+       "avgs": [
+        1.9,
+        1.62
+       ]
+      }
+     ],
+     "fair_joint": 0.2564,
+     "corr_mult": 1.065,
+     "hidden_mult": 1.065,
+     "ev_est": 0.395,
+     "book_proxy_odds": "+444",
+     "fair_odds": "+290",
+     "bet_if_at_least": "+310",
+     "kind": "flag",
+     "why": "Amen Thompson steals under and Daniel Gafford turnovers under move together (latent r 0.11)",
+     "all_under": true,
+     "conditions": {
+      "DAL": [
+       "dog 6-9.5"
+      ],
+      "HOU": [
+       "fav 6-9.5",
+       "home"
+      ]
+     },
+     "game": 14,
+     "teams": [
+      "DAL",
+      "HOU"
+     ],
+     "date": "2027-01-01"
+    },
     {
      "k": 2,
      "legs": [
@@ -65,84 +159,6 @@
       "SA"
      ],
      "date": "2026-12-31"
-    },
-    {
-     "k": 3,
-     "legs": [
-      {
-       "player": "Zaccharie Risacher",
-       "team": "DAL",
-       "stat": "steals",
-       "role": "P4_stl",
-       "dir": "under",
-       "line": 1.5,
-       "p": 0.706,
-       "dz": 0,
-       "proj": 1.1,
-       "line_type": "fair",
-       "avgs": [
-        1.0,
-        1.11
-       ]
-      },
-      {
-       "player": "Jabari Smith Jr.",
-       "team": "HOU",
-       "stat": "turnovers",
-       "role": "P3_tov",
-       "dir": "under",
-       "line": 1.5,
-       "p": 0.655,
-       "dz": 0,
-       "proj": 1.2,
-       "line_type": "fair",
-       "avgs": [
-        1.0,
-        0.9
-       ]
-      },
-      {
-       "player": "Naji Marshall",
-       "team": "DAL",
-       "stat": "steals",
-       "role": "P5_stl",
-       "dir": "under",
-       "line": 1.5,
-       "p": 0.632,
-       "dz": 0,
-       "proj": 1.3,
-       "line_type": "flag",
-       "avgs": [
-        1.7,
-        1.62
-       ]
-      }
-     ],
-     "fair_joint": 0.3139,
-     "corr_mult": 1.074,
-     "hidden_mult": 1.074,
-     "ev_est": 0.182,
-     "book_proxy_odds": "+276",
-     "fair_odds": "+219",
-     "bet_if_at_least": "+234",
-     "kind": "flag",
-     "why": "Jabari Smith Jr. turnovers under and Naji Marshall steals under move together (latent r 0.13)",
-     "all_under": true,
-     "conditions": {
-      "DAL": [
-       "dog 6-9.5"
-      ],
-      "HOU": [
-       "fav 6-9.5",
-       "home"
-      ]
-     },
-     "game": 14,
-     "teams": [
-      "DAL",
-      "HOU"
-     ],
-     "date": "2027-01-01"
     }
    ]
   },
@@ -222,7 +238,7 @@
      "fair_joint": 0.3928,
      "corr_mult": 1.199,
      "hidden_mult": 1.006,
-     "ev_est": 2.187,
+     "ev_est": 2.188,
      "book_proxy_odds": "+712",
      "fair_odds": "+155",
      "bet_if_at_least": "+167",
@@ -1025,7 +1041,7 @@
        ]
       }
      ],
-     "fair_joint": 0.2546,
+     "fair_joint": 0.2547,
      "corr_mult": 1.056,
      "hidden_mult": 1.056,
      "ev_est": 0.291,
@@ -1291,7 +1307,7 @@
      "hidden_mult": 1.152,
      "ev_est": 3.893,
      "book_proxy_odds": "+1199",
-     "fair_odds": "+165",
+     "fair_odds": "+166",
      "bet_if_at_least": "+179",
      "kind": "flag",
      "why": "E. Malkin goals under and T. Novak assists under move together (latent r 0.20)",
