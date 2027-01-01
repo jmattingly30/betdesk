@@ -6053,3 +6053,18 @@
 {"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "PHI", "n": "Kenny Moore II", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:24", "st": "Out", "src": "ESPN"}
 {"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "PHI", "n": "Quinyon Mitchell", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:24", "st": "Out", "src": "ESPN"}
 {"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "PHI", "n": "Will Shipley", "from": "absent", "to": 0.0, "posted": "2027-01-01T00:32", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 23:06 UTC", "lg": "NBA", "team": "LAL", "n": "Chris Manon", "from": null, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 23:06 UTC", "lg": "NBA", "team": "LAL", "n": "Walker Kessler", "from": 0.0, "to": 0.76, "posted": "2027-01-01T23:00", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 23:06 UTC", "lg": "NBA", "team": "MIA", "n": "Pelle Larsson", "from": "absent", "to": 0.97, "posted": "2027-01-01T23:00", "st": "Probable", "src": "NBA report"}
+{"t": "2027-01-01 23:06 UTC", "lg": "NBA", "team": "MIA", "n": "Tim Hardaway Jr.", "from": 0.0, "to": 0.76, "posted": "2027-01-01T23:00", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 23:06 UTC", "lg": "NBA", "team": "MIA", "n": "Tre Donaldson", "from": "absent", "to": 0.0, "posted": "2027-01-01T23:00", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 23:06 UTC", "lg": "NBA", "team": "MIA", "n": "Vladislav Goldin", "from": "absent", "to": 0.0, "posted": "2027-01-01T23:00", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 23:06 UTC", "lg": "NBA", "team": "MIL", "n": "Ryan Rollins", "from": 0.76, "to": 0.0, "posted": "2027-01-01T23:00", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 23:06 UTC", "lg": "NBA", "team": "TOR", "n": "Immanuel Quickley", "from": 0.76, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 23:06 UTC", "lg": "NBA", "team": "TOR", "n": "Jakob Poeltl", "from": 0.76, "to": 0.0, "posted": "2027-01-01T23:00", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 23:06 UTC", "lg": "NFL", "team": "ARI", "n": "Denzel Burke", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:46", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 23:06 UTC", "lg": "NFL", "team": "ARI", "n": "Jedrick Wills Jr.", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:46", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 23:06 UTC", "lg": "NFL", "team": "ARI", "n": "Kedon Slovis", "from": "absent", "to": 0.0, "posted": "2026-12-31T23:51", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 23:06 UTC", "lg": "NFL", "team": "DAL", "n": "Otito Ogbonnia", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:53", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 23:06 UTC", "lg": "NFL", "team": "SEA", "n": "DeMarcus Lawrence", "from": "absent", "to": 0.0, "posted": "2027-01-01T23:01", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 23:06 UTC", "lg": "NFL", "team": "SEA", "n": "Josh Jobe", "from": "absent", "to": 0.0, "posted": "2027-01-01T23:01", "st": "Out", "src": "ESPN"}
