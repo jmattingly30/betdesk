@@ -1,9 +1,9 @@
 {
- "made": "2027-01-01 21:12 UTC",
+ "made": "2027-01-01 23:42 UTC",
  "note": "Correlated same-game stacks from our projections. Lines are our guess at the book line (recent and season average, nearest .5): type the real line and the book SGP price before betting. fair_odds = our true price; bet only at bet_if_at_least or longer (+5% EV). ev_est = edge if the book hangs each leg at -110 and prices only the obvious links (same player, QB with his receivers). hidden_mult = how much the links books ignore add. line_type fair = our projection rounded to .5; flag = the leg passes the Bet Desk flag rule and the line is set at the player average.",
  "sports": {
   "NBA": {
-   "made_from": "2027-01-01 21:02 UTC",
+   "made_from": "2027-01-01 23:27 UTC",
    "week": "2027-01-01 to 2027-01-03",
    "correlation": [],
    "flag": [
@@ -142,7 +142,7 @@
      "fair_joint": 0.2589,
      "corr_mult": 1.065,
      "hidden_mult": 1.065,
-     "ev_est": 0.397,
+     "ev_est": 0.396,
      "book_proxy_odds": "+439",
      "fair_odds": "+286",
      "bet_if_at_least": "+306",
@@ -164,86 +164,6 @@
       "HOU"
      ],
      "date": "2027-01-01"
-    },
-    {
-     "k": 3,
-     "legs": [
-      {
-       "player": "Austin Reaves",
-       "team": "LAL",
-       "stat": "steals",
-       "role": "P2_stl",
-       "dir": "under",
-       "line": 1.5,
-       "p": 0.701,
-       "dz": 0,
-       "proj": 1.1,
-       "line_type": "fair",
-       "avgs": [
-        0.6,
-        0.96
-       ]
-      },
-      {
-       "player": "Caleb Wilson",
-       "team": "CHI",
-       "stat": "turnovers",
-       "role": "P4_tov",
-       "dir": "under",
-       "line": 2.5,
-       "p": 0.697,
-       "dz": 0,
-       "proj": 1.9,
-       "line_type": "flag",
-       "avgs": [
-        2.8,
-        2.8
-       ]
-      },
-      {
-       "player": "Caleb Wilson",
-       "team": "CHI",
-       "stat": "steals",
-       "role": "P4_stl",
-       "dir": "under",
-       "line": 1.5,
-       "p": 0.681,
-       "dz": 0,
-       "proj": 1.1,
-       "line_type": "fair",
-       "avgs": [
-        1.1,
-        1.1
-       ]
-      }
-     ],
-     "fair_joint": 0.3495,
-     "corr_mult": 1.05,
-     "hidden_mult": 1.033,
-     "ev_est": 0.245,
-     "book_proxy_odds": "+256",
-     "fair_odds": "+186",
-     "bet_if_at_least": "+200",
-     "kind": "flag",
-     "why": "Austin Reaves steals under and Caleb Wilson turnovers under move together (latent r 0.09)",
-     "all_under": true,
-     "conditions": {
-      "CHI": [
-       "dog 6-9.5",
-       "total top 20%",
-       "home"
-      ],
-      "LAL": [
-       "fav 6-9.5",
-       "total top 20%"
-      ]
-     },
-     "game": 12,
-     "teams": [
-      "CHI",
-      "LAL"
-     ],
-     "date": "2027-01-02"
     },
     {
      "k": 4,
@@ -271,7 +191,7 @@
        "role": "P5_reb",
        "dir": "over",
        "line": 4.5,
-       "p": 0.664,
+       "p": 0.663,
        "dz": 0,
        "proj": 6.2,
        "line_type": "flag",
@@ -281,45 +201,45 @@
        ]
       },
       {
+       "player": "Tre Johnson",
+       "team": "WSH",
+       "stat": "threes",
+       "role": "P5_3pm",
+       "dir": "under",
+       "line": 2.5,
+       "p": 0.652,
+       "dz": 0,
+       "proj": 2.2,
+       "line_type": "fair",
+       "avgs": [
+        2.6,
+        1.95
+       ]
+      },
+      {
        "player": "Kristaps Porzingis",
        "team": "WSH",
        "stat": "steals",
        "role": "P4_stl",
        "dir": "under",
        "line": 0.5,
-       "p": 0.64,
+       "p": 0.634,
        "dz": 0,
-       "proj": 0.4,
+       "proj": 0.5,
        "line_type": "fair",
        "avgs": [
         0.6,
         0.57
        ]
-      },
-      {
-       "player": "Tre Johnson",
-       "team": "WSH",
-       "stat": "assists",
-       "role": "P5_ast",
-       "dir": "under",
-       "line": 2.5,
-       "p": 0.635,
-       "dz": 0,
-       "proj": 2.2,
-       "line_type": "fair",
-       "avgs": [
-        1.5,
-        1.26
-       ]
       }
      ],
-     "fair_joint": 0.1946,
-     "corr_mult": 1.075,
-     "hidden_mult": 1.075,
-     "ev_est": 0.184,
-     "book_proxy_odds": "+508",
-     "fair_odds": "+414",
-     "bet_if_at_least": "+440",
+     "fair_joint": 0.1969,
+     "corr_mult": 1.071,
+     "hidden_mult": 1.071,
+     "ev_est": 0.18,
+     "book_proxy_odds": "+499",
+     "fair_odds": "+408",
+     "bet_if_at_least": "+433",
      "kind": "flag",
      "why": "Dylan Harper turnovers under and Kristaps Porzingis steals under move together (latent r 0.12)",
      "all_under": false,
@@ -1560,7 +1480,7 @@
        ]
       }
      ],
-     "fair_joint": 0.4537,
+     "fair_joint": 0.4538,
      "corr_mult": 1.311,
      "hidden_mult": 1.092,
      "ev_est": 2.94,
@@ -1748,7 +1668,7 @@
        ]
       }
      ],
-     "fair_joint": 0.4298,
+     "fair_joint": 0.4297,
      "corr_mult": 1.222,
      "hidden_mult": 1.222,
      "ev_est": 1.611,
