@@ -6071,3 +6071,9 @@
 {"t": "2027-01-01 23:26 UTC", "lg": "NBA", "team": "UTAH", "n": "Harrison Ingram", "from": 0.76, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2027-01-01 23:26 UTC", "lg": "NFL", "team": "SF", "n": "Dominick Puni", "from": "absent", "to": 0.0, "posted": "2027-01-01T23:11", "st": "Out", "src": "ESPN"}
 {"t": "2027-01-01 23:26 UTC", "lg": "NFL", "team": "SF", "n": "Mykel Williams", "from": "absent", "to": 0.0, "posted": "2027-01-01T23:11", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 23:46 UTC", "lg": "NBA", "team": "NY", "n": "Jordan Clarkson", "from": null, "to": 0.0, "posted": "2027-01-01T23:45", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 23:46 UTC", "lg": "NBA", "team": "NY", "n": "Landry Shamet", "from": 0.0, "to": 0.1, "posted": "2027-01-01T23:45", "st": "Doubtful", "src": "NBA report"}
+{"t": "2027-01-01 23:46 UTC", "lg": "NBA", "team": "NY", "n": "OG Anunoby", "from": 0.0, "to": 0.76, "posted": "2027-01-01T23:45", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 23:46 UTC", "lg": "NBA", "team": "NY", "n": "Tyler Nickel", "from": null, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 23:46 UTC", "lg": "NBA", "team": "PHI", "n": "Kentavious Caldwell-Pope", "from": 0.76, "to": 0.0, "posted": "2027-01-01T23:45", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 23:46 UTC", "lg": "NBA", "team": "PHI", "n": "VJ Edgecombe", "from": 0.76, "to": 0.0, "posted": "2027-01-01T23:45", "st": "Out", "src": "NBA report"}
