@@ -71,6 +71,10 @@ def call(path, **q):
             FORBIDDEN[0] = 0
             return json.loads(b)
         except urllib.error.HTTPError as e:
+            # 2026-12-31: at 250 of 250 monthly requests OddsPapi refuses the FREE price history too, also as a 429. Waiting can't
+            # help until the count resets on the 1st, so stop at once (closes.py waited on it for 50 minutes and was killed).
+            if e.code == 429 and 'REQUEST_LIMIT_EXCEEDED' in e.read()[:400].decode(errors='replace'):
+                raise RuntimeError('OddsPapi monthly requests are used up (REQUEST_LIMIT_EXCEEDED); resets on the 1st')
             if e.code == 429: time.sleep(min(GAP * (1 + i // 5), 20)); continue
             if e.code == 404: return {}   # no prices at these books for this fixture
             if e.code >= 500 and i < 3: time.sleep(GAP * 2); continue   # Cloudflare 520 killed the first tennis sweep 2026-10-29
@@ -298,14 +302,15 @@ def write_props(sp, sid, P, keep_old=False, names=None):
 
 def live_budget_ok(need):
     """Free /account call (no quota). Pull only if what is left after it still covers one pull a day for the rest of the
-    month, so a busy stretch drops the noon/night pulls first and the morning pull always runs."""
+    month, so a busy stretch drops the noon/night pulls first and the morning pull always runs. One request is never spent:
+    at the full 250 the free price history closes.py reads is refused as well (2026-12-31)."""
     try: a = call('/account'); sub = next(x for x in a['subscriptions'] if x['subscription_id'] == a['current_subscription_id'])
     except Exception as ex: print('budget check failed:', ex, '(pulling anyway)'); return True
     import calendar
     used, cap = sub.get('request_count', 0), sub.get('request_limit', 250)
     later = calendar.monthrange(NOW.year, NOW.month)[1] - NOW.day   # days after today (the count resets on the 1st)
     print(f'OddsPapi requests used {used} of {cap} this month; this pull needs {need}; keeping {need * later} for {later} more days')
-    return cap - used - need >= need * later
+    return cap - used - need >= need * later + 1
 
 def live_names():
     """participantId -> team name from the cached fixture lists (team ids never change, so no billed fixture calls)."""
