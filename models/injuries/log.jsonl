@@ -5944,3 +5944,9 @@
 {"t": "2027-01-01 01:47 UTC", "lg": "NBA", "team": "SAC", "n": "Domantas Sabonis", "from": null, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2027-01-01 02:06 UTC", "lg": "NBA", "team": "NY", "n": "Tyler Nickel", "from": "absent", "to": null, "posted": "2026-12-28T16:36", "st": "Day-To-Day", "src": "ESPN"}
 {"t": "2027-01-01 02:46 UTC", "lg": "NFL", "team": "CIN", "n": "Bryan Cook", "from": "absent", "to": 0.0, "posted": "2027-01-01T02:31", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 05:16 UTC", "lg": "NBA", "team": "NY", "n": "Jordan Clarkson", "from": "absent", "to": 0.0, "posted": "2027-01-01T03:52", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 05:16 UTC", "lg": "NFL", "team": "JAX", "n": "Zach Durfee", "from": "absent", "to": 0.0, "posted": "2027-01-01T05:02", "st": "Injured Reserve", "src": "ESPN"}
+{"t": "2027-01-01 05:16 UTC", "lg": "NFL", "team": "LAC", "n": "Isaiah World", "from": "absent", "to": 0.0, "posted": "2027-01-01T04:32", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 05:16 UTC", "lg": "NFL", "team": "PIT", "n": "Donte Kent", "from": "absent", "to": 0.0, "posted": "2027-01-01T03:55", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 05:16 UTC", "lg": "NFL", "team": "PIT", "n": "Sean Murphy-Bunting", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 05:16 UTC", "lg": "NFL", "team": "SF", "n": "Isaac Guerendo", "from": "absent", "to": 0.0, "posted": "2027-01-01T04:19", "st": "Out", "src": "ESPN"}

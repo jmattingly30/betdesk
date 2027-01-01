@@ -1798,7 +1798,14 @@
 "price":100,
 "book":"FanDuel",
 "pin":6.5
-}
+},
+"final":[
+30,
+0
+],
+"result":"L",
+"units":-1.0,
+"clv_pts":-2.0
 },
 "C18|CFB|401874396|spread|away":{
 "angle":"C18",
@@ -1824,7 +1831,14 @@
 "price":100,
 "book":"FanDuel",
 "pin":6.5
-}
+},
+"final":[
+30,
+0
+],
+"result":"L",
+"units":-1.0,
+"clv_pts":-2.0
 },
 "C23|CFB|401874396|spread|away":{
 "angle":"C23",
@@ -1850,7 +1864,14 @@
 "price":-105,
 "book":"FanDuel",
 "pin":4.5
-}
+},
+"final":[
+30,
+0
+],
+"result":"L",
+"units":-1.0,
+"clv_pts":0.0
 },
 "C11|CFB|401874430|spread|home":{
 "angle":"C11",
@@ -1876,7 +1897,14 @@
 "price":-108,
 "book":"FanDuel",
 "pin":1.0
-}
+},
+"final":[
+35,
+24
+],
+"result":"W",
+"units":0.909,
+"clv_pts":0.0
 },
 "C11|CFB|401874431|spread|away":{
 "angle":"C11",
@@ -1902,7 +1930,14 @@
 "price":100,
 "book":"FanDuel",
 "pin":3.0
-}
+},
+"final":[
+31,
+28
+],
+"result":"W",
+"units":0.885,
+"clv_pts":1.0
 },
 "C23|CFB|401874431|spread|away":{
 "angle":"C23",
@@ -1928,7 +1963,14 @@
 "price":100,
 "book":"FanDuel",
 "pin":3.0
-}
+},
+"final":[
+31,
+28
+],
+"result":"W",
+"units":0.885,
+"clv_pts":1.0
 },
 "C01ml_real|CFB|401874432|ml|home":{
 "angle":"C01ml_real",
@@ -2660,7 +2702,7 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
+"t":"2027-01-01 05:19 UTC",
 "line":3.5,
 "price":-103,
 "book":"DraftKings",
@@ -2686,11 +2728,11 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
-"line":5.5,
-"price":-105,
+"t":"2027-01-01 05:19 UTC",
+"line":6.0,
+"price":-111,
 "book":"DraftKings",
-"pin":null
+"pin":5.5
 }
 },
 "N16|NFL|2026_17_PHI_SF|spread|home":{
@@ -2712,11 +2754,11 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
+"t":"2027-01-01 05:19 UTC",
 "line":-15.5,
 "price":-112,
 "book":"DraftKings",
-"pin":null
+"pin":-16.0
 }
 },
 "N19all|NFL|2026_17_BAL_CIN|spread|away":{
@@ -2743,7 +2785,14 @@
 "price":-102,
 "book":"DraftKings",
 "pin":11.5
-}
+},
+"final":[
+37,
+30
+],
+"result":"P",
+"units":0.0,
+"clv_pts":-3.5
 },
 "C01ml_real|CFB|401874416|ml|away":{
 "angle":"C01ml_real",
@@ -2875,11 +2924,11 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
+"t":"2027-01-01 05:19 UTC",
 "line":3.5,
 "price":-104,
 "book":"DraftKings",
-"pin":null
+"pin":4.0
 }
 },
 "C23|CFB|401915453|spread|home":{
@@ -2934,11 +2983,11 @@
 "pin":6.0
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
+"t":"2027-01-01 05:19 UTC",
 "line":4.5,
 "price":-105,
 "book":"DraftKings",
-"pin":null
+"pin":5.0
 }
 },
 "N17|NFL|2026_17_BAL_CIN|spread|away":{
@@ -2965,7 +3014,14 @@
 "price":-102,
 "book":"DraftKings",
 "pin":11.5
-}
+},
+"final":[
+37,
+30
+],
+"result":"W",
+"units":0.917,
+"clv_pts":0.0
 },
 "N19|NFL|2026_17_BAL_CIN|spread|away":{
 "angle":"N19",
@@ -2991,7 +3047,14 @@
 "price":-102,
 "book":"DraftKings",
 "pin":11.5
-}
+},
+"final":[
+37,
+30
+],
+"result":"W",
+"units":0.917,
+"clv_pts":0.0
 },
 "N17|NFL|2026_17_KC_LAC|spread|home":{
 "angle":"N17",
@@ -3012,11 +3075,11 @@
 "pin":7.5
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
+"t":"2027-01-01 05:19 UTC",
 "line":7.5,
 "price":-117,
 "book":"DraftKings",
-"pin":null
+"pin":7.5
 }
 },
 "N16|NFL|2026_17_NYG_DAL|spread|home":{
@@ -3038,11 +3101,11 @@
 "pin":-3.5
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
+"t":"2027-01-01 05:19 UTC",
 "line":-3.0,
 "price":-106,
 "book":"DraftKings",
-"pin":null
+"pin":-3.0
 }
 },
 "N17|NFL|2026_17_NYG_DAL|spread|home":{
@@ -3064,11 +3127,11 @@
 "pin":-3.5
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
+"t":"2027-01-01 05:19 UTC",
 "line":-3.0,
 "price":-106,
 "book":"DraftKings",
-"pin":null
+"pin":-3.0
 }
 },
 "N17|NFL|2026_17_BUF_MIA|spread|home":{
@@ -3090,11 +3153,11 @@
 "pin":17.0
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
+"t":"2027-01-01 05:19 UTC",
 "line":16.5,
 "price":-114,
 "book":"DraftKings",
-"pin":null
+"pin":16.5
 }
 },
 "N17|NFL|2026_17_PIT_TEN|spread|home":{
@@ -3116,11 +3179,11 @@
 "pin":2.0
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
-"line":2.5,
-"price":-102,
+"t":"2027-01-01 05:19 UTC",
+"line":3.0,
+"price":-118,
 "book":"DraftKings",
-"pin":null
+"pin":2.5
 }
 },
 "N17|NFL|2026_17_PHI_SF|spread|away":{
@@ -3142,11 +3205,11 @@
 "pin":16.5
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
+"t":"2027-01-01 05:19 UTC",
 "line":15.5,
 "price":-107,
 "book":"DraftKings",
-"pin":null
+"pin":16.0
 }
 },
 "N16|NFL|2026_17_BUF_MIA|spread|away":{
@@ -3298,11 +3361,11 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
+"t":"2027-01-01 05:19 UTC",
 "line":3.5,
 "price":-104,
 "book":"DraftKings",
-"pin":null
+"pin":4.0
 }
 },
 "N19|NFL|2026_17_MIN_NYJ|spread|home":{
@@ -3324,11 +3387,11 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
+"t":"2027-01-01 05:19 UTC",
 "line":3.5,
 "price":-104,
 "book":"DraftKings",
-"pin":null
+"pin":4.0
 }
 },
 "N17|NFL|2026_17_LA_TB|spread|home":{
@@ -3350,7 +3413,7 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
+"t":"2027-01-01 05:19 UTC",
 "line":3.5,
 "price":-103,
 "book":"DraftKings",
@@ -3376,7 +3439,7 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-01 02:42 UTC",
+"t":"2027-01-01 05:19 UTC",
 "line":3.5,
 "price":-103,
 "book":"DraftKings",

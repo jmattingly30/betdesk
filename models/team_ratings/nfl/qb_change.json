@@ -18,13 +18,6 @@
   }
  },
  "upcoming": {
-  "2026_17_BAL_CIN": [
-   0,
-   2,
-   "Joe Burrow",
-   "Jacoby Brissett",
-   0.165
-  ],
   "2026_17_KC_LAC": [
    0,
    0,
@@ -208,11 +201,11 @@
    0.055
   ],
   "2026_18_PIT_BAL": [
-   2,
+   0,
    2,
    "Jacoby Brissett",
    "Drew Allar",
-   -0.096
+   0.069
   ],
   "2026_18_SEA_LA": [
    0,
@@ -262,7 +255,7 @@
   "NE": "Drake Maye",
   "CAR": "Bryce Young",
   "NO": "Tyler Shough",
-  "BAL": "Lamar Jackson",
+  "BAL": "Jacoby Brissett",
   "CHI": "Caleb Williams",
   "SEA": "Sam Darnold",
   "SF": "Brock Purdy",
