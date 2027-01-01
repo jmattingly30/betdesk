@@ -6031,3 +6031,25 @@
 {"t": "2027-01-01 22:26 UTC", "lg": "NFL", "team": "BAL", "n": "Lamar Jackson", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2027-01-01 22:26 UTC", "lg": "NFL", "team": "SF", "n": "Deebo Samuel Sr.", "from": "absent", "to": 0.0, "posted": "2027-01-01T21:59", "st": "Out", "src": "ESPN"}
 {"t": "2027-01-01 22:26 UTC", "lg": "NFL", "team": "SF", "n": "Mike Evans", "from": "absent", "to": 0.0, "posted": "2027-01-01T21:57", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NBA", "team": "DEN", "n": "Trevon Brazile", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 22:46 UTC", "lg": "NBA", "team": "NO", "n": "AJ Johnson", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:45", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NBA", "team": "NO", "n": "Herbert Jones", "from": 0.0, "to": 0.76, "posted": "2027-01-01T22:45", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NBA", "team": "NO", "n": "Jaron Pierre Jr.", "from": "absent", "to": 0.76, "posted": "2027-01-01T22:45", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NBA", "team": "NO", "n": "Julian Reese", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:45", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NBA", "team": "NO", "n": "Malik Dia", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:45", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NBA", "team": "NO", "n": "Michael Porter Jr.", "from": 0.0, "to": 0.76, "posted": "2027-01-01T22:45", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NBA", "team": "NO", "n": "Saddiq Bey", "from": "absent", "to": 0.97, "posted": "2027-01-01T22:45", "st": "Probable", "src": "NBA report"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NBA", "team": "NO", "n": "Zion Williamson", "from": 0.0, "to": 0.97, "posted": "2027-01-01T22:45", "st": "Probable", "src": "NBA report"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "CAR", "n": "Damien Lewis", "from": 0.25, "to": 0.0, "posted": "2027-01-01T22:39", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "CAR", "n": "Darren Waller", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:39", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "CAR", "n": "Torricelli Simpkins III", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:39", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "HOU", "n": "Nikko Remigio", "from": "absent", "to": 0.0, "posted": "2027-01-01T03:31", "st": "Injured Reserve", "src": "ESPN"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "NYG", "n": "Dawuane Smoot", "from": "absent", "to": 0.25, "posted": "2027-01-01T22:31", "st": "Doubtful", "src": "ESPN"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "NYG", "n": "Elijah Campbell", "from": "absent", "to": 0.25, "posted": "2027-01-01T22:30", "st": "Doubtful", "src": "ESPN"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "NYG", "n": "Francis Mauigoa", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:31", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "NYG", "n": "Korie Black", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:30", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "PHI", "n": "Jalen Carter", "from": "absent", "to": 0.25, "posted": "2027-01-01T03:59", "st": "Doubtful", "src": "ESPN"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "PHI", "n": "Jordan Mailata", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:24", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "PHI", "n": "Kenny Moore II", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:24", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "PHI", "n": "Quinyon Mitchell", "from": "absent", "to": 0.0, "posted": "2027-01-01T22:24", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 22:46 UTC", "lg": "NFL", "team": "PHI", "n": "Will Shipley", "from": "absent", "to": 0.0, "posted": "2027-01-01T00:32", "st": "Out", "src": "ESPN"}
