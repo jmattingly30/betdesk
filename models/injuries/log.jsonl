@@ -5952,3 +5952,9 @@
 {"t": "2027-01-01 05:16 UTC", "lg": "NFL", "team": "SF", "n": "Isaac Guerendo", "from": "absent", "to": 0.0, "posted": "2027-01-01T04:19", "st": "Out", "src": "ESPN"}
 {"t": "2027-01-01 13:31 UTC", "lg": "NBA", "team": "NY", "n": "Jordan Clarkson", "from": 0.0, "to": null, "posted": "2027-01-01T05:24", "st": "Day-To-Day", "src": "ESPN"}
 {"t": "2027-01-01 13:31 UTC", "lg": "NFL", "team": "CIN", "n": "Cashius Howell", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 15:06 UTC", "lg": "NBA", "team": "WSH", "n": "Anthony Davis", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 15:06 UTC", "lg": "NBA", "team": "WSH", "n": "Anthony Gill", "from": "absent", "to": 0.0, "posted": "2027-01-01T15:00", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 15:06 UTC", "lg": "NBA", "team": "WSH", "n": "Draymond Green", "from": "absent", "to": 0.0, "posted": "2027-01-01T15:00", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 15:06 UTC", "lg": "NBA", "team": "WSH", "n": "Kristaps Porzingis", "from": "absent", "to": 0.0, "posted": "2027-01-01T15:00", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 15:06 UTC", "lg": "NBA", "team": "WSH", "n": "Moses Moody", "from": "absent", "to": 0.0, "posted": "2027-01-01T15:00", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 15:06 UTC", "lg": "NFL", "team": "CIN", "n": "Bryan Cook", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
