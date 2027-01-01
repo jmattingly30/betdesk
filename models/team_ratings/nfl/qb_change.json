@@ -33,7 +33,7 @@
    0.0
   ],
   "2026_17_BUF_MIA": [
-   2,
+   1,
    0,
    "Kyle McCord",
    "Josh Allen",
@@ -97,7 +97,7 @@
   ],
   "2026_17_PHI_SF": [
    0,
-   1,
+   2,
    "Brock Purdy",
    "Tanner McKee",
    0.034
@@ -181,10 +181,10 @@
   ],
   "2026_18_MIA_NE": [
    2,
-   2,
+   1,
    "Tommy DeVito",
    "Kyle McCord",
-   -0.084
+   0.0
   ],
   "2026_18_NYJ_BUF": [
    0,
@@ -195,10 +195,10 @@
   ],
   "2026_18_PHI_NYG": [
    1,
-   1,
+   2,
    "Jameis Winston",
    "Tanner McKee",
-   0.055
+   0.0
   ],
   "2026_18_PIT_BAL": [
    0,
