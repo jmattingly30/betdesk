@@ -6009,3 +6009,8 @@
 {"t": "2027-01-01 21:26 UTC", "lg": "NBA", "team": "WSH", "n": "Will Riley", "from": 0.76, "to": 0.0, "posted": "2027-01-01T21:15", "st": "Out", "src": "NBA report"}
 {"t": "2027-01-01 21:26 UTC", "lg": "NFL", "team": "PHI", "n": "DeVonta Smith", "from": "absent", "to": 0.0, "posted": "2027-01-01T17:23", "st": "Out", "src": "ESPN"}
 {"t": "2027-01-01 21:26 UTC", "lg": "NFL", "team": "TEN", "n": "Cor'Dale Flott", "from": "absent", "to": 0.0, "posted": "2027-01-01T21:07", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 21:46 UTC", "lg": "NBA", "team": "CLE", "n": "Ernest Udeh Jr.", "from": null, "to": 0.0, "posted": "2027-01-01T21:45", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 21:46 UTC", "lg": "NBA", "team": "CLE", "n": "Jarrett Allen", "from": "absent", "to": 0.76, "posted": "2027-01-01T21:45", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 21:46 UTC", "lg": "NBA", "team": "CLE", "n": "Jaylon Tyson", "from": 0.0, "to": 0.76, "posted": "2027-01-01T21:45", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 21:46 UTC", "lg": "NBA", "team": "CLE", "n": "Norchad Omier", "from": "absent", "to": 0.0, "posted": "2027-01-01T21:45", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 21:46 UTC", "lg": "NBA", "team": "CLE", "n": "Zack Austin", "from": "absent", "to": 0.0, "posted": "2027-01-01T21:45", "st": "Out", "src": "NBA report"}
