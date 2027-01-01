@@ -1,7 +1,7 @@
 team,spread,total,out,q
 ATL,,,Jock Landale;Mouhamed Gueye;Aaron Wiggins;Jalen Johnson;Asa Newell;Henri Veesaar,
 BKN,,,Nolan Traore,
-BOS,,,Devin Carter,
+BOS,,,,Devin Carter:0.1;Mitchell Robinson:0.76;Jayson Tatum:0.76
 CHA,,,Grant Williams;Kon Knueppel;Coby White,
 CHI,,,Jalen Smith,
 CLE,,,Jaylon Tyson;Nae'Qwan Tomlin,
@@ -17,12 +17,12 @@ MEM,,,Kris Murray;Quinten Post;Karim Lopez;Ty Jerome;GG Jackson;Richie Saunders,
 MIA,,,Tre Donaldson;Vladislav Goldin;Tim Hardaway Jr.,
 MIL,,,Ryan Rollins;Kyle Kuzma;Jaime Jaquez Jr.;Myles Turner,
 MIN,,,Jaylen Clark;Bones Hyland;Jonathan Kuminga;Joan Beringer;Terrence Shannon Jr.;Anthony Edwards,
-NO,,,Malik Dia;AJ Johnson;Julian Reese;Zion Williamson,Saddiq Bey:0.76;Herbert Jones:0.76;Jaron Pierre Jr.:0.97;Michael Porter Jr.:0.76
+NO,,,Malik Dia;AJ Johnson;Herbert Jones;Michael Porter Jr.;Julian Reese;Zion Williamson,Saddiq Bey:0.76;Jaron Pierre Jr.:0.97
 NY,,,OG Anunoby;Mohamed Diawara;Miles McBride;Landry Shamet,
 OKC,,,Chet Holmgren;Ajay Mitchell;Thomas Sorber;Cason Wallace;Jalen Williams,
 ORL,,,Franz Wagner;Noah Penda;Jonathan Isaac;Paolo Banchero;Goga Bitadze;Izaiyah Nelson,
 PHI,,,Ariel Hukporti,Kentavious Caldwell-Pope:0.76;VJ Edgecombe:0.76
-PHX,,,Dillon Brooks;Koa Peat;Mark Williams,
+PHX,,,Dillon Brooks;Koa Peat;Mark Williams,Dejounte Murray:0.76
 POR,,,Vit Krejci;Shaedon Sharpe,
 SA,,,Jayden Quaintance;Keldon Johnson;De'Aaron Fox,
 SAC,,,De'Andre Hunter;Leaky Black;Gabe Vincent;Ben Simmons,

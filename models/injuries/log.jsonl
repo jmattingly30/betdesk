@@ -5925,3 +5925,9 @@
 {"t": "2027-01-01 00:06 UTC", "lg": "NFL", "team": "BAL", "n": "Rayshaun Benny", "from": "absent", "to": 0.0, "posted": "2026-12-31T23:48", "st": "Out", "src": "ESPN"}
 {"t": "2027-01-01 00:06 UTC", "lg": "NFL", "team": "CIN", "n": "Brian Parker II", "from": "absent", "to": 0.0, "posted": "2026-12-31T23:47", "st": "Out", "src": "ESPN"}
 {"t": "2027-01-01 00:06 UTC", "lg": "NFL", "team": "CIN", "n": "Landon Robinson", "from": "absent", "to": 0.0, "posted": "2026-12-31T23:47", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 00:26 UTC", "lg": "NBA", "team": "BOS", "n": "Devin Carter", "from": 0.0, "to": 0.1, "posted": "2027-01-01T00:15", "st": "Doubtful", "src": "NBA report"}
+{"t": "2027-01-01 00:26 UTC", "lg": "NBA", "team": "BOS", "n": "Jayson Tatum", "from": "absent", "to": 0.76, "posted": "2027-01-01T00:15", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 00:26 UTC", "lg": "NBA", "team": "BOS", "n": "Mitchell Robinson", "from": "absent", "to": 0.76, "posted": "2027-01-01T00:15", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 00:26 UTC", "lg": "NBA", "team": "NO", "n": "Herbert Jones", "from": 0.76, "to": 0.0, "posted": "2027-01-01T00:15", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 00:26 UTC", "lg": "NBA", "team": "NO", "n": "Michael Porter Jr.", "from": 0.76, "to": 0.0, "posted": "2027-01-01T00:15", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 00:26 UTC", "lg": "NBA", "team": "PHX", "n": "Dejounte Murray", "from": "absent", "to": 0.76, "posted": "2027-01-01T00:15", "st": "Questionable", "src": "NBA report"}
