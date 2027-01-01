@@ -5915,3 +5915,13 @@
 {"t": "2026-12-31 23:46 UTC", "lg": "NBA", "team": "MIA", "n": "Tim Hardaway Jr.", "from": 0.76, "to": 0.0, "posted": "2026-12-31T23:45", "st": "Out", "src": "NBA report"}
 {"t": "2026-12-31 23:46 UTC", "lg": "NFL", "team": "DAL", "n": "Camden Brown", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2026-12-31 23:46 UTC", "lg": "NFL", "team": "SF", "n": "Christian McCaffrey", "from": "absent", "to": 0.25, "posted": "2026-12-31T23:25", "st": "Doubtful", "src": "ESPN"}
+{"t": "2027-01-01 00:06 UTC", "lg": "NBA", "team": "NY", "n": "Jalen Brunson", "from": 0.76, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-01 00:06 UTC", "lg": "NBA", "team": "UTAH", "n": "Ace Bailey", "from": "absent", "to": 0.0, "posted": "2027-01-01T00:00", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-01 00:06 UTC", "lg": "NBA", "team": "UTAH", "n": "Chucky Hepburn", "from": null, "to": 0.76, "posted": "2027-01-01T00:00", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 00:06 UTC", "lg": "NBA", "team": "UTAH", "n": "Harrison Ingram", "from": null, "to": 0.76, "posted": "2027-01-01T00:00", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 00:06 UTC", "lg": "NBA", "team": "UTAH", "n": "Jonas Aidoo", "from": "absent", "to": 0.76, "posted": "2027-01-01T00:00", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-01 00:06 UTC", "lg": "NFL", "team": "BAL", "n": "Aeneas Peebles", "from": "absent", "to": 0.0, "posted": "2026-12-31T23:48", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 00:06 UTC", "lg": "NFL", "team": "BAL", "n": "Keyon Martin", "from": "absent", "to": 0.0, "posted": "2026-12-31T23:48", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 00:06 UTC", "lg": "NFL", "team": "BAL", "n": "Rayshaun Benny", "from": "absent", "to": 0.0, "posted": "2026-12-31T23:48", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 00:06 UTC", "lg": "NFL", "team": "CIN", "n": "Brian Parker II", "from": "absent", "to": 0.0, "posted": "2026-12-31T23:47", "st": "Out", "src": "ESPN"}
+{"t": "2027-01-01 00:06 UTC", "lg": "NFL", "team": "CIN", "n": "Landon Robinson", "from": "absent", "to": 0.0, "posted": "2026-12-31T23:47", "st": "Out", "src": "ESPN"}
