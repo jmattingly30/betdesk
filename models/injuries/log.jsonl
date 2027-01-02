@@ -6100,3 +6100,5 @@
 {"t": "2027-01-02 01:26 UTC", "lg": "NBA", "team": "POR", "n": "Ja Morant", "from": "absent", "to": 0.76, "posted": "2027-01-02T01:15", "st": "Questionable", "src": "NBA report"}
 {"t": "2027-01-02 01:26 UTC", "lg": "NBA", "team": "POR", "n": "Jayson Kent", "from": "absent", "to": 0.76, "posted": "2027-01-02T01:15", "st": "Questionable", "src": "NBA report"}
 {"t": "2027-01-02 01:26 UTC", "lg": "NBA", "team": "POR", "n": "John Tonje", "from": "absent", "to": 0.76, "posted": "2027-01-02T01:15", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-02 01:46 UTC", "lg": "NBA", "team": "HOU", "n": "Julian Phillips", "from": 0.0, "to": null, "posted": "2026-12-30T16:59", "st": "Day-To-Day", "src": "ESPN"}
+{"t": "2027-01-02 01:46 UTC", "lg": "NBA", "team": "HOU", "n": "Quadir Copeland", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
