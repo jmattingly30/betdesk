@@ -6117,3 +6117,4 @@
 {"t": "2027-01-02 05:16 UTC", "lg": "NBA", "team": "WSH", "n": "Tristan Vukcevic", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2027-01-02 05:16 UTC", "lg": "NFL", "team": "SEA", "n": "Julian Neal", "from": "absent", "to": 0.0, "posted": "2027-01-02T03:30", "st": "Injured Reserve", "src": "ESPN"}
 {"t": "2027-01-02 15:06 UTC", "lg": "NBA", "team": "LAC", "n": "Jalen Pickett", "from": 0.0, "to": null, "posted": "2027-01-02T14:13", "st": "Day-To-Day", "src": "ESPN"}
+{"t": "2027-01-02 15:26 UTC", "lg": "NBA", "team": "CLE", "n": "Craig Porter Jr.", "from": "absent", "to": 0.76, "posted": "2027-01-02T15:15", "st": "Questionable", "src": "NBA report"}
