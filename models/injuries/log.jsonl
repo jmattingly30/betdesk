@@ -6093,3 +6093,10 @@
 {"t": "2027-01-02 00:46 UTC", "lg": "NBA", "team": "LAC", "n": "Nick Martinelli", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2027-01-02 00:46 UTC", "lg": "NBA", "team": "TOR", "n": "Tyreke Key", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2027-01-02 01:06 UTC", "lg": "NBA", "team": "MIL", "n": "Kam Jones", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-02 01:26 UTC", "lg": "NBA", "team": "GS", "n": "Stephen Curry", "from": null, "to": 0.97, "posted": "2027-01-02T01:15", "st": "Probable", "src": "NBA report"}
+{"t": "2027-01-02 01:26 UTC", "lg": "NBA", "team": "POR", "n": "Branden Carlson", "from": "absent", "to": 0.76, "posted": "2027-01-02T01:15", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-02 01:26 UTC", "lg": "NBA", "team": "POR", "n": "Chris Youngblood", "from": null, "to": 0.0, "posted": "2027-01-02T01:15", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-02 01:26 UTC", "lg": "NBA", "team": "POR", "n": "Hansen Yang", "from": "absent", "to": 0.76, "posted": "2027-01-02T01:15", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-02 01:26 UTC", "lg": "NBA", "team": "POR", "n": "Ja Morant", "from": "absent", "to": 0.76, "posted": "2027-01-02T01:15", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-02 01:26 UTC", "lg": "NBA", "team": "POR", "n": "Jayson Kent", "from": "absent", "to": 0.76, "posted": "2027-01-02T01:15", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-02 01:26 UTC", "lg": "NBA", "team": "POR", "n": "John Tonje", "from": "absent", "to": 0.76, "posted": "2027-01-02T01:15", "st": "Questionable", "src": "NBA report"}
