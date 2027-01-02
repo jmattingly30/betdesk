@@ -6118,3 +6118,11 @@
 {"t": "2027-01-02 05:16 UTC", "lg": "NFL", "team": "SEA", "n": "Julian Neal", "from": "absent", "to": 0.0, "posted": "2027-01-02T03:30", "st": "Injured Reserve", "src": "ESPN"}
 {"t": "2027-01-02 15:06 UTC", "lg": "NBA", "team": "LAC", "n": "Jalen Pickett", "from": 0.0, "to": null, "posted": "2027-01-02T14:13", "st": "Day-To-Day", "src": "ESPN"}
 {"t": "2027-01-02 15:26 UTC", "lg": "NBA", "team": "CLE", "n": "Craig Porter Jr.", "from": "absent", "to": 0.76, "posted": "2027-01-02T15:15", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-02 17:06 UTC", "lg": "NBA", "team": "ATL", "n": "Corey Kispert", "from": "absent", "to": 0.0, "posted": "2027-01-02T17:00", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-02 17:06 UTC", "lg": "NBA", "team": "ATL", "n": "RayJ Dennis", "from": 0.76, "to": 0.1, "posted": "2027-01-02T17:00", "st": "Doubtful", "src": "NBA report"}
+{"t": "2027-01-02 17:06 UTC", "lg": "NBA", "team": "CHA", "n": "Ryan Kalkbrenner", "from": "absent", "to": 0.0, "posted": "2027-01-02T17:00", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-02 17:06 UTC", "lg": "NBA", "team": "NO", "n": "Herbert Jones", "from": 0.76, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-02 17:06 UTC", "lg": "NBA", "team": "NO", "n": "Jaron Pierre Jr.", "from": 0.76, "to": 0.0, "posted": "2027-01-02T17:00", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-02 17:06 UTC", "lg": "NBA", "team": "NO", "n": "Michael Porter Jr.", "from": 0.76, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-02 17:06 UTC", "lg": "NBA", "team": "NO", "n": "Saddiq Bey", "from": 0.97, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-02 17:06 UTC", "lg": "NBA", "team": "NO", "n": "Zion Williamson", "from": 0.97, "to": "absent", "posted": null, "st": null, "src": null}
