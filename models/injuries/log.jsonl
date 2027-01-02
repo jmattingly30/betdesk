@@ -6077,3 +6077,8 @@
 {"t": "2027-01-01 23:46 UTC", "lg": "NBA", "team": "NY", "n": "Tyler Nickel", "from": null, "to": "absent", "posted": null, "st": null, "src": null}
 {"t": "2027-01-01 23:46 UTC", "lg": "NBA", "team": "PHI", "n": "Kentavious Caldwell-Pope", "from": 0.76, "to": 0.0, "posted": "2027-01-01T23:45", "st": "Out", "src": "NBA report"}
 {"t": "2027-01-01 23:46 UTC", "lg": "NBA", "team": "PHI", "n": "VJ Edgecombe", "from": 0.76, "to": 0.0, "posted": "2027-01-01T23:45", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-02 00:26 UTC", "lg": "NBA", "team": "HOU", "n": "Marcus Smart", "from": 0.76, "to": 0.0, "posted": "2027-01-02T00:15", "st": "Out", "src": "NBA report"}
+{"t": "2027-01-02 00:26 UTC", "lg": "NBA", "team": "HOU", "n": "Tari Eason", "from": 0.76, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-02 00:26 UTC", "lg": "NBA", "team": "PHX", "n": "Dejounte Murray", "from": 0.0, "to": "absent", "posted": null, "st": null, "src": null}
+{"t": "2027-01-02 00:26 UTC", "lg": "NBA", "team": "SAC", "n": "De'Andre Hunter", "from": 0.0, "to": 0.76, "posted": "2027-01-02T00:15", "st": "Questionable", "src": "NBA report"}
+{"t": "2027-01-02 00:26 UTC", "lg": "NFL", "team": "CHI", "n": "Zavier Scott", "from": "absent", "to": 0.0, "posted": "2027-01-02T00:08", "st": "Injured Reserve", "src": "ESPN"}
