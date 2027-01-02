@@ -2017,7 +2017,7 @@
 "pin":4.0
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":1.5,
 "price":-112,
 "book":"FanDuel",
@@ -2043,10 +2043,10 @@
 "pin":7.0
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
-"line":14.0,
-"price":-110,
-"book":"BetMGM",
+"t":"2027-01-02 16:42 UTC",
+"line":13.5,
+"price":100,
+"book":"ESPN BET",
 "pin":14.0
 }
 },
@@ -2069,10 +2069,10 @@
 "pin":-7.0
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
-"line":-14.0,
-"price":-108,
-"book":"DraftKings",
+"t":"2027-01-02 16:42 UTC",
+"line":-13.5,
+"price":-116,
+"book":"FanDuel",
 "pin":-14.0
 }
 },
@@ -2095,10 +2095,10 @@
 "pin":-7.0
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
-"line":-14.0,
-"price":-108,
-"book":"DraftKings",
+"t":"2027-01-02 16:42 UTC",
+"line":-13.5,
+"price":-116,
+"book":"FanDuel",
 "pin":-14.0
 }
 },
@@ -2147,10 +2147,10 @@
 "pin":-10.5
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
-"line":-10.0,
-"price":-110,
-"book":"BetMGM",
+"t":"2027-01-02 16:42 UTC",
+"line":-10.5,
+"price":102,
+"book":"FanDuel",
 "pin":-10.0
 }
 },
@@ -2173,10 +2173,10 @@
 "pin":10.5
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
-"line":10.0,
-"price":-108,
-"book":"DraftKings",
+"t":"2027-01-02 16:42 UTC",
+"line":10.5,
+"price":-120,
+"book":"ESPN BET",
 "pin":10.0
 }
 },
@@ -2199,7 +2199,7 @@
 "pin":-248
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":null,
 "price":-245,
 "book":"BetRivers",
@@ -2225,10 +2225,10 @@
 "pin":6.5
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":6.5,
-"price":-105,
-"book":"FanDuel",
+"price":-102,
+"book":"DraftKings",
 "pin":6.5
 }
 },
@@ -2631,7 +2631,7 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":6.5,
 "price":-110,
 "book":"DraftKings",
@@ -2735,7 +2735,7 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":6.0,
 "price":-117,
 "book":"DraftKings",
@@ -2879,7 +2879,7 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":7.0,
 "price":-107,
 "book":"DraftKings",
@@ -2990,7 +2990,7 @@
 "pin":6.0
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":4.5,
 "price":-105,
 "book":"DraftKings",
@@ -3082,7 +3082,7 @@
 "pin":7.5
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":7.0,
 "price":-107,
 "book":"DraftKings",
@@ -3108,7 +3108,7 @@
 "pin":-3.5
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":-3.0,
 "price":-103,
 "book":"DraftKings",
@@ -3134,7 +3134,7 @@
 "pin":-3.5
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":-3.0,
 "price":-103,
 "book":"DraftKings",
@@ -3160,7 +3160,7 @@
 "pin":17.0
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":15.5,
 "price":-106,
 "book":"DraftKings",
@@ -3186,7 +3186,7 @@
 "pin":2.0
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":2.5,
 "price":-102,
 "book":"DraftKings",
@@ -3212,7 +3212,7 @@
 "pin":16.5
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":15.5,
 "price":-104,
 "book":"DraftKings",
@@ -3238,7 +3238,7 @@
 "pin":-17.0
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":-15.5,
 "price":-113,
 "book":"DraftKings",
@@ -3264,7 +3264,7 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":7.0,
 "price":-107,
 "book":"DraftKings",
@@ -3290,9 +3290,9 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":3.5,
-"price":-108,
+"price":-103,
 "book":"DraftKings",
 "pin":null
 }
@@ -3316,7 +3316,7 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":6.5,
 "price":-110,
 "book":"DraftKings",
@@ -3342,7 +3342,7 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":6.5,
 "price":-110,
 "book":"DraftKings",
@@ -3368,7 +3368,7 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":3.5,
 "price":-107,
 "book":"DraftKings",
@@ -3420,7 +3420,7 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":3.5,
 "price":-103,
 "book":"DraftKings",
@@ -3472,7 +3472,7 @@
 "pin":null
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":3.5,
 "price":-112,
 "book":"DraftKings",
@@ -3498,11 +3498,11 @@
 "pin":-124
 },
 "last":{
-"t":"2027-01-01 20:41 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":null,
-"price":-120,
-"book":"BetMGM",
-"pin":-124
+"price":145,
+"book":"DraftKings",
+"pin":-112
 }
 },
 "C01ml_real|CFB|401874301|ml|home":{
@@ -3524,7 +3524,7 @@
 "pin":181
 },
 "last":{
-"t":"2027-01-02 15:42 UTC",
+"t":"2027-01-02 16:42 UTC",
 "line":null,
 "price":180,
 "book":"DraftKings",
